@@ -1,0 +1,297 @@
+# Edumy Web
+
+Hệ thống quản lý đào tạo thông minh — Enterprise-grade Learning Management System.
+
+## Tech Stack
+
+| Layer | Technology | Version |
+|---|---|---|
+| Framework | React | ^19.2 |
+| Build tool | Vite | ^8.0 |
+| Language | TypeScript | ~6.0 (strict) |
+| Styling | Tailwind CSS v4 + SCSS | ^4.3 / ^1.101 |
+| UI Kit | Ant Design | ^6.4 |
+| HTTP Client | Axios | ^1.18 |
+| State | Zustand | ^5.0 |
+| Server state | TanStack React Query | ^5.101 |
+| Forms | React Hook Form + Zod | ^7.80 / ^4.4 |
+| Routing | React Router | ^7.18 |
+| i18n | i18next | ^26.3 |
+| Linting | ESLint + typescript-eslint | ^10.3 |
+
+## Quick Start
+
+```bash
+# 1. Clone và cd vào project
+cd edumy-web
+
+# 2. Cài dependencies
+npm install
+
+# 3. Chạy dev server
+npm run dev
+
+# 4. Mở trình duyệt
+open http://localhost:5173
+```
+
+## Available Scripts
+
+| Script | Description |
+|---|---|
+| `npm run dev` | Start Vite dev server (HMR) |
+| `npm run build` | TypeScript check + production build |
+| `npm run preview` | Preview production build locally |
+| `npm run lint` | Run ESLint trên toàn bộ source |
+
+## Project Structure
+
+Project áp dụng **Feature-Sliced Design (FSD)** — methodology tổ chức code theo business domains thay vì technical layers.
+
+```
+src/
+├── app/                    # Application initialization
+│   ├── providers/          #  Provider composition (React Query, Ant Design)
+│   ├── router/             #  React Router config với lazy loading
+│   ├── layouts/            #  Layout components (public, protected)
+│   ├── store/              #  App-level store configuration
+│   └── styles/             #  Global styles (Tailwind + SCSS)
+│
+├── pages/                  # Route-level pages (mỗi file = 1 route)
+│   ├── home/               # Trang chủ
+│   └── not-found/          # 404
+│
+├── widgets/                # Reusable page sections
+│   ├── header/             # Thanh header
+│   ├── sidebar/            # Sidebar navigation
+│   └── page-header/        # Tiêu đề trang + breadcrumb
+│
+├── features/               # Business actions (use cases)
+│   ├── auth/               # Đăng nhập, đăng xuất
+│   ├── courses/            # Tạo/sửa/xóa khóa học
+│   └── theme/              # Chuyển đổi theme
+│
+├── entities/               # Business entities
+│   ├── user/               # User entity + API + types
+│   ├── course/             # Course entity + API + types
+│   ├── department/         # Department entity
+│   ├── branch/             # Branch entity
+│   └── category/           # Category entity
+│
+├── shared/                 # Reusable technical infrastructure
+│   ├── api/                # Axios instance + interceptors + endpoints
+│   ├── assets/             # Static assets (images, icons)
+│   ├── config/             # App configuration (env, constants)
+│   ├── constants/          # Global constants
+│   ├── hooks/              # Shared React hooks
+│   ├── lib/                # Utility functions
+│   ├── stores/             # Zustand stores (global state)
+│   ├── types/              # Shared TypeScript types
+│   ├── ui/                 # UI primitives (Button, Input, Spinner)
+│   └── utils/              # Pure utility functions (cn, format)
+│
+└── main.tsx                # Entry point
+```
+
+## Architecture Layers & Dependency Rules
+
+FSD enforce **strict one-way dependency** between layers:
+
+```
+app → pages → widgets → features → entities → shared
+```
+
+- **app** có thể import bất kỳ layer nào
+- **pages** import widgets, features, entities, shared
+- **widgets** import features, entities, shared
+- **features** import entities, shared
+- **entities** chỉ import shared
+- **shared** không import gì từ layers khác
+
+> ⚠️ **Quan trọng**: Không import ngược chiều (ví dụ: entities không được import features). Không import chéo giữa các slice cùng layer.
+
+## Styling Strategy
+
+CSS được chia làm 3 tầng rõ ràng:
+
+### 1. Tailwind CSS (layout & spacing)
+- Utility classes cho layout, spacing, typography, responsive
+- Config qua `@theme` trong `src/app/styles/index.css`
+- **Preflight bị skip** → không ảnh hưởng Ant Design components
+
+### 2. Ant Design (complex UI)
+- Components phức tạp: Table, Form, Modal, DatePicker, Select
+- Theme custom qua `ConfigProvider` trong `src/app/providers/theme-provider.tsx`
+- CSS-in-JS (hoàn toàn cách ly khỏi Tailwind)
+
+### 3. SCSS (project custom styles)
+- Variables & mixins trong `src/app/styles/`
+- Dùng cho styles đặc thù không xử lý được bằng Tailwind utility
+- Import qua `global.scss` ở entry point
+
+## Routing
+
+Router được config tập trung trong `src/app/router/index.tsx`:
+
+```tsx
+const HomePage = lazy(() => import('@/pages/home'))
+const NotFoundPage = lazy(() => import('@/pages/not-found'))
+
+const router = createBrowserRouter([
+  {
+    element: <RootLayout />,
+    children: [
+      { index: true, element: <HomePage /> },
+      { path: '*', element: <NotFoundPage /> },
+    ],
+  },
+])
+```
+
+- **Lazy loading** mặc định cho tất cả pages → code-split tự động
+- Layout nesting qua `Outlet` — dễ dàng thêm protected routes
+- Route config có thể mở rộng bằng thêm children vào router tree
+
+## State Management
+
+| Type | Tool | When to use |
+|---|---|---|
+| Server state | TanStack React Query | API data, caching, refetching |
+| Global UI state | Zustand | Auth, theme, sidebar collapsed |
+| Form state | React Hook Form | Form inputs, validation |
+
+### Nguyên tắc
+- **Global state chỉ khi thực sự cần** — prefer React Query cho server data
+- Mỗi feature slice quản lý state riêng, không nhồi nhét vào global store
+- Auth store tách biệt khỏi business stores
+
+## API Layer
+
+Axios instance được khởi tạo trong `shared/api/axios.ts`:
+
+```ts
+const apiClient = axios.create({
+  baseURL: import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:3000/api',
+  timeout: 30_000,
+})
+```
+
+- Base URL config qua env variable `VITE_API_BASE_URL`
+- Interceptors sẵn sàng cho auth token handling
+- Endpoint constants trong `shared/api/endpoints.ts`
+- Mỗi entity có API service riêng trong `entities/{entity}/api/`
+
+## Environment Variables
+
+Tạo file `.env` ở root project:
+
+```env
+VITE_API_BASE_URL=http://localhost:3000/api
+```
+
+## Path Alias
+
+Sử dụng `@` thay cho relative import:
+
+```tsx
+// ✅ Đúng
+import { apiClient } from '@/shared/api'
+import { LoginForm } from '@/features/auth/login'
+
+// ❌ Sai
+import { apiClient } from '../../../shared/api'
+```
+
+Config trong `tsconfig.app.json` và `vite.config.ts`.
+
+## Development Conventions
+
+### Case & Type Rules
+
+#### Files
+
+| Category | Convention | Example |
+|---|---|---|
+| React components | `PascalCase.tsx` | `LoginForm.tsx`, `UserAvatar.tsx` |
+| Hooks | `camelCase.ts` | `useAuth.ts`, `useDebounce.ts` |
+| Utilities / helpers | `camelCase.ts` | `formatDate.ts`, `cn.ts` |
+| Constants / config | `camelCase.ts` | `endpoints.ts`, `env.ts` |
+| Types | `camelCase.ts` | `api.ts`, `user.ts` |
+| Barrel exports | `index.ts` | `index.ts` (mọi folder) |
+| SCSS partials | `_camelCase.scss` | `_variables.scss`, `_mixins.scss` |
+
+#### Types & Interfaces
+
+| Category | Convention | Prefix/Suffix | Example |
+|---|---|---|---|
+| Interface (entity) | `PascalCase` | — | `User`, `Course`, `Department` |
+| Type (entity) | `PascalCase` | — | `UserRole`, `CourseStatus` |
+| Request DTO | `PascalCase` | suffix `Request` | `LoginRequest`, `CreateCourseRequest` |
+| Response DTO | `PascalCase` | suffix `Response` | `AuthResponse`, `PaginatedResponse` |
+| Props (component) | `PascalCase` | suffix `Props` | `UserAvatarProps`, `ButtonProps` |
+| API wrapper | `PascalCase` | prefix `Api` | `ApiResponse`, `ApiError` |
+| Zustand state | `PascalCase` | suffix `State` | `AuthState`, `ThemeState` |
+| Enum values | `PascalCase` | — | `UserRole.Admin`, `CourseStatus.Published` |
+
+#### Variables & Functions
+
+| Category | Convention | Example |
+|---|---|---|
+| Local variables | `camelCase` | `userList`, `isLoading` |
+| Functions | `camelCase` (verb prefix) | `getUserDisplayName()`, `setTokens()` |
+| Event handlers | `camelCase` (handle prefix) | `handleSubmit`, `handleChange` |
+| Booleans | `camelCase` (is/has/should prefix) | `isAuthenticated`, `hasError` |
+| React Query keys | `UPPER_SNAKE_CASE` | `QUERY_KEYS.USER`, `QUERY_KEYS.COURSES` |
+| Zustand selectors | `camelCase` | `useAuthStore((s) => s.isAuthenticated)` |
+
+#### Constants
+
+| Category | Convention | Example |
+|---|---|---|
+| App-wide constants | `UPPER_SNAKE_CASE` | `STORAGE_KEYS.ACCESS_TOKEN` |
+| Enum-like object keys | `UPPER_SNAKE_CASE` | `ENDPOINTS.AUTH.LOGIN` |
+| Config values | `camelCase` | `appConfig.apiBaseUrl` |
+| Environment variables | `UPPER_SNAKE_CASE` (VITE\_ prefix) | `VITE_API_BASE_URL` |
+
+#### CSS / SCSS
+
+| Category | Convention | Example |
+|---|---|---|
+| CSS custom properties | `kebab-case` | `--color-primary`, `--font-sans` |
+| SCSS variables | `kebab-case` (with $) | `$color-primary`, `$breakpoint-md` |
+| SCSS mixins | `kebab-case` | `respond-to(sm)` |
+| Tailwind utilities | `kebab-case` | `flex`, `items-center`, `gap-4` |
+| CSS class names | `kebab-case` | `.page-header`, `.user-card` |
+
+#### React Component Patterns
+
+```tsx
+// File: SubmitButton.tsx
+interface SubmitButtonProps {
+  loading?: boolean
+  onSuccess?: () => void
+}
+
+// Component: PascalCase, function declaration
+const SubmitButton: FC<SubmitButtonProps> = ({ loading = false, onSuccess }) => (
+  <button disabled={loading} onClick={onSuccess}>
+    {loading ? 'Đang xử lý...' : 'Lưu'}
+  </button>
+)
+
+export default SubmitButton
+```
+
+### Code style
+- TypeScript strict mode — không dùng `any`
+- Barrel exports (`index.ts`) cho mọi slice
+- Component là function + FC type, không dùng class components
+- Form validation bằng Zod schema
+- Import chỉ dùng path alias `@/`
+
+### Folder conventions
+- Mỗi entity/feature/widget có `index.ts` re-export public API
+- UI files trong `ui/` subfolder
+- Types trong `types/` subfolder
+- API services trong `api/` subfolder
+- Business logic helpers trong `model/` subfolder
