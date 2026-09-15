@@ -71,12 +71,10 @@ src/
 │   ├── courses/            # Tạo/sửa/xóa khóa học
 │   └── theme/              # Chuyển đổi theme
 │
-├── entities/               # Business entities
-│   ├── user/               # User entity + API + types
-│   ├── course/             # Course entity + API + types
-│   ├── department/         # Department entity
-│   ├── branch/             # Branch entity
-│   └── category/           # Category entity
+├── entities/               # Backend-aligned business contracts
+│   ├── models/             # Canonical shared database entity graph
+│   ├── dtos/               # One request/DTO per kebab-case folder
+│   └── viewmodels/         # One response/VM per kebab-case folder
 │
 ├── shared/                 # Reusable technical infrastructure
 │   ├── api/                # Axios instance + interceptors + endpoints
@@ -167,26 +165,51 @@ const router = createBrowserRouter([
 
 ## API Layer
 
-Axios instance được khởi tạo trong `shared/api/axios.ts`:
+Dự án có bốn Axios client độc lập trong `shared/api/axios.ts`:
 
 ```ts
-const apiClient = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:3000/api',
-  timeout: 30_000,
-})
+import { authApiClient, courseApiClient } from '@/shared/api'
+import type { AuthResponse, CourseResponse, LoginRequest } from '@/entities'
+import type { ApiResponse } from '@/shared/types'
+
+const login = (payload: LoginRequest) =>
+  authApiClient.post<ApiResponse<AuthResponse>>('/api/v2/Auth/Login', payload, {
+    skipAuth: true,
+  })
+
+const getCourse = (id: string) =>
+  courseApiClient.get<ApiResponse<CourseResponse>>(`/api/v2/Course/${id}`)
 ```
 
-- Base URL config qua env variable `VITE_API_BASE_URL`
-- Interceptors sẵn sàng cho auth token handling
-- Endpoint constants trong `shared/api/endpoints.ts`
-- Mỗi entity có API service riêng trong `entities/{entity}/api/`
+- Request interceptor tự đọc access token mới nhất từ Zustand và gắn
+  `Authorization: Bearer <token>`.
+- Response `401` xóa token và phát event `auth:unauthorized` để app có thể điều
+  hướng về trang đăng nhập.
+- Dùng `skipAuth: true` cho public request và
+  `skipAuthFailureHandling: true` nếu endpoint cần tự xử lý lỗi `401`.
+- `getApiError(error)` chuẩn hóa thông tin lỗi để hiển thị trên UI.
+- `buildEndpoint('/courses/:id', { id })` hỗ trợ dựng dynamic endpoint an toàn.
+- Request/response types được export từ `@/entities`; wire types dùng chung như
+  `ApiResponse` và `PagingResponse` được export từ `@/shared/types`.
+
+Token được lưu qua Zustand store:
+
+```ts
+import { useAuthStore } from '@/shared/stores'
+
+useAuthStore.getState().setTokens({ accessToken, refreshToken })
+useAuthStore.getState().clearTokens()
+```
 
 ## Environment Variables
 
-Tạo file `.env` ở root project:
+Sao chép `.env.example` thành `.env` nếu cần thay đổi URL mặc định:
 
 ```env
-VITE_API_BASE_URL=http://localhost:3000/api
+VITE_AUTH_API_BASE_URL=https://production.nhathungdev.site/authen-module
+VITE_PAYMENT_API_BASE_URL=https://production.nhathungdev.site/payment-module
+VITE_SYSTEM_API_BASE_URL=https://production.nhathungdev.site/system-module
+VITE_COURSE_API_BASE_URL=https://production.nhathungdev.site/course-module
 ```
 
 ## Path Alias
@@ -195,11 +218,11 @@ Sử dụng `@` thay cho relative import:
 
 ```tsx
 // ✅ Đúng
-import { apiClient } from '@/shared/api'
+import { courseApiClient } from '@/shared/api'
 import { LoginForm } from '@/features/auth/login'
 
 // ❌ Sai
-import { apiClient } from '../../../shared/api'
+import { courseApiClient } from '../../../shared/api'
 ```
 
 Config trong `tsconfig.app.json` và `vite.config.ts`.
@@ -227,7 +250,7 @@ Config trong `tsconfig.app.json` và `vite.config.ts`.
 | Interface (entity) | `PascalCase` | — | `User`, `Course`, `Department` |
 | Type (entity) | `PascalCase` | — | `UserRole`, `CourseStatus` |
 | Request DTO | `PascalCase` | suffix `Request` | `LoginRequest`, `CreateCourseRequest` |
-| Response DTO | `PascalCase` | suffix `Response` | `AuthResponse`, `PaginatedResponse` |
+| Response DTO | `PascalCase` | suffix `Response` | `AuthResponse`, `PagingResponse` |
 | Props (component) | `PascalCase` | suffix `Props` | `UserAvatarProps`, `ButtonProps` |
 | API wrapper | `PascalCase` | prefix `Api` | `ApiResponse`, `ApiError` |
 | Zustand state | `PascalCase` | suffix `State` | `AuthState`, `ThemeState` |
@@ -251,7 +274,7 @@ Config trong `tsconfig.app.json` và `vite.config.ts`.
 | App-wide constants | `UPPER_SNAKE_CASE` | `STORAGE_KEYS.ACCESS_TOKEN` |
 | Enum-like object keys | `UPPER_SNAKE_CASE` | `ENDPOINTS.AUTH.LOGIN` |
 | Config values | `camelCase` | `appConfig.apiBaseUrl` |
-| Environment variables | `UPPER_SNAKE_CASE` (VITE\_ prefix) | `VITE_API_BASE_URL` |
+| Environment variables | `UPPER_SNAKE_CASE` (VITE\_ prefix) | `VITE_AUTH_API_BASE_URL` |
 
 #### CSS / SCSS
 
