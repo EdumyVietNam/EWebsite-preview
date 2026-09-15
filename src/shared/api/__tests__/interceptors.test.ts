@@ -13,6 +13,7 @@ import {
   getRefreshToken,
   setAuthTokens,
 } from '@/shared/stores'
+import { createTestToken } from '@/shared/auth/__tests__/test-token'
 
 const response = (
   config: InternalAxiosRequestConfig,
@@ -44,6 +45,7 @@ describe('Axios auth interceptors', () => {
   })
 
   it('attaches a token when available and omits the header otherwise', async () => {
+    const accessToken = createTestToken()
     const requests: InternalAxiosRequestConfig[] = []
     const adapter: AxiosAdapter = async (config) => {
       requests.push(config)
@@ -52,18 +54,19 @@ describe('Axios auth interceptors', () => {
     const client = attachInterceptors(axios.create({ adapter }))
 
     await client.get('/public')
-    setAuthTokens({ accessToken: 'access-1', refreshToken: 'refresh-1' })
+    setAuthTokens({ accessToken, refreshToken: 'refresh-1' })
     await client.get('/public')
 
     expect(AxiosHeaders.from(requests[0]?.headers).has('Authorization')).toBe(false)
     expect(AxiosHeaders.from(requests[1]?.headers).get('Authorization')).toBe(
-      'Bearer access-1',
+      `Bearer ${accessToken}`,
     )
   })
 
   it('does not refresh or clear the session for an auth lifecycle 401', async () => {
-    setAuthTokens({ accessToken: 'access-1', refreshToken: 'refresh-1' })
-    const refresh = vi.fn<() => Promise<string>>().mockResolvedValue('access-2')
+    const accessToken = createTestToken()
+    setAuthTokens({ accessToken, refreshToken: 'refresh-1' })
+    const refresh = vi.fn<() => Promise<string>>().mockResolvedValue(createTestToken())
     const adapter = vi.fn<AxiosAdapter>(unauthorized)
     const client = attachInterceptors(axios.create({ adapter }), refresh)
 
@@ -76,12 +79,14 @@ describe('Axios auth interceptors', () => {
 
     expect(adapter).toHaveBeenCalledOnce()
     expect(refresh).not.toHaveBeenCalled()
-    expect(getAccessToken()).toBe('access-1')
+    expect(getAccessToken()).toBe(accessToken)
     expect(getRefreshToken()).toBe('refresh-1')
   })
 
   it('refreshes and retries a protected request exactly once', async () => {
-    setAuthTokens({ accessToken: 'access-1', refreshToken: 'refresh-1' })
+    const accessToken = createTestToken()
+    const nextAccessToken = createTestToken({ userId: 'user-2' })
+    setAuthTokens({ accessToken, refreshToken: 'refresh-1' })
     const requests: InternalAxiosRequestConfig[] = []
     const adapter: AxiosAdapter = async (config) => {
       requests.push(config)
@@ -89,8 +94,8 @@ describe('Axios auth interceptors', () => {
       return response(config, 200, { ok: true })
     }
     const refresh = vi.fn(async () => {
-      setAuthTokens({ accessToken: 'access-2', refreshToken: 'refresh-2' })
-      return 'access-2'
+      setAuthTokens({ accessToken: nextAccessToken, refreshToken: 'refresh-2' })
+      return nextAccessToken
     })
     const client = attachInterceptors(axios.create({ adapter }), refresh)
 
@@ -99,17 +104,19 @@ describe('Axios auth interceptors', () => {
     expect(refresh).toHaveBeenCalledOnce()
     expect(requests).toHaveLength(2)
     expect(AxiosHeaders.from(requests[1]?.headers).get('Authorization')).toBe(
-      'Bearer access-2',
+      `Bearer ${nextAccessToken}`,
     )
     expect(requests[1]?.hasRetried).toBe(true)
   })
 
   it('clears the session when the retried request is still unauthorized', async () => {
-    setAuthTokens({ accessToken: 'access-1', refreshToken: 'refresh-1' })
+    const accessToken = createTestToken()
+    const nextAccessToken = createTestToken({ userId: 'user-2' })
+    setAuthTokens({ accessToken, refreshToken: 'refresh-1' })
     const adapter = vi.fn<AxiosAdapter>(unauthorized)
     const refresh = vi.fn(async () => {
-      setAuthTokens({ accessToken: 'access-2', refreshToken: 'refresh-2' })
-      return 'access-2'
+      setAuthTokens({ accessToken: nextAccessToken, refreshToken: 'refresh-2' })
+      return nextAccessToken
     })
     const client = attachInterceptors(axios.create({ adapter }), refresh)
 
