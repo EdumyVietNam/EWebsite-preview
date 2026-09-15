@@ -9,6 +9,17 @@ export { buildEndpoint } from './endpoints'
 export {
   AUTH_UNAUTHORIZED_EVENT,
   attachInterceptors,
-  getApiError,
-  type ApiError,
 } from './interceptors'
+export { ApiError, getApiError, type ApiErrorKind } from './api-error'
+export type { ApiCallOptions, UploadApiCallOptions } from './options'
+export { createApiRequester, request } from './request'
+export {
+  authMutationKeys,
+  authQueryKeys,
+  courseMutationKeys,
+  courseQueryKeys,
+  paymentMutationKeys,
+  paymentQueryKeys,
+  systemMutationKeys,
+  systemQueryKeys,
+} from './query-keys'

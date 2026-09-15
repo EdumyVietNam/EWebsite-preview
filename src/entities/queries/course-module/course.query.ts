@@ -1,0 +1,122 @@
+import { mutationOptions, queryOptions, type QueryClient } from '@tanstack/react-query'
+import type { ChangeStatusRequest, CoursePagingRequest, CreateCourseRequest, UpdateCourseRequest } from '@/entities/dtos'
+import {
+  courseApi,
+  type UploadCourseDocumentInput,
+  type UploadCourseThumbnailInput,
+  type UploadCourseVideoInput,
+} from '@/entities/apis/course-module/course.api'
+import { courseMutationKeys, courseQueryKeys } from '@/shared/api'
+import { invalidateKeys, type UploadMutationVariables } from '@/entities/queries/shared'
+
+export const courseQueryOptions = {
+  getActive: () =>
+    queryOptions({
+      queryKey: courseQueryKeys.activeCourses(),
+      queryFn: ({ signal }) => courseApi.getActive({ signal }),
+    }),
+  pagination: (params: CoursePagingRequest) => {
+    const request = { ...params }
+    return queryOptions({
+      queryKey: courseQueryKeys.courseList(request),
+      queryFn: ({ signal }) => courseApi.pagination(request, { signal }),
+    })
+  },
+  instructorPagination: (params: CoursePagingRequest) => {
+    const request = { ...params }
+    return queryOptions({
+      queryKey: courseQueryKeys.instructorCourseList(request),
+      queryFn: ({ signal }) => courseApi.instructorPagination(request, { signal }),
+    })
+  },
+  getById: (id: number) =>
+    queryOptions({
+      queryKey: courseQueryKeys.courseDetail(id),
+      queryFn: ({ signal }) => courseApi.getById(id, { signal }),
+      enabled: id > 0,
+    }),
+} as const
+
+export const courseMutationOptions = {
+  create: (queryClient: QueryClient) =>
+    mutationOptions({
+      mutationKey: courseMutationKeys.courses.create(),
+      mutationFn: (payload: CreateCourseRequest) => courseApi.create(payload),
+      onSuccess: async () => invalidateKeys(queryClient, courseQueryKeys.courses()),
+    }),
+  addToCart: (queryClient: QueryClient) =>
+    mutationOptions({
+      mutationKey: courseMutationKeys.courses.addToCart(),
+      mutationFn: (courseId: number) => courseApi.addToCart(courseId),
+      onSuccess: async () => invalidateKeys(queryClient, courseQueryKeys.enrollments()),
+    }),
+  delete: (queryClient: QueryClient) =>
+    mutationOptions({
+      mutationKey: courseMutationKeys.courses.delete(),
+      mutationFn: (id: number) => courseApi.delete(id),
+      onSuccess: async (_, id) =>
+        invalidateKeys(
+          queryClient,
+          courseQueryKeys.courses(),
+          courseQueryKeys.courseDetail(id),
+        ),
+    }),
+  update: (queryClient: QueryClient) =>
+    mutationOptions({
+      mutationKey: courseMutationKeys.courses.update(),
+      mutationFn: (payload: UpdateCourseRequest) => courseApi.update(payload),
+      onSuccess: async (_, payload) =>
+        invalidateKeys(
+          queryClient,
+          courseQueryKeys.courses(),
+          courseQueryKeys.courseDetail(payload.id),
+        ),
+    }),
+  changeStatus: (queryClient: QueryClient) =>
+    mutationOptions({
+      mutationKey: courseMutationKeys.courses.changeStatus(),
+      mutationFn: (payload: ChangeStatusRequest) => courseApi.changeStatus(payload),
+      onSuccess: async (_, payload) =>
+        invalidateKeys(
+          queryClient,
+          courseQueryKeys.courses(),
+          courseQueryKeys.courseDetail(payload.id),
+        ),
+    }),
+  uploadVideo: (queryClient: QueryClient) =>
+    mutationOptions({
+      mutationKey: courseMutationKeys.courses.uploadVideo(),
+      mutationFn: ({ signal, onUploadProgress, ...input }: UploadMutationVariables<UploadCourseVideoInput>) =>
+        courseApi.uploadVideo(input, { signal, onUploadProgress }),
+      onSuccess: async (_, input) =>
+        invalidateKeys(
+          queryClient,
+          courseQueryKeys.courses(),
+          courseQueryKeys.lessonDetail(input.lessonId),
+        ),
+    }),
+  uploadThumbnail: (queryClient: QueryClient) =>
+    mutationOptions({
+      mutationKey: courseMutationKeys.courses.uploadThumbnail(),
+      mutationFn: ({ signal, onUploadProgress, ...input }: UploadMutationVariables<UploadCourseThumbnailInput>) =>
+        courseApi.uploadThumbnail(input, { signal, onUploadProgress }),
+      onSuccess: async (_, input) =>
+        invalidateKeys(
+          queryClient,
+          courseQueryKeys.courses(),
+          courseQueryKeys.courseDetail(input.courseId),
+        ),
+    }),
+  uploadDocument: (queryClient: QueryClient) =>
+    mutationOptions({
+      mutationKey: courseMutationKeys.courses.uploadDocument(),
+      mutationFn: ({ signal, onUploadProgress, ...input }: UploadMutationVariables<UploadCourseDocumentInput>) =>
+        courseApi.uploadDocument(input, { signal, onUploadProgress }),
+      onSuccess: async (_, input) =>
+        invalidateKeys(
+          queryClient,
+          courseQueryKeys.courses(),
+          courseQueryKeys.lessonDetail(input.lessonId),
+        ),
+    }),
+} as const

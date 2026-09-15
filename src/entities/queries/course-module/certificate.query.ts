@@ -1,0 +1,45 @@
+import { mutationOptions, queryOptions, type QueryClient } from '@tanstack/react-query'
+import type { GenerateCertificateRequest } from '@/entities/dtos'
+import { certificateApi } from '@/entities/apis/course-module/certificate.api'
+import { courseMutationKeys, courseQueryKeys } from '@/shared/api'
+import { invalidateKeys } from '@/entities/queries/shared'
+
+export const certificateQueryOptions = {
+  getMine: () =>
+    queryOptions({
+      queryKey: courseQueryKeys.myCertificates(),
+      queryFn: ({ signal }) => certificateApi.getMine({ signal }),
+    }),
+  getById: (id: number) =>
+    queryOptions({
+      queryKey: courseQueryKeys.certificateDetail(id),
+      queryFn: ({ signal }) => certificateApi.getById(id, { signal }),
+      enabled: id > 0,
+    }),
+  verify: (number: string) =>
+    queryOptions({
+      queryKey: courseQueryKeys.certificateVerification(number),
+      queryFn: ({ signal }) => certificateApi.verify(number, { signal }),
+      enabled: number.length > 0,
+    }),
+} as const
+
+export const certificateMutationOptions = {
+  generate: (queryClient: QueryClient) =>
+    mutationOptions({
+      mutationKey: courseMutationKeys.certificates.generate(),
+      mutationFn: (payload: GenerateCertificateRequest) => certificateApi.generate(payload),
+      onSuccess: async () => invalidateKeys(queryClient, courseQueryKeys.certificates()),
+    }),
+  delete: (queryClient: QueryClient) =>
+    mutationOptions({
+      mutationKey: courseMutationKeys.certificates.delete(),
+      mutationFn: (id: number) => certificateApi.delete(id),
+      onSuccess: async (_, id) =>
+        invalidateKeys(
+          queryClient,
+          courseQueryKeys.certificates(),
+          courseQueryKeys.certificateDetail(id),
+        ),
+    }),
+} as const

@@ -1,0 +1,148 @@
+import { describe, expect, it } from 'vitest'
+import {
+  authApi,
+  certificateApi,
+  chatApi,
+  courseApi,
+  courseCommentApi,
+  courseProgressApi,
+  enrollmentApi,
+  examApi,
+  examAttemptApi,
+  examCommentApi,
+  googleApi,
+  jobApi,
+  lessonApi,
+  paymentOrderApi,
+  profileApi,
+  questionApi,
+  sectionApi,
+  systemCourseApi,
+  systemExamApi,
+  userApi,
+  userNotificationApi,
+  catCourseTypeApi,
+  catDocumentTypeApi,
+  catExamCategoryApi,
+  catGradingRuleApi,
+  catInstructorApplicationRequirementApi,
+  catNotificationTypeApi,
+  catProvinceApi,
+  catSubjectCategoryApi,
+  catTagApi,
+  catVoucherTypeApi,
+} from '@/entities/apis'
+import {
+  authMutationOptions,
+  authQueryOptions,
+  certificateMutationOptions,
+  certificateQueryOptions,
+  chatMutationOptions,
+  chatQueryOptions,
+  courseCommentMutationOptions,
+  courseCommentQueryOptions,
+  courseMutationOptions,
+  courseProgressMutationOptions,
+  courseProgressQueryOptions,
+  courseQueryOptions,
+  enrollmentQueryOptions,
+  examAttemptMutationOptions,
+  examAttemptQueryOptions,
+  examCommentMutationOptions,
+  examCommentQueryOptions,
+  examMutationOptions,
+  examQueryOptions,
+  googleQueryOptions,
+  jobQueryOptions,
+  lessonMutationOptions,
+  lessonQueryOptions,
+  paymentOrderMutationOptions,
+  paymentOrderQueryOptions,
+  profileMutationOptions,
+  profileQueryOptions,
+  questionMutationOptions,
+  questionQueryOptions,
+  sectionMutationOptions,
+  sectionQueryOptions,
+  systemCourseMutationOptions,
+  systemCourseQueryOptions,
+  systemExamMutationOptions,
+  systemExamQueryOptions,
+  userNotificationMutationOptions,
+  userNotificationQueryOptions,
+  userQueryOptions,
+  catCourseTypeMutationOptions,
+  catCourseTypeQueryOptions,
+  catDocumentTypeMutationOptions,
+  catDocumentTypeQueryOptions,
+  catExamCategoryMutationOptions,
+  catExamCategoryQueryOptions,
+  catGradingRuleMutationOptions,
+  catGradingRuleQueryOptions,
+  catInstructorApplicationRequirementMutationOptions,
+  catInstructorApplicationRequirementQueryOptions,
+  catNotificationTypeMutationOptions,
+  catNotificationTypeQueryOptions,
+  catProvinceMutationOptions,
+  catProvinceQueryOptions,
+  catSubjectCategoryMutationOptions,
+  catSubjectCategoryQueryOptions,
+  catTagMutationOptions,
+  catTagQueryOptions,
+  catVoucherTypeMutationOptions,
+  catVoucherTypeQueryOptions,
+} from '@/entities/queries'
+
+type MethodMap = Record<string, unknown>
+type CoverageEntry = [MethodMap, MethodMap?, MethodMap?]
+
+const entries: CoverageEntry[] = [
+  [authApi, authQueryOptions, authMutationOptions],
+  [googleApi, googleQueryOptions],
+  [userApi, userQueryOptions],
+  [certificateApi, certificateQueryOptions, certificateMutationOptions],
+  [courseCommentApi, courseCommentQueryOptions, courseCommentMutationOptions],
+  [courseApi, courseQueryOptions, courseMutationOptions],
+  [courseProgressApi, courseProgressQueryOptions, courseProgressMutationOptions],
+  [enrollmentApi, enrollmentQueryOptions],
+  [examAttemptApi, examAttemptQueryOptions, examAttemptMutationOptions],
+  [examCommentApi, examCommentQueryOptions, examCommentMutationOptions],
+  [examApi, examQueryOptions, examMutationOptions],
+  [jobApi, jobQueryOptions],
+  [lessonApi, lessonQueryOptions, lessonMutationOptions],
+  [questionApi, questionQueryOptions, questionMutationOptions],
+  [sectionApi, sectionQueryOptions, sectionMutationOptions],
+  [paymentOrderApi, paymentOrderQueryOptions, paymentOrderMutationOptions],
+  [catCourseTypeApi, catCourseTypeQueryOptions, catCourseTypeMutationOptions],
+  [catDocumentTypeApi, catDocumentTypeQueryOptions, catDocumentTypeMutationOptions],
+  [catExamCategoryApi, catExamCategoryQueryOptions, catExamCategoryMutationOptions],
+  [catGradingRuleApi, catGradingRuleQueryOptions, catGradingRuleMutationOptions],
+  [catInstructorApplicationRequirementApi, catInstructorApplicationRequirementQueryOptions, catInstructorApplicationRequirementMutationOptions],
+  [catNotificationTypeApi, catNotificationTypeQueryOptions, catNotificationTypeMutationOptions],
+  [catProvinceApi, catProvinceQueryOptions, catProvinceMutationOptions],
+  [catSubjectCategoryApi, catSubjectCategoryQueryOptions, catSubjectCategoryMutationOptions],
+  [catTagApi, catTagQueryOptions, catTagMutationOptions],
+  [catVoucherTypeApi, catVoucherTypeQueryOptions, catVoucherTypeMutationOptions],
+  [chatApi, chatQueryOptions, chatMutationOptions],
+  [systemCourseApi, systemCourseQueryOptions, systemCourseMutationOptions],
+  [systemExamApi, systemExamQueryOptions, systemExamMutationOptions],
+  [profileApi, profileQueryOptions, profileMutationOptions],
+  [userNotificationApi, userNotificationQueryOptions, userNotificationMutationOptions],
+]
+
+describe('API query coverage', () => {
+  it('maps every API method to exactly one query or mutation option', () => {
+    let endpointCount = 0
+
+    for (const [api, queries = {}, mutations = {}] of entries) {
+      const apiMethods = Object.keys(api).sort()
+      const coveredMethods = [...Object.keys(queries), ...Object.keys(mutations)].sort()
+      expect(coveredMethods).toEqual(apiMethods)
+      expect(new Set(coveredMethods).size).toBe(coveredMethods.length)
+      endpointCount += apiMethods.length
+    }
+
+    expect(entries).toHaveLength(31)
+    expect(endpointCount).toBe(169)
+  })
+})

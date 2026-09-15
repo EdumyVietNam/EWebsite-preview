@@ -1,0 +1,41 @@
+import { mutationOptions, queryOptions, type QueryClient } from '@tanstack/react-query'
+import { examAttemptApi, type ExamAttemptFilters } from '@/entities/apis/course-module/exam-attempt.api'
+import { courseMutationKeys, courseQueryKeys } from '@/shared/api'
+import type { PagingRequest } from '@/shared/types'
+import { invalidateKeys } from '@/entities/queries/shared'
+
+export interface ExamAttemptPaginationParams {
+  paging: PagingRequest
+  filters?: ExamAttemptFilters
+}
+
+export const examAttemptQueryOptions = {
+  getById: (id: number) =>
+    queryOptions({
+      queryKey: courseQueryKeys.examAttemptDetail(id),
+      queryFn: ({ signal }) => examAttemptApi.getById(id, { signal }),
+      enabled: id > 0,
+    }),
+  pagination: ({ paging, filters }: ExamAttemptPaginationParams) => {
+    const request = { ...paging }
+    const normalizedFilters = { ...filters }
+    return queryOptions({
+      queryKey: courseQueryKeys.examAttemptList(request, normalizedFilters),
+      queryFn: ({ signal }) => examAttemptApi.pagination(request, normalizedFilters, { signal }),
+    })
+  },
+} as const
+
+export const examAttemptMutationOptions = {
+  delete: (queryClient: QueryClient) =>
+    mutationOptions({
+      mutationKey: courseMutationKeys.examAttempts.delete(),
+      mutationFn: (id: number) => examAttemptApi.delete(id),
+      onSuccess: async (_, id) =>
+        invalidateKeys(
+          queryClient,
+          courseQueryKeys.examAttempts(),
+          courseQueryKeys.examAttemptDetail(id),
+        ),
+    }),
+} as const
