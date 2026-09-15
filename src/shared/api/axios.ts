@@ -7,6 +7,7 @@ const createApiClient = (baseURL: string): AxiosInstance =>
     axios.create({
       baseURL,
       timeout: appConfig.api.timeout,
+      withCredentials: false,
       headers: {
         Accept: 'application/json',
       },

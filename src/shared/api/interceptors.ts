@@ -2,92 +2,129 @@ import axios, {
   AxiosHeaders,
   type AxiosError,
   type AxiosInstance,
+  type InternalAxiosRequestConfig,
 } from 'axios'
-import { clearAuthTokens, getAccessToken } from '@/shared/stores'
-import type { ApiErrorResponse } from '@/shared/types'
+import type { RefreshTokenResponse } from '@/entities'
+import { appConfig } from '@/shared/config'
+import {
+  clearAuthTokens,
+  getAccessToken,
+  getRefreshToken,
+  setAuthTokens,
+} from '@/shared/stores'
+import type { ApiResponse } from '@/shared/types'
 
 export const AUTH_UNAUTHORIZED_EVENT = 'auth:unauthorized'
 
-export interface ApiError {
-  code?: string
-  details?: unknown
-  fieldErrors?: Record<string, string[]>
-  message: string
-  status?: number
+const refreshClient = axios.create({
+  baseURL: appConfig.api.auth,
+  timeout: appConfig.api.timeout,
+  withCredentials: false,
+  headers: {
+    Accept: 'application/json',
+  },
+})
+
+let refreshPromise: Promise<string> | null = null
+
+const refreshAccessToken = () => {
+  if (refreshPromise) return refreshPromise
+
+  const refreshToken = getRefreshToken()
+  if (!refreshToken) return Promise.reject(new Error('Missing refresh token'))
+
+  refreshPromise = refreshClient
+    .post<ApiResponse<RefreshTokenResponse>>('/api/v2/Auth/RefrestToken', {
+      refreshToken,
+    })
+    .then(({ data: response }) => {
+      if (
+        !response.success ||
+        !response.data?.accessToken ||
+        getRefreshToken() !== refreshToken
+      ) {
+        throw new Error(response.error || 'Unable to refresh access token')
+      }
+
+      setAuthTokens({
+        accessToken: response.data.accessToken,
+        refreshToken: response.data.refreshToken,
+      })
+
+      return response.data.accessToken
+    })
+    .finally(() => {
+      refreshPromise = null
+    })
+
+  return refreshPromise
 }
 
-const getResponseMessage = (data: unknown) => {
-  if (typeof data === 'string' && data.trim()) return data
-
-  if (data && typeof data === 'object') {
-    if ('error' in data) {
-      const message = (data as Partial<ApiErrorResponse>).error
-      if (typeof message === 'string' && message.trim()) return message
-    }
-
-    if ('message' in data) {
-      const message = data.message
-      if (typeof message === 'string' && message.trim()) return message
-    }
-  }
-
-  return undefined
-}
-
-const getErrorDetails = (data: unknown) => {
-  if (!data || typeof data !== 'object') return undefined
-
-  const envelopeData = 'data' in data ? data.data : undefined
-  return envelopeData && typeof envelopeData === 'object'
-    ? envelopeData
-    : data
-}
-
-export const getApiError = (error: unknown): ApiError => {
-  if (!axios.isAxiosError<ApiErrorResponse>(error)) {
-    return {
-      message: error instanceof Error ? error.message : 'Đã xảy ra lỗi không xác định',
-    }
-  }
-
-  const data = error.response?.data
-  const details = getErrorDetails(data)
-
-  return {
-    code:
-      details && 'code' in details && typeof details.code === 'string'
-        ? details.code
-        : undefined,
-    details: details && 'details' in details ? details.details : undefined,
-    fieldErrors:
-      details &&
-      'errors' in details &&
-      details.errors !== null &&
-      typeof details.errors === 'object'
-        ? (details.errors as Record<string, string[]>)
-        : undefined,
-    message:
-      getResponseMessage(data) ??
-      getResponseMessage(details) ??
-      (error.code === 'ECONNABORTED'
-        ? 'Yêu cầu đã hết thời gian chờ'
-        : error.message || 'Không thể kết nối đến máy chủ'),
-    status: error.response?.status,
-  }
-}
-
-const handleUnauthorized = (error: AxiosError) => {
-  const shouldHandle =
-    error.response?.status === 401 &&
-    !error.config?.skipAuthFailureHandling &&
-    Boolean(getAccessToken())
-
-  if (!shouldHandle) return
+const clearAuthSession = (config?: InternalAxiosRequestConfig) => {
+  if (config?.skipAuthFailureHandling) return
+  if (!getAccessToken() && !getRefreshToken()) return
 
   clearAuthTokens()
 
   if (typeof window !== 'undefined') {
     window.dispatchEvent(new CustomEvent(AUTH_UNAUTHORIZED_EVENT))
+  }
+}
+
+const getSentAccessToken = (config: InternalAxiosRequestConfig) => {
+  const authorization = AxiosHeaders.from(config.headers).get('Authorization')
+  if (typeof authorization !== 'string') return undefined
+  return authorization.startsWith('Bearer ') ? authorization.slice(7) : undefined
+}
+
+const retryRequest = (
+  client: AxiosInstance,
+  config: InternalAxiosRequestConfig,
+  accessToken: string,
+) => {
+  config.hasRetried = true
+  config.headers = AxiosHeaders.from(config.headers)
+  config.headers.set('Authorization', `Bearer ${accessToken}`)
+  return client(config)
+}
+
+const handleUnauthorized = async (
+  client: AxiosInstance,
+  error: AxiosError,
+) => {
+  const config = error.config
+  const shouldHandle =
+    error.response?.status === 401 &&
+    config &&
+    !config.skipAuth &&
+    !config.skipTokenRefresh &&
+    !config.hasRetried
+
+  if (!shouldHandle) {
+    if (error.response?.status === 401 && !config?.skipAuth) {
+      clearAuthSession(config)
+    }
+    throw error
+  }
+
+  const accessToken = getAccessToken()
+  const refreshToken = getRefreshToken()
+  if (!accessToken || !refreshToken) {
+    clearAuthSession(config)
+    throw error
+  }
+
+  try {
+    const sentAccessToken = getSentAccessToken(config)
+    const nextAccessToken =
+      sentAccessToken && sentAccessToken !== accessToken
+        ? accessToken
+        : await refreshAccessToken()
+
+    return retryRequest(client, config, nextAccessToken)
+  } catch {
+    clearAuthSession(config)
+    throw error
   }
 }
 
@@ -106,7 +143,10 @@ export const attachInterceptors = (client: AxiosInstance) => {
   client.interceptors.response.use(
     (response) => response,
     (error: AxiosError) => {
-      handleUnauthorized(error)
+      if (error.response?.status === 401) {
+        return handleUnauthorized(client, error)
+      }
+
       return Promise.reject(error)
     },
   )
