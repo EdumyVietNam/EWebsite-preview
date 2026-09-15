@@ -1,6 +1,7 @@
 import { type FC, type ReactNode } from 'react'
 import { QueryProvider } from './query-provider'
 import { ThemeProvider } from './theme-provider'
+import { AuthSessionProvider } from './auth-session-provider'
 
 interface AppProviderProps {
   children: ReactNode
@@ -8,6 +9,8 @@ interface AppProviderProps {
 
 export const AppProvider: FC<AppProviderProps> = ({ children }) => (
   <QueryProvider>
-    <ThemeProvider>{children}</ThemeProvider>
+    <ThemeProvider>
+      <AuthSessionProvider>{children}</AuthSessionProvider>
+    </ThemeProvider>
   </QueryProvider>
 )
