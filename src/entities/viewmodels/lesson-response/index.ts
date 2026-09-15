@@ -1,0 +1,22 @@
+import type {
+  BusinessStatus,
+  GeneralStatus,
+  LessonType,
+} from '@/shared/constants'
+import type { ISODateString } from '@/shared/types'
+import type { ResourceResponse } from '../resource-response'
+
+/** Backend: CourseManagement LessonVM. */
+export interface LessonResponse {
+  id: number
+  title: string
+  sectionId: number
+  order: number
+  type: LessonType
+  duration: number | null
+  status: GeneralStatus
+  businessStatus: BusinessStatus
+  createdAt: ISODateString
+  updatedAt: ISODateString | null
+  resources: ResourceResponse[]
+}

@@ -4,20 +4,20 @@ Hệ thống quản lý đào tạo thông minh — Enterprise-grade Learning Ma
 
 ## Tech Stack
 
-| Layer | Technology | Version |
-|---|---|---|
-| Framework | React | ^19.2 |
-| Build tool | Vite | ^8.0 |
-| Language | TypeScript | ~6.0 (strict) |
-| Styling | Tailwind CSS v4 + SCSS | ^4.3 / ^1.101 |
-| UI Kit | Ant Design | ^6.4 |
-| HTTP Client | Axios | ^1.18 |
-| State | Zustand | ^5.0 |
-| Server state | TanStack React Query | ^5.101 |
-| Forms | React Hook Form + Zod | ^7.80 / ^4.4 |
-| Routing | React Router | ^7.18 |
-| i18n | i18next | ^26.3 |
-| Linting | ESLint + typescript-eslint | ^10.3 |
+| Layer        | Technology                 | Version       |
+| ------------ | -------------------------- | ------------- |
+| Framework    | React                      | ^19.2         |
+| Build tool   | Vite                       | ^8.0          |
+| Language     | TypeScript                 | ~6.0 (strict) |
+| Styling      | Tailwind CSS v4 + SCSS     | ^4.3 / ^1.101 |
+| UI Kit       | Ant Design                 | ^6.4          |
+| HTTP Client  | Axios                      | ^1.18         |
+| State        | Zustand                    | ^5.0          |
+| Server state | TanStack React Query       | ^5.101        |
+| Forms        | React Hook Form + Zod      | ^7.80 / ^4.4  |
+| Routing      | React Router               | ^7.18         |
+| i18n         | i18next                    | ^26.3         |
+| Linting      | ESLint + typescript-eslint | ^10.3         |
 
 ## Quick Start
 
@@ -37,18 +37,18 @@ open http://localhost:5173
 
 ## Available Scripts
 
-| Script | Description |
-|---|---|
-| `npm run dev` | Start Vite dev server (HMR) |
-| `npm run build` | TypeScript check + production build |
-| `npm run preview` | Preview production build locally |
-| `npm run lint` | Run ESLint trên toàn bộ source |
+| Script            | Description                         |
+| ----------------- | ----------------------------------- |
+| `npm run dev`     | Start Vite dev server (HMR)         |
+| `npm run build`   | TypeScript check + production build |
+| `npm run preview` | Preview production build locally    |
+| `npm run lint`    | Run ESLint trên toàn bộ source      |
 
 ## Project Structure
 
 Project áp dụng **Feature-Sliced Design (FSD)** — methodology tổ chức code theo business domains thay vì technical layers.
 
-```
+``` structure
 src/
 ├── app/                    # Application initialization
 │   ├── providers/          #  Provider composition (React Query, Ant Design)
@@ -71,12 +71,10 @@ src/
 │   ├── courses/            # Tạo/sửa/xóa khóa học
 │   └── theme/              # Chuyển đổi theme
 │
-├── entities/               # Business entities
-│   ├── user/               # User entity + API + types
-│   ├── course/             # Course entity + API + types
-│   ├── department/         # Department entity
-│   ├── branch/             # Branch entity
-│   └── category/           # Category entity
+├── entities/               # Backend-aligned business contracts
+│   ├── models/             # Canonical shared database entity graph
+│   ├── dtos/               # One request/DTO per kebab-case folder
+│   └── viewmodels/         # One response/VM per kebab-case folder
 │
 ├── shared/                 # Reusable technical infrastructure
 │   ├── api/                # Axios instance + interceptors + endpoints
@@ -97,7 +95,7 @@ src/
 
 FSD enforce **strict one-way dependency** between layers:
 
-```
+``` structure
 app → pages → widgets → features → entities → shared
 ```
 
@@ -115,16 +113,19 @@ app → pages → widgets → features → entities → shared
 CSS được chia làm 3 tầng rõ ràng:
 
 ### 1. Tailwind CSS (layout & spacing)
+
 - Utility classes cho layout, spacing, typography, responsive
 - Config qua `@theme` trong `src/app/styles/index.css`
 - **Preflight bị skip** → không ảnh hưởng Ant Design components
 
 ### 2. Ant Design (complex UI)
+
 - Components phức tạp: Table, Form, Modal, DatePicker, Select
 - Theme custom qua `ConfigProvider` trong `src/app/providers/theme-provider.tsx`
 - CSS-in-JS (hoàn toàn cách ly khỏi Tailwind)
 
 ### 3. SCSS (project custom styles)
+
 - Variables & mixins trong `src/app/styles/`
 - Dùng cho styles đặc thù không xử lý được bằng Tailwind utility
 - Import qua `global.scss` ở entry point
@@ -134,59 +135,153 @@ CSS được chia làm 3 tầng rõ ràng:
 Router được config tập trung trong `src/app/router/index.tsx`:
 
 ```tsx
-const HomePage = lazy(() => import('@/pages/home'))
-const NotFoundPage = lazy(() => import('@/pages/not-found'))
+const HomePage = lazy(() => import("@/pages/home"));
+const NotFoundPage = lazy(() => import("@/pages/not-found"));
 
 const router = createBrowserRouter([
   {
     element: <RootLayout />,
     children: [
       { index: true, element: <HomePage /> },
-      { path: '*', element: <NotFoundPage /> },
+      { path: "*", element: <NotFoundPage /> },
     ],
   },
-])
+]);
 ```
 
 - **Lazy loading** mặc định cho tất cả pages → code-split tự động
 - Layout nesting qua `Outlet` — dễ dàng thêm protected routes
 - Route config có thể mở rộng bằng thêm children vào router tree
 
+### Route authentication và role policy
+
+Home và các trang nội dung public không cần guard. Route cần đăng nhập hoặc role
+được nhóm trực tiếp trong router config:
+
+```tsx
+import { AuthorizationPolicy } from "@/shared/auth";
+import { RequireAuth, RequirePolicy } from "@/app/router";
+
+{
+  element: <RequireAuth />,
+  children: [
+    {
+      element: (
+        <RequirePolicy policy={AuthorizationPolicy.AdminOrInstructor} />
+      ),
+      children: [{ path: "manage/courses", element: <CourseManagementPage /> }],
+    },
+  ],
+}
+```
+
+- Khách mở route protected được chuyển tới `/login?returnUrl=...`.
+- User đăng nhập nhưng sai role nhận trang 404.
+- `useAuthorization()` dùng cùng policy để ẩn/hiện menu và action.
+- Frontend chỉ decode JWT để điều khiển UX; backend `[Authorize]` vẫn bắt buộc
+  kiểm tra quyền thật.
+- JWT role dùng chuỗi `Admin`, `Maintainer`, `Instructor`, `User`; không dùng
+  `SystemRole` dạng số của database để so sánh claim.
+
 ## State Management
 
-| Type | Tool | When to use |
-|---|---|---|
-| Server state | TanStack React Query | API data, caching, refetching |
-| Global UI state | Zustand | Auth, theme, sidebar collapsed |
-| Form state | React Hook Form | Form inputs, validation |
+| Type            | Tool                 | When to use                    |
+| --------------- | -------------------- | ------------------------------ |
+| Server state    | TanStack React Query | API data, caching, refetching  |
+| Global UI state | Zustand              | Auth, theme, sidebar collapsed |
+| Form state      | React Hook Form      | Form inputs, validation        |
 
 ### Nguyên tắc
+
 - **Global state chỉ khi thực sự cần** — prefer React Query cho server data
 - Mỗi feature slice quản lý state riêng, không nhồi nhét vào global store
 - Auth store tách biệt khỏi business stores
 
 ## API Layer
 
-Axios instance được khởi tạo trong `shared/api/axios.ts`:
+Dự án có bốn Axios client độc lập trong `shared/api/axios.ts`. Mỗi backend
+controller có một API object tương ứng trong `entities/apis`:
 
 ```ts
-const apiClient = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:3000/api',
-  timeout: 30_000,
-})
+import { authApi, courseApi } from "@/entities";
+import type { LoginRequest } from "@/entities";
+
+const login = (payload: LoginRequest) => authApi.login(payload);
+
+const controller = new AbortController();
+const course = await courseApi.getById(10, { signal: controller.signal });
 ```
 
-- Base URL config qua env variable `VITE_API_BASE_URL`
-- Interceptors sẵn sàng cho auth token handling
-- Endpoint constants trong `shared/api/endpoints.ts`
-- Mỗi entity có API service riêng trong `entities/{entity}/api/`
+Trong component/feature, ưu tiên dùng options factory để query key, API call và
+cache invalidation luôn đồng bộ:
+
+```tsx
+import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  chatQueryOptions,
+  courseMutationOptions,
+  courseQueryOptions,
+} from "@/entities";
+
+const courseQuery = useQuery(courseQueryOptions.getById(courseId));
+const messagesQuery = useInfiniteQuery(
+  chatQueryOptions.getMessages({ conversationId }),
+);
+
+const queryClient = useQueryClient();
+const updateCourse = useMutation(courseMutationOptions.update(queryClient));
+```
+
+- Không khai báo query key dạng array trực tiếp trong component.
+- Endpoint đọc dùng `*QueryOptions`; endpoint tạo/sửa/xóa/upload/download dùng
+  `*MutationOptions`.
+- Mutation options tự invalidate các list/detail liên quan sau khi backend trả
+  thành công. System Course/Exam đồng thời invalidate cache Course module.
+- Payment status và background job tự polling mỗi 3 giây và dừng khi đạt trạng
+  thái kết thúc.
+- Login/logout vẫn để feature cập nhật token trong Zustand; query layer không
+  ghi vào auth store.
+
+- Request interceptor tự đọc access token mới nhất từ Zustand và gắn
+  `Authorization: Bearer <token>`.
+- `request<T>()` unwrap global response `{ success, error, data }` và trả thẳng
+  `T`; response `204` trả về `undefined`, còn anonymous wrapper lồng nhau được
+  giữ nguyên trong `T`.
+- Response `401` dùng refresh-token single-flight, cập nhật Zustand và retry
+  request cũ đúng một lần. Nếu refresh thất bại, auth state và React Query cache
+  được xóa rồi app phát event `auth:unauthorized`.
+- Axios luôn gắn access token nếu Zustand đang có token; request vẫn được gửi
+  bình thường khi chưa đăng nhập.
+- Dùng `skipTokenRefresh: true` cho các auth lifecycle request như
+  login/register/refresh/logout để không kích hoạt refresh không cần thiết hoặc
+  tạo vòng lặp. Kết hợp `skipAuthFailureHandling: true` nếu lỗi `401` của request
+  đó không được phép xóa phiên hiện tại.
+- `getApiError(error)` chuẩn hóa lỗi HTTP, validation, network, timeout và
+  cancellation thành `ApiError` để hiển thị trên UI.
+- `buildEndpoint('/courses/:id', { id })` hỗ trợ dựng dynamic endpoint an toàn.
+- API upload nhận `UploadApiCallOptions` để theo dõi tiến độ; API download trả
+  về `Blob`.
+- Request/response types được export từ `@/entities`; wire types dùng chung như
+  `ApiResponse` và `PagingResponse` được export từ `@/shared/types`.
+
+Token được lưu qua Zustand store:
+
+```ts
+import { useAuthStore } from "@/shared/stores";
+
+useAuthStore.getState().setTokens({ accessToken, refreshToken });
+useAuthStore.getState().clearTokens();
+```
 
 ## Environment Variables
 
-Tạo file `.env` ở root project:
+Sao chép `.env.example` thành `.env` nếu cần thay đổi URL mặc định:
 
 ```env
-VITE_API_BASE_URL=http://localhost:3000/api
+VITE_AUTH_API_BASE_URL=https://production.nhathungdev.site/authen-module
+VITE_PAYMENT_API_BASE_URL=https://production.nhathungdev.site/payment-module
+VITE_SYSTEM_API_BASE_URL=https://production.nhathungdev.site/system-module
+VITE_COURSE_API_BASE_URL=https://production.nhathungdev.site/course-module
 ```
 
 ## Path Alias
@@ -195,11 +290,11 @@ Sử dụng `@` thay cho relative import:
 
 ```tsx
 // ✅ Đúng
-import { apiClient } from '@/shared/api'
-import { LoginForm } from '@/features/auth/login'
+import { courseApiClient } from "@/shared/api";
+import { LoginForm } from "@/features/auth/login";
 
 // ❌ Sai
-import { apiClient } from '../../../shared/api'
+import { courseApiClient } from "../../../shared/api";
 ```
 
 Config trong `tsconfig.app.json` và `vite.config.ts`.
@@ -210,79 +305,83 @@ Config trong `tsconfig.app.json` và `vite.config.ts`.
 
 #### Files
 
-| Category | Convention | Example |
-|---|---|---|
-| React components | `PascalCase.tsx` | `LoginForm.tsx`, `UserAvatar.tsx` |
-| Hooks | `camelCase.ts` | `useAuth.ts`, `useDebounce.ts` |
-| Utilities / helpers | `camelCase.ts` | `formatDate.ts`, `cn.ts` |
-| Constants / config | `camelCase.ts` | `endpoints.ts`, `env.ts` |
-| Types | `camelCase.ts` | `api.ts`, `user.ts` |
-| Barrel exports | `index.ts` | `index.ts` (mọi folder) |
-| SCSS partials | `_camelCase.scss` | `_variables.scss`, `_mixins.scss` |
+| Category            | Convention        | Example                           |
+| ------------------- | ----------------- | --------------------------------- |
+| React components    | `PascalCase.tsx`  | `LoginForm.tsx`, `UserAvatar.tsx` |
+| Hooks               | `camelCase.ts`    | `useAuth.ts`, `useDebounce.ts`    |
+| Utilities / helpers | `camelCase.ts`    | `formatDate.ts`, `cn.ts`          |
+| Constants / config  | `camelCase.ts`    | `endpoints.ts`, `env.ts`          |
+| Types               | `camelCase.ts`    | `api.ts`, `user.ts`               |
+| Barrel exports      | `index.ts`        | `index.ts` (mọi folder)           |
+| SCSS partials       | `_camelCase.scss` | `_variables.scss`, `_mixins.scss` |
 
 #### Types & Interfaces
 
-| Category | Convention | Prefix/Suffix | Example |
-|---|---|---|---|
-| Interface (entity) | `PascalCase` | — | `User`, `Course`, `Department` |
-| Type (entity) | `PascalCase` | — | `UserRole`, `CourseStatus` |
-| Request DTO | `PascalCase` | suffix `Request` | `LoginRequest`, `CreateCourseRequest` |
-| Response DTO | `PascalCase` | suffix `Response` | `AuthResponse`, `PaginatedResponse` |
-| Props (component) | `PascalCase` | suffix `Props` | `UserAvatarProps`, `ButtonProps` |
-| API wrapper | `PascalCase` | prefix `Api` | `ApiResponse`, `ApiError` |
-| Zustand state | `PascalCase` | suffix `State` | `AuthState`, `ThemeState` |
-| Enum values | `PascalCase` | — | `UserRole.Admin`, `CourseStatus.Published` |
+| Category           | Convention   | Prefix/Suffix     | Example                                    |
+| ------------------ | ------------ | ----------------- | ------------------------------------------ |
+| Interface (entity) | `PascalCase` | —                 | `User`, `Course`, `Department`             |
+| Type (entity)      | `PascalCase` | —                 | `UserRole`, `CourseStatus`                 |
+| Request DTO        | `PascalCase` | suffix `Request`  | `LoginRequest`, `CreateCourseRequest`      |
+| Response DTO       | `PascalCase` | suffix `Response` | `AuthResponse`, `PagingResponse`           |
+| Props (component)  | `PascalCase` | suffix `Props`    | `UserAvatarProps`, `ButtonProps`           |
+| API wrapper        | `PascalCase` | prefix `Api`      | `ApiResponse`, `ApiError`                  |
+| Zustand state      | `PascalCase` | suffix `State`    | `AuthState`, `ThemeState`                  |
+| Enum values        | `PascalCase` | —                 | `UserRole.Admin`, `CourseStatus.Published` |
 
 #### Variables & Functions
 
-| Category | Convention | Example |
-|---|---|---|
-| Local variables | `camelCase` | `userList`, `isLoading` |
-| Functions | `camelCase` (verb prefix) | `getUserDisplayName()`, `setTokens()` |
-| Event handlers | `camelCase` (handle prefix) | `handleSubmit`, `handleChange` |
-| Booleans | `camelCase` (is/has/should prefix) | `isAuthenticated`, `hasError` |
-| React Query keys | `UPPER_SNAKE_CASE` | `QUERY_KEYS.USER`, `QUERY_KEYS.COURSES` |
-| Zustand selectors | `camelCase` | `useAuthStore((s) => s.isAuthenticated)` |
+| Category          | Convention                         | Example                                  |
+| ----------------- | ---------------------------------- | ---------------------------------------- |
+| Local variables   | `camelCase`                        | `userList`, `isLoading`                  |
+| Functions         | `camelCase` (verb prefix)          | `getUserDisplayName()`, `setTokens()`    |
+| Event handlers    | `camelCase` (handle prefix)        | `handleSubmit`, `handleChange`           |
+| Booleans          | `camelCase` (is/has/should prefix) | `isAuthenticated`, `hasError`            |
+| React Query keys  | `UPPER_SNAKE_CASE`                 | `QUERY_KEYS.USER`, `QUERY_KEYS.COURSES`  |
+| Zustand selectors | `camelCase`                        | `useAuthStore((s) => s.isAuthenticated)` |
 
 #### Constants
 
-| Category | Convention | Example |
-|---|---|---|
-| App-wide constants | `UPPER_SNAKE_CASE` | `STORAGE_KEYS.ACCESS_TOKEN` |
-| Enum-like object keys | `UPPER_SNAKE_CASE` | `ENDPOINTS.AUTH.LOGIN` |
-| Config values | `camelCase` | `appConfig.apiBaseUrl` |
-| Environment variables | `UPPER_SNAKE_CASE` (VITE\_ prefix) | `VITE_API_BASE_URL` |
+| Category              | Convention                         | Example                     |
+| --------------------- | ---------------------------------- | --------------------------- |
+| App-wide constants    | `UPPER_SNAKE_CASE`                 | `STORAGE_KEYS.ACCESS_TOKEN` |
+| Enum-like object keys | `UPPER_SNAKE_CASE`                 | `ENDPOINTS.AUTH.LOGIN`      |
+| Config values         | `camelCase`                        | `appConfig.apiBaseUrl`      |
+| Environment variables | `UPPER_SNAKE_CASE` (VITE\_ prefix) | `VITE_AUTH_API_BASE_URL`    |
 
 #### CSS / SCSS
 
-| Category | Convention | Example |
-|---|---|---|
-| CSS custom properties | `kebab-case` | `--color-primary`, `--font-sans` |
-| SCSS variables | `kebab-case` (with $) | `$color-primary`, `$breakpoint-md` |
-| SCSS mixins | `kebab-case` | `respond-to(sm)` |
-| Tailwind utilities | `kebab-case` | `flex`, `items-center`, `gap-4` |
-| CSS class names | `kebab-case` | `.page-header`, `.user-card` |
+| Category              | Convention            | Example                            |
+| --------------------- | --------------------- | ---------------------------------- |
+| CSS custom properties | `kebab-case`          | `--color-primary`, `--font-sans`   |
+| SCSS variables        | `kebab-case` (with $) | `$color-primary`, `$breakpoint-md` |
+| SCSS mixins           | `kebab-case`          | `respond-to(sm)`                   |
+| Tailwind utilities    | `kebab-case`          | `flex`, `items-center`, `gap-4`    |
+| CSS class names       | `kebab-case`          | `.page-header`, `.user-card`       |
 
 #### React Component Patterns
 
 ```tsx
 // File: SubmitButton.tsx
 interface SubmitButtonProps {
-  loading?: boolean
-  onSuccess?: () => void
+  loading?: boolean;
+  onSuccess?: () => void;
 }
 
 // Component: PascalCase, function declaration
-const SubmitButton: FC<SubmitButtonProps> = ({ loading = false, onSuccess }) => (
+const SubmitButton: FC<SubmitButtonProps> = ({
+  loading = false,
+  onSuccess,
+}) => (
   <button disabled={loading} onClick={onSuccess}>
-    {loading ? 'Đang xử lý...' : 'Lưu'}
+    {loading ? "Đang xử lý..." : "Lưu"}
   </button>
-)
+);
 
-export default SubmitButton
+export default SubmitButton;
 ```
 
 ### Code style
+
 - TypeScript strict mode — không dùng `any`
 - Barrel exports (`index.ts`) cho mọi slice
 - Component là function + FC type, không dùng class components
@@ -290,6 +389,7 @@ export default SubmitButton
 - Import chỉ dùng path alias `@/`
 
 ### Folder conventions
+
 - Mỗi entity/feature/widget có `index.ts` re-export public API
 - UI files trong `ui/` subfolder
 - Types trong `types/` subfolder

@@ -1,8 +1,22 @@
 import { Outlet } from 'react-router-dom'
 import { Suspense, type FC } from 'react'
+import { SP_CONSTANT } from '@/shared/constants'
+import { useTranslationCustom } from '@/shared/hooks'
 
-export const RootLayout: FC = () => (
-  <Suspense fallback={<div className="flex h-screen items-center justify-center">Loading...</div>}>
-    <Outlet />
-  </Suspense>
-)
+export const RootLayout: FC = () => {
+  const { t } = useTranslationCustom({
+    keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.common,
+  })
+
+  return (
+    <Suspense
+      fallback={
+        <div className="flex h-screen items-center justify-center">
+          {t('loading')}
+        </div>
+      }
+    >
+      <Outlet />
+    </Suspense>
+  )
+}

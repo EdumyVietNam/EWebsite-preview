@@ -1,0 +1,44 @@
+import type { ChangeEvent, FC } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
+import { SP_CONSTANT } from '@/shared/constants'
+import { useTranslationCustom } from '@/shared/hooks'
+import {
+  buildLocalizedPath,
+  getUrlLanguage,
+  SupportedLanguage,
+  type SupportedLanguage as Language,
+} from '@/shared/i18n'
+
+export const LanguageSwitcher: FC = () => {
+  const { t } = useTranslationCustom({
+    keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.language,
+  })
+  const location = useLocation()
+  const navigate = useNavigate()
+  const language = getUrlLanguage(location.pathname)
+
+  const handleChange = (event: ChangeEvent<HTMLSelectElement>) => {
+    const nextLanguage = event.target.value as Language
+    const pathname = buildLocalizedPath(nextLanguage, location.pathname)
+    navigate(`${pathname}${location.search}${location.hash}`)
+  }
+
+  return (
+    <label className="flex items-center gap-2 text-sm text-gray-700">
+      <span>{t('label')}</span>
+      <select
+        aria-label={t('label')}
+        className="rounded-md border border-gray-300 bg-white px-2 py-1 outline-none focus:border-blue-500"
+        onChange={handleChange}
+        value={language ?? SupportedLanguage.Vietnamese}
+      >
+        <option value={SupportedLanguage.Vietnamese}>
+          {t('vietnamese')}
+        </option>
+        <option value={SupportedLanguage.English}>
+          {t('english')}
+        </option>
+      </select>
+    </label>
+  )
+}

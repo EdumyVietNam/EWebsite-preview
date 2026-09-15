@@ -1,0 +1,43 @@
+import { mutationOptions, queryOptions, type QueryClient } from '@tanstack/react-query'
+import type { CreateOrderRequest } from '@/entities/dtos'
+import { paymentOrderApi } from '@/entities/apis/payment-module/payment-order.api'
+import { OrderStatus } from '@/shared/constants'
+import { courseQueryKeys, paymentMutationKeys, paymentQueryKeys } from '@/shared/api'
+import { invalidateKeys } from '@/entities/queries/shared'
+
+const POLL_INTERVAL_MS = 3_000
+
+export const paymentOrderQueryOptions = {
+  getByCode: (code: string) =>
+    queryOptions({
+      queryKey: paymentQueryKeys.order(code),
+      queryFn: ({ signal }) => paymentOrderApi.getByCode(code, { signal }),
+      enabled: code.length > 0,
+    }),
+  getStatus: (code: string) =>
+    queryOptions({
+      queryKey: paymentQueryKeys.orderStatus(code),
+      queryFn: ({ signal }) => paymentOrderApi.getStatus(code, { signal }),
+      enabled: code.length > 0,
+      refetchInterval: (query) => {
+        const status = query.state.data?.data.orderStatus
+        return status === undefined || status === OrderStatus.Pending
+          ? POLL_INTERVAL_MS
+          : false
+      },
+    }),
+} as const
+
+export const paymentOrderMutationOptions = {
+  create: (queryClient: QueryClient) =>
+    mutationOptions({
+      mutationKey: paymentMutationKeys.orders.create(),
+      mutationFn: (payload: CreateOrderRequest) => paymentOrderApi.create(payload),
+      onSuccess: async () =>
+        invalidateKeys(
+          queryClient,
+          paymentQueryKeys.orders(),
+          courseQueryKeys.enrollments(),
+        ),
+    }),
+} as const

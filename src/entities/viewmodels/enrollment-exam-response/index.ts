@@ -1,0 +1,18 @@
+import type { GeneralStatus } from '@/shared/constants'
+import type { ISODateString } from '@/shared/types'
+
+/** Backend: CourseManagement EnrollmentExamVM. */
+export interface EnrollmentExamResponse {
+  examId: number
+  title: string
+  thumbnailUrl: string | null
+  durationMinutes: number
+  totalPoints: number
+  passingScore: number | null
+  price: number
+  promotionPrice: number | null
+  finalPrice: number
+  totalQuestions: number
+  enrolledAt: ISODateString
+  status: GeneralStatus
+}

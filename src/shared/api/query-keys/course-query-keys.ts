@@ -1,0 +1,151 @@
+import type {
+  CourseCommentPagingRequest,
+  CoursePagingRequest,
+  ExamCommentPagingRequest,
+  QuestionPagingRequest,
+  SectionPagingRequest,
+} from '@/entities'
+import type { PagingRequest } from '@/shared/types'
+
+interface ExamAttemptFilters {
+  examId?: number | null
+  userId?: string | null
+}
+
+interface ExamCommentUserFilters {
+  examId?: number | null
+  userId: string
+}
+
+const courseRootKey = ['course'] as const
+
+export const courseQueryKeys = {
+  all: courseRootKey,
+
+  courses: () => [...courseRootKey, 'courses'] as const,
+  activeCourses: () => [...courseRootKey, 'courses', 'active'] as const,
+  courseLists: () => [...courseRootKey, 'courses', 'list'] as const,
+  courseList: (params: Readonly<CoursePagingRequest>) =>
+    [...courseRootKey, 'courses', 'list', params] as const,
+  instructorCourseList: (params: Readonly<CoursePagingRequest>) =>
+    [...courseRootKey, 'courses', 'instructor-list', params] as const,
+  courseDetails: () => [...courseRootKey, 'courses', 'detail'] as const,
+  courseDetail: (courseId: number) =>
+    [...courseRootKey, 'courses', 'detail', courseId] as const,
+
+  courseProgresses: () => [...courseRootKey, 'course-progresses'] as const,
+  courseProgress: (courseId: number) =>
+    [...courseRootKey, 'course-progresses', courseId] as const,
+  myCourseProgress: () =>
+    [...courseRootKey, 'course-progresses', 'my'] as const,
+
+  jobs: () => [...courseRootKey, 'jobs'] as const,
+  jobProgress: (jobId: string) =>
+    [...courseRootKey, 'jobs', jobId, 'progress'] as const,
+
+  enrollments: () => [...courseRootKey, 'enrollments'] as const,
+  cart: (voucherCode?: string | null) =>
+    [
+      ...courseRootKey,
+      'enrollments',
+      'cart',
+      { voucherCode: voucherCode ?? null },
+    ] as const,
+
+  certificates: () => [...courseRootKey, 'certificates'] as const,
+  myCertificates: () =>
+    [...courseRootKey, 'certificates', 'my'] as const,
+  certificateDetails: () =>
+    [...courseRootKey, 'certificates', 'detail'] as const,
+  certificateDetail: (certificateId: number) =>
+    [...courseRootKey, 'certificates', 'detail', certificateId] as const,
+  certificateVerification: (certificateNumber: string) =>
+    [
+      ...courseRootKey,
+      'certificates',
+      'verification',
+      certificateNumber,
+    ] as const,
+
+  sections: () => [...courseRootKey, 'sections'] as const,
+  activeSections: () => [...courseRootKey, 'sections', 'active'] as const,
+  sectionLists: () => [...courseRootKey, 'sections', 'list'] as const,
+  sectionList: (params: Readonly<SectionPagingRequest>) =>
+    [...courseRootKey, 'sections', 'list', params] as const,
+  sectionDetails: () => [...courseRootKey, 'sections', 'detail'] as const,
+  sectionDetail: (sectionId: number) =>
+    [...courseRootKey, 'sections', 'detail', sectionId] as const,
+
+  lessons: () => [...courseRootKey, 'lessons'] as const,
+  lessonsBySection: (sectionId: number) =>
+    [...courseRootKey, 'lessons', 'section', sectionId] as const,
+  lessonDetails: () => [...courseRootKey, 'lessons', 'detail'] as const,
+  lessonDetail: (lessonId: number) =>
+    [...courseRootKey, 'lessons', 'detail', lessonId] as const,
+
+  questions: () => [...courseRootKey, 'questions'] as const,
+  activeQuestions: () => [...courseRootKey, 'questions', 'active'] as const,
+  questionLists: () => [...courseRootKey, 'questions', 'list'] as const,
+  questionList: (params: Readonly<QuestionPagingRequest>) =>
+    [...courseRootKey, 'questions', 'list', params] as const,
+  questionDetails: () => [...courseRootKey, 'questions', 'detail'] as const,
+  questionDetail: (questionId: number) =>
+    [...courseRootKey, 'questions', 'detail', questionId] as const,
+
+  exams: () => [...courseRootKey, 'exams'] as const,
+  activeExams: () => [...courseRootKey, 'exams', 'active'] as const,
+  examLists: () => [...courseRootKey, 'exams', 'list'] as const,
+  examList: (params: Readonly<PagingRequest>) =>
+    [...courseRootKey, 'exams', 'list', params] as const,
+  examDetails: () => [...courseRootKey, 'exams', 'detail'] as const,
+  examDetail: (examId: number) =>
+    [...courseRootKey, 'exams', 'detail', examId] as const,
+
+  examAttempts: () => [...courseRootKey, 'exam-attempts'] as const,
+  examAttemptLists: () =>
+    [...courseRootKey, 'exam-attempts', 'list'] as const,
+  examAttemptList: (
+    params: Readonly<PagingRequest>,
+    filters: Readonly<ExamAttemptFilters> = {},
+  ) => [...courseRootKey, 'exam-attempts', 'list', params, filters] as const,
+  examAttemptDetails: () =>
+    [...courseRootKey, 'exam-attempts', 'detail'] as const,
+  examAttemptDetail: (attemptId: number) =>
+    [...courseRootKey, 'exam-attempts', 'detail', attemptId] as const,
+
+  courseComments: () => [...courseRootKey, 'course-comments'] as const,
+  courseCommentLists: () =>
+    [...courseRootKey, 'course-comments', 'list'] as const,
+  courseCommentList: (params: Readonly<CourseCommentPagingRequest>) =>
+    [...courseRootKey, 'course-comments', 'list', params] as const,
+  courseCommentDetails: () =>
+    [...courseRootKey, 'course-comments', 'detail'] as const,
+  courseCommentDetail: (commentId: number) =>
+    [...courseRootKey, 'course-comments', 'detail', commentId] as const,
+  courseCommentReplies: (
+    commentId: number,
+    params: Readonly<PagingRequest>,
+  ) =>
+    [
+      ...courseRootKey,
+      'course-comments',
+      'detail',
+      commentId,
+      'replies',
+      params,
+    ] as const,
+
+  examComments: () => [...courseRootKey, 'exam-comments'] as const,
+  examCommentsByExam: (examId: number) =>
+    [...courseRootKey, 'exam-comments', 'exam', examId] as const,
+  examCommentsByUser: (filters: Readonly<ExamCommentUserFilters>) =>
+    [...courseRootKey, 'exam-comments', 'user', filters] as const,
+  examCommentLists: () =>
+    [...courseRootKey, 'exam-comments', 'list'] as const,
+  examCommentList: (params: Readonly<ExamCommentPagingRequest>) =>
+    [...courseRootKey, 'exam-comments', 'list', params] as const,
+  examCommentDetails: () =>
+    [...courseRootKey, 'exam-comments', 'detail'] as const,
+  examCommentDetail: (commentId: number) =>
+    [...courseRootKey, 'exam-comments', 'detail', commentId] as const,
+} as const

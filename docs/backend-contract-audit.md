@@ -1,0 +1,107 @@
+# Backend contract audit
+
+Audit source: the Authentication, Course Management, Payment, and System
+Management modules under `BE/`, with System Management treated as the canonical
+owner of the shared database schema.
+
+## Wire conventions
+
+- All controller routes are prefixed with `<module>/api/v2`.
+- `ReturnResponseAttribute` wraps object results as
+  `{ success: boolean, error: string, data: T }`.
+- JSON property names are camel-cased.
+- Enums are serialized as numbers unless a controller explicitly calls
+  `ToString()`.
+- `DateTime` and `DateTimeOffset` values arrive as ISO date-time strings.
+- Circular database navigation properties are ignored during serialization.
+
+## Frontend mapping
+
+- `src/entities/models` mirrors the 42 database models from
+  `SystemManagementModule/Presentation.Models/Models` plus inherited ASP.NET
+  `IdentityUser` fields. Their common `BaseEntity` contract lives in
+  `src/shared/types`.
+- `src/entities/dtos/<type-name>` contains browser-facing request/DTO contracts.
+- `src/entities/viewmodels/<type-name>` contains browser-facing response and
+  SignalR contracts.
+- Backend `CAT_*`, `*VM`, `*Req`, and suffix-first create names are normalized to
+  frontend PascalCase names ending in `Request` or `Response`.
+- `src/entities/apis/<route-module>/<controller>.api.ts` mirrors each active
+  application controller. API methods return the unwrapped payload rather than
+  `AxiosResponse`, accept an optional `AbortSignal`, and use the Axios client for
+  their owning gateway module.
+
+## API coverage
+
+The frontend declares 169 active application endpoints across 31 controllers:
+
+| Gateway module | Controllers | Endpoints |
+| --- | ---: | ---: |
+| `authen-module` | 3 | 11 |
+| `course-module` | 12 | 72 |
+| `payment-module` | 1 | 3 |
+| `system-module` | 15 | 83 |
+
+File uploads use `FormData` and leave multipart boundary generation to the
+browser. Template downloads request `Blob` payloads. Authentication API methods
+only perform HTTP work; feature code owns all Zustand token mutations.
+
+Every API method has a matching TanStack Query options factory under
+`src/entities/queries`: read operations use `queryOptions` (chat history uses
+`infiniteQueryOptions`), while commands, uploads, and downloads use
+`mutationOptions` with a mutation key and dependency-aware cache invalidation.
+
+The shared Axios interceptors attach the latest Zustand access token whenever
+one exists, including on public first-party endpoints. Auth lifecycle requests
+use `skipTokenRefresh` to prevent refresh recursion and
+`skipAuthFailureHandling` to ensure an expected `401` does not clear an existing
+session.
+
+Frontend route authorization mirrors the backend role policies by decoding the
+access-token `sub`, `exp`, and role claims. ASP.NET role claims are accepted as
+either `role`, `roles`, or the full role-claim URI, and a role may be encoded as
+a string or array. This decoding is only a UI gate; backend authorization remains
+authoritative.
+
+## Confirmed backend drift
+
+- System `MediaType.Other` is `3`; Course adds `Image = 3` and moves `Other` to
+  `4`. Database models use the System value set.
+- System `JobType` contains Email, AvatarUpload, and DocumentUpload. Course has
+  seven job types, so its job values are represented separately as
+  `CourseJobType`.
+- Authentication paging accepts up to 100 items; Course and System cap page size
+  at 20 even though the request shape is identical.
+- Course/System define different `CourseVM`, `CourseSectionVM`, `LessonVM`,
+  `ResourceVM`, and `ExamVM` shapes. System variants therefore use a `System*`
+  prefix in TypeScript.
+- Authentication exposes the refresh action with the backend spelling
+  `RefrestToken`.
+- Several upload/import/payment endpoints return an anonymous object already
+  containing `success`/`data`; the global result filter wraps that object again.
+  Their response types intentionally preserve this nested shape.
+- `GoogleController.Login` combines `[controller]/[action]` with
+  `[HttpPost("Web/[action]")]`, producing an ambiguous duplicated action route.
+  It is intentionally not exposed until the backend route is corrected.
+- `CourseController.Disable` uses the absolute template
+  `[HttpDelete("/[action]/{id}")]`, bypassing the module/controller prefix. It is
+  intentionally not exposed until the backend route is corrected.
+
+## Excluded backend-only contracts
+
+- Internal `PushNotificationRequest` copies used for service-to-service calls.
+- `SePayWebhookResp` and webhook-only anonymous responses.
+- Payment `VoucherValidateResult`, which is only used by a private controller
+  helper.
+- Authentication instructor-request/user-document contracts that currently have
+  no public controller action, plus internal `JwtVM` and `TokenResult`.
+- DbContext, migrations, initialization classes, weather/test controllers, and
+  commented-out video endpoints.
+
+## Security finding
+
+`AuthenticationModule/UserController.Pagingnation` returns `ApplicationUser`
+entities directly. That inherited shape contains fields such as `passwordHash`,
+`securityStamp`, and `concurrencyStamp`. The frontend type mirrors the current
+wire contract for accuracy, but the backend should replace this response with a
+safe user DTO before the endpoint is used in production.
