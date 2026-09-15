@@ -1,0 +1,176 @@
+# Convention và quy trình phát triển
+
+## Nguyên tắc chung
+
+- TypeScript strict, không dùng `any` để né contract.
+- Import nội bộ ứng dụng bằng alias `@/`.
+- Tên request kết thúc bằng `Request`, response/view model kết thúc bằng
+  `Response`.
+- Database entity nằm trong file `src/entities/models/<name>.type.ts`.
+- Mỗi controller có đúng một file API và một file query tương ứng.
+- Component không tự tạo query key và không gọi Axios client trực tiếp.
+- Chỉ đưa phần cần dùng ra barrel `index.ts`.
+
+Lưu ý: convention hiện tại dùng factory camelCase như `courseQueryKeys`, không
+dùng constant `QUERY_KEYS.COURSES` viết tay.
+
+## Chọn đúng layer
+
+| Nhu cầu | Vị trí |
+| --- | --- |
+| Route mới | `src/pages/<page>` và `src/app/router` |
+| Khối UI gồm nhiều feature | `src/widgets/<widget>` |
+| Use case như login/create course | `src/features/<domain>/<action>` |
+| Backend DTO/VM/model | `src/entities` |
+| API/query options | `src/entities/apis`, `src/entities/queries` |
+| HTTP, auth primitives, generic type | `src/shared` |
+| Provider/bootstrap | `src/app/providers` |
+
+## Quy trình thêm endpoint mới
+
+Giả sử backend thêm `GET /api/v2/Course/:id/summary`.
+
+### 1. Audit backend
+
+Xác nhận controller route, HTTP verb, policy, path/query/body parameters,
+response thật sau `ReturnResponseAttribute`, nullability và enum serialization.
+
+### 2. Khai báo response contract
+
+```ts
+// src/entities/viewmodels/course-summary-response/index.ts
+export interface CourseSummaryResponse {
+  courseId: number
+  lessonCount: number
+}
+```
+
+Export type từ `src/entities/viewmodels/index.ts`.
+
+### 3. Thêm API method
+
+```ts
+summary: (id: number, options?: ApiCallOptions) =>
+  courseRequest<CourseSummaryResponse>({
+    method: 'GET',
+    url: buildEndpoint(`${path}/:id/summary`, { id }),
+    signal: options?.signal,
+  }),
+```
+
+### 4. Thêm query key
+
+```ts
+courseSummary: (courseId: number) =>
+  [...courseRootKey, 'courses', 'summary', courseId] as const,
+```
+
+### 5. Thêm options factory
+
+```ts
+summary: (id: number) =>
+  queryOptions({
+    queryKey: courseQueryKeys.courseSummary(id),
+    queryFn: ({ signal }) => courseApi.summary(id, { signal }),
+    enabled: id > 0,
+  }),
+```
+
+Tên method trong API và options factory phải giống nhau để coverage test phát
+hiện thiếu/thừa.
+
+### 6. Dùng trong UI
+
+```tsx
+const summaryQuery = useQuery(courseQueryOptions.summary(courseId))
+```
+
+### 7. Kiểm thử và tài liệu
+
+- Bổ sung case hành vi nếu có enabled/polling/invalidation đặc biệt.
+- `query-coverage.test.ts` phải vẫn pass.
+- Cập nhật `docs/api-reference.md`.
+- Chạy lint, test, build.
+
+## Quy trình thêm mutation
+
+Mutation cần xác định cache dependency trước khi code.
+
+```ts
+archive: (queryClient: QueryClient) =>
+  mutationOptions({
+    mutationKey: courseMutationKeys.courses.archive(),
+    mutationFn: (id: number) => courseApi.archive(id),
+    onSuccess: async (_, id) =>
+      invalidateKeys(
+        queryClient,
+        courseQueryKeys.courses(),
+        courseQueryKeys.courseDetail(id),
+      ),
+  }),
+```
+
+Không invalidate `courseQueryKeys.all` nếu chỉ hai nhánh bị ảnh hưởng. Nếu thay
+đổi ở System module cũng làm Course module stale, invalidate cross-module keys
+như các options System Course/Exam hiện có.
+
+## Quy trình thêm page và protected route
+
+1. Tạo `src/pages/<name>/index.tsx` với default export để lazy import.
+2. Thêm `lazy(() => import('@/pages/<name>'))` trong router.
+3. Chọn `RequireAuth` hoặc `RequirePolicy`.
+4. Dùng cùng policy qua `useAuthorization()` cho menu/action.
+5. Test anonymous, đúng role và sai role.
+
+Ví dụ xem [Authorization và routing](./authorization-and-routing.md).
+
+## Quy trình thêm feature
+
+Feature là một hành động có ý nghĩa với người dùng, không chỉ là component hiển
+thị. Cấu trúc khuyến nghị:
+
+```text
+src/features/courses/update-course/
+├── model/       # schema, hook hoặc state riêng
+├── ui/          # form/dialog/button thực hiện use case
+└── index.ts     # public API của slice
+```
+
+Không import trực tiếp giữa hai feature sibling. Page/widget phối hợp chúng hoặc
+đưa logic dùng chung xuống `entities`/`shared` nếu thật sự domain-agnostic.
+
+## Naming
+
+| Thành phần | Quy tắc | Ví dụ |
+| --- | --- | --- |
+| Component/type/interface | PascalCase | `CourseEditor`, `CourseResponse` |
+| Function/variable/hook | camelCase | `formatPrice`, `useAuthorization` |
+| Boolean | `is/has/can/should` | `isPending`, `hasRole` |
+| Request/response folder | kebab-case | `create-course-request` |
+| Model file | camelCase + `.type.ts` | `courseComment.type.ts` |
+| API/query file | kebab-case suffix | `course-comment.api.ts` |
+| Constant object | PascalCase hoặc UPPER_CASE theo ngữ nghĩa | `OrderStatus`, `AUTH_UNAUTHORIZED_EVENT` |
+
+## Import type
+
+Do `verbatimModuleSyntax` bật, dùng `import type` cho symbol chỉ tồn tại ở compile
+time:
+
+```ts
+import type { CourseResponse } from '@/entities'
+import { courseQueryOptions } from '@/entities'
+```
+
+## Pull request checklist
+
+- Code nằm đúng layer và không có reverse dependency.
+- Contract đúng backend, gồm nullability/date/enum.
+- API method dùng đúng client, route và `AbortSignal`.
+- Query/mutation options và key đã thêm.
+- Invalidation chính xác, không quá rộng.
+- Auth lifecycle có `skipTokenRefresh` khi cần.
+- UI xử lý pending/empty/error/success và accessibility cơ bản.
+- Test cho logic quan trọng được bổ sung.
+- Docs và API reference được cập nhật.
+- `npm run lint`, `npm test`, `npm run build` pass.
+

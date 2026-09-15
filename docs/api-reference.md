@@ -1,0 +1,385 @@
+# API reference
+
+## Phạm vi và cách đọc
+
+Catalog này phản ánh API objects đã khai báo trong `src/entities/apis` sau lần
+audit bốn backend modules. Tổng cộng: 31 controllers, 169 methods.
+
+| Module | Controllers | Methods | Base URL env |
+| --- | ---: | ---: | --- |
+| Authentication | 3 | 11 | `VITE_AUTH_API_BASE_URL` |
+| Course Management | 12 | 72 | `VITE_COURSE_API_BASE_URL` |
+| Payment | 1 | 3 | `VITE_PAYMENT_API_BASE_URL` |
+| System Management | 15 | 83 | `VITE_SYSTEM_API_BASE_URL` |
+
+Mỗi row dùng format `HTTP_VERB frontendMethod -> route`. Route được nối vào base
+URL của module. Request/response signature chi tiết nằm ngay trong API file và
+được TypeScript export qua `@/entities`.
+
+Trong component/feature, ưu tiên companion options factory ở
+`src/entities/queries/<module>/<controller>.query.ts`, không gọi API object trực
+tiếp nếu dữ liệu cần cache/invalidation.
+
+## Authentication module
+
+### AuthController — `authApi`
+
+File: `src/entities/apis/authen-module/auth.api.ts`
+
+| Method | Endpoint | Ghi chú |
+| --- | --- | --- |
+| `register` | `POST /api/v2/Auth/Register` | Auth lifecycle; không refresh khi 401 |
+| `login` | `POST /api/v2/Auth/Login` | Feature lưu token sau success |
+| `getProfile` | `GET /api/v2/Auth/GetProfile?userId=...` | Query profile |
+| `forgotPassword` | `POST /api/v2/Auth/ForgotPassword` | Auth lifecycle |
+| `resetPassword` | `POST /api/v2/Auth/ResetPassword` | Auth lifecycle |
+| `activate` | `POST /api/v2/Auth/Active?token=...` | Auth lifecycle |
+| `refreshToken` | `POST /api/v2/Auth/RefrestToken` | Backend spelling là `RefrestToken` |
+| `logout` | `POST /api/v2/Auth/Logout/:userId` | Auth lifecycle |
+| `changePassword` | `POST /api/v2/Auth/ChangePassword` | Protected request thông thường |
+
+Companion: `authQueryOptions`, `authMutationOptions`.
+
+### GoogleController — `googleApi`
+
+File: `src/entities/apis/authen-module/google.api.ts`
+
+| Method | Endpoint |
+| --- | --- |
+| `getAuthUrl` | `GET /api/v2/Google/GetGoogleAuthUrl?redirectUri=...` |
+
+Companion: `googleQueryOptions`. Google login callback/action chưa expose do
+backend route ambiguity; xem phần excluded routes.
+
+### UserController — `userApi`
+
+File: `src/entities/apis/authen-module/user.api.ts`
+
+| Method | Endpoint | Cảnh báo |
+| --- | --- | --- |
+| `pagination` | `POST /api/v2/User/Pagingnation` | Backend spelling; response entity có sensitive identity fields |
+
+Companion: `userQueryOptions`. Không dùng trên production UI trước khi backend
+chuyển sang safe user DTO.
+
+## Course Management module
+
+### CertificateController — `certificateApi`
+
+File: `src/entities/apis/course-module/certificate.api.ts`
+
+| Method | Endpoint |
+| --- | --- |
+| `generate` | `POST /api/v2/Certificate/Generate` |
+| `getMine` | `GET /api/v2/Certificate/MyCertificates` |
+| `getById` | `GET /api/v2/Certificate/:id` |
+| `verify` | `GET /api/v2/Certificate/Verify/:number` |
+| `delete` | `DELETE /api/v2/Certificate/:id` |
+
+Companion: `certificateQueryOptions`, `certificateMutationOptions`.
+
+### CourseCommentController — `courseCommentApi`
+
+File: `src/entities/apis/course-module/course-comment.api.ts`
+
+| Method | Endpoint |
+| --- | --- |
+| `create` | `POST /api/v2/CourseComment` |
+| `pagination` | `POST /api/v2/CourseComment/Pagination` |
+| `getById` | `GET /api/v2/CourseComment/:id` |
+| `update` | `PUT /api/v2/CourseComment/:id` |
+| `delete` | `DELETE /api/v2/CourseComment/:id` |
+| `getReplies` | `POST /api/v2/CourseComment/:id/Replies` |
+
+Companion: `courseCommentQueryOptions`, `courseCommentMutationOptions`.
+
+### CourseProgressController — `courseProgressApi`
+
+File: `src/entities/apis/course-module/course-progress.api.ts`
+
+| Method | Endpoint |
+| --- | --- |
+| `getByCourse` | `GET /api/v2/CourseProgress/:courseId` |
+| `completeSection` | `PUT /api/v2/CourseProgress/:courseId/section/:sectionId/complete` |
+| `getMine` | `GET /api/v2/CourseProgress/my` |
+
+Companion: `courseProgressQueryOptions`, `courseProgressMutationOptions`.
+
+### CourseController — `courseApi`
+
+File: `src/entities/apis/course-module/course.api.ts`
+
+| Method | Endpoint | Ghi chú |
+| --- | --- | --- |
+| `create` | `POST /api/v2/Course` | Command |
+| `addToCart` | `POST /api/v2/Course/AddToCart/:courseId` | Invalidates enrollments |
+| `getActive` | `GET /api/v2/Course` | Active list |
+| `pagination` | `POST /api/v2/Course/Pagination` | General paging |
+| `instructorPagination` | `POST /api/v2/Course/InstructorCoursePagination` | Instructor list |
+| `getById` | `GET /api/v2/Course/:id` | Detail |
+| `delete` | `DELETE /api/v2/Course/:id` | Command |
+| `update` | `PUT /api/v2/Course/Update` | ID nằm trong payload |
+| `changeStatus` | `PUT /api/v2/Course/ChangeStatus` | ID/status nằm trong payload |
+| `uploadVideo` | `POST /api/v2/Course/UploadVideo/:lessonId` | Multipart; optional `encoderPreset` query |
+| `uploadThumbnail` | `POST /api/v2/Course/UploadThumbnail/:courseId` | Multipart |
+| `uploadDocument` | `POST /api/v2/Course/UploadDocument/:lessonId` | Multipart; optional `documentTypeId` query |
+
+Companion: `courseQueryOptions`, `courseMutationOptions`.
+
+### EnrollmentController — `enrollmentApi`
+
+File: `src/entities/apis/course-module/enrollment.api.ts`
+
+| Method | Endpoint |
+| --- | --- |
+| `getCart` | `GET /api/v2/Enrollment?voucherCode=...` |
+
+Companion: `enrollmentQueryOptions`.
+
+### ExamAttemptController — `examAttemptApi`
+
+File: `src/entities/apis/course-module/exam-attempt.api.ts`
+
+| Method | Endpoint |
+| --- | --- |
+| `getById` | `GET /api/v2/ExamAttempt/:id` |
+| `pagination` | `POST /api/v2/ExamAttempt/Pagination?examId=...&userId=...` |
+| `delete` | `DELETE /api/v2/ExamAttempt/:id` |
+
+Companion: `examAttemptQueryOptions`, `examAttemptMutationOptions`.
+
+### ExamCommentController — `examCommentApi`
+
+File: `src/entities/apis/course-module/exam-comment.api.ts`
+
+| Method | Endpoint |
+| --- | --- |
+| `create` | `POST /api/v2/ExamComment` |
+| `update` | `PUT /api/v2/ExamComment/:id` |
+| `delete` | `DELETE /api/v2/ExamComment/:id` |
+| `getByExam` | `GET /api/v2/ExamComment/GetByExam?examId=...` |
+| `pagination` | `POST /api/v2/ExamComment/Pagination` |
+| `getById` | `GET /api/v2/ExamComment/:id` |
+| `getByUser` | `GET /api/v2/ExamComment/GetByUser?userId=...&examId=...` |
+
+Companion: `examCommentQueryOptions`, `examCommentMutationOptions`.
+
+### ExamController — `examApi`
+
+File: `src/entities/apis/course-module/exam.api.ts`
+
+| Method | Endpoint | Ghi chú |
+| --- | --- | --- |
+| `create` | `POST /api/v2/Exam` | Command |
+| `addToCart` | `POST /api/v2/Exam/AddToCart/:examId` | Invalidates enrollments |
+| `downloadTemplate` | `GET /api/v2/Exam/DownloadTemplate` | Blob |
+| `getActive` | `GET /api/v2/Exam/GetActive` | Active list |
+| `importQuestions` | `POST /api/v2/Exam/ImportQuestions` | Multipart |
+| `pagination` | `POST /api/v2/Exam/Pagination` | Paging |
+| `createPaper` | `POST /api/v2/Exam/CreatePaper/:examId?count=...` | Creates attempt/paper |
+| `submit` | `POST /api/v2/Exam/SubmitExam/:attemptId` | Submit answers |
+| `delete` | `DELETE /api/v2/Exam/:id` | Command |
+| `update` | `PUT /api/v2/Exam/:id` | Command |
+| `changeStatus` | `PUT /api/v2/Exam/ChangeStatus` | Command |
+| `disable` | `PUT /api/v2/Exam/Disable/:id` | Exam disable route hợp lệ |
+| `downloadDocxTemplate` | `GET /api/v2/Exam/DownloadDocxTemplate` | Blob |
+| `importQuestionsFromWord` | `POST /api/v2/Exam/ImportQuestionFromWordTemplate/:examId` | Multipart |
+
+Companion: `examQueryOptions`, `examMutationOptions`.
+
+### JobController — `jobApi`
+
+File: `src/entities/apis/course-module/job.api.ts`
+
+| Method | Endpoint | Ghi chú |
+| --- | --- | --- |
+| `trackingProgress` | `GET /api/v2/Job/TrackingProgress/:jobId` | Poll 3 giây đến terminal state |
+
+Companion: `jobQueryOptions`.
+
+### LessonController — `lessonApi`
+
+File: `src/entities/apis/course-module/lesson.api.ts`
+
+| Method | Endpoint |
+| --- | --- |
+| `getBySection` | `GET /api/v2/Lesson?sectionId=...` |
+| `getById` | `GET /api/v2/Lesson/:id` |
+| `create` | `POST /api/v2/Lesson` |
+| `update` | `PUT /api/v2/Lesson/:id` |
+| `changeStatus` | `PUT /api/v2/Lesson/ChangeStatus` |
+| `delete` | `DELETE /api/v2/Lesson/:id` |
+
+Companion: `lessonQueryOptions`, `lessonMutationOptions`.
+
+### QuestionController — `questionApi`
+
+File: `src/entities/apis/course-module/question.api.ts`
+
+| Method | Endpoint |
+| --- | --- |
+| `create` | `POST /api/v2/Question` |
+| `createOrUpdate` | `POST /api/v2/Question/CreateOrUpdate` |
+| `getActive` | `GET /api/v2/Question` |
+| `pagination` | `POST /api/v2/Question/Pagination` |
+| `getById` | `GET /api/v2/Question/:id` |
+| `update` | `PUT /api/v2/Question/:id` |
+| `delete` | `DELETE /api/v2/Question/:id` |
+
+Companion: `questionQueryOptions`, `questionMutationOptions`.
+
+### SectionController — `sectionApi`
+
+File: `src/entities/apis/course-module/section.api.ts`
+
+| Method | Endpoint |
+| --- | --- |
+| `create` | `POST /api/v2/Section` |
+| `getActive` | `GET /api/v2/Section` |
+| `pagination` | `POST /api/v2/Section/Pagination` |
+| `getById` | `GET /api/v2/Section/:id` |
+| `update` | `PUT /api/v2/Section/:id` |
+| `changeStatus` | `PUT /api/v2/Section/ChangeStatus` |
+| `delete` | `DELETE /api/v2/Section/:id` |
+
+Companion: `sectionQueryOptions`, `sectionMutationOptions`.
+
+## Payment module
+
+### PaymentOrderController — `paymentOrderApi`
+
+File: `src/entities/apis/payment-module/payment-order.api.ts`
+
+| Method | Endpoint | Ghi chú |
+| --- | --- | --- |
+| `create` | `POST /api/v2/PaymentOrder/create` | Invalidates order/enrollment dependencies |
+| `getByCode` | `GET /api/v2/PaymentOrder/GetOrderByCode/:code` | Order detail |
+| `getStatus` | `GET /api/v2/PaymentOrder/GetPaymentOrderStatus/:code` | Poll 3 giây khi Pending |
+
+Companion: `paymentOrderQueryOptions`, `paymentOrderMutationOptions`.
+
+## System Management module
+
+### Catalog controllers
+
+Mười catalog controllers dùng chung pattern sáu endpoint:
+
+```text
+GET    <root>                 -> getActive
+POST   <root>/Pagination      -> pagination
+GET    <root>/:id             -> getById
+POST   <root>                 -> create
+PUT    <root>/:id             -> update
+DELETE <root>/:id             -> delete
+```
+
+| API object | Root route | API/query file base |
+| --- | --- | --- |
+| `catCourseTypeApi` | `/api/v2/CatCourseType` | `cat-course-type` |
+| `catDocumentTypeApi` | `/api/v2/CatDocumentType` | `cat-document-type` |
+| `catExamCategoryApi` | `/api/v2/CatExamCategory` | `cat-exam-category` |
+| `catGradingRuleApi` | `/api/v2/CatGradingRule` | `cat-grading-rule` |
+| `catInstructorApplicationRequirementApi` | `/api/v2/CatInstructorApplicationRequirement` | `cat-instructor-application-requirement` |
+| `catNotificationTypeApi` | `/api/v2/CatNotificationType` | `cat-notification-type` |
+| `catProvinceApi` | `/api/v2/CatProvince` | `cat-province` |
+| `catSubjectCategoryApi` | `/api/v2/CatSubjectCategory` | `cat-subject-category` |
+| `catTagApi` | `/api/v2/CatTag` | `cat-tag` |
+| `catVoucherTypeApi` | `/api/v2/CatVoucherType` | `cat-voucher-type` |
+
+Mỗi API có `*QueryOptions` và `*MutationOptions` tương ứng. Mutation create,
+update, delete invalidate catalog list/detail phù hợp.
+
+### ChatController — `chatApi`
+
+File: `src/entities/apis/system-module/chat.api.ts`
+
+| Method | Endpoint | Ghi chú |
+| --- | --- | --- |
+| `create` | `POST /api/v2/Chat` | Create conversation |
+| `pagination` | `POST /api/v2/Chat/Pagination` | Conversation paging |
+| `getById` | `GET /api/v2/Chat/:id` | Conversation detail |
+| `getMessages` | `GET /api/v2/Chat/:id/messages?beforeMessageId=...&pageSize=...` | Infinite cursor query |
+| `sendMessage` | `POST /api/v2/Chat/:id/messages` | Invalidates conversation/messages |
+| `markRead` | `PUT /api/v2/Chat/:id/read` | Invalidates read state/messages |
+
+Companion: `chatQueryOptions`, `chatMutationOptions`.
+
+### CourseController (System) — `systemCourseApi`
+
+File: `src/entities/apis/system-module/course.api.ts`
+
+| Method | Endpoint |
+| --- | --- |
+| `getActive` | `GET /api/v2/Course` |
+| `pagination` | `POST /api/v2/Course/Pagination` |
+| `getById` | `GET /api/v2/Course/:id` |
+| `delete` | `DELETE /api/v2/Course/:id` |
+
+Companion: `systemCourseQueryOptions`, `systemCourseMutationOptions`. System
+response shapes có prefix `System*` và khác Course Management VM.
+
+### ExamController (System) — `systemExamApi`
+
+File: `src/entities/apis/system-module/exam.api.ts`
+
+| Method | Endpoint |
+| --- | --- |
+| `pagination` | `POST /api/v2/Exam/Pagination` |
+| `getById` | `GET /api/v2/Exam/:id` |
+| `delete` | `DELETE /api/v2/Exam/:id` |
+
+Companion: `systemExamQueryOptions`, `systemExamMutationOptions`. System response
+shape khác Course Management Exam VM.
+
+### ProfileController — `profileApi`
+
+File: `src/entities/apis/system-module/profile.api.ts`
+
+| Method | Endpoint | Ghi chú |
+| --- | --- | --- |
+| `update` | `PUT /api/v2/Profile` | Profile DTO |
+| `uploadAvatar` | `PUT /api/v2/Profile/avatar` | Multipart |
+| `deleteUser` | `DELETE /api/v2/Profile/:userId` | Soft-delete theo backend behavior |
+| `restoreUser` | `PUT /api/v2/Profile/:userId/restore` | Restore |
+| `uploadDocument` | `POST /api/v2/Profile/document` | Multipart + application type |
+| `getMyDocuments` | `GET /api/v2/Profile/documents` | Current user documents |
+| `deleteDocument` | `DELETE /api/v2/Profile/document/:id` | Delete document |
+
+Companion: `profileQueryOptions`, `profileMutationOptions`.
+
+### UserNotificationController — `userNotificationApi`
+
+File: `src/entities/apis/system-module/user-notification.api.ts`
+
+| Method | Endpoint |
+| --- | --- |
+| `pagination` | `POST /api/v2/UserNotification/Pagination` |
+| `getById` | `GET /api/v2/UserNotification/:notificationId` |
+| `markAsRead` | `PUT /api/v2/UserNotification/read` |
+
+Companion: `userNotificationQueryOptions`, `userNotificationMutationOptions`.
+
+## Endpoint exclusions đã xác nhận
+
+| Backend action | Lý do |
+| --- | --- |
+| `GoogleController.Login` | Controller/action attributes tạo duplicated/ambiguous route; chờ backend sửa |
+| `CourseController.Disable` | Absolute template bypass module/controller prefix; chờ backend sửa |
+
+`ExamController.Disable` ở Course module vẫn hợp lệ và đã được khai báo.
+
+Các backend-only/internal contracts như push notification service request,
+webhook anonymous response, private voucher validation và test controllers không
+được expose.
+
+## Quy tắc cập nhật catalog
+
+Khi thêm/xóa/đổi endpoint:
+
+1. Audit controller source và authorization policy.
+2. Cập nhật contract, API object, key và options factory.
+3. Cập nhật tuple/count trong query coverage test nếu cần.
+4. Cập nhật row/catalog này.
+5. Ghi backend drift/security finding mới vào `backend-contract-audit.md`.
+6. Chạy lint, test và build.
+

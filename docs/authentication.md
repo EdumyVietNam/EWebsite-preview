@@ -1,0 +1,180 @@
+# Authentication
+
+## Phạm vi
+
+Authentication xác định phiên đăng nhập và quản lý token. Authorization xác định
+người đã đăng nhập có quyền gì; xem [Authorization và routing](./authorization-and-routing.md).
+
+## Thành phần
+
+| Thành phần | Trách nhiệm |
+| --- | --- |
+| `authApi` | HTTP register/login/profile/password/refresh/logout |
+| `authMutationOptions` | React Query mutation metadata |
+| `useAuthStore` | Token, decoded claims/roles và session state |
+| `AuthSessionProvider` | Chặn render trong lúc hydrate/restore |
+| `auth-session.ts` | Bootstrap và refresh phiên lúc khởi động |
+| Axios interceptors | Gắn token, refresh 401, retry, clear session |
+| Login page | Validate, gọi login, lưu token, safe redirect |
+
+## Session state machine
+
+```text
+hydrating
+  -> authenticated  (access token hợp lệ)
+  -> refreshing     (access hết hạn/malformed, có refresh token)
+       -> authenticated (refresh thành công)
+       -> anonymous     (refresh thất bại)
+  -> anonymous      (không có token có thể dùng)
+```
+
+`isAccessTokenFresh` trừ clock skew 30 giây để không coi token sắp hết hạn là
+còn an toàn.
+
+## Storage
+
+Zustand persist dùng localStorage key `edumy-auth` và chỉ lưu:
+
+```ts
+{
+  accessToken: string | null
+  refreshToken: string | null
+}
+```
+
+Claims, roles và session status không persist; chúng được derive lại để tránh
+stale state. Token malformed hoặc thiếu `sub`/`exp` làm store chuyển anonymous.
+
+Lưu ý bảo mật: localStorage chống mất phiên khi reload nhưng token có thể bị đọc
+nếu ứng dụng có XSS. Không lưu dữ liệu nhạy cảm khác cạnh token; xem
+[Security](./security.md).
+
+## Login flow
+
+```tsx
+const loginMutation = useMutation(authMutationOptions.login())
+const setTokens = useAuthStore((state) => state.setTokens)
+
+const response = await loginMutation.mutateAsync({ email, password })
+if (!response.accessToken) throw new Error('Missing access token')
+
+setTokens({
+  accessToken: response.accessToken,
+  refreshToken: response.refreshToken,
+})
+```
+
+Login page dùng React Hook Form + Zod, hiển thị backend error qua `getApiError`,
+sau đó navigate bằng replace.
+
+`returnUrl` chỉ được chấp nhận nếu:
+
+- bắt đầu bằng đúng một `/`;
+- không phải protocol-relative `//...`;
+- không quay lại `/login`.
+
+Các trường hợp khác fallback `/` để ngăn open redirect và redirect loop.
+
+## Startup restoration
+
+Sau Zustand hydration, `AuthSessionProvider` gọi `ensureAuthSession()`:
+
+1. Decode access token.
+2. Nếu token còn hạn hơn 30 giây, derive claims/roles và authenticate.
+3. Nếu không còn access token hợp lệ nhưng có refresh token, đặt `refreshing` và
+   gọi refresh endpoint.
+4. Lưu token mới hoặc clear session khi lỗi.
+
+`ensureAuthSession` giữ module-level promise để React StrictMode không gửi hai
+refresh request đồng thời.
+
+## Runtime 401 refresh
+
+Axios xử lý riêng với bootstrap nhưng cùng kết quả store:
+
+- Tất cả request đồng thời dùng một refresh promise.
+- Request retry đúng một lần bằng `hasRetried`.
+- Refresh endpoint dùng Axios client riêng để không tự đi vào interceptor loop.
+- Cặp token chỉ được lưu nếu refresh token trong store vẫn là token đã gửi; điều
+  này ngăn một response cũ ghi đè phiên mới.
+- Refresh thất bại xóa token và query cache.
+
+`skipTokenRefresh` là bắt buộc trên auth lifecycle request. Không xóa hoặc đổi
+thành logic “thử refresh mọi 401”, vì refresh endpoint 401 sẽ tạo vòng lặp.
+
+## Logout flow khuyến nghị
+
+```tsx
+const queryClient = useQueryClient()
+const logoutMutation = useMutation(authMutationOptions.logout(queryClient))
+const userId = useAuthStore((state) => state.claims?.userId)
+const clearTokens = useAuthStore((state) => state.clearTokens)
+
+const handleLogout = async () => {
+  try {
+    if (userId) await logoutMutation.mutateAsync(userId)
+  } finally {
+    clearTokens()
+    queryClient.clear()
+    navigate('/login', { replace: true })
+  }
+}
+```
+
+Backend failure không nên giữ người dùng mắc kẹt trong phiên local. Nếu backend
+có yêu cầu audit/revocation nghiêm ngặt, log failure qua observability nhưng vẫn
+clear client state.
+
+## Forgot/reset/activation
+
+Các action này:
+
+- không yêu cầu phiên hiện tại;
+- dùng `skipTokenRefresh` và `skipAuthFailureHandling`;
+- UI không được tiết lộ email có tồn tại nếu backend cố tình trả thông điệp
+  chung;
+- reset/activation token lấy từ link phải được xem là secret, không log và không
+  lưu lâu dài.
+
+## Google login
+
+Frontend hiện chỉ expose `googleApi.getAuthUrl`. Backend `GoogleController.Login`
+có route attributes tạo route action trùng/ambiguous nên bị loại khỏi API layer
+cho đến khi backend sửa. Không tự đoán URL callback. Sau khi backend sửa:
+
+1. Audit route và payload thật.
+2. Thêm API method + mutation key/options.
+3. Validate callback state/nonce theo contract.
+4. Lưu token qua `setTokens`.
+5. Bổ sung tests và API reference.
+
+## Hiển thị UI theo status
+
+- `hydrating`/`refreshing`: hiển thị full-page session loader.
+- `anonymous`: public UI hoặc redirect login ở guard.
+- `authenticated`: render protected content.
+
+Không dùng `Boolean(accessToken)` làm điều kiện duy nhất vì token có thể malformed
+hoặc đang được refresh.
+
+## Các case phải test
+
+- Không có token sau hydration.
+- Access token hợp lệ.
+- Access token hết hạn + refresh thành công.
+- Access token malformed + refresh thành công/thất bại.
+- Nhiều 401 đồng thời chỉ refresh một lần.
+- Request retry vẫn 401 thì clear session.
+- Login 401 không refresh và không xóa phiên đang có.
+- Safe/unsafe `returnUrl`.
+- Logout luôn clear token và cache.
+
+## Checklist thay đổi auth
+
+- Không tạo refresh recursion.
+- Không persist claims/roles tách khỏi token.
+- Không log token.
+- Không dùng raw decoded claims làm backend authorization.
+- Token mới cập nhật atomically qua `setTokens`.
+- Query cache được clear khi mất phiên/logout.
+- Tests interceptor, bootstrap, JWT và redirect vẫn pass.

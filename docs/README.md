@@ -1,0 +1,88 @@
+# Edumy Web developer documentation
+
+Thư mục này là nguồn tài liệu vận hành chính thức cho frontend `EWebsite`. Code
+luôn là nguồn sự thật cuối cùng; khi thay đổi kiến trúc, contract hoặc hành vi
+runtime, pull request phải cập nhật tài liệu liên quan trong cùng thay đổi.
+
+## Lộ trình đọc
+
+### Developer mới
+
+1. [Getting started](./getting-started.md)
+2. [Kiến trúc](./architecture.md)
+3. [Architecture decisions](./architecture-decisions.md)
+4. [Convention và quy trình phát triển](./development-workflow.md)
+5. [State management](./state-management.md)
+6. [Testing](./testing.md)
+
+### Làm việc với backend/API
+
+1. [Types và backend contracts](./types-and-contracts.md)
+2. [Axios/API layer](./api-layer.md)
+3. [TanStack React Query](./react-query.md)
+4. [Xử lý lỗi](./error-handling.md)
+5. [API reference](./api-reference.md)
+6. [Backend contract audit](./backend-contract-audit.md)
+
+### Làm việc với đăng nhập và quyền
+
+1. [Authentication](./authentication.md)
+2. [Authorization và routing](./authorization-and-routing.md)
+3. [Security](./security.md)
+
+### Hoàn thiện và phát hành
+
+1. [Form và validation](./forms-and-validation.md)
+2. [Internationalization](./internationalization.md)
+3. [Styling và UI](./styling-and-ui.md)
+4. [Configuration và deployment](./configuration-and-deployment.md)
+5. [Troubleshooting](./troubleshooting.md)
+
+## Bản đồ tài liệu
+
+| Tài liệu | Dùng khi |
+| --- | --- |
+| [Getting started](./getting-started.md) | Cài đặt, chạy, build và kiểm tra môi trường |
+| [Kiến trúc](./architecture.md) | Chọn đúng layer và hiểu dependency direction |
+| [Architecture decisions](./architecture-decisions.md) | Hiểu quyết định kỹ thuật và cách ghi ADR mới |
+| [Convention và workflow](./development-workflow.md) | Tạo feature/page/API mới và review PR |
+| [State management](./state-management.md) | Chọn local state, Zustand hay React Query |
+| [Types và contracts](./types-and-contracts.md) | Thêm entity, DTO, VM, enum hoặc wire type |
+| [Axios/API layer](./api-layer.md) | Khai báo endpoint, upload/download, cancellation và interceptor |
+| [React Query](./react-query.md) | Query key, options factory, mutation và invalidation |
+| [Authentication](./authentication.md) | Login, token store, hydrate, refresh và logout |
+| [Authorization và routing](./authorization-and-routing.md) | Route guard, policy và ẩn/hiện action |
+| [Form và validation](./forms-and-validation.md) | React Hook Form, Zod và backend field errors |
+| [Internationalization](./internationalization.md) | Cấu hình i18next và thêm bản dịch an toàn |
+| [Xử lý lỗi](./error-handling.md) | Hiển thị lỗi HTTP nhất quán |
+| [Testing](./testing.md) | Chạy và bổ sung test |
+| [Styling và UI](./styling-and-ui.md) | Tailwind, Ant Design và SCSS |
+| [Configuration và deployment](./configuration-and-deployment.md) | Env, build, reverse proxy và release |
+| [Security](./security.md) | Threat boundaries và checklist bảo mật |
+| [Troubleshooting](./troubleshooting.md) | Chẩn đoán lỗi thường gặp |
+| [API reference](./api-reference.md) | Tra cứu controller và method frontend |
+| [Backend contract audit](./backend-contract-audit.md) | Đối chiếu audit và backend drift đã biết |
+
+## Quy tắc duy trì tài liệu
+
+- Tất cả tài liệu trong `docs/` dùng Markdown (`.md`).
+- Ví dụ phải dùng public exports thực tế của dự án, ưu tiên alias `@/`.
+- Không sao chép bí mật, token thật hoặc dữ liệu production vào tài liệu.
+- Thêm/sửa endpoint phải cập nhật `api-reference.md` và, nếu contract thay đổi,
+  cập nhật `backend-contract-audit.md`.
+- Thêm policy, role hoặc flow xác thực phải cập nhật cả tài liệu authentication,
+  authorization và security.
+- Lệnh trước khi merge: `npm run lint`, `npm test`, `npm run build`.
+
+## Trạng thái hiện tại
+
+- 4 Axios clients: Authentication, Course, Payment và System.
+- 31 controller API, 169 API methods và query/mutation options tương ứng.
+- JWT lưu bằng Zustand persistence; access token được decode để phục vụ UI.
+- Refresh token sử dụng single-flight và mỗi request chỉ retry tối đa một lần.
+- Router hiện chỉ có `/`, `/login` và fallback `*`; chưa có route nghiệp vụ được
+  bọc guard trong code, ví dụ guard trong tài liệu là mẫu để thêm route mới.
+- Các package `shared/ui` hiện là placeholder; chỉ public component sau khi đã
+  triển khai và export rõ ràng.
+- `i18next` và `react-i18next` đã có dependency nhưng runtime i18n chưa được
+  khởi tạo; xem tài liệu internationalization trước khi thêm bản dịch.

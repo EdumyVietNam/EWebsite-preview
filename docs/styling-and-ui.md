@@ -1,0 +1,137 @@
+# Styling và UI
+
+## Ba lớp styling
+
+| Công cụ | Dùng cho |
+| --- | --- |
+| Tailwind CSS v4 | Layout, spacing, typography, responsive utilities |
+| Ant Design | Component phức tạp như Table, Modal, Select, DatePicker |
+| SCSS | Global/project-specific styles, variables và mixins |
+
+Không chọn công cụ theo sở thích từng file. Dùng Tailwind cho composition, Ant
+Design cho behavior/accessibility phức tạp, SCSS cho rule không biểu diễn gọn
+bằng utilities.
+
+## Tailwind hiện tại
+
+`src/app/styles/index.css` import `theme` và `utilities`:
+
+```css
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+```
+
+Preflight/base reset không được import để tránh thay đổi mặc định của Ant Design.
+Theme hiện có:
+
+```css
+@theme {
+  --color-primary: #1677ff;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+```
+
+Ví dụ composition:
+
+```tsx
+<main className="mx-auto flex w-full max-w-6xl gap-6 px-4 py-8">
+  <aside className="hidden w-64 lg:block" />
+  <section className="min-w-0 flex-1" />
+</main>
+```
+
+## Ant Design theme
+
+`ThemeProvider` dùng `ConfigProvider` với default algorithm và primary
+`#1677ff`. Mọi component Ant Design phải nằm dưới `AppProvider`.
+
+Khi thêm dark mode:
+
+1. Chọn source of truth cho mode (store/system preference).
+2. Chuyển `theme.defaultAlgorithm`/`theme.darkAlgorithm` trong provider.
+3. Đồng bộ CSS variables/Tailwind tokens.
+4. Test contrast, focus, disabled, modal/portal và page reload.
+5. Không chỉ đảo background/text trên body.
+
+## SCSS
+
+`global.scss` dùng `_variables.scss` và `_mixins.scss`. Dùng SCSS cho:
+
+- global typography/reset có chủ đích;
+- selector phức tạp hoặc third-party overrides;
+- reusable mixins không có utility tương ứng.
+
+Giữ override Ant Design ở scope hẹp; tránh selector global sâu phụ thuộc DOM nội
+bộ thư viện vì upgrade dễ vỡ.
+
+## Shared UI primitives
+
+Các thư mục sau hiện chỉ là placeholder/chưa có implementation dùng chung:
+
+- `src/shared/ui/button`;
+- `src/shared/ui/input`;
+- `src/shared/ui/spinner`;
+- `src/shared/ui/error-fallback`.
+
+Không import chúng với giả định đã có component. Khi triển khai một primitive:
+
+1. Xác định API nhỏ và độc lập business domain.
+2. Bao các state cần thiết: default, hover, focus, disabled, loading, error.
+3. Forward các HTML/Ant Design props phù hợp.
+4. Có accessibility semantics.
+5. Export tại slice `index.ts`, sau đó export ở `src/shared/ui/index.ts`.
+6. Thêm test và usage example.
+
+Không bọc Ant Design chỉ để đổi tên component; wrapper phải chuẩn hóa token,
+behavior hoặc API có giá trị thật.
+
+## Component states bắt buộc
+
+Page/query UI nên cân nhắc:
+
+- initial loading;
+- background fetching;
+- empty;
+- partial data;
+- error và retry;
+- disabled/pending mutation;
+- forbidden/not-found;
+- responsive/mobile;
+- keyboard focus.
+
+## Responsive convention
+
+Thiết kế mobile-first. Tránh fixed width không có max/min constraints. Table lớn
+cần horizontal scroll hoặc responsive representation, không làm viewport tràn.
+
+## Accessibility checklist
+
+- Semantic elements (`button`, `nav`, `main`, headings theo thứ tự).
+- Interactive element dùng keyboard được.
+- Focus visible.
+- Label/description/error liên kết với input.
+- Icon-only button có accessible name.
+- Loading dynamic content có text hoặc ARIA phù hợp.
+- Màu không là tín hiệu duy nhất.
+- Contrast đạt yêu cầu sản phẩm.
+
+## Không nên làm
+
+- Import Tailwind preflight mà không regression test Ant Design.
+- Dùng inline hardcoded color tràn lan thay token.
+- Global override `.ant-*` quá rộng.
+- Đưa domain component vào `shared/ui`.
+- Tạo CSS class và Tailwind utilities mâu thuẫn trên cùng property.
+- Dùng clickable `div` thay button/link.
+
+## Checklist UI mới
+
+- Công cụ styling được chọn đúng mục đích.
+- Dùng token thay magic colors khi có thể.
+- Đủ loading/empty/error/pending states.
+- Responsive và keyboard usable.
+- Không phụ thuộc placeholder export.
+- Theme light/dark được cân nhắc nếu feature liên quan.
+
