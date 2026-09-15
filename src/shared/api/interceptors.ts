@@ -91,17 +91,17 @@ const retryRequest = (
 const handleUnauthorized = async (
   client: AxiosInstance,
   error: AxiosError,
+  getNextAccessToken: () => Promise<string>,
 ) => {
   const config = error.config
   const shouldHandle =
     error.response?.status === 401 &&
     config &&
-    !config.skipAuth &&
     !config.skipTokenRefresh &&
     !config.hasRetried
 
   if (!shouldHandle) {
-    if (error.response?.status === 401 && !config?.skipAuth) {
+    if (error.response?.status === 401) {
       clearAuthSession(config)
     }
     throw error
@@ -119,7 +119,7 @@ const handleUnauthorized = async (
     const nextAccessToken =
       sentAccessToken && sentAccessToken !== accessToken
         ? accessToken
-        : await refreshAccessToken()
+        : await getNextAccessToken()
 
     return retryRequest(client, config, nextAccessToken)
   } catch {
@@ -128,11 +128,14 @@ const handleUnauthorized = async (
   }
 }
 
-export const attachInterceptors = (client: AxiosInstance) => {
+export const attachInterceptors = (
+  client: AxiosInstance,
+  getNextAccessToken = refreshAccessToken,
+) => {
   client.interceptors.request.use((config) => {
     const accessToken = getAccessToken()
 
-    if (accessToken && !config.skipAuth) {
+    if (accessToken) {
       config.headers = AxiosHeaders.from(config.headers)
       config.headers.set('Authorization', `Bearer ${accessToken}`)
     }
@@ -144,7 +147,7 @@ export const attachInterceptors = (client: AxiosInstance) => {
     (response) => response,
     (error: AxiosError) => {
       if (error.response?.status === 401) {
-        return handleUnauthorized(client, error)
+        return handleUnauthorized(client, error, getNextAccessToken)
       }
 
       return Promise.reject(error)
