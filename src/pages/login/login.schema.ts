@@ -1,6 +1,6 @@
 import type { TFunction } from 'i18next'
 import { z } from 'zod'
-import { SP_CONSTANT } from '@/shared/constants'
+import { SP_CONSTANT } from '@/shared/constants/localize'
 import { defaultNS } from '@/shared/i18n'
 
 type LoginTFunction = TFunction<

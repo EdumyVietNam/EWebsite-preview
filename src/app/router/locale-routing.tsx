@@ -5,7 +5,7 @@ import {
   useLocation,
   useParams,
 } from 'react-router-dom'
-import { SP_CONSTANT } from '@/shared/constants'
+import { SP_CONSTANT } from '@/shared/constants/localize'
 import { useTranslationCustom } from '@/shared/hooks'
 import {
   buildLocalizedPath,

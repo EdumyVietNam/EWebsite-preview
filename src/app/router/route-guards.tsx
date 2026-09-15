@@ -9,7 +9,7 @@ import {
   getRouteAccessDecision,
   type AuthorizationPolicy,
 } from '@/shared/auth'
-import { SP_CONSTANT } from '@/shared/constants'
+import { SP_CONSTANT } from '@/shared/constants/localize'
 import { useTranslationCustom } from '@/shared/hooks'
 import { buildLocalizedPath, isSupportedLanguage } from '@/shared/i18n'
 import { useAuthStore } from '@/shared/stores'

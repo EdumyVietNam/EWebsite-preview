@@ -1,5 +1,5 @@
 import type { FC } from 'react'
-import { SP_CONSTANT } from '@/shared/constants'
+import { SP_CONSTANT } from '@/shared/constants/localize'
 import { useTranslationCustom } from '@/shared/hooks'
 
 const NotFoundPage: FC = () => {

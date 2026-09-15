@@ -1,6 +1,6 @@
 import { Outlet } from 'react-router-dom'
 import { Suspense, type FC } from 'react'
-import { SP_CONSTANT } from '@/shared/constants'
+import { SP_CONSTANT } from '@/shared/constants/localize'
 import { useTranslationCustom } from '@/shared/hooks'
 
 export const RootLayout: FC = () => {

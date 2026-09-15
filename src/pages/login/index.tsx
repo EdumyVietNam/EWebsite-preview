@@ -11,7 +11,7 @@ import {
 import { authMutationOptions } from '@/entities'
 import { LanguageSwitcher } from '@/features/language/change-language'
 import { getApiError } from '@/shared/api'
-import { SP_CONSTANT } from '@/shared/constants'
+import { SP_CONSTANT } from '@/shared/constants/localize'
 import { useTranslationCustom } from '@/shared/hooks'
 import {
   buildLocalizedPath,

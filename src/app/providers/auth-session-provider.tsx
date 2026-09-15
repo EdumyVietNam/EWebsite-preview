@@ -1,5 +1,5 @@
 import { useEffect, type FC, type ReactNode } from 'react'
-import { SP_CONSTANT } from '@/shared/constants'
+import { SP_CONSTANT } from '@/shared/constants/localize'
 import { useTranslationCustom } from '@/shared/hooks'
 import { useAuthStore } from '@/shared/stores'
 import { ensureAuthSession } from './auth-session'

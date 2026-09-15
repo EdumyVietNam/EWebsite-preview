@@ -1,6 +1,6 @@
 import type { ChangeEvent, FC } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { SP_CONSTANT } from '@/shared/constants'
+import { SP_CONSTANT } from '@/shared/constants/localize'
 import { useTranslationCustom } from '@/shared/hooks'
 import {
   buildLocalizedPath,
