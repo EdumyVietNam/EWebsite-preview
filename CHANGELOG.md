@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1](https://github.com/EdumyVietNam/EWebsite/compare/v1.1.0...v1.1.1) (2026-09-15)
+
+
+### Bug Fixes
+
+* resolve github  hardware CI ([f1261ae](https://github.com/EdumyVietNam/EWebsite/commit/f1261ae4903796634eb476802c158676b97b8f62))
+
 ## [1.1.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.0.0...v1.1.0) (2026-09-15)
 
 
