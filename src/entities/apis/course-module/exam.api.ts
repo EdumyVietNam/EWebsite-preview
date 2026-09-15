@@ -76,7 +76,6 @@ export const examApi = {
   downloadDocxTemplate: (options?: ApiCallOptions) =>
     courseRequest<Blob>({
       method: 'GET', url: `${path}/DownloadDocxTemplate`, responseType: 'blob', signal: options?.signal,
-      skipAuth: true, skipTokenRefresh: true,
     }),
   importQuestionsFromWord: (input: ImportWordQuestionsInput, options?: UploadApiCallOptions) =>
     courseRequest<WordQuestionImportResponse>({

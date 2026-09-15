@@ -13,7 +13,7 @@ export const googleApi = {
       url: "/api/v2/Google/GetGoogleAuthUrl",
       params: { redirectUri },
       signal: options?.signal,
-      skipAuth: true,
       skipTokenRefresh: true,
+      skipAuthFailureHandling: true,
     }),
 } as const;

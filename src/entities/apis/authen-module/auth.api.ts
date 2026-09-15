@@ -26,8 +26,8 @@ export const authApi = {
       url: `${authPath}/Register`,
       data: payload,
       signal: options?.signal,
-      skipAuth: true,
       skipTokenRefresh: true,
+      skipAuthFailureHandling: true,
     }),
   login: (payload: LoginRequest, options?: ApiCallOptions) =>
     authRequest<AuthResponse>({
@@ -35,8 +35,8 @@ export const authApi = {
       url: `${authPath}/Login`,
       data: payload,
       signal: options?.signal,
-      skipAuth: true,
       skipTokenRefresh: true,
+      skipAuthFailureHandling: true,
     }),
   getProfile: (userId: string, options?: ApiCallOptions) =>
     authRequest<UserResponse>({
@@ -51,8 +51,8 @@ export const authApi = {
       url: `${authPath}/ForgotPassword`,
       data: payload,
       signal: options?.signal,
-      skipAuth: true,
       skipTokenRefresh: true,
+      skipAuthFailureHandling: true,
     }),
   resetPassword: (payload: ResetPasswordRequest, options?: ApiCallOptions) =>
     authRequest<void>({
@@ -60,8 +60,8 @@ export const authApi = {
       url: `${authPath}/ResetPassword`,
       data: payload,
       signal: options?.signal,
-      skipAuth: true,
       skipTokenRefresh: true,
+      skipAuthFailureHandling: true,
     }),
   activate: (token: string, options?: ApiCallOptions) =>
     authRequest<void>({
@@ -69,8 +69,8 @@ export const authApi = {
       url: `${authPath}/Active`,
       params: { token },
       signal: options?.signal,
-      skipAuth: true,
       skipTokenRefresh: true,
+      skipAuthFailureHandling: true,
     }),
   refreshToken: (payload: RefreshTokenRequest, options?: ApiCallOptions) =>
     authRequest<RefreshTokenResponse>({
@@ -78,16 +78,16 @@ export const authApi = {
       url: `${authPath}/RefrestToken`,
       data: payload,
       signal: options?.signal,
-      skipAuth: true,
       skipTokenRefresh: true,
+      skipAuthFailureHandling: true,
     }),
   logout: (userId: string, options?: ApiCallOptions) =>
     authRequest<void>({
       method: "POST",
       url: buildEndpoint(`${authPath}/Logout/:userId`, { userId }),
       signal: options?.signal,
-      skipAuth: true,
       skipTokenRefresh: true,
+      skipAuthFailureHandling: true,
     }),
   changePassword: (payload: ChangePasswordRequest, options?: ApiCallOptions) =>
     authRequest<void>({

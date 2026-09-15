@@ -38,8 +38,6 @@ export const certificateApi = {
       method: "GET",
       url: buildEndpoint(`${path}/Verify/:number`, { number }),
       signal: options?.signal,
-      skipAuth: true,
-      skipTokenRefresh: true,
     }),
   delete: (id: number, options?: ApiCallOptions) =>
     courseRequest<void>({

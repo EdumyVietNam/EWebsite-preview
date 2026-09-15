@@ -14,7 +14,6 @@ import type { PagingRequest, PagingResponse } from "@/shared/types";
 
 const courseRequest = createApiRequester(courseApiClient);
 const path = "/api/v2/CourseComment";
-const publicRequest = { skipAuth: true, skipTokenRefresh: true } as const;
 
 export const courseCommentApi = {
   create: (payload: CreateCourseCommentRequest, options?: ApiCallOptions) =>
@@ -30,14 +29,12 @@ export const courseCommentApi = {
       url: `${path}/Pagination`,
       data: payload,
       signal: options?.signal,
-      ...publicRequest,
     }),
   getById: (id: number, options?: ApiCallOptions) =>
     courseRequest<CourseCommentResponse>({
       method: "GET",
       url: buildEndpoint(`${path}/:id`, { id }),
       signal: options?.signal,
-      ...publicRequest,
     }),
   update: (
     id: number,
@@ -62,6 +59,5 @@ export const courseCommentApi = {
       url: buildEndpoint(`${path}/:id/Replies`, { id }),
       data: payload,
       signal: options?.signal,
-      ...publicRequest,
     }),
 } as const;
