@@ -220,9 +220,12 @@ const updateCourse = useMutation(courseMutationOptions.update(queryClient));
 - Response `401` dùng refresh-token single-flight, cập nhật Zustand và retry
   request cũ đúng một lần. Nếu refresh thất bại, auth state và React Query cache
   được xóa rồi app phát event `auth:unauthorized`.
-- Dùng `skipAuth: true` cho public request và
-  `skipTokenRefresh: true` cho login/refresh/logout. Dùng
-  `skipAuthFailureHandling: true` nếu endpoint cần tự xử lý lỗi `401`.
+- Axios luôn gắn access token nếu Zustand đang có token; request vẫn được gửi
+  bình thường khi chưa đăng nhập.
+- Dùng `skipTokenRefresh: true` cho các auth lifecycle request như
+  login/register/refresh/logout để không kích hoạt refresh không cần thiết hoặc
+  tạo vòng lặp. Kết hợp `skipAuthFailureHandling: true` nếu lỗi `401` của request
+  đó không được phép xóa phiên hiện tại.
 - `getApiError(error)` chuẩn hóa lỗi HTTP, validation, network, timeout và
   cancellation thành `ApiError` để hiển thị trên UI.
 - `buildEndpoint('/courses/:id', { id })` hỗ trợ dựng dynamic endpoint an toàn.

@@ -51,6 +51,12 @@ Every API method has a matching TanStack Query options factory under
 `infiniteQueryOptions`), while commands, uploads, and downloads use
 `mutationOptions` with a mutation key and dependency-aware cache invalidation.
 
+The shared Axios interceptors attach the latest Zustand access token whenever
+one exists, including on public first-party endpoints. Auth lifecycle requests
+use `skipTokenRefresh` to prevent refresh recursion and
+`skipAuthFailureHandling` to ensure an expected `401` does not clear an existing
+session.
+
 ## Confirmed backend drift
 
 - System `MediaType.Other` is `3`; Course adds `Image = 3` and moves `Other` to
