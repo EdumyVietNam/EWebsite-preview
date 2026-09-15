@@ -1,0 +1,17 @@
+import type { GeneralStatus } from '@/shared/constants'
+import type { ISODateString } from '@/shared/types'
+
+/** Backend: CourseManagement ExamCommentVM. */
+export interface ExamCommentResponse {
+  id: number
+  userId: string
+  userName: string | null
+  userAvatar: string | null
+  examId: number
+  content: string
+  parentCommentId: number | null
+  createdAt: ISODateString
+  updatedAt: ISODateString | null
+  status: GeneralStatus
+  replies: ExamCommentResponse[]
+}
