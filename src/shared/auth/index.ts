@@ -5,11 +5,11 @@ export {
   hasAnyRole,
   hasRole,
   type RouteAccessDecision,
-} from './authorization'
-export { decodeAccessToken, isAccessTokenFresh } from './jwt'
+} from "./authorization";
+export { decodeAccessToken, isAccessTokenFresh } from "./jwt";
 export {
   AuthRole,
   AuthorizationPolicy,
   type JwtClaims,
   type SessionStatus,
-} from './types'
+} from "./types";

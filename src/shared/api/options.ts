@@ -1,9 +1,9 @@
-import type { AxiosProgressEvent } from 'axios'
+import type { AxiosProgressEvent } from "axios";
 
 export interface ApiCallOptions {
-  signal?: AbortSignal
+  signal?: AbortSignal;
 }
 
 export interface UploadApiCallOptions extends ApiCallOptions {
-  onUploadProgress?: (event: AxiosProgressEvent) => void
+  onUploadProgress?: (event: AxiosProgressEvent) => void;
 }

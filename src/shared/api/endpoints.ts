@@ -1,4 +1,4 @@
-type PathParameter = string | number
+type PathParameter = string | number;
 
 /**
  * Replaces `:param` segments and fails early when an endpoint is called without
@@ -12,12 +12,12 @@ export const buildEndpoint = (
     (path, [key, value]) =>
       path.replace(`:${key}`, encodeURIComponent(String(value))),
     template,
-  )
+  );
 
-  const missingParameter = endpoint.match(/:[A-Za-z0-9_]+/)?.[0]
+  const missingParameter = endpoint.match(/:[A-Za-z0-9_]+/)?.[0];
   if (missingParameter) {
-    throw new Error(`Missing endpoint parameter: ${missingParameter.slice(1)}`)
+    throw new Error(`Missing endpoint parameter: ${missingParameter.slice(1)}`);
   }
 
-  return endpoint.startsWith('/') ? endpoint : `/${endpoint}`
-}
+  return endpoint.startsWith("/") ? endpoint : `/${endpoint}`;
+};
