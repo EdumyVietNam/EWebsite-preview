@@ -57,6 +57,12 @@ use `skipTokenRefresh` to prevent refresh recursion and
 `skipAuthFailureHandling` to ensure an expected `401` does not clear an existing
 session.
 
+Frontend route authorization mirrors the backend role policies by decoding the
+access-token `sub`, `exp`, and role claims. ASP.NET role claims are accepted as
+either `role`, `roles`, or the full role-claim URI, and a role may be encoded as
+a string or array. This decoding is only a UI gate; backend authorization remains
+authoritative.
+
 ## Confirmed backend drift
 
 - System `MediaType.Other` is `3`; Course adds `Image = 3` and moves `Other` to

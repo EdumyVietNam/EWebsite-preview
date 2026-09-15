@@ -153,6 +153,36 @@ const router = createBrowserRouter([
 - Layout nesting qua `Outlet` — dễ dàng thêm protected routes
 - Route config có thể mở rộng bằng thêm children vào router tree
 
+### Route authentication và role policy
+
+Home và các trang nội dung public không cần guard. Route cần đăng nhập hoặc role
+được nhóm trực tiếp trong router config:
+
+```tsx
+import { AuthorizationPolicy } from "@/shared/auth";
+import { RequireAuth, RequirePolicy } from "@/app/router";
+
+{
+  element: <RequireAuth />,
+  children: [
+    {
+      element: (
+        <RequirePolicy policy={AuthorizationPolicy.AdminOrInstructor} />
+      ),
+      children: [{ path: "manage/courses", element: <CourseManagementPage /> }],
+    },
+  ],
+}
+```
+
+- Khách mở route protected được chuyển tới `/login?returnUrl=...`.
+- User đăng nhập nhưng sai role nhận trang 404.
+- `useAuthorization()` dùng cùng policy để ẩn/hiện menu và action.
+- Frontend chỉ decode JWT để điều khiển UX; backend `[Authorize]` vẫn bắt buộc
+  kiểm tra quyền thật.
+- JWT role dùng chuỗi `Admin`, `Maintainer`, `Instructor`, `User`; không dùng
+  `SystemRole` dạng số của database để so sánh claim.
+
 ## State Management
 
 | Type            | Tool                 | When to use                    |
