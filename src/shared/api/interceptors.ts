@@ -6,6 +6,7 @@ import axios, {
 } from 'axios'
 import type { RefreshTokenResponse } from '@/entities'
 import { appConfig } from '@/shared/config'
+import { getCurrentLanguage } from '@/shared/i18n'
 import {
   clearAuthTokens,
   getAccessToken,
@@ -24,6 +25,14 @@ const refreshClient = axios.create({
     Accept: 'application/json',
   },
 })
+
+const attachLanguageHeader = (config: InternalAxiosRequestConfig) => {
+  config.headers = AxiosHeaders.from(config.headers)
+  config.headers.set('Accept-Language', getCurrentLanguage())
+  return config
+}
+
+refreshClient.interceptors.request.use(attachLanguageHeader)
 
 let refreshPromise: Promise<string> | null = null
 
@@ -133,6 +142,7 @@ export const attachInterceptors = (
   getNextAccessToken = refreshAccessToken,
 ) => {
   client.interceptors.request.use((config) => {
+    attachLanguageHeader(config)
     const accessToken = getAccessToken()
 
     if (accessToken) {

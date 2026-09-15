@@ -1,4 +1,5 @@
 import type { AxiosInstance, AxiosRequestConfig } from 'axios'
+import { i18n } from '@/shared/i18n'
 import type { ApiResponse } from '@/shared/types'
 import { ApiError, getApiError } from './api-error'
 
@@ -22,7 +23,7 @@ const unwrapResponse = <T>(data: unknown, status: number): T => {
     throw new ApiError({
       details: data.data,
       kind: status === 401 ? 'unauthorized' : 'unknown',
-      message: data.error || 'Yêu cầu không thành công',
+      message: data.error || i18n.t('errors.requestFailed'),
       status,
     })
   }

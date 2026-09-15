@@ -117,3 +117,16 @@ export type CourseJobType = (typeof CourseJobType)[keyof typeof CourseJobType];
 export type JobProgressStatusName = keyof typeof JobProgressStatus;
 export type CourseJobTypeName = keyof typeof CourseJobType;
 export type VideoStatusName = keyof typeof VideoStatus;
+
+export const SP_CONSTANT = {
+  TRAN_KEYS_PREFIX: {
+    common: 'common',
+    session: 'common.session',
+    authorization: 'common.authorization',
+    language: 'common.language',
+    login: 'auth.login',
+    apiErrors: 'errors',
+    home: 'pages.home',
+    notFound: 'pages.notFound',
+  },
+} as const;

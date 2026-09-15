@@ -1,2 +1,2 @@
-// Placeholder for future shared hooks
 export { useAuthorization } from './use-authorization'
+export { useTranslationCustom } from './use-translation-custom'

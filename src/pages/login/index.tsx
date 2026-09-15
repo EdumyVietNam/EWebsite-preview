@@ -1,36 +1,67 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation } from '@tanstack/react-query'
+import { useEffect, useMemo, useRef } from 'react'
 import { useForm } from 'react-hook-form'
-import { Navigate, useNavigate, useSearchParams } from 'react-router-dom'
-import { z } from 'zod'
+import {
+  Navigate,
+  useNavigate,
+  useParams,
+  useSearchParams,
+} from 'react-router-dom'
 import { authMutationOptions } from '@/entities'
+import { LanguageSwitcher } from '@/features/language/change-language'
 import { getApiError } from '@/shared/api'
+import { SP_CONSTANT } from '@/shared/constants'
+import { useTranslationCustom } from '@/shared/hooks'
+import {
+  buildLocalizedPath,
+  getCurrentLanguage,
+  isSupportedLanguage,
+} from '@/shared/i18n'
 import { useAuthStore } from '@/shared/stores'
+import { createLoginSchema, type LoginFormValues } from './login.schema'
 import { getSafeReturnUrl } from './login.utils'
 
-const loginSchema = z.object({
-  email: z.string().trim().email('Email không hợp lệ'),
-  password: z.string().min(1, 'Vui lòng nhập mật khẩu'),
-})
-
-type LoginFormValues = z.infer<typeof loginSchema>
-
 const LoginPage = () => {
+  const { t, i18n } = useTranslationCustom({
+    keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.login,
+  })
   const navigate = useNavigate()
+  const { language: urlLanguage } = useParams()
   const [searchParams] = useSearchParams()
-  const returnUrl = getSafeReturnUrl(searchParams.get('returnUrl'))
+  const language = isSupportedLanguage(urlLanguage)
+    ? urlLanguage
+    : getCurrentLanguage()
+  const homePath = buildLocalizedPath(language, '/')
+  const returnUrl = getSafeReturnUrl(
+    searchParams.get('returnUrl'),
+    homePath,
+  )
   const sessionStatus = useAuthStore((state) => state.sessionStatus)
   const setTokens = useAuthStore((state) => state.setTokens)
   const loginMutation = useMutation(authMutationOptions.login())
+  const loginSchema = useMemo(() => createLoginSchema(t), [t])
+  const resolvedLanguage = i18n.resolvedLanguage ?? i18n.language
+  const previousLanguage = useRef(resolvedLanguage)
   const {
     register,
     handleSubmit,
     setError,
+    trigger,
     formState: { errors },
   } = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
     defaultValues: { email: '', password: '' },
   })
+
+  useEffect(() => {
+    if (previousLanguage.current === resolvedLanguage) return
+    previousLanguage.current = resolvedLanguage
+
+    if (Object.keys(errors).length > 0) {
+      void trigger()
+    }
+  }, [errors, resolvedLanguage, trigger])
 
   if (sessionStatus === 'authenticated') {
     return <Navigate to={returnUrl} replace />
@@ -40,7 +71,7 @@ const LoginPage = () => {
     try {
       const response = await loginMutation.mutateAsync(payload)
       if (!response.accessToken) {
-        setError('root', { message: 'Máy chủ không trả về access token' })
+        setError('root', { message: t('errors.missingAccessToken') })
         return
       }
 
@@ -55,21 +86,28 @@ const LoginPage = () => {
   })
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-gray-50 px-4">
+    <main className="relative flex min-h-screen items-center justify-center bg-gray-50 px-4">
+      <div className="absolute right-4 top-4">
+        <LanguageSwitcher />
+      </div>
       <form
         className="w-full max-w-sm space-y-5 rounded-xl bg-white p-8 shadow"
         onSubmit={submit}
         noValidate
       >
         <div>
-          <h1 className="text-2xl font-semibold text-gray-900">Đăng nhập</h1>
+          <h1 className="text-2xl font-semibold text-gray-900">
+            {t('title')}
+          </h1>
           <p className="mt-1 text-sm text-gray-500">
-            Đăng nhập để tiếp tục tới trang yêu cầu quyền truy cập.
+            {t('description')}
           </p>
         </div>
 
         <label className="block">
-          <span className="text-sm font-medium text-gray-700">Email</span>
+          <span className="text-sm font-medium text-gray-700">
+            {t('fields.email')}
+          </span>
           <input
             {...register('email')}
             className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 outline-none focus:border-blue-500"
@@ -84,7 +122,9 @@ const LoginPage = () => {
         </label>
 
         <label className="block">
-          <span className="text-sm font-medium text-gray-700">Mật khẩu</span>
+          <span className="text-sm font-medium text-gray-700">
+            {t('fields.password')}
+          </span>
           <input
             {...register('password')}
             className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 outline-none focus:border-blue-500"
@@ -109,7 +149,9 @@ const LoginPage = () => {
           type="submit"
           disabled={loginMutation.isPending}
         >
-          {loginMutation.isPending ? 'Đang đăng nhập...' : 'Đăng nhập'}
+          {loginMutation.isPending
+            ? t('actions.pending')
+            : t('actions.submit')}
         </button>
       </form>
     </main>

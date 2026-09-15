@@ -5,8 +5,13 @@ import axios, {
   type AxiosResponse,
   type InternalAxiosRequestConfig,
 } from 'axios'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 import { attachInterceptors } from '@/shared/api/interceptors'
+import {
+  changeLanguage,
+  initializeI18n,
+  SupportedLanguage,
+} from '@/shared/i18n'
 import {
   clearAuthTokens,
   getAccessToken,
@@ -39,9 +44,28 @@ const unauthorized = (config: InternalAxiosRequestConfig) =>
   )
 
 describe('Axios auth interceptors', () => {
-  afterEach(() => {
+  beforeAll(() => initializeI18n())
+
+  afterEach(async () => {
     clearAuthTokens()
+    await changeLanguage(SupportedLanguage.Vietnamese)
     vi.restoreAllMocks()
+  })
+
+  it('attaches the current language to every API request', async () => {
+    await changeLanguage(SupportedLanguage.English)
+    const requests: InternalAxiosRequestConfig[] = []
+    const adapter: AxiosAdapter = async (config) => {
+      requests.push(config)
+      return response(config, 200, {})
+    }
+    const client = attachInterceptors(axios.create({ adapter }))
+
+    await client.get('/localized')
+
+    expect(AxiosHeaders.from(requests[0]?.headers).get('Accept-Language')).toBe(
+      'en',
+    )
   })
 
   it('attaches a token when available and omits the header otherwise', async () => {

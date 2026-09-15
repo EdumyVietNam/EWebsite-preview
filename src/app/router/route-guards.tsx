@@ -1,25 +1,43 @@
 import { lazy, type FC } from 'react'
-import { Navigate, Outlet, useLocation } from 'react-router-dom'
+import {
+  Navigate,
+  Outlet,
+  useLocation,
+  useParams,
+} from 'react-router-dom'
 import {
   getRouteAccessDecision,
   type AuthorizationPolicy,
 } from '@/shared/auth'
+import { SP_CONSTANT } from '@/shared/constants'
+import { useTranslationCustom } from '@/shared/hooks'
+import { buildLocalizedPath, isSupportedLanguage } from '@/shared/i18n'
 import { useAuthStore } from '@/shared/stores'
 
 const NotFoundPage = lazy(() => import('@/pages/not-found'))
 
-const LoadingSession = () => (
-  <div className="flex min-h-screen items-center justify-center">
-    Đang kiểm tra quyền truy cập...
-  </div>
-)
+const LoadingSession = () => {
+  const { t } = useTranslationCustom({
+    keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.authorization,
+  })
+
+  return (
+    <div className="flex min-h-screen items-center justify-center">
+      {t('checking')}
+    </div>
+  )
+}
 
 const LoginRedirect = () => {
   const location = useLocation()
+  const { language } = useParams()
   const returnUrl = `${location.pathname}${location.search}${location.hash}`
   const params = new URLSearchParams({ returnUrl })
+  const loginPath = isSupportedLanguage(language)
+    ? buildLocalizedPath(language, '/login')
+    : '/login'
 
-  return <Navigate to={`/login?${params.toString()}`} replace />
+  return <Navigate to={`${loginPath}?${params.toString()}`} replace />
 }
 
 export const RequireAuth: FC = () => {

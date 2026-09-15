@@ -1,11 +1,14 @@
-export const getSafeReturnUrl = (returnUrl: string | null) => {
+export const getSafeReturnUrl = (
+  returnUrl: string | null,
+  fallbackUrl = '/',
+) => {
   if (
     !returnUrl ||
     !returnUrl.startsWith('/') ||
     returnUrl.startsWith('//') ||
-    /^\/login(?:[/?#]|$)/i.test(returnUrl)
+    /^\/(?:(?:vi|en)\/)?login(?:[/?#]|$)/i.test(returnUrl)
   ) {
-    return '/'
+    return fallbackUrl
   }
 
   return returnUrl

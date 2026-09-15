@@ -84,5 +84,5 @@ runtime, pull request phải cập nhật tài liệu liên quan trong cùng tha
   bọc guard trong code, ví dụ guard trong tài liệu là mẫu để thêm route mới.
 - Các package `shared/ui` hiện là placeholder; chỉ public component sau khi đã
   triển khai và export rõ ràng.
-- `i18next` và `react-i18next` đã có dependency nhưng runtime i18n chưa được
-  khởi tạo; xem tài liệu internationalization trước khi thêm bản dịch.
+- Runtime i18n hỗ trợ `vi/en`, tự chọn và persist ngôn ngữ, đồng thời gửi
+  `Accept-Language` tới backend; xem tài liệu internationalization khi thêm key.

@@ -1,4 +1,5 @@
 import axios, { type AxiosError } from 'axios'
+import { i18n } from '@/shared/i18n'
 
 export type ApiErrorKind =
   | 'validation'
@@ -105,27 +106,27 @@ const getKind = (
 const getDefaultMessage = (kind: ApiErrorKind) => {
   switch (kind) {
     case 'cancelled':
-      return 'Yêu cầu đã bị hủy'
+      return i18n.t('errors.cancelled')
     case 'timeout':
-      return 'Yêu cầu đã hết thời gian chờ'
+      return i18n.t('errors.timeout')
     case 'network':
-      return 'Không thể kết nối đến máy chủ'
+      return i18n.t('errors.network')
     case 'unauthorized':
-      return 'Phiên đăng nhập không hợp lệ hoặc đã hết hạn'
+      return i18n.t('errors.unauthorized')
     case 'forbidden':
-      return 'Bạn không có quyền thực hiện thao tác này'
+      return i18n.t('errors.forbidden')
     case 'not-found':
-      return 'Không tìm thấy dữ liệu yêu cầu'
+      return i18n.t('errors.notFound')
     case 'conflict':
-      return 'Dữ liệu bị xung đột'
+      return i18n.t('errors.conflict')
     case 'rate-limit':
-      return 'Bạn thao tác quá nhanh, vui lòng thử lại sau'
+      return i18n.t('errors.rateLimit')
     case 'server':
-      return 'Máy chủ đang gặp sự cố'
+      return i18n.t('errors.server')
     case 'validation':
-      return 'Dữ liệu gửi lên không hợp lệ'
+      return i18n.t('errors.validation')
     default:
-      return 'Đã xảy ra lỗi không xác định'
+      return i18n.t('errors.unknown')
   }
 }
 
@@ -147,7 +148,7 @@ export const getApiError = (error: unknown): ApiError => {
       message:
         error instanceof Error
           ? error.message
-          : 'Đã xảy ra lỗi không xác định',
+          : i18n.t('errors.unknown'),
     })
   }
 

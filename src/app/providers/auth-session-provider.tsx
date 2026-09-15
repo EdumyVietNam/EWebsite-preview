@@ -1,4 +1,6 @@
 import { useEffect, type FC, type ReactNode } from 'react'
+import { SP_CONSTANT } from '@/shared/constants'
+import { useTranslationCustom } from '@/shared/hooks'
 import { useAuthStore } from '@/shared/stores'
 import { ensureAuthSession } from './auth-session'
 
@@ -9,6 +11,9 @@ interface AuthSessionProviderProps {
 export const AuthSessionProvider: FC<AuthSessionProviderProps> = ({
   children,
 }) => {
+  const { t } = useTranslationCustom({
+    keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.session,
+  })
   const hasHydrated = useAuthStore((state) => state.hasHydrated)
   const sessionStatus = useAuthStore((state) => state.sessionStatus)
 
@@ -25,7 +30,7 @@ export const AuthSessionProvider: FC<AuthSessionProviderProps> = ({
   ) {
     return (
       <div className="flex min-h-screen items-center justify-center">
-        Đang khôi phục phiên đăng nhập...
+        {t('restoring')}
       </div>
     )
   }

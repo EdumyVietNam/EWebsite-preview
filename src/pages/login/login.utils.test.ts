@@ -12,6 +12,10 @@ describe('login return URL', () => {
     expect(getSafeReturnUrl('https://example.com')).toBe('/')
     expect(getSafeReturnUrl('//example.com')).toBe('/')
     expect(getSafeReturnUrl('/login?returnUrl=/login')).toBe('/')
+    expect(getSafeReturnUrl('/vi/login?returnUrl=/vi/login', '/vi')).toBe(
+      '/vi',
+    )
+    expect(getSafeReturnUrl('/en/login', '/en')).toBe('/en')
     expect(getSafeReturnUrl(null)).toBe('/')
   })
 })
