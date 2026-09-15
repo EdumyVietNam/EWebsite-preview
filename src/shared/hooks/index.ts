@@ -1,2 +1,2 @@
 // Placeholder for future shared hooks
-export {}
+export { useAuthorization } from './use-authorization'
