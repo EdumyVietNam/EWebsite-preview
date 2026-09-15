@@ -36,4 +36,7 @@ export const useAuthStore = create<AuthState>()(
 )
 
 export const getAccessToken = () => useAuthStore.getState().accessToken
+export const getRefreshToken = () => useAuthStore.getState().refreshToken
+export const setAuthTokens = (tokens: AuthTokens) =>
+  useAuthStore.getState().setTokens(tokens)
 export const clearAuthTokens = () => useAuthStore.getState().clearTokens()
