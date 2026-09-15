@@ -2,22 +2,12 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation } from '@tanstack/react-query'
 import { useEffect, useMemo, useRef } from 'react'
 import { useForm } from 'react-hook-form'
-import {
-  Navigate,
-  useNavigate,
-  useParams,
-  useSearchParams,
-} from 'react-router-dom'
+import { Navigate } from 'react-router-dom'
 import { authMutationOptions } from '@/entities'
 import { LanguageSwitcher } from '@/features/language/change-language'
 import { getApiError } from '@/shared/api'
 import { SP_CONSTANT } from '@/shared/constants/localize'
-import { useTranslationCustom } from '@/shared/hooks'
-import {
-  buildLocalizedPath,
-  getCurrentLanguage,
-  isSupportedLanguage,
-} from '@/shared/i18n'
+import { useLocaleRouter, useTranslationCustom } from '@/shared/hooks'
 import { useAuthStore } from '@/shared/stores'
 import { createLoginSchema, type LoginFormValues } from './login.schema'
 import { getSafeReturnUrl } from './login.utils'
@@ -26,13 +16,8 @@ const LoginPage = () => {
   const { t, i18n } = useTranslationCustom({
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.login,
   })
-  const navigate = useNavigate()
-  const { language: urlLanguage } = useParams()
-  const [searchParams] = useSearchParams()
-  const language = isSupportedLanguage(urlLanguage)
-    ? urlLanguage
-    : getCurrentLanguage()
-  const homePath = buildLocalizedPath(language, '/')
+  const { navigate, searchParams, buildPath } = useLocaleRouter()
+  const homePath = buildPath('/')
   const returnUrl = getSafeReturnUrl(
     searchParams.get('returnUrl'),
     homePath,

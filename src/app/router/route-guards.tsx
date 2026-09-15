@@ -3,15 +3,13 @@ import {
   Navigate,
   Outlet,
   useLocation,
-  useParams,
 } from 'react-router-dom'
 import {
   getRouteAccessDecision,
   type AuthorizationPolicy,
 } from '@/shared/auth'
 import { SP_CONSTANT } from '@/shared/constants/localize'
-import { useTranslationCustom } from '@/shared/hooks'
-import { buildLocalizedPath, isSupportedLanguage } from '@/shared/i18n'
+import { useLocaleRouter, useTranslationCustom } from '@/shared/hooks'
 import { useAuthStore } from '@/shared/stores'
 
 const NotFoundPage = lazy(() => import('@/pages/not-found'))
@@ -30,12 +28,10 @@ const LoadingSession = () => {
 
 const LoginRedirect = () => {
   const location = useLocation()
-  const { language } = useParams()
+  const { buildPath } = useLocaleRouter()
   const returnUrl = `${location.pathname}${location.search}${location.hash}`
   const params = new URLSearchParams({ returnUrl })
-  const loginPath = isSupportedLanguage(language)
-    ? buildLocalizedPath(language, '/login')
-    : '/login'
+  const loginPath = buildPath('/login')
 
   return <Navigate to={`${loginPath}?${params.toString()}`} replace />
 }
