@@ -5,9 +5,10 @@ import { useForm } from 'react-hook-form'
 import type { ZodType } from 'zod'
 import { authMutationOptions } from '@/entities'
 import { getApiError } from '@/shared/api'
+import { resolveDefaultLandingPath } from '@/shared/auth'
 import { SP_CONSTANT } from '@/shared/constants/localize'
 import { useLocaleRouter, useTranslationCustom } from '@/shared/hooks'
-import { useAuthStore } from '@/shared/stores'
+import { getAuthRoles, useAuthStore } from '@/shared/stores'
 import { getSafeReturnUrl } from '@/shared/utils'
 
 export interface LoginFormValues {
@@ -22,9 +23,11 @@ export const useLogin = (
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.login,
   })
   const { navigate, searchParams, buildPath } = useLocaleRouter()
+  const requestedReturnUrl = searchParams.get('returnUrl')
+  const roles = useAuthStore((state) => state.roles)
   const returnUrl = getSafeReturnUrl(
-    searchParams.get('returnUrl'),
-    buildPath('/'),
+    requestedReturnUrl,
+    buildPath(resolveDefaultLandingPath(roles)),
   )
   const sessionStatus = useAuthStore((state) => state.sessionStatus)
   const setTokens = useAuthStore((state) => state.setTokens)
@@ -63,7 +66,11 @@ export const useLogin = (
         accessToken: response.accessToken,
         refreshToken: response.refreshToken,
       })
-      navigate(returnUrl, { replace: true })
+      const destination = getSafeReturnUrl(
+        requestedReturnUrl,
+        buildPath(resolveDefaultLandingPath(getAuthRoles())),
+      )
+      navigate(destination, { replace: true })
     } catch (error) {
       setError('root', { message: getApiError(error).message })
     }
