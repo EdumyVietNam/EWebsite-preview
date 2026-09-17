@@ -15,6 +15,9 @@ const NotFoundPage = lazy(
 const router = createBrowserRouter([
   { path: "/", element: <CanonicalLocaleRedirect /> },
   { path: "/login", element: <CanonicalLocaleRedirect /> },
+  { path: "/register", element: <CanonicalLocaleRedirect /> },
+  { path: "/check-email", element: <CanonicalLocaleRedirect /> },
+  { path: "/active-account", element: <CanonicalLocaleRedirect /> },
   {
     path: ":language",
     element: <LocaleBoundary />,

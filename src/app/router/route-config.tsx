@@ -1,8 +1,11 @@
 import {
+  ActiveAccountPage,
+  CheckEmailPage,
   HomePage,
   LoginPage,
   ManagementDashboardPage,
   NotFoundPage,
+  RegisterPage,
   TeachingDashboardPage,
 } from "./config/route-components";
 import {
@@ -31,6 +34,30 @@ export const appRoutes: AppRouteConfig[] = [
     path: "login",
     titleKey: RouteTitleKey.Login,
     element: <LoginPage />,
+    layout: AppLayout.Standalone,
+    showInBreadcrumb: false,
+  },
+  {
+    id: "register",
+    path: "register",
+    titleKey: RouteTitleKey.Register,
+    element: <RegisterPage />,
+    layout: AppLayout.Standalone,
+    showInBreadcrumb: false,
+  },
+  {
+    id: "check-email",
+    path: "check-email",
+    titleKey: RouteTitleKey.CheckEmail,
+    element: <CheckEmailPage />,
+    layout: AppLayout.Standalone,
+    showInBreadcrumb: false,
+  },
+  {
+    id: "active-account",
+    path: "active-account",
+    titleKey: RouteTitleKey.ActiveAccount,
+    element: <ActiveAccountPage />,
     layout: AppLayout.Standalone,
     showInBreadcrumb: false,
   },

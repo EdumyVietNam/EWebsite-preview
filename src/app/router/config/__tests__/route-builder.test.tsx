@@ -26,6 +26,23 @@ describe('configured route builder', () => {
     expect(loginRoute?.layout).toBe(AppLayout.Standalone)
   })
 
+  it('registers the public account creation and activation flow', () => {
+    const routesById = new Map(appRoutes.map((item) => [item.id, item]))
+
+    expect(routesById.get('register')).toMatchObject({
+      path: 'register',
+      layout: AppLayout.Standalone,
+    })
+    expect(routesById.get('check-email')).toMatchObject({
+      path: 'check-email',
+      layout: AppLayout.Standalone,
+    })
+    expect(routesById.get('active-account')).toMatchObject({
+      path: 'active-account',
+      layout: AppLayout.Standalone,
+    })
+  })
+
   it('uses UserLayout by default and keeps standalone routes outside it', () => {
     const routes = buildConfiguredRoutes([
       route('login', AppLayout.Standalone),
