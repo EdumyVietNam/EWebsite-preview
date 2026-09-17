@@ -4,6 +4,7 @@ export {
   getRouteAccessDecision,
   hasAnyRole,
   hasRole,
+  resolveDefaultLandingPath,
   type RouteAccessDecision,
 } from "./authorization";
 export { decodeAccessToken, isAccessTokenFresh } from "./jwt";

@@ -4,6 +4,7 @@ import {
   AuthorizationPolicy,
   canAccessPolicy,
   getRouteAccessDecision,
+  resolveDefaultLandingPath,
 } from '@/shared/auth'
 
 describe('role authorization', () => {
@@ -26,5 +27,14 @@ describe('role authorization', () => {
         AuthorizationPolicy.AdminOnly,
       ),
     ).toBe('not-found')
+  })
+
+  it('resolves the default landing path by role priority', () => {
+    expect(resolveDefaultLandingPath([AuthRole.User])).toBe('/')
+    expect(resolveDefaultLandingPath([AuthRole.Instructor])).toBe('/teaching')
+    expect(resolveDefaultLandingPath([AuthRole.Maintainer])).toBe('/management')
+    expect(
+      resolveDefaultLandingPath([AuthRole.Instructor, AuthRole.Admin]),
+    ).toBe('/management')
   })
 })

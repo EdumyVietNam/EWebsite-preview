@@ -41,3 +41,13 @@ export const getRouteAccessDecision = (
   if (policy && !canAccessPolicy(roles, policy)) return "not-found";
   return "allow";
 };
+
+export const resolveDefaultLandingPath = (roles: readonly AuthRole[]) => {
+  if (
+    hasAnyRole(roles, [AuthRole.Admin, AuthRole.Maintainer])
+  ) {
+    return "/management";
+  }
+  if (hasRole(roles, AuthRole.Instructor)) return "/teaching";
+  return "/";
+};
