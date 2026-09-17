@@ -2,6 +2,7 @@ export {
   clearAuthTokens,
   getAccessToken,
   getAuthRoles,
+  getCurrentUser,
   getRefreshToken,
   setAuthTokens,
   useAuthStore,

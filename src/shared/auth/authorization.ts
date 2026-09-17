@@ -36,7 +36,13 @@ export const getRouteAccessDecision = (
   roles: readonly AuthRole[],
   policy?: AuthorizationPolicy,
 ): RouteAccessDecision => {
-  if (status === "hydrating" || status === "refreshing") return "loading";
+  if (
+    status === "hydrating" ||
+    status === "refreshing" ||
+    status === "authenticating"
+  ) {
+    return "loading";
+  }
   if (status === "anonymous") return "login";
   if (policy && !canAccessPolicy(roles, policy)) return "not-found";
   return "allow";

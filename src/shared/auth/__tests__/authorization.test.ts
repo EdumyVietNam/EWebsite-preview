@@ -18,6 +18,7 @@ describe('role authorization', () => {
   it('returns the correct route decision for each session state', () => {
     expect(getRouteAccessDecision('hydrating', [])).toBe('loading')
     expect(getRouteAccessDecision('refreshing', [])).toBe('loading')
+    expect(getRouteAccessDecision('authenticating', [])).toBe('loading')
     expect(getRouteAccessDecision('anonymous', [])).toBe('login')
     expect(getRouteAccessDecision('authenticated', [AuthRole.User])).toBe('allow')
     expect(

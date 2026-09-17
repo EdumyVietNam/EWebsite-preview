@@ -1,3 +1,6 @@
+import type { Gender, GeneralStatus } from "@/shared/constants";
+import type { ISODateString } from "@/shared/types";
+
 export const AuthRole = {
   Admin: "Admin",
   Maintainer: "Maintainer",
@@ -20,6 +23,7 @@ export type AuthorizationPolicy =
 export type SessionStatus =
   | "hydrating"
   | "refreshing"
+  | "authenticating"
   | "authenticated"
   | "anonymous";
 
@@ -27,4 +31,29 @@ export interface JwtClaims {
   userId: string;
   expiresAt: number;
   roles: AuthRole[];
+}
+
+/** Thong tin nguoi dung hien tai tra ve tu GET /api/v2/User. */
+export interface CurrentUser {
+  id: string;
+  userName: string;
+  email: string;
+  emailConfirmed: boolean;
+  phoneNumber: string | null;
+  phoneNumberConfirmed: boolean;
+  fullName: string;
+  avatarUrl: string | null;
+  dateOfBirth: ISODateString | null;
+  gender: Gender | null;
+  address: string | null;
+  provinceId: number | null;
+  roles: string[];
+  status: GeneralStatus;
+  isGoogleLinked: boolean;
+  twoFactorEnabled: boolean;
+  lockoutEnabled: boolean;
+  lockoutEnd: ISODateString | null;
+  lastLoginAt: ISODateString | null;
+  createdAt: ISODateString;
+  updatedAt: ISODateString | null;
 }

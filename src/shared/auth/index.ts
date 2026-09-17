@@ -11,6 +11,7 @@ export { decodeAccessToken, isAccessTokenFresh } from "./jwt";
 export {
   AuthRole,
   AuthorizationPolicy,
+  type CurrentUser,
   type JwtClaims,
   type SessionStatus,
 } from "./types";
