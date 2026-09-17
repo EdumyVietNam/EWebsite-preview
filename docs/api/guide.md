@@ -30,8 +30,7 @@ src/
 │   ├── queries/          # React Query options (query + mutation)
 │   ├── dtos/             # Request/Response types (61 files)
 │   └── viewmodels/       # Response view model types
-├── features/             # User-facing features (login, language switcher)
-├── pages/                # Route-level components
+├── features/             # User-facing screens và use cases
 └── app/
     └── providers/        # QueryProvider, AuthSessionProvider
 ```

@@ -16,7 +16,9 @@ import {
 } from '@/shared/i18n'
 import { getLanguagePreference } from '@/shared/stores'
 
-const NotFoundPage = lazy(() => import('@/pages/not-found'))
+const NotFoundPage = lazy(
+  () => import('@/features/common/not-found/pages/not-found'),
+)
 
 export const LocaleBoundary: FC = () => {
   const { language } = useParams()

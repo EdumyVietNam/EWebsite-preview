@@ -6,9 +6,11 @@ import {
   LocaleBoundary,
 } from './locale-routing'
 
-const HomePage = lazy(() => import('@/pages/home'))
+const HomePage = lazy(() => import('@/features/common/home/pages/home'))
 const LoginPage = lazy(() => import('@/features/auth/login/pages/login'))
-const NotFoundPage = lazy(() => import('@/pages/not-found'))
+const NotFoundPage = lazy(
+  () => import('@/features/common/not-found/pages/not-found'),
+)
 
 const router = createBrowserRouter([
   { path: '/', element: <CanonicalLocaleRedirect /> },

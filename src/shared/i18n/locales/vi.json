@@ -53,7 +53,10 @@
       "title": "Ứng dụng đã được khởi tạo"
     },
     "notFound": {
-      "title": "404 - Không tìm thấy trang"
+      "code": "Lỗi 404",
+      "title": "Không tìm thấy trang",
+      "description": "Trang bạn đang tìm kiếm không tồn tại, đã được di chuyển hoặc bạn không có quyền truy cập.",
+      "backHome": "Về trang chủ"
     }
   }
 }

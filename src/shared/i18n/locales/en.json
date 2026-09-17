@@ -53,7 +53,10 @@
       "title": "Application initialized"
     },
     "notFound": {
-      "title": "404 - Page not found"
+      "code": "Error 404",
+      "title": "Page not found",
+      "description": "The page you are looking for does not exist, has been moved, or you do not have access to it.",
+      "backHome": "Back to home"
     }
   }
 }

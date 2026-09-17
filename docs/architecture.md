@@ -2,15 +2,15 @@
 
 ## Mục tiêu
 
-Dự án tổ chức theo Feature-Sliced Design (FSD) để tách phần khởi tạo ứng dụng,
-trang, khối giao diện, use case, domain contract và hạ tầng dùng chung. Backend
-gồm bốn module nhưng frontend dùng một contract layer thống nhất dưới
-`src/entities`.
+Dự án tổ chức theo feature để tách phần khởi tạo ứng dụng, màn hình, khối giao
+diện, domain contract và hạ tầng dùng chung. Mọi màn hình route-level nằm trong
+feature tương ứng; dự án không dùng layer `src/pages`. Backend gồm bốn module
+nhưng frontend dùng một contract layer thống nhất dưới `src/entities`.
 
 ## Dependency direction
 
 ```text
-app -> pages -> widgets -> features -> entities -> shared
+app -> features -> widgets -> entities -> shared
 ```
 
 Một layer chỉ được import layer nằm bên phải nó:
@@ -18,9 +18,8 @@ Một layer chỉ được import layer nằm bên phải nó:
 | Layer | Trách nhiệm | Có thể import |
 | --- | --- | --- |
 | `app` | Bootstrap, providers, router, global styles | Mọi layer dưới |
-| `pages` | Route-level composition | widgets, features, entities, shared |
-| `widgets` | Khối UI lớn dùng lại | features, entities, shared |
-| `features` | Hành động/use case người dùng | entities, shared |
+| `features` | Màn hình và use case người dùng | widgets, entities, shared |
+| `widgets` | Khối UI lớn dùng lại | entities, shared |
 | `entities` | Contract backend, API và query options | shared |
 | `shared` | Hạ tầng/domain-agnostic primitives | Chỉ nội bộ shared và thư viện ngoài |
 
@@ -37,9 +36,10 @@ src/
 │   ├── providers/
 │   ├── router/
 │   └── styles/
-├── pages/
 ├── widgets/
 ├── features/
+│   ├── auth/
+│   └── common/
 ├── entities/
 │   ├── apis/
 │   ├── queries/
@@ -159,4 +159,3 @@ controller sở hữu response.
 
 Không tạo một “service” thứ hai gọi Axios trực tiếp từ component vì sẽ bỏ qua
 query key, cancellation, chuẩn hóa lỗi và invalidation đã thống nhất.
-

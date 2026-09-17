@@ -12,7 +12,9 @@ import { SP_CONSTANT } from '@/shared/constants/localize'
 import { useLocaleRouter, useTranslationCustom } from '@/shared/hooks'
 import { useAuthStore } from '@/shared/stores'
 
-const NotFoundPage = lazy(() => import('@/pages/not-found'))
+const NotFoundPage = lazy(
+  () => import('@/features/common/not-found/pages/not-found'),
+)
 
 const LoadingSession = () => {
   const { t } = useTranslationCustom({

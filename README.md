@@ -46,7 +46,8 @@ open http://localhost:5173
 
 ## Project Structure
 
-Project áp dụng **Feature-Sliced Design (FSD)** — methodology tổ chức code theo business domains thay vì technical layers.
+Project tổ chức code theo business feature thay vì tách riêng route-level page
+thành một layer kỹ thuật.
 
 ``` structure
 src/
@@ -57,10 +58,6 @@ src/
 │   ├── store/              #  App-level store configuration
 │   └── styles/             #  Global styles (Tailwind + SCSS)
 │
-├── pages/                  # Route-level pages (mỗi file = 1 route)
-│   ├── home/               # Trang chủ
-│   └── not-found/          # 404
-│
 ├── widgets/                # Reusable page sections
 │   ├── header/             # Thanh header
 │   ├── sidebar/            # Sidebar navigation
@@ -68,6 +65,7 @@ src/
 │
 ├── features/               # Business actions (use cases)
 │   ├── auth/               # Đăng nhập, đăng xuất
+│   ├── common/             # Home, not-found và màn hình dùng chung
 │   ├── courses/            # Tạo/sửa/xóa khóa học
 │   └── theme/              # Chuyển đổi theme
 │
@@ -135,8 +133,12 @@ CSS được chia làm 3 tầng rõ ràng:
 Router được config tập trung trong `src/app/router/index.tsx`:
 
 ```tsx
-const HomePage = lazy(() => import("@/pages/home"));
-const NotFoundPage = lazy(() => import("@/pages/not-found"));
+const HomePage = lazy(
+  () => import("@/features/common/home/pages/home"),
+);
+const NotFoundPage = lazy(
+  () => import("@/features/common/not-found/pages/not-found"),
+);
 
 const router = createBrowserRouter([
   {
