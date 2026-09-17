@@ -28,6 +28,7 @@ runtime, pull request phải cập nhật tài liệu liên quan trong cùng tha
 
 1. [Authentication](./authentication.md)
 2. [Authorization và routing](./authorization-and-routing.md)
+3. [Layout và route config](./layouts-and-route-config.md)
 3. [Security](./security.md)
 
 ### Hoàn thiện và phát hành
@@ -52,6 +53,7 @@ runtime, pull request phải cập nhật tài liệu liên quan trong cùng tha
 | [React Query](./react-query.md) | Query key, options factory, mutation và invalidation |
 | [Authentication](./authentication.md) | Login, token store, hydrate, refresh và logout |
 | [Authorization và routing](./authorization-and-routing.md) | Route guard, policy và ẩn/hiện action |
+| [Layout và route config](./layouts-and-route-config.md) | Khai báo route metadata, layout, menu và breadcrumb |
 | [Form và validation](./forms-and-validation.md) | React Hook Form, Zod và backend field errors |
 | [Internationalization](./internationalization.md) | Cấu hình i18next và thêm bản dịch an toàn |
 | [Xử lý lỗi](./error-handling.md) | Hiển thị lỗi HTTP nhất quán |
@@ -80,8 +82,8 @@ runtime, pull request phải cập nhật tài liệu liên quan trong cùng tha
 - 31 controller API, 169 API methods và query/mutation options tương ứng.
 - JWT lưu bằng Zustand persistence; access token được decode để phục vụ UI.
 - Refresh token sử dụng single-flight và mỗi request chỉ retry tối đa một lần.
-- Router hiện chỉ có `/`, `/login` và fallback `*`; chưa có route nghiệp vụ được
-  bọc guard trong code, ví dụ guard trong tài liệu là mẫu để thêm route mới.
+- Router được sinh từ route config, hỗ trợ User, Admin/Maintainer, Instructor và
+  Standalone layout; `/management` và `/teaching` đã có policy guard.
 - Các package `shared/ui` hiện là placeholder; chỉ public component sau khi đã
   triển khai và export rõ ràng.
 - Runtime i18n hỗ trợ `vi/en`, tự chọn và persist ngôn ngữ, đồng thời gửi

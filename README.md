@@ -94,13 +94,12 @@ src/
 FSD enforce **strict one-way dependency** between layers:
 
 ``` structure
-app → pages → widgets → features → entities → shared
+app → features → widgets → entities → shared
 ```
 
 - **app** có thể import bất kỳ layer nào
-- **pages** import widgets, features, entities, shared
+- **features** chứa các page/use case và import widgets, entities, shared
 - **widgets** import features, entities, shared
-- **features** import entities, shared
 - **entities** chỉ import shared
 - **shared** không import gì từ layers khác
 
@@ -130,50 +129,42 @@ CSS được chia làm 3 tầng rõ ràng:
 
 ## Routing
 
-Router được config tập trung trong `src/app/router/index.tsx`:
+Route nghiệp vụ được khai báo tập trung trong
+`src/app/router/config/route-config.tsx`; route builder trong cùng thư mục tự
+nhóm route theo layout và policy. Ngoài thư mục `config`, router chỉ giữ
+`index.tsx` làm entry point. Không thêm page trực tiếp vào
+`createBrowserRouter`.
 
 ```tsx
-const HomePage = lazy(
-  () => import("@/features/common/home/pages/home"),
-);
-const NotFoundPage = lazy(
-  () => import("@/features/common/not-found/pages/not-found"),
-);
-
-const router = createBrowserRouter([
-  {
-    element: <RootLayout />,
-    children: [
-      { index: true, element: <HomePage /> },
-      { path: "*", element: <NotFoundPage /> },
-    ],
-  },
-]);
+{
+  id: 'management',
+  path: 'management',
+  titleKey: RouteTitleKey.Management,
+  element: <ManagementDashboardPage />,
+  layout: AppLayout.Admin,
+}
 ```
 
-- **Lazy loading** mặc định cho tất cả pages → code-split tự động
-- Layout nesting qua `Outlet` — dễ dàng thêm protected routes
-- Route config có thể mở rộng bằng thêm children vào router tree
+- Tất cả page được lazy load qua `config/route-components.ts`.
+- Hỗ trợ User, Admin/Maintainer, Instructor và Standalone layout.
+- Nếu không truyền `layout`, route dùng User layout.
+- Title, favicon, menu và breadcrumb dùng chung metadata route.
+- URL canonical có prefix ngôn ngữ, ví dụ `/vi/management`.
+
+Hướng dẫn đầy đủ: [Layout và route config](./docs/layouts-and-route-config.md).
 
 ### Route authentication và role policy
 
-Home và các trang nội dung public không cần guard. Route cần đăng nhập hoặc role
-được nhóm trực tiếp trong router config:
+Home và các trang nội dung public không cần guard. Layout Admin và Instructor tự
+gắn policy mặc định; route User có thể dùng `requireAuth` hoặc `policy`:
 
 ```tsx
-import { AuthorizationPolicy } from "@/shared/auth";
-import { RequireAuth, RequirePolicy } from "@/app/router";
-
 {
-  element: <RequireAuth />,
-  children: [
-    {
-      element: (
-        <RequirePolicy policy={AuthorizationPolicy.AdminOrInstructor} />
-      ),
-      children: [{ path: "manage/courses", element: <CourseManagementPage /> }],
-    },
-  ],
+  id: 'account',
+  path: 'account',
+  titleKey: RouteTitleKey.Account,
+  element: <AccountPage />,
+  requireAuth: true,
 }
 ```
 
@@ -190,7 +181,8 @@ import { RequireAuth, RequirePolicy } from "@/app/router";
 | Type            | Tool                 | When to use                    |
 | --------------- | -------------------- | ------------------------------ |
 | Server state    | TanStack React Query | API data, caching, refetching  |
-| Global UI state | Zustand              | Auth, theme, sidebar collapsed |
+| Global UI state | Zustand              | Auth, theme, shared preferences |
+| Local UI state  | React state          | Sidebar collapsed, drawer open |
 | Form state      | React Hook Form      | Form inputs, validation        |
 
 ### Nguyên tắc

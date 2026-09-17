@@ -117,12 +117,15 @@ như các options System Course/Exam hiện có.
 ## Quy trình thêm màn hình và protected route
 
 1. Tạo màn hình trong `pages/` của feature tương ứng.
-2. Lazy import trực tiếp file page trong router.
-3. Chọn `RequireAuth` hoặc `RequirePolicy`.
-4. Dùng cùng policy qua `useAuthorization()` cho menu/action.
-5. Chạy lint, các test hiện có và production build.
+2. Lazy import page trong `src/app/router/config/route-components.ts`.
+3. Thêm `RouteTitleKey` và bản dịch `routes.*` vào cả hai locale.
+4. Thêm entry vào `appRoutes`; chọn `AppLayout`, `requireAuth` hoặc `policy`.
+5. Thêm route ID vào navigation của layout nếu cần xuất hiện trong menu.
+6. Dùng cùng policy qua `useAuthorization()` cho action bên trong page.
+7. Chạy lint, các test hiện có và production build.
 
-Ví dụ xem [Authorization và routing](./authorization-and-routing.md).
+Không khai báo route nghiệp vụ trực tiếp trong `createBrowserRouter`. Xem hướng
+dẫn và ví dụ đầy đủ tại [Layout và route config](./layouts-and-route-config.md).
 
 ## Quy trình thêm feature
 

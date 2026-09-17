@@ -13,12 +13,13 @@ code hoặc tài liệu sử dụng chi tiết.
 Dependency direction là:
 
 ```text
-app -> pages -> widgets -> features -> entities -> shared
+app -> features -> widgets -> entities -> shared
 ```
 
 Lý do: use case và infrastructure có boundary rõ, backend contracts dùng lại mà
 không phụ thuộc UI. Hệ quả: shared không được navigate/toast/import feature;
-cross-feature orchestration đặt ở page/widget.
+cross-feature orchestration đặt ở feature page/widget. Dự án không có layer
+`src/pages`; page route-level nằm trong feature tương ứng.
 
 ## Bốn Axios clients, một interceptor policy
 
@@ -145,4 +146,3 @@ Quyết định cụ thể.
 
 Lợi ích, chi phí, migration và follow-up.
 ```
-

@@ -98,6 +98,19 @@ localStorage edumy-auth
   -> Router guards quyết định allow/login/not-found
 ```
 
+## Layout và route configuration
+
+`appRoutes` là nguồn chuẩn của path, page, title, favicon, navigation icon,
+breadcrumb, layout và policy. `buildConfiguredRoutes()` nhóm config vào bốn
+layout: User, Admin, Instructor và Standalone. Nếu route không khai báo layout,
+User layout được dùng mặc định.
+
+Admin layout tự áp dụng policy `AdminOrMaintainer`; Instructor layout tự áp dụng
+`InstructorOnly`. Route riêng có thể khai báo policy chặt hơn. Menu và breadcrumb
+đọc lại chính metadata này để tránh duplicate path/title.
+
+Chi tiết: [Layout và route config](./layouts-and-route-config.md).
+
 ## Server state và client state
 
 - Dữ liệu lấy từ backend thuộc React Query, không copy vào Zustand.
@@ -153,7 +166,7 @@ controller sở hữu response.
 3. Thêm API method đúng module.
 4. Thêm query/mutation key và options factory.
 5. Xây feature, widget hoặc page sử dụng public exports.
-6. Thêm route và guard nếu cần.
+6. Thêm page lazy import và route config; chọn layout/policy nếu cần.
 7. Thêm test đúng rủi ro.
 8. Cập nhật docs/API reference.
 
