@@ -1,11 +1,13 @@
 import { create } from 'zustand'
 
 export const TOAST_DURATION_MS = 2_000
+export const TOAST_EXIT_ANIMATION_MS = 220
 export const MAX_VISIBLE_TOASTS = 3
 
 export interface ToastItem {
   id: string
   message: string
+  status: 'visible' | 'exiting'
   type: 'error'
 }
 
@@ -24,6 +26,7 @@ interface ToastState {
 }
 
 const toastRuntimes = new Map<string, ToastRuntime>()
+const toastExitTimers = new Map<string, ReturnType<typeof setTimeout>>()
 let nextToastId = 0
 
 const clearToastTimer = (id: string) => {
@@ -34,6 +37,13 @@ const clearToastTimer = (id: string) => {
 const removeToastRuntime = (id: string) => {
   clearToastTimer(id)
   toastRuntimes.delete(id)
+}
+
+const clearToastResources = (id: string) => {
+  removeToastRuntime(id)
+  const exitTimer = toastExitTimers.get(id)
+  if (exitTimer) clearTimeout(exitTimer)
+  toastExitTimers.delete(id)
 }
 
 const getNextToastId = () => {
@@ -54,7 +64,12 @@ export const useToastStore = create<ToastState>((set, get) => ({
   toasts: [],
   showError: (message) => {
     const id = getNextToastId()
-    const toast: ToastItem = { id, message, type: 'error' }
+    const toast: ToastItem = {
+      id,
+      message,
+      status: 'visible',
+      type: 'error',
+    }
     const currentToasts = get().toasts
     const overflowCount = Math.max(
       0,
@@ -63,7 +78,7 @@ export const useToastStore = create<ToastState>((set, get) => ({
 
     currentToasts
       .slice(0, overflowCount)
-      .forEach(({ id: overflowId }) => removeToastRuntime(overflowId))
+      .forEach(({ id: overflowId }) => clearToastResources(overflowId))
 
     set({
       toasts: [...currentToasts.slice(overflowCount), toast],
@@ -72,10 +87,23 @@ export const useToastStore = create<ToastState>((set, get) => ({
     return id
   },
   dismiss: (id) => {
+    const currentToast = get().toasts.find((item) => item.id === id)
+    if (!currentToast || currentToast.status === 'exiting') return
+
     removeToastRuntime(id)
     set((state) => ({
-      toasts: state.toasts.filter((toast) => toast.id !== id),
+      toasts: state.toasts.map((item) =>
+        item.id === id ? { ...item, status: 'exiting' } : item,
+      ),
     }))
+
+    const exitTimer = setTimeout(() => {
+      toastExitTimers.delete(id)
+      set((state) => ({
+        toasts: state.toasts.filter((item) => item.id !== id),
+      }))
+    }, TOAST_EXIT_ANIMATION_MS)
+    toastExitTimers.set(id, exitTimer)
   },
   pause: (id) => {
     const runtime = toastRuntimes.get(id)

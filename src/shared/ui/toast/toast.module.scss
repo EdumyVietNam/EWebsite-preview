@@ -29,19 +29,35 @@
   font-family: $font-sans;
   pointer-events: auto;
   text-align: left;
-  transition: box-shadow 160ms ease, transform 160ms ease;
-  animation: toast-enter 180ms ease-out;
-
-  &:hover,
-  &:focus-visible {
-    box-shadow: 0 0.875rem 2.25rem rgb(15 23 42 / 20%);
-    transform: translateY(-0.1875rem);
-  }
+  transform-origin: top right;
+  transition: box-shadow 180ms ease, transform 180ms ease;
+  will-change: opacity, transform;
 
   &:focus-visible {
     outline: 2px solid $color-error-500;
     outline-offset: 2px;
   }
+}
+
+.toastVisible {
+  animation: toast-enter 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  &:hover,
+  &:focus-visible {
+    box-shadow: 0 0.875rem 2.25rem rgb(15 23 42 / 20%);
+    transform: translateY(-0.1875rem) scale(1.01);
+  }
+
+  .icon {
+    animation: toast-icon-enter 300ms 70ms cubic-bezier(0.16, 1, 0.3, 1)
+      both;
+  }
+}
+
+.toastExiting {
+  cursor: default;
+  pointer-events: none;
+  animation: toast-exit 220ms cubic-bezier(0.4, 0, 1, 1) forwards;
 }
 
 .icon {
@@ -69,12 +85,36 @@
 @keyframes toast-enter {
   from {
     opacity: 0;
-    transform: translateY(-0.5rem);
+    transform: translate3d(1rem, -0.375rem, 0) scale(0.96);
   }
 
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes toast-icon-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.7) rotate(-8deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes toast-exit {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: translate3d(1rem, -0.125rem, 0) scale(0.97);
   }
 }
 
@@ -86,8 +126,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .toast {
+  .toast,
+  .toastVisible .icon {
     transition: none;
     animation: none;
+  }
+
+  .toastExiting {
+    opacity: 0;
   }
 }

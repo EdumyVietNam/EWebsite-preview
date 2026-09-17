@@ -22,7 +22,12 @@ export const ToastViewport = () => {
       {toasts.map((item) => (
         <button
           aria-label={`${item.message}. ${t('dismiss')}`}
-          className={styles.toast}
+          className={`${styles.toast} ${
+            item.status === 'exiting'
+              ? styles.toastExiting
+              : styles.toastVisible
+          }`}
+          disabled={item.status === 'exiting'}
           key={item.id}
           type="button"
           onBlur={() => resume(item.id)}

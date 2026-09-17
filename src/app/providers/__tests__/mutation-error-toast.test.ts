@@ -1,5 +1,5 @@
 import { AxiosError } from 'axios'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { notifyFormMutationError } from '@/app/providers/mutation-error-toast'
 import { toast } from '@/shared/ui'
 import { useToastStore } from '@/shared/ui/toast/toast-store'
@@ -11,7 +11,15 @@ const dismissAllToasts = () => {
 }
 
 describe('form mutation error toast', () => {
-  afterEach(dismissAllToasts)
+  beforeEach(() => {
+    vi.useFakeTimers()
+  })
+
+  afterEach(() => {
+    dismissAllToasts()
+    vi.runAllTimers()
+    vi.useRealTimers()
+  })
 
   it('shows the normalized backend error for an opted-in form', () => {
     notifyFormMutationError(new Error('Form failed'), {

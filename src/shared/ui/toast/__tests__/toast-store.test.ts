@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   MAX_VISIBLE_TOASTS,
   TOAST_DURATION_MS,
+  TOAST_EXIT_ANIMATION_MS,
   toast,
   useToastStore,
 } from '../toast-store'
@@ -19,16 +20,22 @@ describe('toast store', () => {
 
   afterEach(() => {
     dismissAllToasts()
+    vi.runAllTimers()
     vi.useRealTimers()
   })
 
-  it('dismisses an error toast after two seconds', () => {
+  it('starts the exit transition after two seconds, then removes the toast', () => {
     toast.error('Backend error')
 
     vi.advanceTimersByTime(TOAST_DURATION_MS - 1)
     expect(useToastStore.getState().toasts).toHaveLength(1)
 
     vi.advanceTimersByTime(1)
+    expect(useToastStore.getState().toasts).toMatchObject([
+      { status: 'exiting' },
+    ])
+
+    vi.advanceTimersByTime(TOAST_EXIT_ANIMATION_MS)
     expect(useToastStore.getState().toasts).toHaveLength(0)
   })
 
@@ -45,6 +52,11 @@ describe('toast store', () => {
     expect(useToastStore.getState().toasts).toHaveLength(1)
 
     vi.advanceTimersByTime(1)
+    expect(useToastStore.getState().toasts).toMatchObject([
+      { status: 'exiting' },
+    ])
+
+    vi.advanceTimersByTime(TOAST_EXIT_ANIMATION_MS)
     expect(useToastStore.getState().toasts).toHaveLength(0)
   })
 
@@ -59,11 +71,16 @@ describe('toast store', () => {
     )
   })
 
-  it('dismisses a toast immediately', () => {
+  it('plays the exit transition when dismissed manually', () => {
     const id = toast.error('Backend error')
 
     toast.dismiss(id)
 
+    expect(useToastStore.getState().toasts).toMatchObject([
+      { id, status: 'exiting' },
+    ])
+
+    vi.advanceTimersByTime(TOAST_EXIT_ANIMATION_MS)
     expect(useToastStore.getState().toasts).toHaveLength(0)
   })
 })

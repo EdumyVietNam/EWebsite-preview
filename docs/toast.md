@@ -23,11 +23,12 @@ Toast không tự áp dụng cho:
 | Thời gian hiển thị | 2 giây |
 | Hover hoặc focus | Nâng nhẹ toast và tạm dừng bộ đếm |
 | Rời hover hoặc blur | Tiếp tục từ thời gian còn lại |
-| Click, Enter hoặc Space | Đóng ngay |
+| Click, Enter hoặc Space | Bắt đầu hiệu ứng đóng ngay |
 
-Khi toast thứ tư xuất hiện, toast cũ nhất bị loại. Trên mobile, viewport tự thu
-theo chiều rộng màn hình. Animation được tắt nếu thiết bị bật
-`prefers-reduced-motion`.
+Khi toast thứ tư xuất hiện, toast cũ nhất bị loại. Khi hết thời gian hoặc được
+đóng thủ công, toast trượt nhẹ sang phải, thu nhỏ và fade-out trước khi bị xóa
+khỏi queue. Trên mobile, viewport tự thu theo chiều rộng màn hình. Animation
+được tắt nếu thiết bị bật `prefers-reduced-motion`.
 
 ## Bật toast cho form mutation
 
