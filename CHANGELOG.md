@@ -1,5 +1,40 @@
 # Changelog
 
+## [1.2.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.1.1...v1.2.0) (2026-09-17)
+
+
+### Features
+
+* add account menu to user layout ([9cb0f04](https://github.com/EdumyVietNam/EWebsite/commit/9cb0f04c615898bb31a08c392705db5d4f36a2a1))
+* add centralized route config ([df4db65](https://github.com/EdumyVietNam/EWebsite/commit/df4db65e7796221b7470f8c7c779d3a2d1fab1d1))
+* add get curent user infomatio ([07d9827](https://github.com/EdumyVietNam/EWebsite/commit/07d98275ee8689ca7bf5491b25d92e7bd82e3104))
+* add icon lib generator ([dcf9ca4](https://github.com/EdumyVietNam/EWebsite/commit/dcf9ca4e10ca36c5f7c9921fd1261dbd06646b5c))
+* add register flow ([f4958ac](https://github.com/EdumyVietNam/EWebsite/commit/f4958aca827d8f1d8eaadbdafffc691ffdee2103))
+* add register routes ([744e25b](https://github.com/EdumyVietNam/EWebsite/commit/744e25be9db9cc315497207d4076df426f8bdfe5))
+* add role dashboards and login redirect ([f8bc0aa](https://github.com/EdumyVietNam/EWebsite/commit/f8bc0aaa20a492fce74df67ed52d7e8178bee90c))
+* add role-based landing path ([4a22f29](https://github.com/EdumyVietNam/EWebsite/commit/4a22f2922ce9959d811e243d99d51061d575608f))
+* add user, admin, and instructor layouts ([23d0563](https://github.com/EdumyVietNam/EWebsite/commit/23d056377bcc60c57d944588a90336cf16a2370f))
+* change default landing page ([609ef6f](https://github.com/EdumyVietNam/EWebsite/commit/609ef6f50f7054624f518c34875a8954169d16e2))
+* custom hook logout ([fb12f64](https://github.com/EdumyVietNam/EWebsite/commit/fb12f64adc5029c0e5970a02f111dc04df0db0a0))
+* custom useLocaleRoute ([73b3960](https://github.com/EdumyVietNam/EWebsite/commit/73b3960c1c74f6f83b6f020a19b717e9993b9173))
+* define icons ([1e22aaf](https://github.com/EdumyVietNam/EWebsite/commit/1e22aaf429565c9e0855ccc9ca4bb62e313716a8))
+* define toast notify cation ([a5b73ac](https://github.com/EdumyVietNam/EWebsite/commit/a5b73ac046a86cf115ac6711b4a995229b2f3aa3))
+* define typography ([8d1624a](https://github.com/EdumyVietNam/EWebsite/commit/8d1624a3e0d6870a8c4aa37476d6070b10455b2c))
+* enable register error toast ([c1b7ff4](https://github.com/EdumyVietNam/EWebsite/commit/c1b7ff4eef0665935a213e24955f946648910976))
+* improve toast ui ([c57741e](https://github.com/EdumyVietNam/EWebsite/commit/c57741e6acc6e0bbe7ba8f781f1ef78d710d780e))
+* link login to register ([27081a6](https://github.com/EdumyVietNam/EWebsite/commit/27081a62967ee6101054102ef8d89cc3156a86d7))
+* load current user on login and bootstrap ([8287bda](https://github.com/EdumyVietNam/EWebsite/commit/8287bda62640dd1c17374ea2fe1d859e162bc029))
+* login page ([e3175f2](https://github.com/EdumyVietNam/EWebsite/commit/e3175f2e3af8396748c60656199cc446282ca5fe))
+* notenfound ([b4e40cf](https://github.com/EdumyVietNam/EWebsite/commit/b4e40cfc5dde78bad191b93c33c12d8f592db3da))
+* route ([78cd7d6](https://github.com/EdumyVietNam/EWebsite/commit/78cd7d60e15233cf3996deded1706457a0e88476))
+* stage auth session with current user ([944adc7](https://github.com/EdumyVietNam/EWebsite/commit/944adc73190b6ac964ec62913d2299765a6f13a5))
+
+
+### Bug Fixes
+
+* allow register page natural scroll ([326f189](https://github.com/EdumyVietNam/EWebsite/commit/326f189bf12b500d50a1c6300f385b1e945f71f4))
+* ensure root fills viewport height ([d6e6def](https://github.com/EdumyVietNam/EWebsite/commit/d6e6def8897b665d3308551613169572861df829))
+
 ## [1.1.1](https://github.com/EdumyVietNam/EWebsite/compare/v1.1.0...v1.1.1) (2026-09-15)
 
 
