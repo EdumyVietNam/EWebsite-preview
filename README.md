@@ -138,7 +138,7 @@ nhóm route theo layout và policy. Ngoài thư mục `config`, router chỉ gi�
 ```tsx
 {
   id: 'management',
-  path: 'management',
+  path: 'system-admin',
   titleKey: RouteTitleKey.Management,
   element: <ManagementDashboardPage />,
   layout: AppLayout.Admin,
@@ -149,7 +149,7 @@ nhóm route theo layout và policy. Ngoài thư mục `config`, router chỉ gi�
 - Hỗ trợ User, Admin/Maintainer, Instructor và Standalone layout.
 - Nếu không truyền `layout`, route dùng User layout.
 - Title, favicon, menu và breadcrumb dùng chung metadata route.
-- URL canonical có prefix ngôn ngữ, ví dụ `/vi/management`.
+- URL canonical có prefix ngôn ngữ, ví dụ `/vi/system-admin`.
 
 Hướng dẫn đầy đủ: [Layout và route config](./docs/layouts-and-route-config.md).
 

@@ -30,14 +30,14 @@ export const appRoutes: AppRouteConfig[] = [
   },
   {
     id: "management",
-    path: "management",
+    path: "system-admin",
     titleKey: RouteTitleKey.Management,
     element: <ManagementDashboardPage />,
     layout: AppLayout.Admin,
   },
   {
     id: "teaching",
-    path: "teaching",
+    path: "instructor-panel",
     titleKey: RouteTitleKey.Teaching,
     element: <TeachingDashboardPage />,
     layout: AppLayout.Instructor,

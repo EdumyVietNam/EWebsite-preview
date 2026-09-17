@@ -54,7 +54,7 @@ Mọi URL nghiệp vụ nằm dưới locale:
 /:language/<path>
 ```
 
-Ví dụ: `/vi/management`, `/en/teaching`.
+Ví dụ: `/vi/system-admin`, `/en/instructor-panel`.
 
 - `/` và `/login` chuyển hướng sang URL có locale, đồng thời giữ nguyên query
   string và hash.
@@ -75,8 +75,8 @@ Không tự nối `/${language}` trong page hoặc component.
 | ------------ | -------------- | ---------------- | ------------ | --------------------- | ------------------ |
 | `home`       | index          | `/vi`            | `User`       | Public                | Có                 |
 | `login`      | `login`        | `/vi/login`      | `Standalone` | Public                | Không              |
-| `management` | `management`   | `/vi/management` | `Admin`      | Admin hoặc Maintainer | Có                 |
-| `teaching`   | `teaching`     | `/vi/teaching`   | `Instructor` | Instructor            | Có                 |
+| `management` | `system-admin`     | `/vi/system-admin`     | `Admin`      | Admin hoặc Maintainer | Có                 |
+| `teaching`   | `instructor-panel` | `/vi/instructor-panel` | `Instructor` | Instructor            | Có                 |
 | `not-found`  | `*`            | `/vi/<unknown>`  | `Standalone` | Public                | Không              |
 
 Các route trên lấy page từ `config/route-components.ts` bằng `lazy()`.
@@ -132,7 +132,7 @@ những điều kiện này.
 | Field                | Kiểu / bắt buộc                 | Quy tắc                                                                                   | Tác dụng                                                                        | Cách áp dụng trong dự án                                                                                                                                                                                                     |
 | -------------------- | ------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `id`                 | `string`, bắt buộc              | Phải duy nhất, ổn định và không phụ thuộc ngôn ngữ                                        | Là định danh nội bộ của route                                                   | `getAppRouteById()` dùng field này để tìm route; các danh sách navigation và `breadcrumbParentId` tham chiếu route bằng `id`. Đổi `id` phải cập nhật tất cả nơi tham chiếu                                                   |
-| `path`               | `string`, tùy chọn              | Dùng path tương đối như `management/users`; không bắt đầu bằng `/` và không chứa locale   | Xác định URL mà React Router sẽ match bên dưới `/:language`                     | `route-builder` chuyển field này thành `RouteObject.path`; `getAppRoutePath()` thêm `/` ở đầu và `buildPath()` thêm locale khi tạo link. Phải có `path` nếu route không phải index                                           |
+| `path`               | `string`, tùy chọn              | Dùng path tương đối như `system-admin/users`; không bắt đầu bằng `/` và không chứa locale | Xác định URL mà React Router sẽ match bên dưới `/:language`                     | `route-builder` chuyển field này thành `RouteObject.path`; `getAppRoutePath()` thêm `/` ở đầu và `buildPath()` thêm locale khi tạo link. Phải có `path` nếu route không phải index                                           |
 | `index`              | `boolean`, tùy chọn             | Chỉ đặt `true` cho route mặc định của một nhánh; không khai báo cùng `path`               | Cho phép route render tại URL gốc của locale, hiện là `/vi` hoặc `/en`          | Khi `index: true`, `createLeafRoute()` tạo `{ index: true }` và không dùng `path`. Nếu lỡ khai báo cả hai, `index` đang được ưu tiên và `path` bị bỏ qua                                                                     |
 | `titleKey`           | `RouteTitleKey`, bắt buộc       | Phải được thêm vào `RouteTitleKey` và tồn tại dưới `routes` trong cả `vi.json`, `en.json` | Cung cấp title đã dịch cho tab trình duyệt, menu và breadcrumb                  | `RouteHead` tạo `Edumy \| <title>`; `useLayoutNavigation()` và `useRouteBreadcrumbs()` gọi `t(titleKey)` để tạo label tương ứng với locale hiện tại                                                                          |
 | `element`            | `ReactNode`, bắt buộc           | Thông thường dùng component đã lazy import từ `config/route-components.ts`                | Là page thực tế được render khi route match và các guard cho phép truy cập      | `createLeafRoute()` gán trực tiếp field này vào `RouteObject.element`; page lazy được render bên trong `Suspense` của `RootLayout`                                                                                           |
@@ -206,7 +206,7 @@ cập tương ứng.
 
 ## Khai báo page mới
 
-Ví dụ thêm màn hình quản lý người dùng tại `/vi/management/users`.
+Ví dụ thêm màn hình quản lý người dùng tại `/vi/system-admin/users`.
 
 ### 1. Tạo page trong feature
 
@@ -260,7 +260,7 @@ Trong `src/app/router/route-config.tsx`:
 ```tsx
 {
   id: 'management-users',
-  path: 'management/users',
+  path: 'system-admin/users',
   titleKey: RouteTitleKey.UserManagement,
   element: <UserListPage />,
   layout: AppLayout.Admin,
@@ -362,8 +362,8 @@ tránh open redirect hoặc redirect loop.
 Sau khi login:
 
 1. Nếu `returnUrl` hợp lệ, ưu tiên URL đó.
-2. Nếu không, Admin hoặc Maintainer tới `/management`.
-3. Instructor tới `/teaching`.
+2. Nếu không, Admin hoặc Maintainer tới `/system-admin`.
+3. Instructor tới `/instructor-panel`.
 4. User hoặc role không chuyên biệt tới `/`.
 
 Các fallback path được `useLocaleRouter().buildPath()` thêm locale hiện tại

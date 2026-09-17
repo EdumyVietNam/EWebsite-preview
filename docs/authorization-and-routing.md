@@ -196,8 +196,8 @@ thay vì chèn condition riêng vào component.
 | --- | --- | --- |
 | `/:language/` | Home trong User layout | Public |
 | `/:language/login` | Login standalone | Public; ưu tiên safe return URL |
-| `/:language/management` | Admin dashboard | `AdminOrMaintainer` |
-| `/:language/teaching` | Instructor dashboard | `InstructorOnly` |
+| `/:language/system-admin` | Admin dashboard | `AdminOrMaintainer` |
+| `/:language/instructor-panel` | Instructor dashboard | `InstructorOnly` |
 | `*` | Not Found | Public fallback |
 
 Route nghiệp vụ được khai báo trong `appRoutes` và được builder tự nhóm theo

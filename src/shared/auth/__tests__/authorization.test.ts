@@ -31,10 +31,14 @@ describe('role authorization', () => {
 
   it('resolves the default landing path by role priority', () => {
     expect(resolveDefaultLandingPath([AuthRole.User])).toBe('/')
-    expect(resolveDefaultLandingPath([AuthRole.Instructor])).toBe('/teaching')
-    expect(resolveDefaultLandingPath([AuthRole.Maintainer])).toBe('/management')
+    expect(resolveDefaultLandingPath([AuthRole.Instructor])).toBe(
+      '/instructor-panel',
+    )
+    expect(resolveDefaultLandingPath([AuthRole.Maintainer])).toBe(
+      '/system-admin',
+    )
     expect(
       resolveDefaultLandingPath([AuthRole.Instructor, AuthRole.Admin]),
-    ).toBe('/management')
+    ).toBe('/system-admin')
   })
 })

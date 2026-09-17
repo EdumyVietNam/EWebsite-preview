@@ -83,7 +83,7 @@ runtime, pull request phải cập nhật tài liệu liên quan trong cùng tha
 - JWT lưu bằng Zustand persistence; access token được decode để phục vụ UI.
 - Refresh token sử dụng single-flight và mỗi request chỉ retry tối đa một lần.
 - Router được sinh từ route config, hỗ trợ User, Admin/Maintainer, Instructor và
-  Standalone layout; `/management` và `/teaching` đã có policy guard.
+  Standalone layout; `/system-admin` và `/instructor-panel` đã có policy guard.
 - Các package `shared/ui` hiện là placeholder; chỉ public component sau khi đã
   triển khai và export rõ ràng.
 - Runtime i18n hỗ trợ `vi/en`, tự chọn và persist ngôn ngữ, đồng thời gửi

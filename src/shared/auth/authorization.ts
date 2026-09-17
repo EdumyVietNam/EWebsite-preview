@@ -46,8 +46,8 @@ export const resolveDefaultLandingPath = (roles: readonly AuthRole[]) => {
   if (
     hasAnyRole(roles, [AuthRole.Admin, AuthRole.Maintainer])
   ) {
-    return "/management";
+    return "/system-admin";
   }
-  if (hasRole(roles, AuthRole.Instructor)) return "/teaching";
+  if (hasRole(roles, AuthRole.Instructor)) return "/instructor-panel";
   return "/";
 };
