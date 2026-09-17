@@ -180,6 +180,10 @@
   "layouts": {
     "openMenu": "Mở menu",
     "closeMenu": "Đóng menu",
+    "login": "Đăng nhập",
+    "accountMenu": "Mở menu tài khoản của {{name}}",
+    "logout": "Đăng xuất",
+    "loggingOut": "Đang đăng xuất...",
     "adminPortal": "Khu vực quản trị",
     "instructorPortal": "Khu vực giảng viên",
     "copyright": "Nền tảng học trực tuyến Edumy"

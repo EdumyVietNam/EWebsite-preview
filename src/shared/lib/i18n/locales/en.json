@@ -180,6 +180,10 @@
   "layouts": {
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
+    "login": "Sign in",
+    "accountMenu": "Open {{name}}'s account menu",
+    "logout": "Sign out",
+    "loggingOut": "Signing out...",
     "adminPortal": "Administration portal",
     "instructorPortal": "Instructor portal",
     "copyright": "Edumy online learning platform"
