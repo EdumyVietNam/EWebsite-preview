@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.1](https://github.com/EdumyVietNam/EWebsite/compare/v1.2.0...v1.2.1) (2026-09-17)
+
+
+### Bug Fixes
+
+* mising script in docker file ([cb75632](https://github.com/EdumyVietNam/EWebsite/commit/cb75632e50ddaefd1e36c139a41de38761f902d9))
+
 ## [1.2.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.1.1...v1.2.0) (2026-09-17)
 
 
