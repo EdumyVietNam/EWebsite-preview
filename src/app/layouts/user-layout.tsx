@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, Outlet } from "react-router-dom";
 import { Button, Drawer, Grid, Layout, Menu } from "antd";
-import { LanguageSwitcher } from "@/features/language/change-language";
+import { LanguageSwitcher } from "@/shared/components/language/change-language";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter, useTranslationCustom } from "@/shared/hooks";
 import { USER_NAVIGATION_ROUTE_IDS } from "@/app/router/route-config";

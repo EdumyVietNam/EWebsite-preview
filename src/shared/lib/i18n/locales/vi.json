@@ -11,6 +11,9 @@
       "label": "Ngôn ngữ",
       "vietnamese": "Tiếng Việt",
       "english": "English"
+    },
+    "toast": {
+      "dismiss": "Nhấn để đóng thông báo"
     }
   },
   "auth": {

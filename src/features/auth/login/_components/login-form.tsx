@@ -129,12 +129,6 @@ export const LoginForm = ({
           )}
         </div>
 
-        {errors.root && (
-          <p className={styles.formError} role="alert">
-            {errors.root.message}
-          </p>
-        )}
-
         <button
           className={styles.submitButton}
           type="submit"

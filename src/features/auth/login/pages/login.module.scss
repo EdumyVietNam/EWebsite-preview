@@ -371,8 +371,7 @@
   }
 }
 
-.fieldError,
-.formError {
+.fieldError {
   color: $color-error-600;
   font-size: $font-size-body-small;
   line-height: $line-height-body;
@@ -380,14 +379,6 @@
 
 .fieldError {
   margin: 0.375rem 0 0;
-}
-
-.formError {
-  padding: 0.75rem 0.875rem;
-  margin: 0;
-  border: 1px solid $color-error-100;
-  border-radius: 0.625rem;
-  background: $color-error-50;
 }
 
 .submitButton,

@@ -4,6 +4,7 @@ export const SP_CONSTANT = {
     session: "common.session",
     authorization: "common.authorization",
     language: "common.language",
+    toast: "common.toast",
     login: "auth.login",
     apiErrors: "errors",
     home: "pages.home",

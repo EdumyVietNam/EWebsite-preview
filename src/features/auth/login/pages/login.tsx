@@ -1,60 +1,54 @@
-import { useMemo } from 'react'
-import { Navigate } from 'react-router-dom'
-import { z } from 'zod'
-import { LanguageSwitcher } from '@/features/language/change-language'
-import { SP_CONSTANT } from '@/shared/constants/localize'
-import { useTranslationCustom } from '@/shared/hooks'
-import { CheckIcon } from '@/shared/icons'
-import { LoginForm } from '../_components/login-form'
-import { useLogin } from '../hooks/use-login'
-import styles from './login.module.scss'
+import { useMemo } from "react";
+import { Navigate } from "react-router-dom";
+import { z } from "zod";
+import { LanguageSwitcher } from "@/shared/components/language/change-language";
+import { SP_CONSTANT } from "@/shared/constants/localize";
+import { useTranslationCustom } from "@/shared/hooks";
+import { CheckIcon } from "@/shared/icons";
+import { LoginForm } from "../_components/login-form";
+import { useLogin } from "../hooks/use-login";
+import styles from "./login.module.scss";
 
 const LoginPage = () => {
   const { t } = useTranslationCustom({
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.login,
-  })
+  });
   const loginSchema = useMemo(
     () =>
       z.object({
-        email: z.string().trim().email(t('validation.invalidEmail')),
-        password: z.string().min(1, t('validation.passwordRequired')),
+        email: z.string().trim().email(t("validation.invalidEmail")),
+        password: z.string().min(1, t("validation.passwordRequired")),
       }),
     [t],
-  )
-  const {
-    errors,
-    isAuthenticated,
-    isPending,
-    register,
-    returnUrl,
-    submit,
-  } = useLogin(loginSchema)
+  );
+  const { errors, isAuthenticated, isPending, register, returnUrl, submit } =
+    useLogin(loginSchema);
 
   if (isAuthenticated) {
-    return <Navigate to={returnUrl} replace />
+    return <Navigate to={returnUrl} replace />;
   }
 
   const features = [
-    t('brand.features.responsive'),
-    t('brand.features.personalized'),
-    t('brand.features.certificate'),
-  ]
+    t("brand.features.responsive"),
+    t("brand.features.personalized"),
+    t("brand.features.certificate"),
+  ];
 
   return (
     <main className={styles.shell}>
       <aside className={styles.brandPanel}>
         <div className={styles.brandLogo}>
           <img alt="" aria-hidden src="/favicon.png" />
-          <span>{t('brand.name')}</span>
+          <span>{t("brand.name")}</span>
         </div>
 
         <section className={styles.brandHero}>
           <div className={styles.eyebrow}>
             <span aria-hidden />
-            {t('brand.eyebrow')}
+            {t("brand.eyebrow")}
           </div>
-          <h2>{t('brand.title')}</h2>
-          <p>{t('brand.description')}</p>
+          <h2>{t("brand.title")}</h2>
+          <p>{t("brand.description")}</p>
           <ul className={styles.featureList}>
             {features.map((feature) => (
               <li key={feature}>
@@ -68,14 +62,14 @@ const LoginPage = () => {
         </section>
 
         <figure className={styles.testimonial}>
-          <blockquote>“{t('brand.testimonial.quote')}”</blockquote>
+          <blockquote>“{t("brand.testimonial.quote")}”</blockquote>
           <figcaption>
             <span className={styles.avatar}>
-              {t('brand.testimonial.initials')}
+              {t("brand.testimonial.initials")}
             </span>
             <span>
-              <strong>{t('brand.testimonial.author')}</strong>
-              <small>{t('brand.testimonial.role')}</small>
+              <strong>{t("brand.testimonial.author")}</strong>
+              <small>{t("brand.testimonial.role")}</small>
             </span>
           </figcaption>
         </figure>
@@ -93,7 +87,7 @@ const LoginPage = () => {
         />
       </section>
     </main>
-  )
-}
+  );
+};
 
-export default LoginPage
+export default LoginPage;

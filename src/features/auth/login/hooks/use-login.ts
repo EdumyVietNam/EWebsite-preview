@@ -4,11 +4,11 @@ import { useEffect, useRef } from 'react'
 import { useForm } from 'react-hook-form'
 import type { ZodType } from 'zod'
 import { authMutationOptions } from '@/entities'
-import { getApiError } from '@/shared/api'
 import { resolveDefaultLandingPath } from '@/shared/auth'
 import { SP_CONSTANT } from '@/shared/constants/localize'
 import { useLocaleRouter, useTranslationCustom } from '@/shared/hooks'
 import { getAuthRoles, useAuthStore } from '@/shared/stores'
+import { toast } from '@/shared/ui'
 import { getSafeReturnUrl } from '@/shared/utils'
 
 export interface LoginFormValues {
@@ -37,7 +37,6 @@ export const useLogin = (
   const {
     register,
     handleSubmit,
-    setError,
     trigger,
     formState: { errors },
   } = useForm<LoginFormValues>({
@@ -54,26 +53,25 @@ export const useLogin = (
     }
   }, [errors, resolvedLanguage, trigger])
 
-  const submit = handleSubmit(async (payload) => {
-    try {
-      const response = await loginMutation.mutateAsync(payload)
-      if (!response.accessToken) {
-        setError('root', { message: t('errors.missingAccessToken') })
-        return
-      }
+  const submit = handleSubmit((payload) => {
+    loginMutation.mutate(payload, {
+      onSuccess: (response) => {
+        if (!response.accessToken) {
+          toast.error(t('errors.missingAccessToken'))
+          return
+        }
 
-      setTokens({
-        accessToken: response.accessToken,
-        refreshToken: response.refreshToken,
-      })
-      const destination = getSafeReturnUrl(
-        requestedReturnUrl,
-        buildPath(resolveDefaultLandingPath(getAuthRoles())),
-      )
-      navigate(destination, { replace: true })
-    } catch (error) {
-      setError('root', { message: getApiError(error).message })
-    }
+        setTokens({
+          accessToken: response.accessToken,
+          refreshToken: response.refreshToken,
+        })
+        const destination = getSafeReturnUrl(
+          requestedReturnUrl,
+          buildPath(resolveDefaultLandingPath(getAuthRoles())),
+        )
+        navigate(destination, { replace: true })
+      },
+    })
   })
 
   return {

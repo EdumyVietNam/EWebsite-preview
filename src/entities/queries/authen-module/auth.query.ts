@@ -29,6 +29,7 @@ export const authMutationOptions = {
     mutationOptions({
       mutationKey: authMutationKeys.login(),
       mutationFn: (payload: LoginRequest) => authApi.login(payload),
+      meta: { showErrorToast: true },
     }),
   forgotPassword: () =>
     mutationOptions({

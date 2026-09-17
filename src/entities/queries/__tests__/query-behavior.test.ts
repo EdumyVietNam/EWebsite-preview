@@ -2,6 +2,7 @@ import { QueryClient, type QueryFunction } from '@tanstack/react-query'
 import { describe, expect, it, vi } from 'vitest'
 import { courseApi, userApi, type CourseResponse } from '@/entities'
 import {
+  authMutationOptions,
   chatQueryOptions,
   courseQueryOptions,
   jobQueryOptions,
@@ -19,6 +20,12 @@ import {
 import { OrderStatus } from '@/shared/constants'
 
 describe('query keys and options', () => {
+  it('opts the login form into global API error toasts', () => {
+    expect(authMutationOptions.login().meta).toEqual({
+      showErrorToast: true,
+    })
+  })
+
   it('normalizes optional values and keeps chat cursor out of the key', () => {
     expect(courseQueryKeys.cart()).toEqual(courseQueryKeys.cart(null))
     expect(systemQueryKeys.chatMessages(7)).toEqual(

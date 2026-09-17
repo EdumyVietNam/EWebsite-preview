@@ -1,5 +1,5 @@
-import { useState, type ReactNode } from 'react'
-import { Link } from 'react-router-dom'
+import { useState, type ReactNode } from "react";
+import { Link } from "react-router-dom";
 import {
   Breadcrumb,
   Button,
@@ -8,20 +8,20 @@ import {
   Layout,
   Menu,
   Typography,
-} from 'antd'
-import { LanguageSwitcher } from '@/features/language/change-language'
-import { SP_CONSTANT } from '@/shared/constants/localize'
-import { useLocaleRouter, useTranslationCustom } from '@/shared/hooks'
+} from "antd";
+import { LanguageSwitcher } from "@/shared/components/language/change-language";
+import { SP_CONSTANT } from "@/shared/constants/localize";
+import { useLocaleRouter, useTranslationCustom } from "@/shared/hooks";
 import {
   useLayoutNavigation,
   useRouteBreadcrumbs,
-} from '@/app/router/config/route-navigation'
-import styles from './dashboard-shell.module.scss'
+} from "@/app/router/config/route-navigation";
+import styles from "./dashboard-shell.module.scss";
 
 interface DashboardShellProps {
-  navigationRouteIds: readonly string[]
-  portalTitle: string
-  children: ReactNode
+  navigationRouteIds: readonly string[];
+  portalTitle: string;
+  children: ReactNode;
 }
 
 export const DashboardShell = ({
@@ -29,17 +29,17 @@ export const DashboardShell = ({
   portalTitle,
   children,
 }: DashboardShellProps) => {
-  const [collapsed, setCollapsed] = useState(false)
-  const [drawerOpen, setDrawerOpen] = useState(false)
-  const screens = Grid.useBreakpoint()
-  const isDesktop = Boolean(screens.lg)
-  const { buildPath } = useLocaleRouter()
+  const [collapsed, setCollapsed] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const screens = Grid.useBreakpoint();
+  const isDesktop = Boolean(screens.lg);
+  const { buildPath } = useLocaleRouter();
   const { items, selectedKeys, navigateTo } =
-    useLayoutNavigation(navigationRouteIds)
-  const breadcrumbs = useRouteBreadcrumbs()
+    useLayoutNavigation(navigationRouteIds);
+  const breadcrumbs = useRouteBreadcrumbs();
   const { t } = useTranslationCustom({
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.layouts,
-  })
+  });
 
   const menu = (
     <Menu
@@ -48,11 +48,11 @@ export const DashboardShell = ({
       selectedKeys={selectedKeys}
       items={items.map(({ key, label, icon }) => ({ key, label, icon }))}
       onClick={({ key }) => {
-        navigateTo(key)
-        setDrawerOpen(false)
+        navigateTo(key);
+        setDrawerOpen(false);
       }}
     />
-  )
+  );
 
   return (
     <Layout className={styles.shell}>
@@ -64,11 +64,11 @@ export const DashboardShell = ({
           theme="light"
           width={240}
         >
-          <Link className={styles.brand} to={buildPath('/')}>
-            {collapsed ? 'E' : 'Edumy'}
+          <Link className={styles.brand} to={buildPath("/")}>
+            {collapsed ? "E" : "Edumy"}
           </Link>
           <Typography.Text
-            className={`${styles.portalTitle} ${collapsed ? styles.portalTitleCollapsed : ''}`}
+            className={`${styles.portalTitle} ${collapsed ? styles.portalTitleCollapsed : ""}`}
           >
             {portalTitle}
           </Typography.Text>
@@ -92,9 +92,7 @@ export const DashboardShell = ({
           <div className={styles.headerStart}>
             <Button
               aria-label={
-                isDesktop && !collapsed
-                  ? t('closeMenu')
-                  : t('openMenu')
+                isDesktop && !collapsed ? t("closeMenu") : t("openMenu")
               }
               type="text"
               onClick={() =>
@@ -103,7 +101,7 @@ export const DashboardShell = ({
                   : setDrawerOpen(true)
               }
             >
-              {isDesktop ? (collapsed ? '>' : '<') : '☰'}
+              {isDesktop ? (collapsed ? ">" : "<") : "☰"}
             </Button>
             <Breadcrumb
               className={styles.breadcrumb}
@@ -123,5 +121,5 @@ export const DashboardShell = ({
         <Layout.Content className={styles.content}>{children}</Layout.Content>
       </Layout>
     </Layout>
-  )
-}
+  );
+};
