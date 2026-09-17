@@ -1,20 +1,15 @@
-import type { RouteObject } from 'react-router-dom'
-import { AuthorizationPolicy } from '@/shared/auth'
-import { RequireAuth, RequirePolicy } from './route-guards'
-import { DEFAULT_ROUTE_FAVICON } from './route-config'
+import type { RouteObject } from "react-router-dom";
+import { AuthorizationPolicy } from "@/shared/auth";
+import { RequireAuth, RequirePolicy } from "./route-guards";
+import { DEFAULT_ROUTE_FAVICON } from "../route-config";
 import {
   AppLayout,
   type AppRouteConfig,
   type AppRouteHandle,
-} from './route-types'
-import {
-  AdminLayout,
-  InstructorLayout,
-  UserLayout,
-} from './layout-components'
+} from "./route-types";
+import { AdminLayout, InstructorLayout, UserLayout } from "./layout-components";
 
-const getLayout = (route: AppRouteConfig) =>
-  route.layout ?? AppLayout.User
+const getLayout = (route: AppRouteConfig) => route.layout ?? AppLayout.User;
 
 const createRouteHandle = (route: AppRouteConfig): AppRouteHandle => ({
   routeMetadata: {
@@ -26,58 +21,56 @@ const createRouteHandle = (route: AppRouteConfig): AppRouteHandle => ({
     breadcrumbParentId: route.breadcrumbParentId,
     showInBreadcrumb: route.showInBreadcrumb ?? true,
   },
-})
+});
 
 const createLeafRoute = (route: AppRouteConfig): RouteObject => {
   const shared = {
     element: route.element,
     handle: createRouteHandle(route),
-  }
+  };
 
   return route.index
     ? { ...shared, index: true }
-    : { ...shared, path: route.path }
-}
+    : { ...shared, path: route.path };
+};
 
 const applyRoutePolicy = (
   route: AppRouteConfig,
   inheritedPolicy?: AuthorizationPolicy,
 ): RouteObject => {
-  const leaf = createLeafRoute(route)
-  if (!route.policy || route.policy === inheritedPolicy) return leaf
+  const leaf = createLeafRoute(route);
+  if (!route.policy || route.policy === inheritedPolicy) return leaf;
 
   return {
     element: <RequirePolicy policy={route.policy} />,
     children: [leaf],
-  }
-}
+  };
+};
 
 export const buildConfiguredRoutes = (
   routes: readonly AppRouteConfig[],
 ): RouteObject[] => {
   const byLayout = (layout: AppLayout) =>
-    routes.filter((route) => getLayout(route) === layout)
+    routes.filter((route) => getLayout(route) === layout);
 
-  const standaloneRoutes = byLayout(AppLayout.Standalone)
-  const fallbackRoutes = standaloneRoutes.filter(
-    (route) => route.path === '*',
-  )
-  const userRoutes = byLayout(AppLayout.User)
+  const standaloneRoutes = byLayout(AppLayout.Standalone);
+  const fallbackRoutes = standaloneRoutes.filter((route) => route.path === "*");
+  const userRoutes = byLayout(AppLayout.User);
   const publicUserRoutes = userRoutes.filter(
     (route) => !route.requireAuth && !route.policy,
-  )
+  );
   const protectedUserRoutes = userRoutes.filter(
     (route) => route.requireAuth && !route.policy,
-  )
-  const policyUserRoutes = userRoutes.filter((route) => route.policy)
-  const adminRoutes = byLayout(AppLayout.Admin)
-  const instructorRoutes = byLayout(AppLayout.Instructor)
+  );
+  const policyUserRoutes = userRoutes.filter((route) => route.policy);
+  const adminRoutes = byLayout(AppLayout.Admin);
+  const instructorRoutes = byLayout(AppLayout.Instructor);
 
   const configuredRoutes: RouteObject[] = [
     ...standaloneRoutes
-      .filter((route) => route.path !== '*')
+      .filter((route) => route.path !== "*")
       .map(createLeafRoute),
-  ]
+  ];
 
   if (userRoutes.length > 0) {
     configuredRoutes.push({
@@ -85,45 +78,46 @@ export const buildConfiguredRoutes = (
       children: [
         ...publicUserRoutes.map(createLeafRoute),
         ...(protectedUserRoutes.length > 0
-          ? [{
-              element: <RequireAuth />,
-              children: protectedUserRoutes.map(createLeafRoute),
-            }]
+          ? [
+              {
+                element: <RequireAuth />,
+                children: protectedUserRoutes.map(createLeafRoute),
+              },
+            ]
           : []),
         ...policyUserRoutes.map((route) => applyRoutePolicy(route)),
       ],
-    })
+    });
   }
 
   if (adminRoutes.length > 0) {
     configuredRoutes.push({
-      element: (
-        <RequirePolicy policy={AuthorizationPolicy.AdminOrMaintainer} />
-      ),
-      children: [{
-        element: <AdminLayout />,
-        children: adminRoutes.map((route) =>
-          applyRoutePolicy(
-            route,
-            AuthorizationPolicy.AdminOrMaintainer,
+      element: <RequirePolicy policy={AuthorizationPolicy.AdminOrMaintainer} />,
+      children: [
+        {
+          element: <AdminLayout />,
+          children: adminRoutes.map((route) =>
+            applyRoutePolicy(route, AuthorizationPolicy.AdminOrMaintainer),
           ),
-        ),
-      }],
-    })
+        },
+      ],
+    });
   }
 
   if (instructorRoutes.length > 0) {
     configuredRoutes.push({
       element: <RequirePolicy policy={AuthorizationPolicy.InstructorOnly} />,
-      children: [{
-        element: <InstructorLayout />,
-        children: instructorRoutes.map((route) =>
-          applyRoutePolicy(route, AuthorizationPolicy.InstructorOnly),
-        ),
-      }],
-    })
+      children: [
+        {
+          element: <InstructorLayout />,
+          children: instructorRoutes.map((route) =>
+            applyRoutePolicy(route, AuthorizationPolicy.InstructorOnly),
+          ),
+        },
+      ],
+    });
   }
 
-  configuredRoutes.push(...fallbackRoutes.map(createLeafRoute))
-  return configuredRoutes
-}
+  configuredRoutes.push(...fallbackRoutes.map(createLeafRoute));
+  return configuredRoutes;
+};

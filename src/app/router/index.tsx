@@ -1,22 +1,22 @@
-import { createBrowserRouter, RouterProvider } from 'react-router-dom'
-import { lazy, type FC } from 'react'
-import { RootLayout } from '@/app/layouts/root-layout'
-import { appRoutes } from './config/route-config'
-import { buildConfiguredRoutes } from './config/route-builder'
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import { lazy, type FC } from "react";
+import { RootLayout } from "@/app/layouts/root-layout";
+import { appRoutes } from "./route-config";
+import { buildConfiguredRoutes } from "./config/route-builder";
 import {
   CanonicalLocaleRedirect,
   LocaleBoundary,
-} from './config/locale-routing'
+} from "./config/locale-routing";
 
 const NotFoundPage = lazy(
-  () => import('@/features/common/not-found/pages/not-found'),
-)
+  () => import("@/features/common/not-found/pages/not-found"),
+);
 
 const router = createBrowserRouter([
-  { path: '/', element: <CanonicalLocaleRedirect /> },
-  { path: '/login', element: <CanonicalLocaleRedirect /> },
+  { path: "/", element: <CanonicalLocaleRedirect /> },
+  { path: "/login", element: <CanonicalLocaleRedirect /> },
   {
-    path: ':language',
+    path: ":language",
     element: <LocaleBoundary />,
     children: [
       {
@@ -25,9 +25,9 @@ const router = createBrowserRouter([
       },
     ],
   },
-  { path: '*', element: <NotFoundPage /> },
-])
+  { path: "*", element: <NotFoundPage /> },
+]);
 
-export const AppRouter: FC = () => <RouterProvider router={router} />
+export const AppRouter: FC = () => <RouterProvider router={router} />;
 
-export { RequireAuth, RequirePolicy } from './config/route-guards'
+export { RequireAuth, RequirePolicy } from "./config/route-guards";
