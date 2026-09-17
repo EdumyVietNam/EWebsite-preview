@@ -8,5 +8,7 @@ export const SP_CONSTANT = {
     apiErrors: "errors",
     home: "pages.home",
     notFound: "pages.notFound",
+    routes: "routes",
+    layouts: "layouts",
   },
 } as const;

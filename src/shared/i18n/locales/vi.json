@@ -48,6 +48,20 @@
     "unknown": "Đã xảy ra lỗi không xác định",
     "requestFailed": "Yêu cầu không thành công"
   },
+  "routes": {
+    "home": "Trang chủ",
+    "login": "Đăng nhập",
+    "management": "Quản trị",
+    "teaching": "Giảng dạy",
+    "notFound": "Không tìm thấy trang"
+  },
+  "layouts": {
+    "openMenu": "Mở menu",
+    "closeMenu": "Đóng menu",
+    "adminPortal": "Khu vực quản trị",
+    "instructorPortal": "Khu vực giảng viên",
+    "copyright": "Nền tảng học trực tuyến Edumy"
+  },
   "pages": {
     "home": {
       "title": "Ứng dụng đã được khởi tạo"

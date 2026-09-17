@@ -48,6 +48,20 @@
     "unknown": "An unknown error occurred",
     "requestFailed": "The request was unsuccessful"
   },
+  "routes": {
+    "home": "Home",
+    "login": "Sign in",
+    "management": "Management",
+    "teaching": "Teaching",
+    "notFound": "Page not found"
+  },
+  "layouts": {
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "adminPortal": "Administration portal",
+    "instructorPortal": "Instructor portal",
+    "copyright": "Edumy online learning platform"
+  },
   "pages": {
     "home": {
       "title": "Application initialized"
