@@ -1,0 +1,202 @@
+{
+  "common": {
+    "loading": "Đang tải...",
+    "session": {
+      "restoring": "Đang khôi phục phiên đăng nhập..."
+    },
+    "authorization": {
+      "checking": "Đang kiểm tra quyền truy cập..."
+    },
+    "language": {
+      "label": "Ngôn ngữ",
+      "vietnamese": "Tiếng Việt",
+      "english": "English"
+    },
+    "toast": {
+      "dismiss": "Nhấn để đóng thông báo"
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Đăng nhập",
+      "description": "Chào mừng trở lại! Vui lòng nhập thông tin tài khoản của bạn.",
+      "brand": {
+        "name": "EDUMY",
+        "eyebrow": "Nền tảng học trực tuyến",
+        "title": "Học tập chủ động, phát triển mỗi ngày",
+        "description": "Nền tảng E-learning giúp bạn dễ dàng tiếp cận khóa học, theo dõi tiến độ và đánh giá kết quả trong một trải nghiệm học tập trực tuyến liền mạch.",
+        "features": {
+          "responsive": "Học mọi lúc, mọi nơi trên mọi thiết bị",
+          "personalized": "Lộ trình học rõ ràng, phù hợp với mục tiêu",
+          "certificate": "Theo dõi tiến độ và nhận chứng nhận hoàn thành"
+        },
+        "testimonial": {
+          "quote": "EDUMY giúp tôi chủ động sắp xếp thời gian, dễ dàng theo dõi tiến độ và duy trì thói quen học tập mỗi ngày.",
+          "author": "Minh Thư",
+          "initials": "MT",
+          "role": "Học viên khóa Lập trình Web"
+        }
+      },
+      "fields": {
+        "email": "Email",
+        "emailPlaceholder": "Nhập địa chỉ email của bạn",
+        "password": "Mật khẩu",
+        "passwordPlaceholder": "Nhập mật khẩu của bạn"
+      },
+      "actions": {
+        "submit": "Đăng nhập",
+        "pending": "Đang đăng nhập...",
+        "showPassword": "Hiện mật khẩu",
+        "hidePassword": "Ẩn mật khẩu",
+        "google": "Đăng nhập với Google",
+        "register": "Đăng ký ngay"
+      },
+      "divider": "Hoặc đăng nhập bằng",
+      "signupPrompt": "Chưa có tài khoản?",
+      "footer": {
+        "terms": "Điều khoản dịch vụ",
+        "privacy": "Chính sách bảo mật",
+        "copyright": "© {{year}} EDUMY. Đề tài khóa luận tốt nghiệp — Khoa CNTT, Đại học Công Thương TP.HCM."
+      },
+      "validation": {
+        "invalidEmail": "Email không hợp lệ",
+        "passwordRequired": "Vui lòng nhập mật khẩu"
+      },
+      "errors": {
+        "missingAccessToken": "Máy chủ không trả về access token"
+      }
+    },
+    "register": {
+      "title": "Đăng ký tài khoản",
+      "description": "Tạo tài khoản EDUMY để bắt đầu hành trình học tập của bạn.",
+      "fields": {
+        "lastName": "Họ",
+        "firstName": "Tên",
+        "email": "Email",
+        "password": "Mật khẩu",
+        "confirmPassword": "Xác nhận mật khẩu",
+        "dateOfBirth": "Ngày sinh",
+        "gender": "Giới tính",
+        "province": "Tỉnh / Thành phố",
+        "ward": "Phường / Xã",
+        "address": "Địa chỉ"
+      },
+      "placeholders": {
+        "lastName": "Nguyễn",
+        "firstName": "Minh Anh",
+        "email": "Nhập địa chỉ email của bạn",
+        "password": "Tối thiểu 8 ký tự",
+        "confirmPassword": "Nhập lại mật khẩu",
+        "gender": "Chọn giới tính",
+        "province": "Chọn tỉnh / thành phố",
+        "ward": "Chọn phường / xã",
+        "address": "Số nhà, tên đường, khu phố..."
+      },
+      "gender": {
+        "male": "Nam",
+        "female": "Nữ",
+        "other": "Khác"
+      },
+      "terms": {
+        "prefix": "Tôi đồng ý với",
+        "service": "Điều khoản dịch vụ",
+        "and": "và",
+        "privacy": "Chính sách bảo mật",
+        "suffix": "của EDUMY."
+      },
+      "actions": {
+        "submit": "Đăng ký",
+        "pending": "Đang đăng ký...",
+        "login": "Đăng nhập",
+        "showPassword": "Hiện mật khẩu",
+        "hidePassword": "Ẩn mật khẩu"
+      },
+      "loginPrompt": "Đã có tài khoản?",
+      "province": {
+        "loading": "Đang tải tỉnh thành...",
+        "error": "Không thể tải danh sách tỉnh thành.",
+        "retry": "Thử lại"
+      },
+      "validation": {
+        "firstNameRequired": "Vui lòng nhập tên",
+        "lastNameRequired": "Vui lòng nhập họ",
+        "nameMax": "Họ và tên không được vượt quá 50 ký tự",
+        "invalidEmail": "Email không hợp lệ",
+        "passwordMin": "Mật khẩu phải có ít nhất 8 ký tự",
+        "confirmPasswordRequired": "Vui lòng xác nhận mật khẩu",
+        "passwordMismatch": "Mật khẩu xác nhận không khớp",
+        "dateOfBirthRequired": "Vui lòng chọn ngày sinh",
+        "dateOfBirthFuture": "Ngày sinh không được ở tương lai",
+        "genderRequired": "Vui lòng chọn giới tính",
+        "provinceRequired": "Vui lòng chọn tỉnh hoặc thành phố",
+        "wardRequired": "Vui lòng chọn phường hoặc xã",
+        "addressMax": "Địa chỉ không được vượt quá 250 ký tự",
+        "termsRequired": "Bạn cần đồng ý với điều khoản để đăng ký"
+      }
+    },
+    "checkEmail": {
+      "title": "Kiểm tra email của bạn",
+      "description": "Chúng tôi đã gửi liên kết kích hoạt tài khoản đến địa chỉ email của bạn.",
+      "tip": "Nếu không thấy email, hãy kiểm tra thư mục Spam.",
+      "backPrompt": "Tài khoản đã được kích hoạt?",
+      "backAction": "Quay lại đăng nhập"
+    },
+    "activeAccount": {
+      "pendingTitle": "Đang kích hoạt tài khoản",
+      "pendingDescription": "Vui lòng chờ trong giây lát, chúng tôi đang xác thực liên kết của bạn.",
+      "successTitle": "Kích hoạt tài khoản thành công",
+      "successDescription": "Tài khoản EDUMY của bạn đã sẵn sàng. Bạn có thể đăng nhập ngay bây giờ.",
+      "errorTitle": "Không thể kích hoạt tài khoản",
+      "missingToken": "Liên kết kích hoạt không chứa token hợp lệ.",
+      "retry": "Thử kích hoạt lại",
+      "login": "Đăng nhập",
+      "backToLogin": "Quay lại đăng nhập"
+    }
+  },
+  "errors": {
+    "cancelled": "Yêu cầu đã bị hủy",
+    "timeout": "Yêu cầu đã hết thời gian chờ",
+    "network": "Không thể kết nối đến máy chủ",
+    "unauthorized": "Phiên đăng nhập không hợp lệ hoặc đã hết hạn",
+    "forbidden": "Bạn không có quyền thực hiện thao tác này",
+    "notFound": "Không tìm thấy dữ liệu yêu cầu",
+    "conflict": "Dữ liệu bị xung đột",
+    "rateLimit": "Bạn thao tác quá nhanh, vui lòng thử lại sau",
+    "server": "Máy chủ đang gặp sự cố",
+    "validation": "Dữ liệu gửi lên không hợp lệ",
+    "unknown": "Đã xảy ra lỗi không xác định",
+    "requestFailed": "Yêu cầu không thành công"
+  },
+  "routes": {
+    "home": "Trang chủ",
+    "login": "Đăng nhập",
+    "register": "Đăng ký",
+    "checkEmail": "Kiểm tra email",
+    "activeAccount": "Kích hoạt tài khoản",
+    "management": "Quản trị",
+    "teaching": "Giảng dạy",
+    "notFound": "Không tìm thấy trang"
+  },
+  "layouts": {
+    "openMenu": "Mở menu",
+    "closeMenu": "Đóng menu",
+    "login": "Đăng nhập",
+    "accountMenu": "Mở menu tài khoản của {{name}}",
+    "logout": "Đăng xuất",
+    "loggingOut": "Đang đăng xuất...",
+    "adminPortal": "Khu vực quản trị",
+    "instructorPortal": "Khu vực giảng viên",
+    "copyright": "Nền tảng học trực tuyến Edumy"
+  },
+  "pages": {
+    "home": {
+      "title": "Ứng dụng đã được khởi tạo"
+    },
+    "notFound": {
+      "code": "Lỗi 404",
+      "title": "Không tìm thấy trang",
+      "description": "Trang bạn đang tìm kiếm không tồn tại, đã được di chuyển hoặc bạn không có quyền truy cập.",
+      "backHome": "Về trang chủ"
+    }
+  }
+}

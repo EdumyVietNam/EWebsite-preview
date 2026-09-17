@@ -194,12 +194,15 @@ thay vì chèn condition riêng vào component.
 
 | Path | Page | Guard |
 | --- | --- | --- |
-| `/` | Home | Public |
-| `/login` | Login | Public; authenticated user quay về safe return URL hoặc `/` |
+| `/:language/` | Home trong User layout | Public |
+| `/:language/login` | Login standalone | Public; ưu tiên safe return URL |
+| `/:language/system-admin` | Admin dashboard | `AdminOrMaintainer` |
+| `/:language/instructor-panel` | Instructor dashboard | `InstructorOnly` |
 | `*` | Not Found | Public fallback |
 
-Hiện chưa có protected business route trong router. Khi thêm route đầu tiên,
-phải áp dụng mẫu guard ở trên và thêm test.
+Route nghiệp vụ được khai báo trong `appRoutes` và được builder tự nhóm theo
+layout/policy. Không thêm trực tiếp vào `createBrowserRouter`. Xem
+[Layout và route config](./layouts-and-route-config.md).
 
 ## Test matrix cho protected route
 
@@ -223,4 +226,3 @@ Kiểm tra cả query string/hash trong return URL và malicious values `//host`
 - Return URL qua safe validation.
 - Loading không flash protected content.
 - Anonymous/allowed/denied tests đã có.
-

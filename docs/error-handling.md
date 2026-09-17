@@ -86,11 +86,16 @@ state cho initial load và background refetch.
 ## Mutation error UI
 
 - Field validation -> inline dưới control.
-- Root business error -> form alert.
+- Form mutation có root/business error -> bật toast bằng
+  `meta.showErrorToast: true`.
 - Global destructive action -> toast/notification có context.
 - 403 -> không tự retry.
 - Network/timeout -> cho người dùng retry nếu operation idempotent hoặc backend
   có idempotency protection.
+
+Toast form được xử lý toàn cục tại `MutationCache`; không gọi lại
+`toast.error()` trong `catch` cho cùng lỗi. Xem [Toast notification](./toast.md)
+để biết convention opt-in, hành vi timer và cách gọi thủ công.
 
 Không retry mù mutation tạo payment/order vì có thể tạo duplicate.
 
@@ -139,4 +144,3 @@ Error boundary phù hợp với render/runtime exception, không thay thế API 
 - 401 để interceptor xử lý, auth lifecycle có flags đúng.
 - Request ID được giữ cho support.
 - Log không chứa secret/PII.
-

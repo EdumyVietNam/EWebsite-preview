@@ -4,12 +4,14 @@ export {
   getRouteAccessDecision,
   hasAnyRole,
   hasRole,
+  resolveDefaultLandingPath,
   type RouteAccessDecision,
-} from './authorization'
-export { decodeAccessToken, isAccessTokenFresh } from './jwt'
+} from "./authorization";
+export { decodeAccessToken, isAccessTokenFresh } from "./jwt";
 export {
   AuthRole,
   AuthorizationPolicy,
+  type CurrentUser,
   type JwtClaims,
   type SessionStatus,
-} from './types'
+} from "./types";

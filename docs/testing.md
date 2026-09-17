@@ -26,7 +26,6 @@ npm run build
 | JWT | Decode supported claim shapes và expiry |
 | Authorization | Role/policy và route decisions |
 | Auth session provider | Hydration/restore/refresh/StrictMode behavior |
-| Login utils | Safe return URL và open redirect cases |
 | Query behavior | Key, polling, invalidation và special behavior |
 | Query coverage | 31 controllers, 169 methods, đúng một options mapping |
 
@@ -37,7 +36,6 @@ Co-locate unit test gần module:
 ```text
 src/shared/auth/__tests__/jwt.test.ts
 src/entities/queries/__tests__/query-behavior.test.ts
-src/pages/login/login.utils.test.ts
 ```
 
 Tên test `.test.ts` hoặc `.test.tsx`. Pure function dùng `.ts`; component/provider
@@ -48,13 +46,9 @@ dùng `.tsx`.
 Ưu tiên tách logic có nhiều edge case thành pure function:
 
 ```ts
-describe('getSafeReturnUrl', () => {
-  it('accepts an internal route', () => {
-    expect(getSafeReturnUrl('/courses?page=2')).toBe('/courses?page=2')
-  })
-
-  it('rejects a protocol-relative URL', () => {
-    expect(getSafeReturnUrl('//evil.example')).toBe('/')
+describe('getRouteAccessDecision', () => {
+  it('redirects an anonymous user to login', () => {
+    expect(getRouteAccessDecision('anonymous', [])).toBe('login')
   })
 })
 ```
@@ -143,4 +137,3 @@ credentials quản lý qua CI secret, tuyệt đối không commit.
 - Authentication/authorization states.
 - Cache invalidation hoặc polling terminal state.
 - Không có network/clock dependency không kiểm soát.
-

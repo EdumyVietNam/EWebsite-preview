@@ -4,6 +4,7 @@ import {
   AuthorizationPolicy,
   canAccessPolicy,
   getRouteAccessDecision,
+  resolveDefaultLandingPath,
 } from '@/shared/auth'
 
 describe('role authorization', () => {
@@ -17,6 +18,7 @@ describe('role authorization', () => {
   it('returns the correct route decision for each session state', () => {
     expect(getRouteAccessDecision('hydrating', [])).toBe('loading')
     expect(getRouteAccessDecision('refreshing', [])).toBe('loading')
+    expect(getRouteAccessDecision('authenticating', [])).toBe('loading')
     expect(getRouteAccessDecision('anonymous', [])).toBe('login')
     expect(getRouteAccessDecision('authenticated', [AuthRole.User])).toBe('allow')
     expect(
@@ -26,5 +28,18 @@ describe('role authorization', () => {
         AuthorizationPolicy.AdminOnly,
       ),
     ).toBe('not-found')
+  })
+
+  it('resolves the default landing path by role priority', () => {
+    expect(resolveDefaultLandingPath([AuthRole.User])).toBe('/')
+    expect(resolveDefaultLandingPath([AuthRole.Instructor])).toBe(
+      '/instructor-panel',
+    )
+    expect(resolveDefaultLandingPath([AuthRole.Maintainer])).toBe(
+      '/system-admin',
+    )
+    expect(
+      resolveDefaultLandingPath([AuthRole.Instructor, AuthRole.Admin]),
+    ).toBe('/system-admin')
   })
 })

@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import '@/app/styles/index.css'
 import '@/app/styles/global.scss'
 import App from '@/app/App'
-import { initializeI18n } from '@/shared/i18n'
+import { initializeI18n } from '@/shared/lib/i18n'
 
 const renderApp = () => {
   createRoot(document.getElementById('root')!).render(

@@ -24,14 +24,39 @@ bằng utilities.
 ```
 
 Preflight/base reset không được import để tránh thay đổi mặc định của Ant Design.
-Theme hiện có:
+Design tokens được đồng bộ từ `Design/shared/Constants` và khai báo bằng
+`@theme static`, vì vậy CSS variables vẫn tồn tại kể cả khi chưa có utility nào
+dùng đến chúng. Các nhóm chính gồm:
 
 ```css
-@theme {
-  --color-primary: #1677ff;
-  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+@theme static {
+  --color-primary-500: #2558e5;
+  --color-secondary-500: #ff6b4a;
+  --color-text-primary: var(--color-neutral-900);
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --text-heading-1: 3.5rem;
+  --text-heading-1--line-height: 1.1;
 }
 ```
+
+Typography có các class composition sẵn:
+
+```tsx
+<h1 className="typo-heading-1">Tiêu đề</h1>
+<p className="typo-body-normal-regular">Nội dung</p>
+<strong className="typo-body-small-bold">Nhãn</strong>
+```
+
+Có thể dùng token trực tiếp qua Tailwind, ví dụ `bg-primary-500`,
+`text-neutral-600`, `border-border-default`, hoặc qua TypeScript:
+
+```ts
+import { ColorTokens, TypographyTokens } from '@/shared/constants'
+```
+
+Font Inter được tải từ Google Fonts trong `index.html`, với weight 400 và 700.
+Xem [Design tokens](./design-tokens.md) để tra cứu đầy đủ typography, palette,
+semantic colors và ví dụ cho từng styling layer.
 
 Ví dụ composition:
 
@@ -44,8 +69,9 @@ Ví dụ composition:
 
 ## Ant Design theme
 
-`ThemeProvider` dùng `ConfigProvider` với default algorithm và primary
-`#1677ff`. Mọi component Ant Design phải nằm dưới `AppProvider`.
+`ThemeProvider` dùng `ConfigProvider` với default algorithm và ánh xạ màu,
+font, body scale, heading scale từ `ColorTokens` và `TypographyTokens`. Mọi
+component Ant Design phải nằm dưới `AppProvider`.
 
 Khi thêm dark mode:
 
@@ -63,8 +89,44 @@ Khi thêm dark mode:
 - selector phức tạp hoặc third-party overrides;
 - reusable mixins không có utility tương ứng.
 
+`_variables.scss` cung cấp cùng primitive/semantic color palette và typography
+scale. Các alias cũ `$color-primary`, `$color-primary-hover`,
+`$color-primary-active` vẫn được giữ nhưng đã trỏ sang palette thiết kế mới.
+
 Giữ override Ant Design ở scope hẹp; tránh selector global sâu phụ thuộc DOM nội
 bộ thư viện vì upgrade dễ vỡ.
+
+## Thư viện SVG icon
+
+SVG dùng như React component nằm trong `src/shared/icons/assets`, được phân nhóm
+theo thư mục nguồn. Không đặt component icon trong `public`: Vite chỉ phục vụ
+file ở `public` bằng URL và không đưa chúng qua SVGR.
+
+`vite-plugin-svgr` xử lý import có hậu tố `?react`. Public API
+`src/shared/icons/index.ts` được sinh tự động và cung cấp named export cho toàn
+bộ icon:
+
+```tsx
+import { House01Icon, SettingsIcon } from '@/shared/icons'
+
+<House01Icon aria-hidden focusable={false} />
+```
+
+Khi thêm, xóa hoặc đổi tên SVG:
+
+```bash
+npm run icons:generate
+npm run icons:check
+```
+
+Không sửa `src/shared/icons/index.ts` bằng tay. Script codegen chuyển tên file
+sang PascalCase và thêm hậu tố `Icon`; ví dụ `Book_Open.svg` thành
+`BookOpenIcon`. Codegen dừng với lỗi nếu hai file sinh ra cùng tên export.
+
+SVGR đặt kích thước mặc định thành `1em` và chuyển màu stroke `#0F172A` của bộ
+asset sang `currentColor`, vì vậy icon kế thừa kích thước và màu từ component
+cha. Icon chỉ mang tính trang trí phải có `aria-hidden` và `focusable={false}`;
+icon-only button vẫn phải có accessible name trên button.
 
 ## Shared UI primitives
 
@@ -134,4 +196,3 @@ cần horizontal scroll hoặc responsive representation, không làm viewport t
 - Responsive và keyboard usable.
 - Không phụ thuộc placeholder export.
 - Theme light/dark được cân nhắc nếu feature liên quan.
-

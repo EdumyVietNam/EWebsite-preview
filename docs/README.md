@@ -28,15 +28,18 @@ runtime, pull request phải cập nhật tài liệu liên quan trong cùng tha
 
 1. [Authentication](./authentication.md)
 2. [Authorization và routing](./authorization-and-routing.md)
+3. [Layout và route config](./layouts-and-route-config.md)
 3. [Security](./security.md)
 
 ### Hoàn thiện và phát hành
 
 1. [Form và validation](./forms-and-validation.md)
-2. [Internationalization](./internationalization.md)
-3. [Styling và UI](./styling-and-ui.md)
-4. [Configuration và deployment](./configuration-and-deployment.md)
-5. [Troubleshooting](./troubleshooting.md)
+2. [Toast notification](./toast.md)
+3. [Internationalization](./internationalization.md)
+4. [Styling và UI](./styling-and-ui.md)
+5. [Design tokens](./design-tokens.md)
+6. [Configuration và deployment](./configuration-and-deployment.md)
+7. [Troubleshooting](./troubleshooting.md)
 
 ## Bản đồ tài liệu
 
@@ -52,11 +55,14 @@ runtime, pull request phải cập nhật tài liệu liên quan trong cùng tha
 | [React Query](./react-query.md) | Query key, options factory, mutation và invalidation |
 | [Authentication](./authentication.md) | Login, token store, hydrate, refresh và logout |
 | [Authorization và routing](./authorization-and-routing.md) | Route guard, policy và ẩn/hiện action |
+| [Layout và route config](./layouts-and-route-config.md) | Khai báo route metadata, layout, menu và breadcrumb |
 | [Form và validation](./forms-and-validation.md) | React Hook Form, Zod và backend field errors |
+| [Toast notification](./toast.md) | Hiển thị lỗi form API bằng toast toàn cục |
 | [Internationalization](./internationalization.md) | Cấu hình i18next và thêm bản dịch an toàn |
 | [Xử lý lỗi](./error-handling.md) | Hiển thị lỗi HTTP nhất quán |
 | [Testing](./testing.md) | Chạy và bổ sung test |
 | [Styling và UI](./styling-and-ui.md) | Tailwind, Ant Design và SCSS |
+| [Design tokens](./design-tokens.md) | Sử dụng typography và màu trong Tailwind, SCSS, TypeScript, Ant Design |
 | [Configuration và deployment](./configuration-and-deployment.md) | Env, build, reverse proxy và release |
 | [Security](./security.md) | Threat boundaries và checklist bảo mật |
 | [Troubleshooting](./troubleshooting.md) | Chẩn đoán lỗi thường gặp |
@@ -77,12 +83,12 @@ runtime, pull request phải cập nhật tài liệu liên quan trong cùng tha
 ## Trạng thái hiện tại
 
 - 4 Axios clients: Authentication, Course, Payment và System.
-- 31 controller API, 169 API methods và query/mutation options tương ứng.
+- 31 controller API, 170 API methods và query/mutation options tương ứng.
 - JWT lưu bằng Zustand persistence; access token được decode để phục vụ UI.
 - Refresh token sử dụng single-flight và mỗi request chỉ retry tối đa một lần.
-- Router hiện chỉ có `/`, `/login` và fallback `*`; chưa có route nghiệp vụ được
-  bọc guard trong code, ví dụ guard trong tài liệu là mẫu để thêm route mới.
-- Các package `shared/ui` hiện là placeholder; chỉ public component sau khi đã
-  triển khai và export rõ ràng.
+- Router được sinh từ route config, hỗ trợ User, Admin/Maintainer, Instructor và
+  Standalone layout; `/system-admin` và `/instructor-panel` đã có policy guard.
+- `shared/ui` cung cấp toast lỗi toàn cục cho form mutation opt-in qua
+  `meta.showErrorToast`.
 - Runtime i18n hỗ trợ `vi/en`, tự chọn và persist ngôn ngữ, đồng thời gửi
   `Accept-Language` tới backend; xem tài liệu internationalization khi thêm key.

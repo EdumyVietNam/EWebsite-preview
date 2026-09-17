@@ -3,6 +3,7 @@ import { createJSONStorage, persist } from 'zustand/middleware'
 import {
   decodeAccessToken,
   type AuthRole,
+  type CurrentUser,
   type JwtClaims,
   type SessionStatus,
 } from '@/shared/auth'
@@ -17,9 +18,15 @@ interface AuthState {
   refreshToken: string | null
   claims: JwtClaims | null
   roles: AuthRole[]
+  currentUser: CurrentUser | null
   sessionStatus: SessionStatus
   hasHydrated: boolean
   setTokens: (tokens: AuthTokens) => void
+  stageTokens: (
+    tokens: AuthTokens,
+    status?: Extract<SessionStatus, 'authenticating' | 'refreshing'>,
+  ) => void
+  completeAuthentication: (currentUser: CurrentUser) => void
   setAccessToken: (accessToken: string) => void
   setSessionStatus: (sessionStatus: SessionStatus) => void
   setHasHydrated: (hasHydrated: boolean) => void
@@ -38,6 +45,20 @@ const authenticatedState = (accessToken: string) => {
   }
 }
 
+const anonymousState = {
+  accessToken: null,
+  refreshToken: null,
+  claims: null,
+  roles: [] as AuthRole[],
+  currentUser: null,
+  sessionStatus: 'anonymous' as const,
+}
+
+const keepPendingStatus = (sessionStatus: SessionStatus) =>
+  sessionStatus === 'authenticating' || sessionStatus === 'refreshing'
+    ? sessionStatus
+    : 'authenticated'
+
 export const useAuthStore = create<AuthState>()(
   persist(
     (set) => ({
@@ -45,44 +66,60 @@ export const useAuthStore = create<AuthState>()(
       refreshToken: null,
       claims: null,
       roles: [],
+      currentUser: null,
       sessionStatus: 'hydrating',
       hasHydrated: false,
       setTokens: ({ accessToken, refreshToken = null }) => {
         const session = authenticatedState(accessToken)
+        set((state) =>
+          session
+            ? {
+                ...session,
+                refreshToken,
+                currentUser: state.currentUser,
+                sessionStatus: keepPendingStatus(state.sessionStatus),
+              }
+            : anonymousState,
+        )
+      },
+      stageTokens: (
+        { accessToken, refreshToken = null },
+        status = 'authenticating',
+      ) => {
+        const session = authenticatedState(accessToken)
         set(
           session
-            ? { ...session, refreshToken }
-            : {
-                accessToken: null,
-                refreshToken: null,
-                claims: null,
-                roles: [],
-                sessionStatus: 'anonymous',
-              },
+            ? {
+                ...session,
+                refreshToken,
+                currentUser: null,
+                sessionStatus: status,
+              }
+            : anonymousState,
+        )
+      },
+      completeAuthentication: (currentUser) => {
+        set((state) =>
+          state.accessToken && state.claims
+            ? { currentUser, sessionStatus: 'authenticated' }
+            : state,
         )
       },
       setAccessToken: (accessToken) => {
         const session = authenticatedState(accessToken)
-        set(
-          session ?? {
-            accessToken: null,
-            refreshToken: null,
-            claims: null,
-            roles: [],
-            sessionStatus: 'anonymous',
-          },
+        set((state) =>
+          session
+            ? {
+                ...session,
+                currentUser: state.currentUser,
+                sessionStatus: keepPendingStatus(state.sessionStatus),
+              }
+            : anonymousState,
         )
       },
       setSessionStatus: (sessionStatus) => set({ sessionStatus }),
       setHasHydrated: (hasHydrated) => set({ hasHydrated }),
-      clearTokens: () =>
-        set({
-          accessToken: null,
-          refreshToken: null,
-          claims: null,
-          roles: [],
-          sessionStatus: 'anonymous',
-        }),
+      clearTokens: () => set(anonymousState),
     }),
     {
       name: 'edumy-auth',
@@ -99,6 +136,7 @@ export const useAuthStore = create<AuthState>()(
 export const getAccessToken = () => useAuthStore.getState().accessToken
 export const getRefreshToken = () => useAuthStore.getState().refreshToken
 export const getAuthRoles = () => useAuthStore.getState().roles
+export const getCurrentUser = () => useAuthStore.getState().currentUser
 export const setAuthTokens = (tokens: AuthTokens) =>
   useAuthStore.getState().setTokens(tokens)
 export const clearAuthTokens = () => useAuthStore.getState().clearTokens()

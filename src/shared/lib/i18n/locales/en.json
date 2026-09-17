@@ -1,0 +1,202 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "session": {
+      "restoring": "Restoring your session..."
+    },
+    "authorization": {
+      "checking": "Checking access permissions..."
+    },
+    "language": {
+      "label": "Language",
+      "vietnamese": "Tiếng Việt",
+      "english": "English"
+    },
+    "toast": {
+      "dismiss": "Press to dismiss notification"
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Sign in",
+      "description": "Welcome back! Please enter your account details.",
+      "brand": {
+        "name": "EDUMY",
+        "eyebrow": "Online learning platform",
+        "title": "Learn proactively, grow every day",
+        "description": "An E-learning platform that makes it easy to access courses, track progress, and assess results through a seamless online learning experience.",
+        "features": {
+          "responsive": "Learn anytime, anywhere, on any device",
+          "personalized": "Clear learning paths aligned with your goals",
+          "certificate": "Track progress and earn completion certificates"
+        },
+        "testimonial": {
+          "quote": "EDUMY helps me organize my schedule, track my progress, and maintain a consistent learning habit every day.",
+          "author": "Minh Thu",
+          "initials": "MT",
+          "role": "Web Development learner"
+        }
+      },
+      "fields": {
+        "email": "Email",
+        "emailPlaceholder": "Enter your email address",
+        "password": "Password",
+        "passwordPlaceholder": "Enter your password"
+      },
+      "actions": {
+        "submit": "Sign in",
+        "pending": "Signing in...",
+        "showPassword": "Show password",
+        "hidePassword": "Hide password",
+        "google": "Continue with Google",
+        "register": "Sign up now"
+      },
+      "divider": "Or continue with",
+      "signupPrompt": "Don't have an account?",
+      "footer": {
+        "terms": "Terms of service",
+        "privacy": "Privacy policy",
+        "copyright": "© {{year}} EDUMY. Graduation project — Faculty of Information Technology, Ho Chi Minh City University of Industry and Trade."
+      },
+      "validation": {
+        "invalidEmail": "Please enter a valid email address",
+        "passwordRequired": "Please enter your password"
+      },
+      "errors": {
+        "missingAccessToken": "The server did not return an access token"
+      }
+    },
+    "register": {
+      "title": "Create an account",
+      "description": "Create your EDUMY account and start your learning journey.",
+      "fields": {
+        "lastName": "Last name",
+        "firstName": "First name",
+        "email": "Email",
+        "password": "Password",
+        "confirmPassword": "Confirm password",
+        "dateOfBirth": "Date of birth",
+        "gender": "Gender",
+        "province": "Province / City",
+        "ward": "Ward / Commune",
+        "address": "Address"
+      },
+      "placeholders": {
+        "lastName": "Nguyen",
+        "firstName": "Minh Anh",
+        "email": "Enter your email address",
+        "password": "At least 8 characters",
+        "confirmPassword": "Enter your password again",
+        "gender": "Select gender",
+        "province": "Select a province or city",
+        "ward": "Select a ward or commune",
+        "address": "House number, street, neighborhood..."
+      },
+      "gender": {
+        "male": "Male",
+        "female": "Female",
+        "other": "Other"
+      },
+      "terms": {
+        "prefix": "I agree to EDUMY's",
+        "service": "Terms of Service",
+        "and": "and",
+        "privacy": "Privacy Policy",
+        "suffix": "."
+      },
+      "actions": {
+        "submit": "Create account",
+        "pending": "Creating account...",
+        "login": "Sign in",
+        "showPassword": "Show password",
+        "hidePassword": "Hide password"
+      },
+      "loginPrompt": "Already have an account?",
+      "province": {
+        "loading": "Loading provinces...",
+        "error": "Unable to load provinces.",
+        "retry": "Try again"
+      },
+      "validation": {
+        "firstNameRequired": "Please enter your first name",
+        "lastNameRequired": "Please enter your last name",
+        "nameMax": "Names cannot exceed 50 characters",
+        "invalidEmail": "Please enter a valid email address",
+        "passwordMin": "Password must contain at least 8 characters",
+        "confirmPasswordRequired": "Please confirm your password",
+        "passwordMismatch": "The passwords do not match",
+        "dateOfBirthRequired": "Please select your date of birth",
+        "dateOfBirthFuture": "Date of birth cannot be in the future",
+        "genderRequired": "Please select a gender",
+        "provinceRequired": "Please select a province or city",
+        "wardRequired": "Please select a ward or commune",
+        "addressMax": "Address cannot exceed 250 characters",
+        "termsRequired": "You must accept the terms to create an account"
+      }
+    },
+    "checkEmail": {
+      "title": "Check your email",
+      "description": "We sent an account activation link to your email address.",
+      "tip": "If you cannot find the email, please check your Spam folder.",
+      "backPrompt": "Already activated your account?",
+      "backAction": "Back to sign in"
+    },
+    "activeAccount": {
+      "pendingTitle": "Activating your account",
+      "pendingDescription": "Please wait while we verify your activation link.",
+      "successTitle": "Account activated successfully",
+      "successDescription": "Your EDUMY account is ready. You can sign in now.",
+      "errorTitle": "Unable to activate account",
+      "missingToken": "The activation link does not contain a valid token.",
+      "retry": "Try activation again",
+      "login": "Sign in",
+      "backToLogin": "Back to sign in"
+    }
+  },
+  "errors": {
+    "cancelled": "The request was cancelled",
+    "timeout": "The request timed out",
+    "network": "Unable to connect to the server",
+    "unauthorized": "Your session is invalid or has expired",
+    "forbidden": "You do not have permission to perform this action",
+    "notFound": "The requested data was not found",
+    "conflict": "The data conflicts with an existing record",
+    "rateLimit": "Too many requests. Please try again later",
+    "server": "The server encountered an error",
+    "validation": "The submitted data is invalid",
+    "unknown": "An unknown error occurred",
+    "requestFailed": "The request was unsuccessful"
+  },
+  "routes": {
+    "home": "Home",
+    "login": "Sign in",
+    "register": "Sign up",
+    "checkEmail": "Check email",
+    "activeAccount": "Activate account",
+    "management": "Management",
+    "teaching": "Teaching",
+    "notFound": "Page not found"
+  },
+  "layouts": {
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "login": "Sign in",
+    "accountMenu": "Open {{name}}'s account menu",
+    "logout": "Sign out",
+    "loggingOut": "Signing out...",
+    "adminPortal": "Administration portal",
+    "instructorPortal": "Instructor portal",
+    "copyright": "Edumy online learning platform"
+  },
+  "pages": {
+    "home": {
+      "title": "Application initialized"
+    },
+    "notFound": {
+      "code": "Error 404",
+      "title": "Page not found",
+      "description": "The page you are looking for does not exist, has been moved, or you do not have access to it.",
+      "backHome": "Back to home"
+    }
+  }
+}

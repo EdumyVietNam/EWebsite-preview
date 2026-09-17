@@ -1,95 +1,153 @@
-import type { ChangeStatusRequest, CoursePagingRequest, CreateCourseRequest, UpdateCourseRequest } from '@/entities/dtos'
-import type { Enrollment } from '@/entities/models'
+import type {
+  ChangeStatusRequest,
+  CoursePagingRequest,
+  CreateCourseRequest,
+  UpdateCourseRequest,
+} from "@/entities/dtos";
+import type { Enrollment } from "@/entities/models";
 import type {
   CourseDocumentUploadResponse,
   CourseResponse,
   CourseThumbnailUploadResponse,
   CourseVideoUploadResponse,
-} from '@/entities/viewmodels'
+} from "@/entities/viewmodels";
 import {
   buildEndpoint,
   courseApiClient,
   createApiRequester,
   type ApiCallOptions,
   type UploadApiCallOptions,
-} from '@/shared/api'
-import type { PagingResponse } from '@/shared/types'
+} from "@/shared/api";
+import type { PagingResponse } from "@/shared/types";
 
-const courseRequest = createApiRequester(courseApiClient)
-const path = '/api/v2/Course'
+const courseRequest = createApiRequester(courseApiClient);
+const path = "/api/v2/Course";
 
 export interface UploadCourseVideoInput {
-  lessonId: number
-  file: File
-  encoderPreset?: string
+  lessonId: number;
+  file: File;
+  encoderPreset?: string;
 }
 
 export interface UploadCourseThumbnailInput {
-  courseId: number
-  file: File
+  courseId: number;
+  file: File;
 }
 
 export interface UploadCourseDocumentInput {
-  lessonId: number
-  file: File
-  documentTypeId?: number | null
+  lessonId: number;
+  file: File;
+  documentTypeId?: number | null;
 }
 
 const fileForm = (file: File) => {
-  const formData = new FormData()
-  formData.append('file', file)
-  return formData
-}
+  const formData = new FormData();
+  formData.append("file", file);
+  return formData;
+};
 
 export const courseApi = {
   create: (payload: CreateCourseRequest, options?: ApiCallOptions) =>
-    courseRequest<CourseResponse>({ method: 'POST', url: path, data: payload, signal: options?.signal }),
+    courseRequest<CourseResponse>({
+      method: "POST",
+      url: path,
+      data: payload,
+      signal: options?.signal,
+    }),
   addToCart: (courseId: number, options?: ApiCallOptions) =>
     courseRequest<Enrollment>({
-      method: 'POST', url: buildEndpoint(`${path}/AddToCart/:courseId`, { courseId }), signal: options?.signal,
+      method: "POST",
+      url: buildEndpoint(`${path}/AddToCart/:courseId`, { courseId }),
+      signal: options?.signal,
     }),
   getActive: (options?: ApiCallOptions) =>
-    courseRequest<CourseResponse[]>({ method: 'GET', url: path, signal: options?.signal }),
+    courseRequest<CourseResponse[]>({
+      method: "GET",
+      url: path,
+      signal: options?.signal,
+    }),
   pagination: (payload: CoursePagingRequest, options?: ApiCallOptions) =>
     courseRequest<PagingResponse<CourseResponse>>({
-      method: 'POST', url: `${path}/Pagination`, data: payload, signal: options?.signal,
+      method: "POST",
+      url: `${path}/Pagination`,
+      data: payload,
+      signal: options?.signal,
     }),
-  instructorPagination: (payload: CoursePagingRequest, options?: ApiCallOptions) =>
+  instructorPagination: (
+    payload: CoursePagingRequest,
+    options?: ApiCallOptions,
+  ) =>
     courseRequest<PagingResponse<CourseResponse>>({
-      method: 'POST', url: `${path}/InstructorCoursePagination`, data: payload, signal: options?.signal,
+      method: "POST",
+      url: `${path}/InstructorCoursePagination`,
+      data: payload,
+      signal: options?.signal,
     }),
   getById: (id: number, options?: ApiCallOptions) =>
-    courseRequest<CourseResponse>({ method: 'GET', url: buildEndpoint(`${path}/:id`, { id }), signal: options?.signal }),
+    courseRequest<CourseResponse>({
+      method: "GET",
+      url: buildEndpoint(`${path}/:id`, { id }),
+      signal: options?.signal,
+    }),
   delete: (id: number, options?: ApiCallOptions) =>
-    courseRequest<void>({ method: 'DELETE', url: buildEndpoint(`${path}/:id`, { id }), signal: options?.signal }),
+    courseRequest<void>({
+      method: "DELETE",
+      url: buildEndpoint(`${path}/:id`, { id }),
+      signal: options?.signal,
+    }),
   update: (payload: UpdateCourseRequest, options?: ApiCallOptions) =>
-    courseRequest<CourseResponse>({ method: 'PUT', url: `${path}/Update`, data: payload, signal: options?.signal }),
+    courseRequest<CourseResponse>({
+      method: "PUT",
+      url: `${path}/Update`,
+      data: payload,
+      signal: options?.signal,
+    }),
   changeStatus: (payload: ChangeStatusRequest, options?: ApiCallOptions) =>
-    courseRequest<CourseResponse>({ method: 'PUT', url: `${path}/ChangeStatus`, data: payload, signal: options?.signal }),
-  uploadVideo: (input: UploadCourseVideoInput, options?: UploadApiCallOptions) =>
+    courseRequest<CourseResponse>({
+      method: "PUT",
+      url: `${path}/ChangeStatus`,
+      data: payload,
+      signal: options?.signal,
+    }),
+  uploadVideo: (
+    input: UploadCourseVideoInput,
+    options?: UploadApiCallOptions,
+  ) =>
     courseRequest<CourseVideoUploadResponse>({
-      method: 'POST',
-      url: buildEndpoint(`${path}/UploadVideo/:lessonId`, { lessonId: input.lessonId }),
+      method: "POST",
+      url: buildEndpoint(`${path}/UploadVideo/:lessonId`, {
+        lessonId: input.lessonId,
+      }),
       data: fileForm(input.file),
       params: { encoderPreset: input.encoderPreset },
       signal: options?.signal,
       onUploadProgress: options?.onUploadProgress,
     }),
-  uploadThumbnail: (input: UploadCourseThumbnailInput, options?: UploadApiCallOptions) =>
+  uploadThumbnail: (
+    input: UploadCourseThumbnailInput,
+    options?: UploadApiCallOptions,
+  ) =>
     courseRequest<CourseThumbnailUploadResponse>({
-      method: 'POST',
-      url: buildEndpoint(`${path}/UploadThumbnail/:courseId`, { courseId: input.courseId }),
+      method: "POST",
+      url: buildEndpoint(`${path}/UploadThumbnail/:courseId`, {
+        courseId: input.courseId,
+      }),
       data: fileForm(input.file),
       signal: options?.signal,
       onUploadProgress: options?.onUploadProgress,
     }),
-  uploadDocument: (input: UploadCourseDocumentInput, options?: UploadApiCallOptions) =>
+  uploadDocument: (
+    input: UploadCourseDocumentInput,
+    options?: UploadApiCallOptions,
+  ) =>
     courseRequest<CourseDocumentUploadResponse>({
-      method: 'POST',
-      url: buildEndpoint(`${path}/UploadDocument/:lessonId`, { lessonId: input.lessonId }),
+      method: "POST",
+      url: buildEndpoint(`${path}/UploadDocument/:lessonId`, {
+        lessonId: input.lessonId,
+      }),
       data: fileForm(input.file),
       params: { documentTypeId: input.documentTypeId },
       signal: options?.signal,
       onUploadProgress: options?.onUploadProgress,
     }),
-} as const
+} as const;

@@ -3,47 +3,47 @@ import axios, {
   type AxiosError,
   type AxiosInstance,
   type InternalAxiosRequestConfig,
-} from 'axios'
-import type { RefreshTokenResponse } from '@/entities'
-import { appConfig } from '@/shared/config'
-import { getCurrentLanguage } from '@/shared/i18n'
+} from "axios";
+import type { RefreshTokenResponse } from "@/entities";
+import { appConfig } from "@/shared/config";
+import { getCurrentLanguage } from "@/shared/lib/i18n";
 import {
   clearAuthTokens,
   getAccessToken,
   getRefreshToken,
   setAuthTokens,
-} from '@/shared/stores'
-import type { ApiResponse } from '@/shared/types'
+} from "@/shared/stores";
+import type { ApiResponse } from "@/shared/types";
 
-export const AUTH_UNAUTHORIZED_EVENT = 'auth:unauthorized'
+export const AUTH_UNAUTHORIZED_EVENT = "auth:unauthorized";
 
 const refreshClient = axios.create({
   baseURL: appConfig.api.auth,
   timeout: appConfig.api.timeout,
   withCredentials: false,
   headers: {
-    Accept: 'application/json',
+    Accept: "application/json",
   },
-})
+});
 
 const attachLanguageHeader = (config: InternalAxiosRequestConfig) => {
-  config.headers = AxiosHeaders.from(config.headers)
-  config.headers.set('Accept-Language', getCurrentLanguage())
-  return config
-}
+  config.headers = AxiosHeaders.from(config.headers);
+  config.headers.set("Accept-Language", getCurrentLanguage());
+  return config;
+};
 
-refreshClient.interceptors.request.use(attachLanguageHeader)
+refreshClient.interceptors.request.use(attachLanguageHeader);
 
-let refreshPromise: Promise<string> | null = null
+let refreshPromise: Promise<string> | null = null;
 
 const refreshAccessToken = () => {
-  if (refreshPromise) return refreshPromise
+  if (refreshPromise) return refreshPromise;
 
-  const refreshToken = getRefreshToken()
-  if (!refreshToken) return Promise.reject(new Error('Missing refresh token'))
+  const refreshToken = getRefreshToken();
+  if (!refreshToken) return Promise.reject(new Error("Missing refresh token"));
 
   refreshPromise = refreshClient
-    .post<ApiResponse<RefreshTokenResponse>>('/api/v2/Auth/RefrestToken', {
+    .post<ApiResponse<RefreshTokenResponse>>("/api/v2/Auth/RefrestToken", {
       refreshToken,
     })
     .then(({ data: response }) => {
@@ -52,117 +52,119 @@ const refreshAccessToken = () => {
         !response.data?.accessToken ||
         getRefreshToken() !== refreshToken
       ) {
-        throw new Error(response.error || 'Unable to refresh access token')
+        throw new Error(response.error || "Unable to refresh access token");
       }
 
       setAuthTokens({
         accessToken: response.data.accessToken,
         refreshToken: response.data.refreshToken,
-      })
+      });
 
-      return response.data.accessToken
+      return response.data.accessToken;
     })
     .finally(() => {
-      refreshPromise = null
-    })
+      refreshPromise = null;
+    });
 
-  return refreshPromise
-}
+  return refreshPromise;
+};
 
 const clearAuthSession = (config?: InternalAxiosRequestConfig) => {
-  if (config?.skipAuthFailureHandling) return
-  if (!getAccessToken() && !getRefreshToken()) return
+  if (config?.skipAuthFailureHandling) return;
+  if (!getAccessToken() && !getRefreshToken()) return;
 
-  clearAuthTokens()
+  clearAuthTokens();
 
-  if (typeof window !== 'undefined') {
-    window.dispatchEvent(new CustomEvent(AUTH_UNAUTHORIZED_EVENT))
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new CustomEvent(AUTH_UNAUTHORIZED_EVENT));
   }
-}
+};
 
 const getSentAccessToken = (config: InternalAxiosRequestConfig) => {
-  const authorization = AxiosHeaders.from(config.headers).get('Authorization')
-  if (typeof authorization !== 'string') return undefined
-  return authorization.startsWith('Bearer ') ? authorization.slice(7) : undefined
-}
+  const authorization = AxiosHeaders.from(config.headers).get("Authorization");
+  if (typeof authorization !== "string") return undefined;
+  return authorization.startsWith("Bearer ")
+    ? authorization.slice(7)
+    : undefined;
+};
 
 const retryRequest = (
   client: AxiosInstance,
   config: InternalAxiosRequestConfig,
   accessToken: string,
 ) => {
-  config.hasRetried = true
-  config.headers = AxiosHeaders.from(config.headers)
-  config.headers.set('Authorization', `Bearer ${accessToken}`)
-  return client(config)
-}
+  config.hasRetried = true;
+  config.headers = AxiosHeaders.from(config.headers);
+  config.headers.set("Authorization", `Bearer ${accessToken}`);
+  return client(config);
+};
 
 const handleUnauthorized = async (
   client: AxiosInstance,
   error: AxiosError,
   getNextAccessToken: () => Promise<string>,
 ) => {
-  const config = error.config
+  const config = error.config;
   const shouldHandle =
     error.response?.status === 401 &&
     config &&
     !config.skipTokenRefresh &&
-    !config.hasRetried
+    !config.hasRetried;
 
   if (!shouldHandle) {
     if (error.response?.status === 401) {
-      clearAuthSession(config)
+      clearAuthSession(config);
     }
-    throw error
+    throw error;
   }
 
-  const accessToken = getAccessToken()
-  const refreshToken = getRefreshToken()
+  const accessToken = getAccessToken();
+  const refreshToken = getRefreshToken();
   if (!accessToken || !refreshToken) {
-    clearAuthSession(config)
-    throw error
+    clearAuthSession(config);
+    throw error;
   }
 
   try {
-    const sentAccessToken = getSentAccessToken(config)
+    const sentAccessToken = getSentAccessToken(config);
     const nextAccessToken =
       sentAccessToken && sentAccessToken !== accessToken
         ? accessToken
-        : await getNextAccessToken()
+        : await getNextAccessToken();
 
-    return retryRequest(client, config, nextAccessToken)
+    return retryRequest(client, config, nextAccessToken);
   } catch {
-    clearAuthSession(config)
-    throw error
+    clearAuthSession(config);
+    throw error;
   }
-}
+};
 
 export const attachInterceptors = (
   client: AxiosInstance,
   getNextAccessToken = refreshAccessToken,
 ) => {
   client.interceptors.request.use((config) => {
-    attachLanguageHeader(config)
-    const accessToken = getAccessToken()
+    attachLanguageHeader(config);
+    const accessToken = getAccessToken();
 
     if (accessToken) {
-      config.headers = AxiosHeaders.from(config.headers)
-      config.headers.set('Authorization', `Bearer ${accessToken}`)
+      config.headers = AxiosHeaders.from(config.headers);
+      config.headers.set("Authorization", `Bearer ${accessToken}`);
     }
 
-    return config
-  })
+    return config;
+  });
 
   client.interceptors.response.use(
     (response) => response,
     (error: AxiosError) => {
       if (error.response?.status === 401) {
-        return handleUnauthorized(client, error, getNextAccessToken)
+        return handleUnauthorized(client, error, getNextAccessToken);
       }
 
-      return Promise.reject(error)
+      return Promise.reject(error);
     },
-  )
+  );
 
-  return client
-}
+  return client;
+};

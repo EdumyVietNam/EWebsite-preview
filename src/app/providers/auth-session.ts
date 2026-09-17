@@ -1,15 +1,35 @@
 import type { RefreshTokenResponse } from '@/entities/dtos'
 import { authApi } from '@/entities/apis/authen-module/auth.api'
-import { decodeAccessToken, isAccessTokenFresh } from '@/shared/auth'
-import { useAuthStore } from '@/shared/stores'
+import { userApi } from '@/entities/apis/authen-module/user.api'
+import {
+  decodeAccessToken,
+  isAccessTokenFresh,
+  type CurrentUser,
+} from '@/shared/auth'
+import { getAccessToken, useAuthStore, type AuthTokens } from '@/shared/stores'
 
 type RefreshSession = (refreshToken: string) => Promise<RefreshTokenResponse>
+type LoadCurrentUser = () => Promise<CurrentUser>
 
 const refreshSession: RefreshSession = (refreshToken) =>
   authApi.refreshToken({ refreshToken })
 
+const loadCurrentUser: LoadCurrentUser = () => userApi.getCurrent()
+
+const establishSession = async (
+  tokens: AuthTokens,
+  loadUser: LoadCurrentUser,
+) => {
+  useAuthStore.getState().stageTokens(tokens, 'refreshing')
+  if (!getAccessToken()) throw new Error('Access token is invalid')
+
+  const currentUser = await loadUser()
+  useAuthStore.getState().completeAuthentication(currentUser)
+}
+
 export const initializeAuthSession = async (
   refresh: RefreshSession = refreshSession,
+  loadUser: LoadCurrentUser = loadCurrentUser,
 ) => {
   const state = useAuthStore.getState()
   const claims = state.accessToken
@@ -17,10 +37,17 @@ export const initializeAuthSession = async (
     : null
 
   if (state.accessToken && claims && isAccessTokenFresh(claims)) {
-    state.setTokens({
-      accessToken: state.accessToken,
-      refreshToken: state.refreshToken,
-    })
+    try {
+      await establishSession(
+        {
+          accessToken: state.accessToken,
+          refreshToken: state.refreshToken,
+        },
+        loadUser,
+      )
+    } catch {
+      useAuthStore.getState().clearTokens()
+    }
     return
   }
 
@@ -35,10 +62,13 @@ export const initializeAuthSession = async (
     const response = await refresh(state.refreshToken)
     if (!response.accessToken) throw new Error('Refresh response has no token')
 
-    useAuthStore.getState().setTokens({
-      accessToken: response.accessToken,
-      refreshToken: response.refreshToken,
-    })
+    await establishSession(
+      {
+        accessToken: response.accessToken,
+        refreshToken: response.refreshToken,
+      },
+      loadUser,
+    )
   } catch {
     useAuthStore.getState().clearTokens()
   }
@@ -46,11 +76,16 @@ export const initializeAuthSession = async (
 
 let initializationPromise: Promise<void> | null = null
 
-export const ensureAuthSession = (refresh?: RefreshSession) => {
+export const ensureAuthSession = (
+  refresh?: RefreshSession,
+  loadUser?: LoadCurrentUser,
+) => {
   if (!initializationPromise) {
-    initializationPromise = initializeAuthSession(refresh).finally(() => {
-      initializationPromise = null
-    })
+    initializationPromise = initializeAuthSession(refresh, loadUser).finally(
+      () => {
+        initializationPromise = null
+      },
+    )
   }
 
   return initializationPromise

@@ -3,7 +3,219 @@
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
 
-@theme {
-  --color-primary: #1677ff;
-  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+@theme static {
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --font-weight-regular: 400;
+  --font-weight-bold: 700;
+
+  --text-heading-1: 3.5rem;
+  --text-heading-1--line-height: 1.1;
+  --text-heading-2: 3rem;
+  --text-heading-2--line-height: 1.1;
+  --text-heading-3: 2.5rem;
+  --text-heading-3--line-height: 1.1;
+  --text-heading-4: 2rem;
+  --text-heading-4--line-height: 1.1;
+  --text-heading-5: 1.5rem;
+  --text-heading-5--line-height: 1.1;
+  --text-heading-6: 1.25rem;
+  --text-heading-6--line-height: 1.1;
+  --text-body-large: 1.25rem;
+  --text-body-large--line-height: 1.4;
+  --text-body-medium: 1.125rem;
+  --text-body-medium--line-height: 1.4;
+  --text-body-normal: 1rem;
+  --text-body-normal--line-height: 1.4;
+  --text-body-small: 0.875rem;
+  --text-body-small--line-height: 1.4;
+
+  --color-primary-50: #eff4ff;
+  --color-primary-100: #dbe8ff;
+  --color-primary-200: #bfd3ff;
+  --color-primary-300: #93b4ff;
+  --color-primary-400: #608cff;
+  --color-primary-500: #2558e5;
+  --color-primary-600: #1d44cd;
+  --color-primary-700: #1634a1;
+  --color-primary-800: #122a7f;
+  --color-primary-900: #0e1f5a;
+  --color-primary: var(--color-primary-500);
+
+  --color-secondary-50: #fff0ed;
+  --color-secondary-100: #ffdfd6;
+  --color-secondary-200: #ffc4b5;
+  --color-secondary-300: #ffa18a;
+  --color-secondary-400: #ff8265;
+  --color-secondary-500: #ff6b4a;
+  --color-secondary-600: #e65132;
+  --color-secondary-700: #b33a21;
+  --color-secondary-800: #802714;
+  --color-secondary-900: #521609;
+  --color-secondary: var(--color-secondary-500);
+
+  --color-neutral-0: #fff;
+  --color-neutral-50: #f8fafc;
+  --color-neutral-100: #f1f5f9;
+  --color-neutral-200: #e2e8f0;
+  --color-neutral-300: #cbd5e1;
+  --color-neutral-400: #94a3b8;
+  --color-neutral-500: #64748b;
+  --color-neutral-600: #475569;
+  --color-neutral-700: #334155;
+  --color-neutral-800: #1e293b;
+  --color-neutral-900: #0f172a;
+  --color-neutral-950: #020617;
+
+  --color-success-50: #ecfdf5;
+  --color-success-100: #d1fae5;
+  --color-success-500: #10b981;
+  --color-success-600: #059669;
+  --color-success-700: #047857;
+  --color-success: var(--color-success-500);
+
+  --color-warning-50: #fffbeb;
+  --color-warning-100: #fef3c7;
+  --color-warning-500: #f59e0b;
+  --color-warning-600: #d97706;
+  --color-warning-700: #b45309;
+  --color-warning: var(--color-warning-500);
+
+  --color-error-50: #fff1f2;
+  --color-error-100: #ffe4e6;
+  --color-error-500: #f43f5e;
+  --color-error-600: #e11d48;
+  --color-error-700: #be123c;
+  --color-error: var(--color-error-500);
+
+  --color-info-50: #f0f9ff;
+  --color-info-100: #e0f2fe;
+  --color-info-500: #0ea5e9;
+  --color-info-600: #0284c7;
+  --color-info-700: #0369a1;
+  --color-info: var(--color-info-500);
+
+  --color-background-primary: var(--color-neutral-0);
+  --color-background-secondary: var(--color-neutral-50);
+  --color-background-tertiary: var(--color-neutral-100);
+  --color-background-elevated: var(--color-neutral-0);
+  --color-background-overlay: rgb(15 23 42 / 40%);
+
+  --color-surface-default: var(--color-neutral-0);
+  --color-surface-raised: var(--color-neutral-0);
+  --color-surface-card: var(--color-neutral-0);
+  --color-surface-hover: var(--color-neutral-50);
+  --color-surface-active: var(--color-primary-50);
+  --color-surface-disabled: var(--color-neutral-100);
+
+  --color-text-primary: var(--color-neutral-900);
+  --color-text-secondary: var(--color-neutral-600);
+  --color-text-tertiary: var(--color-neutral-500);
+  --color-text-placeholder: var(--color-neutral-400);
+  --color-text-disabled: var(--color-neutral-300);
+  --color-text-inverse: var(--color-neutral-0);
+
+  --color-border-default: var(--color-neutral-200);
+  --color-border-light: var(--color-neutral-100);
+  --color-border-strong: var(--color-neutral-300);
+  --color-border-focus: var(--color-primary-500);
+  --color-border-divider: var(--color-neutral-200);
+}
+
+@layer base {
+  body {
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+  }
+}
+
+@layer components {
+  .typo-heading-1,
+  .typo-heading-2,
+  .typo-heading-3,
+  .typo-heading-4,
+  .typo-heading-5,
+  .typo-heading-6 {
+    font-family: var(--font-sans);
+    font-weight: var(--font-weight-bold);
+  }
+
+  .typo-heading-1 {
+    font-size: var(--text-heading-1);
+    line-height: var(--text-heading-1--line-height);
+  }
+
+  .typo-heading-2 {
+    font-size: var(--text-heading-2);
+    line-height: var(--text-heading-2--line-height);
+  }
+
+  .typo-heading-3 {
+    font-size: var(--text-heading-3);
+    line-height: var(--text-heading-3--line-height);
+  }
+
+  .typo-heading-4 {
+    font-size: var(--text-heading-4);
+    line-height: var(--text-heading-4--line-height);
+  }
+
+  .typo-heading-5 {
+    font-size: var(--text-heading-5);
+    line-height: var(--text-heading-5--line-height);
+  }
+
+  .typo-heading-6 {
+    font-size: var(--text-heading-6);
+    line-height: var(--text-heading-6--line-height);
+  }
+
+  .typo-body-large-regular,
+  .typo-body-large-bold,
+  .typo-body-medium-regular,
+  .typo-body-medium-bold,
+  .typo-body-normal-regular,
+  .typo-body-normal-bold,
+  .typo-body-small-regular,
+  .typo-body-small-bold {
+    font-family: var(--font-sans);
+  }
+
+  .typo-body-large-regular,
+  .typo-body-large-bold {
+    font-size: var(--text-body-large);
+    line-height: var(--text-body-large--line-height);
+  }
+
+  .typo-body-medium-regular,
+  .typo-body-medium-bold {
+    font-size: var(--text-body-medium);
+    line-height: var(--text-body-medium--line-height);
+  }
+
+  .typo-body-normal-regular,
+  .typo-body-normal-bold {
+    font-size: var(--text-body-normal);
+    line-height: var(--text-body-normal--line-height);
+  }
+
+  .typo-body-small-regular,
+  .typo-body-small-bold {
+    font-size: var(--text-body-small);
+    line-height: var(--text-body-small--line-height);
+  }
+
+  .typo-body-large-regular,
+  .typo-body-medium-regular,
+  .typo-body-normal-regular,
+  .typo-body-small-regular {
+    font-weight: var(--font-weight-regular);
+  }
+
+  .typo-body-large-bold,
+  .typo-body-medium-bold,
+  .typo-body-normal-bold,
+  .typo-body-small-bold {
+    font-weight: var(--font-weight-bold);
+  }
 }

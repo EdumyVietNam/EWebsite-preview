@@ -1,8 +1,113 @@
-$color-primary: #1677ff;
-$color-primary-hover: #4096ff;
-$color-primary-active: #0958d9;
+// Primitive color tokens
+$color-primary-50: #eff4ff;
+$color-primary-100: #dbe8ff;
+$color-primary-200: #bfd3ff;
+$color-primary-300: #93b4ff;
+$color-primary-400: #608cff;
+$color-primary-500: #2558e5;
+$color-primary-600: #1d44cd;
+$color-primary-700: #1634a1;
+$color-primary-800: #122a7f;
+$color-primary-900: #0e1f5a;
 
-$font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+$color-secondary-50: #fff0ed;
+$color-secondary-100: #ffdfd6;
+$color-secondary-200: #ffc4b5;
+$color-secondary-300: #ffa18a;
+$color-secondary-400: #ff8265;
+$color-secondary-500: #ff6b4a;
+$color-secondary-600: #e65132;
+$color-secondary-700: #b33a21;
+$color-secondary-800: #802714;
+$color-secondary-900: #521609;
+
+$color-neutral-0: #fff;
+$color-neutral-50: #f8fafc;
+$color-neutral-100: #f1f5f9;
+$color-neutral-200: #e2e8f0;
+$color-neutral-300: #cbd5e1;
+$color-neutral-400: #94a3b8;
+$color-neutral-500: #64748b;
+$color-neutral-600: #475569;
+$color-neutral-700: #334155;
+$color-neutral-800: #1e293b;
+$color-neutral-900: #0f172a;
+$color-neutral-950: #020617;
+
+$color-success-50: #ecfdf5;
+$color-success-100: #d1fae5;
+$color-success-500: #10b981;
+$color-success-600: #059669;
+$color-success-700: #047857;
+
+$color-warning-50: #fffbeb;
+$color-warning-100: #fef3c7;
+$color-warning-500: #f59e0b;
+$color-warning-600: #d97706;
+$color-warning-700: #b45309;
+
+$color-error-50: #fff1f2;
+$color-error-100: #ffe4e6;
+$color-error-500: #f43f5e;
+$color-error-600: #e11d48;
+$color-error-700: #be123c;
+
+$color-info-50: #f0f9ff;
+$color-info-100: #e0f2fe;
+$color-info-500: #0ea5e9;
+$color-info-600: #0284c7;
+$color-info-700: #0369a1;
+
+// Semantic color tokens
+$color-background-primary: $color-neutral-0;
+$color-background-secondary: $color-neutral-50;
+$color-background-tertiary: $color-neutral-100;
+$color-background-elevated: $color-neutral-0;
+$color-background-overlay: rgba($color-neutral-900, 0.4);
+
+$color-surface-default: $color-neutral-0;
+$color-surface-raised: $color-neutral-0;
+$color-surface-card: $color-neutral-0;
+$color-surface-hover: $color-neutral-50;
+$color-surface-active: $color-primary-50;
+$color-surface-disabled: $color-neutral-100;
+
+$color-text-primary: $color-neutral-900;
+$color-text-secondary: $color-neutral-600;
+$color-text-tertiary: $color-neutral-500;
+$color-text-placeholder: $color-neutral-400;
+$color-text-disabled: $color-neutral-300;
+$color-text-inverse: $color-neutral-0;
+
+$color-border-default: $color-neutral-200;
+$color-border-light: $color-neutral-100;
+$color-border-strong: $color-neutral-300;
+$color-border-focus: $color-primary-500;
+$color-border-divider: $color-neutral-200;
+
+// Backward-compatible aliases used by existing SCSS modules.
+$color-primary: $color-primary-500;
+$color-primary-hover: $color-primary-400;
+$color-primary-active: $color-primary-600;
+
+// Typography tokens
+$font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+$font-weight-regular: 400;
+$font-weight-bold: 700;
+
+$font-size-heading-1: 3.5rem;
+$font-size-heading-2: 3rem;
+$font-size-heading-3: 2.5rem;
+$font-size-heading-4: 2rem;
+$font-size-heading-5: 1.5rem;
+$font-size-heading-6: 1.25rem;
+$line-height-heading: 1.1;
+
+$font-size-body-large: 1.25rem;
+$font-size-body-medium: 1.125rem;
+$font-size-body-normal: 1rem;
+$font-size-body-small: 0.875rem;
+$line-height-body: 1.4;
 
 $breakpoint-sm: 640px;
 $breakpoint-md: 768px;

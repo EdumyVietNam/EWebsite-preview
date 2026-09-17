@@ -1,2 +1,1 @@
-// Placeholder for future shared UI component exports
-export {}
+export { toast, ToastViewport, type ToastItem } from './toast'
