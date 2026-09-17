@@ -2,6 +2,7 @@ import { Outlet } from 'react-router-dom'
 import { Suspense, type FC } from 'react'
 import { SP_CONSTANT } from '@/shared/constants/localize'
 import { useTranslationCustom } from '@/shared/hooks'
+import { RouteHead } from '@/app/router/config/route-head'
 
 export const RootLayout: FC = () => {
   const { t } = useTranslationCustom({
@@ -9,14 +10,17 @@ export const RootLayout: FC = () => {
   })
 
   return (
-    <Suspense
-      fallback={
-        <div className="flex h-screen items-center justify-center">
-          {t('loading')}
-        </div>
-      }
-    >
-      <Outlet />
-    </Suspense>
+    <>
+      <RouteHead />
+      <Suspense
+        fallback={
+          <div className="flex h-screen items-center justify-center">
+            {t('loading')}
+          </div>
+        }
+      >
+        <Outlet />
+      </Suspense>
+    </>
   )
 }
