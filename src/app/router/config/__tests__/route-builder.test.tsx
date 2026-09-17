@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { appRoutes } from '../../route-config'
 import { buildConfiguredRoutes } from '../route-builder'
 import {
   AppLayout,
@@ -19,6 +20,12 @@ const route = (
 })
 
 describe('configured route builder', () => {
+  it('keeps the login page outside the user layout navbar', () => {
+    const loginRoute = appRoutes.find((item) => item.id === 'login')
+
+    expect(loginRoute?.layout).toBe(AppLayout.Standalone)
+  })
+
   it('uses UserLayout by default and keeps standalone routes outside it', () => {
     const routes = buildConfiguredRoutes([
       route('login', AppLayout.Standalone),

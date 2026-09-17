@@ -16,14 +16,44 @@
   "auth": {
     "login": {
       "title": "Đăng nhập",
-      "description": "Đăng nhập để tiếp tục tới trang yêu cầu quyền truy cập.",
+      "description": "Chào mừng trở lại! Vui lòng nhập thông tin tài khoản của bạn.",
+      "brand": {
+        "name": "EDUMY",
+        "eyebrow": "Nền tảng học trực tuyến",
+        "title": "Học tập chủ động, phát triển mỗi ngày",
+        "description": "Nền tảng E-learning giúp bạn dễ dàng tiếp cận khóa học, theo dõi tiến độ và đánh giá kết quả trong một trải nghiệm học tập trực tuyến liền mạch.",
+        "features": {
+          "responsive": "Học mọi lúc, mọi nơi trên mọi thiết bị",
+          "personalized": "Lộ trình học rõ ràng, phù hợp với mục tiêu",
+          "certificate": "Theo dõi tiến độ và nhận chứng nhận hoàn thành"
+        },
+        "testimonial": {
+          "quote": "EDUMY giúp tôi chủ động sắp xếp thời gian, dễ dàng theo dõi tiến độ và duy trì thói quen học tập mỗi ngày.",
+          "author": "Minh Thư",
+          "initials": "MT",
+          "role": "Học viên khóa Lập trình Web"
+        }
+      },
       "fields": {
         "email": "Email",
-        "password": "Mật khẩu"
+        "emailPlaceholder": "Nhập địa chỉ email của bạn",
+        "password": "Mật khẩu",
+        "passwordPlaceholder": "Nhập mật khẩu của bạn"
       },
       "actions": {
         "submit": "Đăng nhập",
-        "pending": "Đang đăng nhập..."
+        "pending": "Đang đăng nhập...",
+        "showPassword": "Hiện mật khẩu",
+        "hidePassword": "Ẩn mật khẩu",
+        "google": "Đăng nhập với Google",
+        "register": "Đăng ký ngay"
+      },
+      "divider": "Hoặc đăng nhập bằng",
+      "signupPrompt": "Chưa có tài khoản?",
+      "footer": {
+        "terms": "Điều khoản dịch vụ",
+        "privacy": "Chính sách bảo mật",
+        "copyright": "© {{year}} EDUMY. Đề tài khóa luận tốt nghiệp — Khoa CNTT, Đại học Công Thương TP.HCM."
       },
       "validation": {
         "invalidEmail": "Email không hợp lệ",

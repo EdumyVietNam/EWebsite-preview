@@ -24,11 +24,11 @@ export const LanguageSwitcher: FC = () => {
   }
 
   return (
-    <label className="flex items-center gap-2 text-sm text-gray-700">
+    <label className="flex items-center gap-2 text-sm text-text-secondary">
       <span>{t('label')}</span>
       <select
         aria-label={t('label')}
-        className="rounded-md border border-gray-300 bg-white px-2 py-1 outline-none focus:border-blue-500"
+        className="rounded-md border border-border-default bg-surface-default px-2 py-1 outline-none focus:border-border-focus"
         onChange={handleChange}
         value={language ?? SupportedLanguage.Vietnamese}
       >
