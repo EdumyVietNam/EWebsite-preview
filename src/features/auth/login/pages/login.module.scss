@@ -476,9 +476,14 @@
   line-height: $line-height-body;
   text-align: center;
 
-  span {
+  a {
     color: $color-primary-600;
     font-weight: $font-weight-bold;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
   }
 }
 

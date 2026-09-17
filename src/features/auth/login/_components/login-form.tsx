@@ -1,7 +1,8 @@
 import { useState, type FormEventHandler } from 'react'
 import type { FieldErrors, UseFormRegister } from 'react-hook-form'
+import { Link } from 'react-router-dom'
 import { SP_CONSTANT } from '@/shared/constants/localize'
-import { useTranslationCustom } from '@/shared/hooks'
+import { useLocaleRouter, useTranslationCustom } from '@/shared/hooks'
 import { HideIcon, LockIcon, MailIcon, ShowIcon } from '@/shared/icons'
 import type { LoginFormValues } from '../hooks/use-login'
 import styles from '../pages/login.module.scss'
@@ -49,6 +50,7 @@ export const LoginForm = ({
   const { t } = useTranslationCustom({
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.login,
   })
+  const { buildPath } = useLocaleRouter()
   const emailErrorId = errors.email ? 'login-email-error' : undefined
   const passwordErrorId = errors.password
     ? 'login-password-error'
@@ -149,7 +151,7 @@ export const LoginForm = ({
 
       <p className={styles.signupHint}>
         {t('signupPrompt')}{' '}
-        <span>{t('actions.register')}</span>
+        <Link to={buildPath('/register')}>{t('actions.register')}</Link>
       </p>
 
       <footer className={styles.formFooter}>
