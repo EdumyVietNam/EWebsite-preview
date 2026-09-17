@@ -1,2 +1,12 @@
 @use 'variables' as *;
 @use 'mixins' as *;
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+}
