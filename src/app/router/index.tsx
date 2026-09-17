@@ -7,7 +7,7 @@ import {
 } from './locale-routing'
 
 const HomePage = lazy(() => import('@/pages/home'))
-const LoginPage = lazy(() => import('@/pages/login'))
+const LoginPage = lazy(() => import('@/features/auth/login/pages/login'))
 const NotFoundPage = lazy(() => import('@/pages/not-found'))
 
 const router = createBrowserRouter([

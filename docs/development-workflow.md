@@ -18,7 +18,7 @@ dùng constant `QUERY_KEYS.COURSES` viết tay.
 
 | Nhu cầu | Vị trí |
 | --- | --- |
-| Route mới | `src/pages/<page>` và `src/app/router` |
+| Route/màn hình mới | `src/features/<scope>/<group>/<screen>/pages` và `src/app/router` |
 | Khối UI gồm nhiều feature | `src/widgets/<widget>` |
 | Use case như login/create course | `src/features/<domain>/<action>` |
 | Backend DTO/VM/model | `src/entities` |
@@ -114,30 +114,38 @@ Không invalidate `courseQueryKeys.all` nếu chỉ hai nhánh bị ảnh hưở
 đổi ở System module cũng làm Course module stale, invalidate cross-module keys
 như các options System Course/Exam hiện có.
 
-## Quy trình thêm page và protected route
+## Quy trình thêm màn hình và protected route
 
-1. Tạo `src/pages/<name>/index.tsx` với default export để lazy import.
-2. Thêm `lazy(() => import('@/pages/<name>'))` trong router.
+1. Tạo màn hình trong `pages/` của feature tương ứng.
+2. Lazy import trực tiếp file page trong router.
 3. Chọn `RequireAuth` hoặc `RequirePolicy`.
 4. Dùng cùng policy qua `useAuthorization()` cho menu/action.
-5. Test anonymous, đúng role và sai role.
+5. Chạy lint, các test hiện có và production build.
 
 Ví dụ xem [Authorization và routing](./authorization-and-routing.md).
 
 ## Quy trình thêm feature
 
-Feature là một hành động có ý nghĩa với người dùng, không chỉ là component hiển
-thị. Cấu trúc khuyến nghị:
+Feature là một nhóm màn hình/chức năng có ý nghĩa với người dùng, không chỉ là
+component hiển thị. Cấu trúc màn hình chuẩn:
 
 ```text
-src/features/courses/update-course/
-├── model/       # schema, hook hoặc state riêng
-├── ui/          # form/dialog/button thực hiện use case
-└── index.ts     # public API của slice
+src/features/<scope>/<group>/<screen>/
+├── pages/          # page component được router sử dụng
+├── hooks/          # custom hook và orchestration của màn hình
+└── _components/    # component chỉ dùng trong màn hình hiện tại
 ```
 
-Không import trực tiếp giữa hai feature sibling. Page/widget phối hợp chúng hoặc
-đưa logic dùng chung xuống `entities`/`shared` nếu thật sự domain-agnostic.
+Feature ngắn như authentication có thể dùng `src/features/auth/login/`. Schema
+của màn hình được khai báo trực tiếp trong page; utility dùng lại đặt tại
+`shared/utils`. Router lazy import trực tiếp file trong `pages/`.
+
+Không bắt buộc tạo `index.ts` cho từng màn hình hoặc thư mục con. Chỉ thêm barrel
+khi feature có nhiều public export hoặc được nhiều consumer sử dụng.
+
+Khi một màn hình compose feature khác, chỉ import qua public `index.ts` của
+feature đó. Đưa logic dùng chung xuống `entities`/`shared` nếu thật sự
+domain-agnostic.
 
 ## Naming
 
@@ -173,4 +181,3 @@ import { courseQueryOptions } from '@/entities'
 - Test cho logic quan trọng được bổ sung.
 - Docs và API reference được cập nhật.
 - `npm run lint`, `npm test`, `npm run build` pass.
-
