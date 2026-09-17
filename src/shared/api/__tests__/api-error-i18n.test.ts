@@ -5,7 +5,7 @@ import {
   changeLanguage,
   initializeI18n,
   SupportedLanguage,
-} from '@/shared/i18n'
+} from '@/shared/lib/i18n'
 
 describe('localized API errors', () => {
   beforeAll(() => initializeI18n())

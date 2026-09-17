@@ -7,7 +7,7 @@ import {
   getUrlLanguage,
   SupportedLanguage,
   type SupportedLanguage as Language,
-} from '@/shared/i18n'
+} from '@/shared/lib/i18n'
 
 export const LanguageSwitcher: FC = () => {
   const { t } = useTranslationCustom({

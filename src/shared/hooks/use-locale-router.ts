@@ -10,7 +10,7 @@ import {
   buildLocalizedPath,
   getCurrentLanguage,
   isSupportedLanguage,
-} from '@/shared/i18n'
+} from '@/shared/lib/i18n'
 
 interface UseLocaleRouterReturn {
   navigate: NavigateFunction

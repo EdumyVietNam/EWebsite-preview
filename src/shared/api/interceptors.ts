@@ -6,7 +6,7 @@ import axios, {
 } from "axios";
 import type { RefreshTokenResponse } from "@/entities";
 import { appConfig } from "@/shared/config";
-import { getCurrentLanguage } from "@/shared/i18n";
+import { getCurrentLanguage } from "@/shared/lib/i18n";
 import {
   clearAuthTokens,
   getAccessToken,

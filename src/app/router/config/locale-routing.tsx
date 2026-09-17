@@ -13,7 +13,7 @@ import {
   getCurrentLanguage,
   isSupportedLanguage,
   resolveLanguage,
-} from '@/shared/i18n'
+} from '@/shared/lib/i18n'
 import { getLanguagePreference } from '@/shared/stores'
 
 const NotFoundPage = lazy(

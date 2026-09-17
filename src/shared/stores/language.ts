@@ -5,7 +5,7 @@ import {
   LANGUAGE_STORAGE_KEY,
   LEGACY_LANGUAGE_STORAGE_KEY,
   type SupportedLanguage,
-} from '@/shared/i18n/languages'
+} from '@/shared/lib/i18n/languages'
 
 interface LanguageState {
   language: SupportedLanguage | null
