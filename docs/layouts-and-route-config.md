@@ -140,7 +140,7 @@ những điều kiện này.
 | `requireAuth`        | `boolean`, tùy chọn             | Chỉ có hiệu lực với route `User` không khai báo `policy`                                  | Yêu cầu có session hợp lệ nhưng không giới hạn role                             | Route được đặt dưới `RequireAuth`. Nếu anonymous, guard chuyển tới login kèm `returnUrl`. Nếu khai báo đồng thời `policy`, route đi theo nhánh policy và `RequirePolicy` tự xử lý cả authentication                          |
 | `policy`             | `AuthorizationPolicy`, tùy chọn | Dùng enum policy, không dùng role string trực tiếp                                        | Giới hạn route theo tập role được định nghĩa trong `AUTHORIZATION_POLICY_ROLES` | User route được bọc bằng `RequirePolicy(policy)`. Admin/Instructor route nhận thêm guard nếu policy khác policy kế thừa từ layout; khi đó người dùng phải vượt qua cả hai guard. Field này không được áp dụng cho Standalone |
 | `favicon`            | `string`, tùy chọn              | Dùng URL asset mà browser truy cập được, thường từ `public`; mặc định `/favicon.png`      | Cho phép một route dùng favicon riêng                                           | `createRouteHandle()` ghi URL vào metadata; `RouteHead` lấy metadata của match sâu nhất và cập nhật thẻ `link[rel~="icon"]`                                                                                                  |
-| `navigationIcon`     | `ReactNode`, tùy chọn           | Dùng icon React dành cho menu, không dùng URL favicon                                     | Hiển thị icon cạnh label trong navigation                                       | `useLayoutNavigation()` đưa field này vào Ant Design `Menu`. Field này không tự đưa route vào menu; vẫn phải thêm `id` vào danh sách navigation tương ứng                                                                    |
+| `navigationIcon`     | `ReactNode`, tùy chọn           | Dùng icon React từ `@/shared/icons`, không dùng URL favicon                                | Hiển thị icon cạnh label trong navigation                                       | `useLayoutNavigation()` đưa field này vào Ant Design `Menu`. Field này không tự đưa route vào menu; vẫn phải thêm `id` vào danh sách navigation tương ứng                                                                    |
 | `breadcrumbParentId` | `string`, tùy chọn              | Phải trỏ tới một route `id` tồn tại và không được tạo chuỗi cha có vòng lặp               | Tạo quan hệ cha-con logic cho breadcrumb khi URL vẫn được khai báo phẳng        | `useRouteBreadcrumbs()` lần theo ID này trong `appRoutes`, đưa các route cha lên đầu chuỗi và tạo link có locale. Field này không tạo nested route, không đổi URL và không kế thừa guard                                     |
 | `showInBreadcrumb`   | `boolean`, tùy chọn             | Mặc định `true`; đặt `false` cho route không muốn hiển thị breadcrumb                     | Bật hoặc tắt toàn bộ breadcrumb của route hiện tại                              | `useRouteBreadcrumbs()` trả mảng rỗng nếu metadata của match sâu nhất có giá trị `false`. Field này không ảnh hưởng title, navigation hoặc quyền truy cập                                                                    |
 
@@ -258,12 +258,15 @@ export const RouteTitleKey = {
 Trong `src/app/router/route-config.tsx`:
 
 ```tsx
+import { SettingsIcon } from '@/shared/icons'
+
 {
   id: 'management-users',
   path: 'system-admin/users',
   titleKey: RouteTitleKey.UserManagement,
   element: <UserListPage />,
   layout: AppLayout.Admin,
+  navigationIcon: <SettingsIcon aria-hidden focusable={false} />,
   breadcrumbParentId: 'management',
 }
 ```
@@ -386,7 +389,9 @@ trước khi navigate.
 | `src/app/layouts/root-layout.tsx`            | Route head, Suspense và root outlet                       |
 | `src/shared/hooks/use-locale-router.ts`      | Tạo path theo locale và expose navigation helpers         |
 | `src/shared/auth/authorization.ts`           | Policy mapping và landing path theo role                  |
+| `src/shared/icons/index.ts`                  | Public API SVG icon được sinh tự động                     |
 | `src/shared/utils/safe-return-url.ts`        | Kiểm tra an toàn cho `returnUrl`                          |
+| `scripts/generate-icon-exports.mjs`          | Sinh và kiểm tra named exports cho thư viện icon          |
 
 ## Checklist route mới
 
@@ -397,6 +402,7 @@ trước khi navigate.
 - Title key có trong `RouteTitleKey`, `vi.json` và `en.json`.
 - Layout, `requireAuth` và `policy` phù hợp với nhóm người dùng.
 - Route ID được thêm vào navigation nếu cần hiển thị trong menu.
+- Navigation icon được import từ `@/shared/icons` và đánh dấu decorative.
 - `breadcrumbParentId` trỏ tới route ID tồn tại nếu được khai báo.
 - Không hardcode localized URL, translated title hoặc role string trong page.
-- `npm run lint`, `npm test` và `npm run build` đều pass.
+- `npm run icons:check`, `npm run lint`, `npm test` và `npm run build` đều pass.

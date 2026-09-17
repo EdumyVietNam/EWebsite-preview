@@ -66,6 +66,38 @@ Khi thêm dark mode:
 Giữ override Ant Design ở scope hẹp; tránh selector global sâu phụ thuộc DOM nội
 bộ thư viện vì upgrade dễ vỡ.
 
+## Thư viện SVG icon
+
+SVG dùng như React component nằm trong `src/shared/icons/assets`, được phân nhóm
+theo thư mục nguồn. Không đặt component icon trong `public`: Vite chỉ phục vụ
+file ở `public` bằng URL và không đưa chúng qua SVGR.
+
+`vite-plugin-svgr` xử lý import có hậu tố `?react`. Public API
+`src/shared/icons/index.ts` được sinh tự động và cung cấp named export cho toàn
+bộ icon:
+
+```tsx
+import { House01Icon, SettingsIcon } from '@/shared/icons'
+
+<House01Icon aria-hidden focusable={false} />
+```
+
+Khi thêm, xóa hoặc đổi tên SVG:
+
+```bash
+npm run icons:generate
+npm run icons:check
+```
+
+Không sửa `src/shared/icons/index.ts` bằng tay. Script codegen chuyển tên file
+sang PascalCase và thêm hậu tố `Icon`; ví dụ `Book_Open.svg` thành
+`BookOpenIcon`. Codegen dừng với lỗi nếu hai file sinh ra cùng tên export.
+
+SVGR đặt kích thước mặc định thành `1em` và chuyển màu stroke `#0F172A` của bộ
+asset sang `currentColor`, vì vậy icon kế thừa kích thước và màu từ component
+cha. Icon chỉ mang tính trang trí phải có `aria-hidden` và `focusable={false}`;
+icon-only button vẫn phải có accessible name trên button.
+
 ## Shared UI primitives
 
 Các thư mục sau hiện chỉ là placeholder/chưa có implementation dùng chung:
@@ -134,4 +166,3 @@ cần horizontal scroll hoặc responsive representation, không làm viewport t
 - Responsive và keyboard usable.
 - Không phụ thuộc placeholder export.
 - Theme light/dark được cân nhắc nếu feature liên quan.
-

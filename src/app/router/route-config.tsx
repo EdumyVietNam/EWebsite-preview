@@ -10,6 +10,11 @@ import {
   RouteTitleKey,
   type AppRouteConfig,
 } from "./config/route-types";
+import {
+  BookOpenIcon,
+  House01Icon,
+  SettingsIcon,
+} from "@/shared/icons";
 
 export const DEFAULT_ROUTE_FAVICON = "/favicon.png";
 
@@ -19,6 +24,7 @@ export const appRoutes: AppRouteConfig[] = [
     index: true,
     titleKey: RouteTitleKey.Home,
     element: <HomePage />,
+    navigationIcon: <House01Icon aria-hidden focusable={false} />,
   },
   {
     id: "login",
@@ -34,6 +40,7 @@ export const appRoutes: AppRouteConfig[] = [
     titleKey: RouteTitleKey.Management,
     element: <ManagementDashboardPage />,
     layout: AppLayout.Admin,
+    navigationIcon: <SettingsIcon aria-hidden focusable={false} />,
   },
   {
     id: "teaching",
@@ -41,6 +48,7 @@ export const appRoutes: AppRouteConfig[] = [
     titleKey: RouteTitleKey.Teaching,
     element: <TeachingDashboardPage />,
     layout: AppLayout.Instructor,
+    navigationIcon: <BookOpenIcon aria-hidden focusable={false} />,
   },
   {
     id: "not-found",
