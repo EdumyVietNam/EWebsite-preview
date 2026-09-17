@@ -143,6 +143,6 @@ describe('API query coverage', () => {
     }
 
     expect(entries).toHaveLength(31)
-    expect(endpointCount).toBe(169)
+    expect(endpointCount).toBe(170)
   })
 })

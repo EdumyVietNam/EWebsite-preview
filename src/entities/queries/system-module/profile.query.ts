@@ -20,14 +20,24 @@ export const profileMutationOptions = {
     mutationKey: systemMutationKeys.profile.update(),
     mutationFn: (payload: UpdateProfileRequest) => profileApi.update(payload),
     onSuccess: async () =>
-      invalidateKeys(queryClient, systemQueryKeys.profile(), authQueryKeys.profiles()),
+      invalidateKeys(
+        queryClient,
+        systemQueryKeys.profile(),
+        authQueryKeys.profiles(),
+        authQueryKeys.currentUser(),
+      ),
   }),
   uploadAvatar: (queryClient: QueryClient) => mutationOptions({
     mutationKey: systemMutationKeys.profile.uploadAvatar(),
     mutationFn: ({ file, signal, onUploadProgress }: FileUploadMutationVariables) =>
       profileApi.uploadAvatar(file, { signal, onUploadProgress }),
     onSuccess: async () =>
-      invalidateKeys(queryClient, systemQueryKeys.profile(), authQueryKeys.profiles()),
+      invalidateKeys(
+        queryClient,
+        systemQueryKeys.profile(),
+        authQueryKeys.profiles(),
+        authQueryKeys.currentUser(),
+      ),
   }),
   deleteUser: (queryClient: QueryClient) => mutationOptions({
     mutationKey: systemMutationKeys.profile.deleteUser(),

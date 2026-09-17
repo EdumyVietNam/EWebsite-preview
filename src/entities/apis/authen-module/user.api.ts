@@ -1,4 +1,7 @@
-import type { UserPaginationResponse } from "@/entities/viewmodels";
+import type {
+  UserDetailResponse,
+  UserPaginationResponse,
+} from "@/entities/viewmodels";
 import {
   authApiClient,
   createApiRequester,
@@ -9,6 +12,12 @@ import type { PagingRequest } from "@/shared/types";
 const userRequest = createApiRequester(authApiClient);
 
 export const userApi = {
+  getCurrent: (options?: ApiCallOptions) =>
+    userRequest<UserDetailResponse>({
+      method: "GET",
+      url: "/api/v2/User",
+      signal: options?.signal,
+    }),
   pagination: (payload: PagingRequest, options?: ApiCallOptions) =>
     userRequest<UserPaginationResponse>({
       method: "POST",
