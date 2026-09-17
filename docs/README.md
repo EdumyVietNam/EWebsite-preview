@@ -34,11 +34,12 @@ runtime, pull request phải cập nhật tài liệu liên quan trong cùng tha
 ### Hoàn thiện và phát hành
 
 1. [Form và validation](./forms-and-validation.md)
-2. [Internationalization](./internationalization.md)
-3. [Styling và UI](./styling-and-ui.md)
-4. [Design tokens](./design-tokens.md)
-5. [Configuration và deployment](./configuration-and-deployment.md)
-6. [Troubleshooting](./troubleshooting.md)
+2. [Toast notification](./toast.md)
+3. [Internationalization](./internationalization.md)
+4. [Styling và UI](./styling-and-ui.md)
+5. [Design tokens](./design-tokens.md)
+6. [Configuration và deployment](./configuration-and-deployment.md)
+7. [Troubleshooting](./troubleshooting.md)
 
 ## Bản đồ tài liệu
 
@@ -56,6 +57,7 @@ runtime, pull request phải cập nhật tài liệu liên quan trong cùng tha
 | [Authorization và routing](./authorization-and-routing.md) | Route guard, policy và ẩn/hiện action |
 | [Layout và route config](./layouts-and-route-config.md) | Khai báo route metadata, layout, menu và breadcrumb |
 | [Form và validation](./forms-and-validation.md) | React Hook Form, Zod và backend field errors |
+| [Toast notification](./toast.md) | Hiển thị lỗi form API bằng toast toàn cục |
 | [Internationalization](./internationalization.md) | Cấu hình i18next và thêm bản dịch an toàn |
 | [Xử lý lỗi](./error-handling.md) | Hiển thị lỗi HTTP nhất quán |
 | [Testing](./testing.md) | Chạy và bổ sung test |
@@ -86,7 +88,7 @@ runtime, pull request phải cập nhật tài liệu liên quan trong cùng tha
 - Refresh token sử dụng single-flight và mỗi request chỉ retry tối đa một lần.
 - Router được sinh từ route config, hỗ trợ User, Admin/Maintainer, Instructor và
   Standalone layout; `/system-admin` và `/instructor-panel` đã có policy guard.
-- Các package `shared/ui` hiện là placeholder; chỉ public component sau khi đã
-  triển khai và export rõ ràng.
+- `shared/ui` cung cấp toast lỗi toàn cục cho form mutation opt-in qua
+  `meta.showErrorToast`.
 - Runtime i18n hỗ trợ `vi/en`, tự chọn và persist ngôn ngữ, đồng thời gửi
   `Accept-Language` tới backend; xem tài liệu internationalization khi thêm key.
