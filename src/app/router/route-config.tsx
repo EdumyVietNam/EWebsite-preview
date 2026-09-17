@@ -11,7 +11,7 @@ import {
   type AppRouteConfig,
 } from "./config/route-types";
 
-export const DEFAULT_ROUTE_FAVICON = "/favicon.svg";
+export const DEFAULT_ROUTE_FAVICON = "/favicon.png";
 
 export const appRoutes: AppRouteConfig[] = [
   {

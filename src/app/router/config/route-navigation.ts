@@ -79,7 +79,7 @@ export const useRouteBreadcrumbs = () => {
           id: parentRoute.id,
           titleKey: parentRoute.titleKey,
           layout: parentRoute.layout ?? "user",
-          favicon: parentRoute.favicon ?? "/favicon.svg",
+          favicon: parentRoute.favicon ?? "/favicon.png",
           navigationIcon: parentRoute.navigationIcon,
           breadcrumbParentId: parentRoute.breadcrumbParentId,
           showInBreadcrumb: parentRoute.showInBreadcrumb ?? true,

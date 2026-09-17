@@ -5,6 +5,8 @@ import { useTranslationCustom } from "@/shared/hooks";
 import { DEFAULT_ROUTE_FAVICON } from "../route-config";
 import type { AppRouteHandle, AppRouteMetadata } from "./route-types";
 
+const APP_NAME = "Edumy";
+
 const getRouteMetadata = (handle: unknown) =>
   (handle as AppRouteHandle | undefined)?.routeMetadata;
 
@@ -27,7 +29,7 @@ export const RouteHead = () => {
   useEffect(() => {
     if (!metadata) return;
 
-    document.title = t(metadata.titleKey);
+    document.title = `${APP_NAME} | ${t(metadata.titleKey)}`;
 
     const favicon =
       document.querySelector<HTMLLinkElement>('link[rel~="icon"]') ??
