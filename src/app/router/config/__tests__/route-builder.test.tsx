@@ -1,0 +1,46 @@
+import { describe, expect, it } from 'vitest'
+import { buildConfiguredRoutes } from '../route-builder'
+import {
+  AppLayout,
+  RouteTitleKey,
+  type AppRouteConfig,
+  type AppRouteHandle,
+} from '../route-types'
+
+const route = (
+  id: string,
+  layout?: AppLayout,
+): AppRouteConfig => ({
+  id,
+  path: id,
+  titleKey: RouteTitleKey.Home,
+  element: <div>{id}</div>,
+  layout,
+})
+
+describe('configured route builder', () => {
+  it('uses UserLayout by default and keeps standalone routes outside it', () => {
+    const routes = buildConfiguredRoutes([
+      route('login', AppLayout.Standalone),
+      route('home'),
+    ])
+
+    expect(routes).toHaveLength(2)
+    expect(routes[0].path).toBe('login')
+    expect(routes[1].children?.[0].path).toBe('home')
+    expect(
+      (routes[1].children?.[0].handle as AppRouteHandle).routeMetadata.layout,
+    ).toBe(AppLayout.User)
+  })
+
+  it('groups admin and instructor routes behind their layout branches', () => {
+    const routes = buildConfiguredRoutes([
+      route('management', AppLayout.Admin),
+      route('teaching', AppLayout.Instructor),
+    ])
+
+    expect(routes).toHaveLength(2)
+    expect(routes[0].children?.[0].children?.[0].path).toBe('management')
+    expect(routes[1].children?.[0].children?.[0].path).toBe('teaching')
+  })
+})

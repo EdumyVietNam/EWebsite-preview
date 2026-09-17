@@ -1,13 +1,13 @@
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import { lazy, type FC } from 'react'
 import { RootLayout } from '@/app/layouts/root-layout'
+import { appRoutes } from './config/route-config'
+import { buildConfiguredRoutes } from './config/route-builder'
 import {
   CanonicalLocaleRedirect,
   LocaleBoundary,
-} from './locale-routing'
+} from './config/locale-routing'
 
-const HomePage = lazy(() => import('@/features/common/home/pages/home'))
-const LoginPage = lazy(() => import('@/features/auth/login/pages/login'))
 const NotFoundPage = lazy(
   () => import('@/features/common/not-found/pages/not-found'),
 )
@@ -21,11 +21,7 @@ const router = createBrowserRouter([
     children: [
       {
         element: <RootLayout />,
-        children: [
-          { index: true, element: <HomePage /> },
-          { path: 'login', element: <LoginPage /> },
-          { path: '*', element: <NotFoundPage /> },
-        ],
+        children: buildConfiguredRoutes(appRoutes),
       },
     ],
   },
@@ -34,4 +30,4 @@ const router = createBrowserRouter([
 
 export const AppRouter: FC = () => <RouterProvider router={router} />
 
-export { RequireAuth, RequirePolicy } from './route-guards'
+export { RequireAuth, RequirePolicy } from './config/route-guards'

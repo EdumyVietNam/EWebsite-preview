@@ -1,0 +1,51 @@
+import type { ReactNode } from 'react'
+import type { AuthorizationPolicy } from '@/shared/auth'
+
+export const AppLayout = {
+  User: 'user',
+  Admin: 'admin',
+  Instructor: 'instructor',
+  Standalone: 'standalone',
+} as const
+
+export type AppLayout = (typeof AppLayout)[keyof typeof AppLayout]
+
+export const RouteTitleKey = {
+  Home: 'home',
+  Login: 'login',
+  Management: 'management',
+  Teaching: 'teaching',
+  NotFound: 'notFound',
+} as const
+
+export type RouteTitleKey =
+  (typeof RouteTitleKey)[keyof typeof RouteTitleKey]
+
+export interface AppRouteConfig {
+  id: string
+  path?: string
+  index?: boolean
+  titleKey: RouteTitleKey
+  element: ReactNode
+  layout?: AppLayout
+  requireAuth?: boolean
+  policy?: AuthorizationPolicy
+  favicon?: string
+  navigationIcon?: ReactNode
+  breadcrumbParentId?: string
+  showInBreadcrumb?: boolean
+}
+
+export interface AppRouteMetadata {
+  id: string
+  titleKey: RouteTitleKey
+  layout: AppLayout
+  favicon: string
+  navigationIcon?: ReactNode
+  breadcrumbParentId?: string
+  showInBreadcrumb: boolean
+}
+
+export interface AppRouteHandle {
+  routeMetadata: AppRouteMetadata
+}
