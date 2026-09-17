@@ -36,8 +36,9 @@ runtime, pull request phải cập nhật tài liệu liên quan trong cùng tha
 1. [Form và validation](./forms-and-validation.md)
 2. [Internationalization](./internationalization.md)
 3. [Styling và UI](./styling-and-ui.md)
-4. [Configuration và deployment](./configuration-and-deployment.md)
-5. [Troubleshooting](./troubleshooting.md)
+4. [Design tokens](./design-tokens.md)
+5. [Configuration và deployment](./configuration-and-deployment.md)
+6. [Troubleshooting](./troubleshooting.md)
 
 ## Bản đồ tài liệu
 
@@ -59,6 +60,7 @@ runtime, pull request phải cập nhật tài liệu liên quan trong cùng tha
 | [Xử lý lỗi](./error-handling.md) | Hiển thị lỗi HTTP nhất quán |
 | [Testing](./testing.md) | Chạy và bổ sung test |
 | [Styling và UI](./styling-and-ui.md) | Tailwind, Ant Design và SCSS |
+| [Design tokens](./design-tokens.md) | Sử dụng typography và màu trong Tailwind, SCSS, TypeScript, Ant Design |
 | [Configuration và deployment](./configuration-and-deployment.md) | Env, build, reverse proxy và release |
 | [Security](./security.md) | Threat boundaries và checklist bảo mật |
 | [Troubleshooting](./troubleshooting.md) | Chẩn đoán lỗi thường gặp |
@@ -79,7 +81,7 @@ runtime, pull request phải cập nhật tài liệu liên quan trong cùng tha
 ## Trạng thái hiện tại
 
 - 4 Axios clients: Authentication, Course, Payment và System.
-- 31 controller API, 169 API methods và query/mutation options tương ứng.
+- 31 controller API, 170 API methods và query/mutation options tương ứng.
 - JWT lưu bằng Zustand persistence; access token được decode để phục vụ UI.
 - Refresh token sử dụng single-flight và mỗi request chỉ retry tối đa một lần.
 - Router được sinh từ route config, hỗ trợ User, Admin/Maintainer, Instructor và

@@ -55,6 +55,8 @@ import { ColorTokens, TypographyTokens } from '@/shared/constants'
 ```
 
 Font Inter được tải từ Google Fonts trong `index.html`, với weight 400 và 700.
+Xem [Design tokens](./design-tokens.md) để tra cứu đầy đủ typography, palette,
+semantic colors và ví dụ cho từng styling layer.
 
 Ví dụ composition:
 
