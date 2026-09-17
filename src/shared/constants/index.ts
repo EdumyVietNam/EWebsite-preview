@@ -117,3 +117,10 @@ export type CourseJobType = (typeof CourseJobType)[keyof typeof CourseJobType];
 export type JobProgressStatusName = keyof typeof JobProgressStatus;
 export type CourseJobTypeName = keyof typeof CourseJobType;
 export type VideoStatusName = keyof typeof VideoStatus;
+
+export {
+  ColorTokens,
+  TypographyTokens,
+  type ColorTokens as ColorTokenMap,
+  type TypographyTokens as TypographyTokenMap,
+} from './design-tokens'
