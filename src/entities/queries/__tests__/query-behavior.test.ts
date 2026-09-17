@@ -26,6 +26,12 @@ describe('query keys and options', () => {
     })
   })
 
+  it('opts the register form into global API error toasts', () => {
+    expect(authMutationOptions.register().meta).toEqual({
+      showErrorToast: true,
+    })
+  })
+
   it('normalizes optional values and keeps chat cursor out of the key', () => {
     expect(courseQueryKeys.cart()).toEqual(courseQueryKeys.cart(null))
     expect(systemQueryKeys.chatMessages(7)).toEqual(
