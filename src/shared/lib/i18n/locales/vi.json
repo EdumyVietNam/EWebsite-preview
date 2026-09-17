@@ -65,6 +65,92 @@
       "errors": {
         "missingAccessToken": "Máy chủ không trả về access token"
       }
+    },
+    "register": {
+      "title": "Đăng ký tài khoản",
+      "description": "Tạo tài khoản EDUMY để bắt đầu hành trình học tập của bạn.",
+      "fields": {
+        "lastName": "Họ",
+        "firstName": "Tên",
+        "email": "Email",
+        "password": "Mật khẩu",
+        "confirmPassword": "Xác nhận mật khẩu",
+        "dateOfBirth": "Ngày sinh",
+        "gender": "Giới tính",
+        "province": "Tỉnh / Thành phố",
+        "ward": "Phường / Xã",
+        "address": "Địa chỉ"
+      },
+      "placeholders": {
+        "lastName": "Nguyễn",
+        "firstName": "Minh Anh",
+        "email": "Nhập địa chỉ email của bạn",
+        "password": "Tối thiểu 8 ký tự",
+        "confirmPassword": "Nhập lại mật khẩu",
+        "gender": "Chọn giới tính",
+        "province": "Chọn tỉnh / thành phố",
+        "ward": "Chọn phường / xã",
+        "address": "Số nhà, tên đường, khu phố..."
+      },
+      "gender": {
+        "male": "Nam",
+        "female": "Nữ",
+        "other": "Khác"
+      },
+      "terms": {
+        "prefix": "Tôi đồng ý với",
+        "service": "Điều khoản dịch vụ",
+        "and": "và",
+        "privacy": "Chính sách bảo mật",
+        "suffix": "của EDUMY."
+      },
+      "actions": {
+        "submit": "Đăng ký",
+        "pending": "Đang đăng ký...",
+        "login": "Đăng nhập",
+        "showPassword": "Hiện mật khẩu",
+        "hidePassword": "Ẩn mật khẩu"
+      },
+      "loginPrompt": "Đã có tài khoản?",
+      "province": {
+        "loading": "Đang tải tỉnh thành...",
+        "error": "Không thể tải danh sách tỉnh thành.",
+        "retry": "Thử lại"
+      },
+      "validation": {
+        "firstNameRequired": "Vui lòng nhập tên",
+        "lastNameRequired": "Vui lòng nhập họ",
+        "nameMax": "Họ và tên không được vượt quá 50 ký tự",
+        "invalidEmail": "Email không hợp lệ",
+        "passwordMin": "Mật khẩu phải có ít nhất 8 ký tự",
+        "confirmPasswordRequired": "Vui lòng xác nhận mật khẩu",
+        "passwordMismatch": "Mật khẩu xác nhận không khớp",
+        "dateOfBirthRequired": "Vui lòng chọn ngày sinh",
+        "dateOfBirthFuture": "Ngày sinh không được ở tương lai",
+        "genderRequired": "Vui lòng chọn giới tính",
+        "provinceRequired": "Vui lòng chọn tỉnh hoặc thành phố",
+        "wardRequired": "Vui lòng chọn phường hoặc xã",
+        "addressMax": "Địa chỉ không được vượt quá 250 ký tự",
+        "termsRequired": "Bạn cần đồng ý với điều khoản để đăng ký"
+      }
+    },
+    "checkEmail": {
+      "title": "Kiểm tra email của bạn",
+      "description": "Chúng tôi đã gửi liên kết kích hoạt tài khoản đến địa chỉ email của bạn.",
+      "tip": "Nếu không thấy email, hãy kiểm tra thư mục Spam.",
+      "backPrompt": "Tài khoản đã được kích hoạt?",
+      "backAction": "Quay lại đăng nhập"
+    },
+    "activeAccount": {
+      "pendingTitle": "Đang kích hoạt tài khoản",
+      "pendingDescription": "Vui lòng chờ trong giây lát, chúng tôi đang xác thực liên kết của bạn.",
+      "successTitle": "Kích hoạt tài khoản thành công",
+      "successDescription": "Tài khoản EDUMY của bạn đã sẵn sàng. Bạn có thể đăng nhập ngay bây giờ.",
+      "errorTitle": "Không thể kích hoạt tài khoản",
+      "missingToken": "Liên kết kích hoạt không chứa token hợp lệ.",
+      "retry": "Thử kích hoạt lại",
+      "login": "Đăng nhập",
+      "backToLogin": "Quay lại đăng nhập"
     }
   },
   "errors": {
@@ -84,6 +170,9 @@
   "routes": {
     "home": "Trang chủ",
     "login": "Đăng nhập",
+    "register": "Đăng ký",
+    "checkEmail": "Kiểm tra email",
+    "activeAccount": "Kích hoạt tài khoản",
     "management": "Quản trị",
     "teaching": "Giảng dạy",
     "notFound": "Không tìm thấy trang"

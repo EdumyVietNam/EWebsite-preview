@@ -65,6 +65,92 @@
       "errors": {
         "missingAccessToken": "The server did not return an access token"
       }
+    },
+    "register": {
+      "title": "Create an account",
+      "description": "Create your EDUMY account and start your learning journey.",
+      "fields": {
+        "lastName": "Last name",
+        "firstName": "First name",
+        "email": "Email",
+        "password": "Password",
+        "confirmPassword": "Confirm password",
+        "dateOfBirth": "Date of birth",
+        "gender": "Gender",
+        "province": "Province / City",
+        "ward": "Ward / Commune",
+        "address": "Address"
+      },
+      "placeholders": {
+        "lastName": "Nguyen",
+        "firstName": "Minh Anh",
+        "email": "Enter your email address",
+        "password": "At least 8 characters",
+        "confirmPassword": "Enter your password again",
+        "gender": "Select gender",
+        "province": "Select a province or city",
+        "ward": "Select a ward or commune",
+        "address": "House number, street, neighborhood..."
+      },
+      "gender": {
+        "male": "Male",
+        "female": "Female",
+        "other": "Other"
+      },
+      "terms": {
+        "prefix": "I agree to EDUMY's",
+        "service": "Terms of Service",
+        "and": "and",
+        "privacy": "Privacy Policy",
+        "suffix": "."
+      },
+      "actions": {
+        "submit": "Create account",
+        "pending": "Creating account...",
+        "login": "Sign in",
+        "showPassword": "Show password",
+        "hidePassword": "Hide password"
+      },
+      "loginPrompt": "Already have an account?",
+      "province": {
+        "loading": "Loading provinces...",
+        "error": "Unable to load provinces.",
+        "retry": "Try again"
+      },
+      "validation": {
+        "firstNameRequired": "Please enter your first name",
+        "lastNameRequired": "Please enter your last name",
+        "nameMax": "Names cannot exceed 50 characters",
+        "invalidEmail": "Please enter a valid email address",
+        "passwordMin": "Password must contain at least 8 characters",
+        "confirmPasswordRequired": "Please confirm your password",
+        "passwordMismatch": "The passwords do not match",
+        "dateOfBirthRequired": "Please select your date of birth",
+        "dateOfBirthFuture": "Date of birth cannot be in the future",
+        "genderRequired": "Please select a gender",
+        "provinceRequired": "Please select a province or city",
+        "wardRequired": "Please select a ward or commune",
+        "addressMax": "Address cannot exceed 250 characters",
+        "termsRequired": "You must accept the terms to create an account"
+      }
+    },
+    "checkEmail": {
+      "title": "Check your email",
+      "description": "We sent an account activation link to your email address.",
+      "tip": "If you cannot find the email, please check your Spam folder.",
+      "backPrompt": "Already activated your account?",
+      "backAction": "Back to sign in"
+    },
+    "activeAccount": {
+      "pendingTitle": "Activating your account",
+      "pendingDescription": "Please wait while we verify your activation link.",
+      "successTitle": "Account activated successfully",
+      "successDescription": "Your EDUMY account is ready. You can sign in now.",
+      "errorTitle": "Unable to activate account",
+      "missingToken": "The activation link does not contain a valid token.",
+      "retry": "Try activation again",
+      "login": "Sign in",
+      "backToLogin": "Back to sign in"
     }
   },
   "errors": {
@@ -84,6 +170,9 @@
   "routes": {
     "home": "Home",
     "login": "Sign in",
+    "register": "Sign up",
+    "checkEmail": "Check email",
+    "activeAccount": "Activate account",
     "management": "Management",
     "teaching": "Teaching",
     "notFound": "Page not found"
