@@ -167,7 +167,7 @@ controller sở hữu response.
 4. Thêm query/mutation key và options factory.
 5. Xây feature, widget hoặc page sử dụng public exports.
 6. Thêm page lazy import và route config; chọn layout/policy nếu cần.
-7. Thêm test đúng rủi ro.
+7. Kiểm tra lại hành vi theo đúng rủi ro.
 8. Cập nhật docs/API reference.
 
 Không tạo một “service” thứ hai gọi Axios trực tiếp từ component vì sẽ bỏ qua

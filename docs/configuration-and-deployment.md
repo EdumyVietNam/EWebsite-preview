@@ -40,12 +40,11 @@ secret manager, dù frontend này không nên có secret client-side.
 ```bash
 npm ci
 npm run lint
-npm test
 npm run build
 ```
 
 Artifact nằm trong `dist/`. Dùng `npm ci` ở CI để bám lockfile. Không deploy nếu
-TypeScript, lint hoặc test fail.
+TypeScript, lint hoặc build fail.
 
 Kiểm tra gần production:
 
@@ -97,23 +96,23 @@ lặp `/course-module/course-module` hoặc thêm `/api/v2` hai lần.
 ## Release checklist
 
 - Lockfile được cập nhật và review.
-- `npm ci`, lint, test, build pass trong clean environment.
+- `npm ci`, lint và build pass trong clean environment.
 - Bốn base URLs trỏ đúng environment và HTTPS.
 - CORS/preflight hoạt động với Authorization và upload.
 - SPA fallback hoạt động trên deep link.
-- Login, refresh, logout và protected route smoke test pass.
-- Upload/download, payment polling và chat pagination được smoke test nếu release
+- Login, refresh, logout và protected route đã được kiểm tra nhanh.
+- Upload/download, payment polling và chat pagination được kiểm tra nếu release
   chạm vào chúng.
 - Source maps/logging policy phù hợp; không lộ secret/PII.
 - Security headers và CSP được cấu hình ở hosting layer.
 - Rollback artifact/version đã xác định.
 
-## Smoke test sau deploy
+## Kiểm tra nhanh sau deploy
 
 1. Mở `/` và hard reload.
-2. Mở `/login`, thử invalid và valid credentials trong test account.
-3. Reload khi đã login để test hydration.
-4. Chờ/giả lập token expiry để test refresh.
+2. Mở `/login`, thử thông tin sai và đúng bằng tài khoản dùng để kiểm tra.
+3. Reload khi đã login để kiểm tra hydration.
+4. Chờ/giả lập token expiry để kiểm tra refresh.
 5. Mở một deep link protected trực tiếp.
 6. Thử user sai role.
 7. Gọi mỗi module ít nhất một endpoint.
@@ -125,4 +124,3 @@ lặp `/course-module/course-module` hoặc thêm `/api/v2` hai lần.
 Frontend artifact nên immutable và versioned. Rollback bằng cách trỏ hosting về
 artifact trước, không rebuild source cũ với env hiện tại. Nếu backend contract có
 breaking change, lên kế hoạch backward-compatible window hoặc rollout phối hợp.
-

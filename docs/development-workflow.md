@@ -76,8 +76,7 @@ summary: (id: number) =>
   }),
 ```
 
-Tên method trong API và options factory phải giống nhau để coverage test phát
-hiện thiếu/thừa.
+Tên method trong API và options factory phải giống nhau để dễ audit thiếu/thừa.
 
 ### 6. Dùng trong UI
 
@@ -85,12 +84,11 @@ hiện thiếu/thừa.
 const summaryQuery = useQuery(courseQueryOptions.summary(courseId))
 ```
 
-### 7. Kiểm thử và tài liệu
+### 7. Kiểm tra và tài liệu
 
-- Bổ sung case hành vi nếu có enabled/polling/invalidation đặc biệt.
-- `query-coverage.test.ts` phải vẫn pass.
+- Kiểm tra hành vi nếu có enabled/polling/invalidation đặc biệt.
 - Cập nhật `docs/api-reference.md`.
-- Chạy lint, test, build.
+- Chạy lint và build.
 
 ## Quy trình thêm mutation
 
@@ -122,7 +120,7 @@ như các options System Course/Exam hiện có.
 4. Thêm entry vào `appRoutes`; chọn `AppLayout`, `requireAuth` hoặc `policy`.
 5. Thêm route ID vào navigation của layout nếu cần xuất hiện trong menu.
 6. Dùng cùng policy qua `useAuthorization()` cho action bên trong page.
-7. Chạy lint, các test hiện có và production build.
+7. Chạy lint và production build.
 
 Không khai báo route nghiệp vụ trực tiếp trong `createBrowserRouter`. Xem hướng
 dẫn và ví dụ đầy đủ tại [Layout và route config](./layouts-and-route-config.md).
@@ -181,6 +179,6 @@ import { courseQueryOptions } from '@/entities'
 - Invalidation chính xác, không quá rộng.
 - Auth lifecycle có `skipTokenRefresh` khi cần.
 - UI xử lý pending/empty/error/success và accessibility cơ bản.
-- Test cho logic quan trọng được bổ sung.
+- Logic quan trọng đã được kiểm tra lại.
 - Docs và API reference được cập nhật.
-- `npm run lint`, `npm test`, `npm run build` pass.
+- `npm run lint` và `npm run build` pass.

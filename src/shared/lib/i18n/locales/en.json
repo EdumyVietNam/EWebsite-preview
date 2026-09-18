@@ -79,6 +79,7 @@
         "gender": "Gender",
         "province": "Province / City",
         "ward": "Ward / Commune",
+        "occupation": "Occupation",
         "address": "Address"
       },
       "placeholders": {
@@ -88,8 +89,9 @@
         "password": "At least 8 characters",
         "confirmPassword": "Enter your password again",
         "gender": "Select gender",
-        "province": "Select a province or city",
-        "ward": "Select a ward or commune",
+        "province": "Select a province or city (optional)",
+        "ward": "Select a ward or commune (optional)",
+        "occupation": "Select an occupation (optional)",
         "address": "House number, street, neighborhood..."
       },
       "gender": {
@@ -117,6 +119,11 @@
         "error": "Unable to load provinces.",
         "retry": "Try again"
       },
+      "occupation": {
+        "loading": "Loading occupations...",
+        "error": "Unable to load occupations.",
+        "retry": "Try again"
+      },
       "validation": {
         "firstNameRequired": "Please enter your first name",
         "lastNameRequired": "Please enter your last name",
@@ -128,8 +135,6 @@
         "dateOfBirthRequired": "Please select your date of birth",
         "dateOfBirthFuture": "Date of birth cannot be in the future",
         "genderRequired": "Please select a gender",
-        "provinceRequired": "Please select a province or city",
-        "wardRequired": "Please select a ward or commune",
         "addressMax": "Address cannot exceed 250 characters",
         "termsRequired": "You must accept the terms to create an account"
       }

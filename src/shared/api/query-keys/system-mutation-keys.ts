@@ -18,6 +18,7 @@ export const systemMutationKeys = {
       'instructor-application-requirements',
     ),
     notificationTypes: createCatalogMutationKeys('notification-types'),
+    occupations: createCatalogMutationKeys('occupations'),
     provinces: createCatalogMutationKeys('provinces'),
     subjectCategories: createCatalogMutationKeys('subject-categories'),
     tags: createCatalogMutationKeys('tags'),

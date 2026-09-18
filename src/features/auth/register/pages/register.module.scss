@@ -65,6 +65,7 @@
 
 .card,
 .stateCard {
+  box-sizing: border-box;
   width: 100%;
   border: 1px solid $color-border-default;
   border-radius: 1.125rem;
@@ -280,17 +281,46 @@
 .submitButton,
 .primaryLink,
 .outlineButton {
-  display: flex;
-  width: 100%;
-  min-height: 3rem;
   align-items: center;
+  box-sizing: border-box;
   justify-content: center;
-  padding: 0.75rem 1.5rem;
   border-radius: 0.75rem;
   font-family: $font-sans;
   font-size: 0.9375rem;
   font-weight: $font-weight-bold;
+  line-height: 1.25rem;
   text-decoration: none;
+}
+
+.submitButton {
+  display: flex;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
+}
+
+.primaryLink,
+.outlineButton {
+  display: flex;
+  width: min(100%, 13rem);
+  min-height: 2.625rem;
+  padding: 0.625rem 1.25rem;
+  margin-right: auto;
+  margin-left: auto;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+
+  &:hover {
+    transform: translateY(-1px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid rgba($color-primary-500, 0.28);
+    outline-offset: 3px;
+  }
 }
 
 .submitButton,
@@ -415,7 +445,7 @@
 }
 
 .outlineButton {
-  margin-top: 1.75rem;
+  margin-top: 0.75rem;
   border: 1.5px solid $color-primary-200;
   background: $color-surface-default;
   color: $color-primary-600;
@@ -424,11 +454,16 @@
   &:hover {
     border-color: $color-primary-400;
     background: $color-primary-50;
+    box-shadow: 0 0.375rem 0.875rem rgba($color-primary-500, 0.12);
   }
 }
 
 .primaryLink {
-  margin-top: 1.75rem;
+  margin-top: 1rem;
+
+  &:hover {
+    box-shadow: 0 0.5rem 1rem rgba($color-primary-500, 0.25);
+  }
 }
 
 .loadingIcon {

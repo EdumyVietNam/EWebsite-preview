@@ -211,7 +211,7 @@ của `T` và phải được giữ nguyên; xem audit để biết các drift �
 - Thêm optional field: khai báo đúng optional/null, UI có fallback.
 - Đổi enum values: coi là breaking change; audit cả cache/polling/labels.
 - Đổi route/verb: cập nhật API object và API reference.
-- Đổi envelope: cập nhật `request.ts` và test unwrap trước khi sửa từng endpoint.
+- Đổi envelope: cập nhật `request.ts` và kiểm tra unwrap trước khi sửa từng endpoint.
 - Trả entity nhạy cảm: yêu cầu backend tạo safe response DTO, không chỉ ẩn field
   bằng TypeScript vì dữ liệu vẫn đi qua network.
 
@@ -224,4 +224,3 @@ của `T` và phải được giữ nguyên; xem audit để biết các drift �
 - Không dùng `any` và không ép type để bỏ qua mismatch.
 - Barrel export đã cập nhật.
 - API response generic là payload sau unwrap.
-

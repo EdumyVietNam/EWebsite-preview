@@ -161,8 +161,8 @@ DevTools hoặc code khác.
 2. Thêm vào `AuthRole`.
 3. Cập nhật policy map hoặc tạo policy mới.
 4. Cập nhật route/menu/action consumers.
-5. Thêm JWT test cho string, array và full ASP.NET claim nếu backend dùng.
-6. Thêm authorization decision tests.
+5. Kiểm tra JWT string, array và full ASP.NET claim nếu backend dùng.
+6. Kiểm tra các nhánh authorization decision.
 7. Xác nhận backend policy tương ứng đã enforce.
 8. Cập nhật docs/security.
 
@@ -204,7 +204,7 @@ Route nghiệp vụ được khai báo trong `appRoutes` và được builder t�
 layout/policy. Không thêm trực tiếp vào `createBrowserRouter`. Xem
 [Layout và route config](./layouts-and-route-config.md).
 
-## Test matrix cho protected route
+## Ma trận kiểm tra protected route
 
 | Session | Role | Expected |
 | --- | --- | --- |
@@ -225,4 +225,4 @@ Kiểm tra cả query string/hash trong return URL và malicious values `//host`
 - Backend endpoint enforce tương đương hoặc chặt hơn.
 - Return URL qua safe validation.
 - Loading không flash protected content.
-- Anonymous/allowed/denied tests đã có.
+- Các nhánh anonymous/allowed/denied đã được kiểm tra.

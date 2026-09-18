@@ -144,7 +144,7 @@ Không import chúng với giả định đã có component. Khi triển khai m�
 3. Forward các HTML/Ant Design props phù hợp.
 4. Có accessibility semantics.
 5. Export tại slice `index.ts`, sau đó export ở `src/shared/ui/index.ts`.
-6. Thêm test và usage example.
+6. Thêm usage example và kiểm tra các trạng thái.
 
 Không bọc Ant Design chỉ để đổi tên component; wrapper phải chuẩn hóa token,
 behavior hoặc API có giá trị thật.
@@ -181,7 +181,7 @@ cần horizontal scroll hoặc responsive representation, không làm viewport t
 
 ## Không nên làm
 
-- Import Tailwind preflight mà không regression test Ant Design.
+- Import Tailwind preflight mà không kiểm tra lại Ant Design.
 - Dùng inline hardcoded color tràn lan thay token.
 - Global override `.ant-*` quá rộng.
 - Đưa domain component vào `shared/ui`.

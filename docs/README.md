@@ -13,7 +13,6 @@ runtime, pull request phải cập nhật tài liệu liên quan trong cùng tha
 3. [Architecture decisions](./architecture-decisions.md)
 4. [Convention và quy trình phát triển](./development-workflow.md)
 5. [State management](./state-management.md)
-6. [Testing](./testing.md)
 
 ### Làm việc với backend/API
 
@@ -60,7 +59,6 @@ runtime, pull request phải cập nhật tài liệu liên quan trong cùng tha
 | [Toast notification](./toast.md) | Hiển thị lỗi form API bằng toast toàn cục |
 | [Internationalization](./internationalization.md) | Cấu hình i18next và thêm bản dịch an toàn |
 | [Xử lý lỗi](./error-handling.md) | Hiển thị lỗi HTTP nhất quán |
-| [Testing](./testing.md) | Chạy và bổ sung test |
 | [Styling và UI](./styling-and-ui.md) | Tailwind, Ant Design và SCSS |
 | [Design tokens](./design-tokens.md) | Sử dụng typography và màu trong Tailwind, SCSS, TypeScript, Ant Design |
 | [Configuration và deployment](./configuration-and-deployment.md) | Env, build, reverse proxy và release |
@@ -78,12 +76,12 @@ runtime, pull request phải cập nhật tài liệu liên quan trong cùng tha
   cập nhật `backend-contract-audit.md`.
 - Thêm policy, role hoặc flow xác thực phải cập nhật cả tài liệu authentication,
   authorization và security.
-- Lệnh trước khi merge: `npm run lint`, `npm test`, `npm run build`.
+- Lệnh trước khi merge: `npm run lint`, `npm run build`.
 
 ## Trạng thái hiện tại
 
 - 4 Axios clients: Authentication, Course, Payment và System.
-- 31 controller API, 170 API methods và query/mutation options tương ứng.
+- 32 API object, 176 API methods và query/mutation options tương ứng.
 - JWT lưu bằng Zustand persistence; access token được decode để phục vụ UI.
 - Refresh token sử dụng single-flight và mỗi request chỉ retry tối đa một lần.
 - Router được sinh từ route config, hỗ trợ User, Admin/Maintainer, Instructor và

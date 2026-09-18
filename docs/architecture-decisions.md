@@ -67,7 +67,7 @@ nhạy cảm ngoài nhu cầu.
 **Trạng thái:** accepted.
 
 Không dùng string/array key ad hoc trong component. Mỗi API method có một options
-factory cùng tên và coverage test. Hierarchical prefixes cho phép invalidate ở
+factory cùng tên. Hierarchical prefixes cho phép invalidate ở
 mức resource/list/detail.
 
 ## Wire date là ISODateString
@@ -109,8 +109,8 @@ luôn authoritative. Denied route hiện render not-found để giảm disclosur
 **Trạng thái:** accepted.
 
 Dự án dùng Tailwind theme/utilities cùng Ant Design. Không import base/preflight
-để tránh reset style Ant Design ngoài ý muốn. Nếu thay đổi, cần visual regression
-đủ rộng.
+để tránh reset style Ant Design ngoài ý muốn. Nếu thay đổi, cần kiểm tra giao
+diện đủ rộng.
 
 ## Cách đề xuất decision mới
 
@@ -121,7 +121,7 @@ Một decision cần ghi:
 3. Quyết định và trạng thái: proposed/accepted/deprecated/superseded.
 4. Lý do và trade-offs.
 5. Hệ quả/migration plan.
-6. Source files và tests bị ảnh hưởng.
+6. Source files và luồng runtime bị ảnh hưởng.
 
 Nếu quyết định lớn hơn phạm vi file này, tạo
 `docs/adr/NNNN-short-decision-name.md` và thêm liên kết tại đây. Không ghi ADR

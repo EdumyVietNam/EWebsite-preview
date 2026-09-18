@@ -97,7 +97,7 @@ Trong mỗi dependency update:
 1. Review lockfile và package provenance.
 2. Chạy audit phù hợp với policy team.
 3. Đọc breaking/security notes từ nguồn chính thức.
-4. Chạy lint/test/build.
+4. Chạy lint và build.
 5. Không auto-fix major version nếu chưa review.
 
 Tại thời điểm audit trước, npm đã báo 2 vulnerability (1 moderate, 1 high) và
@@ -115,7 +115,7 @@ mức ảnh hưởng thực tế.
 - Query cache được clear khi logout/mất phiên.
 - Không render field nhạy cảm từ entity response.
 - Dependency mới thực sự cần thiết và đã review.
-- Các case anonymous/wrong-role/tampered token đã test.
+- Các case anonymous/wrong-role/tampered token đã được kiểm tra.
 
 ## Báo cáo sự cố
 
@@ -126,4 +126,3 @@ Nếu phát hiện token/secret bị commit hoặc lộ:
 3. Giới hạn chia sẻ log/screenshot chứa secret.
 4. Thông báo maintainer theo quy trình incident của team.
 5. Sau containment mới dọn history và bổ sung prevention.
-

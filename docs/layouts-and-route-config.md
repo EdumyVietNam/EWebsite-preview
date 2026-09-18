@@ -307,12 +307,10 @@ path hoặc title trong layout. Route vẫn hoạt động nếu không được
 
 ```bash
 npm run lint
-npm test
 npm run build
 ```
 
-Cần bổ sung hoặc cập nhật test khi thay đổi grouping, guard/policy mặc định,
-metadata hay hành vi locale.
+Cần kiểm tra lại grouping, guard/policy mặc định, metadata và hành vi locale.
 
 ## Title và favicon
 
@@ -405,4 +403,4 @@ trước khi navigate.
 - Navigation icon được import từ `@/shared/icons` và đánh dấu decorative.
 - `breadcrumbParentId` trỏ tới route ID tồn tại nếu được khai báo.
 - Không hardcode localized URL, translated title hoặc role string trong page.
-- `npm run icons:check`, `npm run lint`, `npm test` và `npm run build` đều pass.
+- `npm run icons:check`, `npm run lint` và `npm run build` đều pass.

@@ -91,7 +91,7 @@ useEffect(() => {
 ```
 
 Không gọi `reset` mỗi render. Tách `toFormValues` và `toRequest` thành pure
-functions để test mapping null/date/enum.
+functions để kiểm tra mapping null/date/enum độc lập.
 
 ## Number, date và enum controls
 
@@ -159,4 +159,4 @@ trùng. Backend nên hỗ trợ idempotency nếu nghiệp vụ yêu cầu.
 - Backend `fieldErrors` được map an toàn.
 - Không double submit.
 - Label, focus và ARIA hợp lý.
-- Pure mapping và validation edge cases có test.
+- Pure mapping và validation edge cases đã được rà soát.

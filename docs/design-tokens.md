@@ -202,7 +202,7 @@ chung; không hard-code lại cùng giá trị HEX trong JSX.
 - Không tạo class Tailwind động như `bg-${palette}-500` vì compiler không thể
   phát hiện chắc chắn; dùng mapping class tĩnh.
 - Khi thay đổi design source, cập nhật đồng thời TypeScript, CSS/Tailwind, SCSS,
-  Ant Design mapping, test token và tài liệu này.
+  Ant Design mapping và tài liệu này.
 
 ## Nguồn khai báo
 

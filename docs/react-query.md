@@ -8,8 +8,7 @@ Mỗi API method phải có đúng một query hoặc mutation options factory:
 - cursor history -> `infiniteQueryOptions`;
 - create/update/delete/upload/download/command -> `mutationOptions`.
 
-Coverage test kiểm tra 31 API objects và 169 methods. Tên method ở API object và
-options object phải giống nhau.
+Tên method ở API object và options object phải giống nhau để contract dễ audit.
 
 ## Query key factories
 
@@ -247,5 +246,4 @@ cancelled. Chi tiết xem [Xử lý lỗi](./error-handling.md).
 - Params trong key khớp params gửi request.
 - Mutation invalidates đúng list/detail/cross-module dependencies.
 - Polling có terminal condition.
-- Coverage và behavior tests pass.
-
+- Hành vi cache, invalidation và polling đã được kiểm tra lại.

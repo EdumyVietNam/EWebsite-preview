@@ -3,7 +3,7 @@ import { Navigate } from "react-router-dom";
 import { z } from "zod";
 import { LanguageSwitcher } from "@/shared/components/language/change-language";
 import { SP_CONSTANT } from "@/shared/constants/localize";
-import { useTranslationCustom } from "@/shared/hooks";
+import { useLocaleRouter, useTranslationCustom } from "@/shared/hooks";
 import { CheckIcon } from "@/shared/icons";
 import { LoginForm } from "../_components/login-form";
 import { useLogin } from "../hooks/use-login";
@@ -13,6 +13,7 @@ const LoginPage = () => {
   const { t } = useTranslationCustom({
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.login,
   });
+  const {navigate} = useLocaleRouter(); 
   const loginSchema = useMemo(
     () =>
       z.object({
@@ -37,7 +38,7 @@ const LoginPage = () => {
   return (
     <main className={styles.shell}>
       <aside className={styles.brandPanel}>
-        <div className={styles.brandLogo}>
+        <div className={styles.brandLogo} onClick={() => navigate("/")}>
           <img alt="" aria-hidden src="/favicon.png" />
           <span>{t("brand.name")}</span>
         </div>
