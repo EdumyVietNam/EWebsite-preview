@@ -290,7 +290,7 @@ export const RegisterForm = ({
         <div className={styles.twoColumns}>
           <div className={styles.field}>
             <label htmlFor="register-province">
-              {t('fields.province')} <span aria-hidden>*</span>
+              {t('fields.province')}
             </label>
             <div className={inputClass(Boolean(errors.provinceId))}>
               <MapPinIcon aria-hidden focusable={false} />
@@ -322,7 +322,7 @@ export const RegisterForm = ({
 
           <div className={styles.field}>
             <label htmlFor="register-ward">
-              {t('fields.ward')} <span aria-hidden>*</span>
+              {t('fields.ward')}
             </label>
             <div className={inputClass(Boolean(errors.wardId))}>
               <MapPinIcon aria-hidden focusable={false} />

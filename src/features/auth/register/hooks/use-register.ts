@@ -37,7 +37,7 @@ export const toRegisterRequest = (
   password: values.password,
   dateOfBirth: `${values.dateOfBirth}T00:00:00.000Z`,
   gender: Number(values.gender) as Gender,
-  wardId: Number(values.wardId),
+  wardId: values.wardId ? Number(values.wardId) : null,
   occupationId: values.occupationId ? Number(values.occupationId) : null,
   address: values.address.trim() || null,
 })

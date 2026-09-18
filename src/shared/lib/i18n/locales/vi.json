@@ -89,8 +89,8 @@
         "password": "Tối thiểu 8 ký tự",
         "confirmPassword": "Nhập lại mật khẩu",
         "gender": "Chọn giới tính",
-        "province": "Chọn tỉnh / thành phố",
-        "ward": "Chọn phường / xã",
+        "province": "Chọn tỉnh / thành phố (không bắt buộc)",
+        "ward": "Chọn phường / xã (không bắt buộc)",
         "occupation": "Chọn ngành nghề (không bắt buộc)",
         "address": "Số nhà, tên đường, khu phố..."
       },
@@ -135,8 +135,6 @@
         "dateOfBirthRequired": "Vui lòng chọn ngày sinh",
         "dateOfBirthFuture": "Ngày sinh không được ở tương lai",
         "genderRequired": "Vui lòng chọn giới tính",
-        "provinceRequired": "Vui lòng chọn tỉnh hoặc thành phố",
-        "wardRequired": "Vui lòng chọn phường hoặc xã",
         "addressMax": "Địa chỉ không được vượt quá 250 ký tự",
         "termsRequired": "Bạn cần đồng ý với điều khoản để đăng ký"
       }

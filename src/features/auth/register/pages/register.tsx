@@ -42,8 +42,8 @@ const RegisterPage = () => {
           gender: z.enum(['0', '1', '2'], {
             error: t('validation.genderRequired'),
           }),
-          provinceId: z.string().min(1, t('validation.provinceRequired')),
-          wardId: z.string().min(1, t('validation.wardRequired')),
+          provinceId: z.string(),
+          wardId: z.string(),
           occupationId: z.string(),
           address: z.string().trim().max(250, t('validation.addressMax')),
           acceptTerms: z.boolean().refine(Boolean, {
