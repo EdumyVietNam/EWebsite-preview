@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.3.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.2.1...v1.3.0) (2026-09-18)
+
+
+### Features
+
+* add occupation catalog api ([f95ce2f](https://github.com/EdumyVietNam/EWebsite/commit/f95ce2f4957531d91f1c1b5ad4ec4837ba946837))
+* add occupation to register ([4650d5c](https://github.com/EdumyVietNam/EWebsite/commit/4650d5c1260612e6f1622e1d510ea8b250d8bc92))
+* make province and ward optional ([b262f22](https://github.com/EdumyVietNam/EWebsite/commit/b262f227d4b0d4e40d2beda3ae1d3e47f7422855))
+
+
+### Bug Fixes
+
+* navigate home from login logo ([d52081d](https://github.com/EdumyVietNam/EWebsite/commit/d52081dd71ea5965346244adfd9e8e7519334555))
+
 ## [1.2.1](https://github.com/EdumyVietNam/EWebsite/compare/v1.2.0...v1.2.1) (2026-09-17)
 
 
