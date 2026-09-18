@@ -26,9 +26,8 @@ Ví dụ course URL đúng:
 <VITE_COURSE_API_BASE_URL>/api/v2/Course/10
 ```
 
-Hai route backend đã biết không nên tự gọi:
+Route backend đã biết không nên tự gọi:
 
-- `GoogleController.Login` có duplicated/ambiguous action route;
 - `CourseController.Disable` dùng absolute route sai module prefix. Đây là course
   controller disable, không phải `ExamController.Disable` đang hợp lệ.
 

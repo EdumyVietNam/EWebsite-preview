@@ -4,10 +4,12 @@
 
 | Biến | Mặc định |
 | --- | --- |
-| `VITE_AUTH_API_BASE_URL` | `https://production.nhathungdev.site/authen-module` |
+| `VITE_AUTH_API_BASE_URL` | `/authen-module` |
 | `VITE_PAYMENT_API_BASE_URL` | `https://production.nhathungdev.site/payment-module` |
 | `VITE_SYSTEM_API_BASE_URL` | `https://production.nhathungdev.site/system-module` |
 | `VITE_COURSE_API_BASE_URL` | `https://production.nhathungdev.site/course-module` |
+| `VITE_GOOGLE_REDIRECT_URI` | `<origin hiện tại>/auth/callback` |
+| `AUTH_PROXY_TARGET` | `https://production.nhathungdev.site` (chỉ Vite dev server) |
 
 `appConfig` trim whitespace và trailing slash. Endpoint file nối thêm
 `/api/v2/<Controller>`.
@@ -20,6 +22,37 @@
 - Vite đọc env lúc build. Đổi env sau khi build không đổi artifact trừ khi hạ
   tầng có runtime config riêng (hiện dự án chưa có).
 - Restart dev server sau khi sửa `.env`.
+
+## Google OAuth
+
+Frontend dùng callback không có tiền tố ngôn ngữ: `/auth/callback`. Redirect URI
+gửi lúc lấy authorization URL và lúc đổi authorization code phải giống nhau tuyệt
+đối.
+
+Production:
+
+```dotenv
+VITE_AUTH_API_BASE_URL=/authen-module
+VITE_GOOGLE_REDIRECT_URI=https://production.nhathungdev.site/auth/callback
+```
+
+Local development:
+
+```dotenv
+VITE_AUTH_API_BASE_URL=/authen-module
+VITE_GOOGLE_REDIRECT_URI=http://localhost:5173/auth/callback
+AUTH_PROXY_TARGET=https://production.nhathungdev.site
+```
+
+Vite proxy request `/authen-module` tới `AUTH_PROXY_TARGET`, tránh CORS khi frontend
+chạy local. Google Console phải khai báo thêm chính xác:
+
+- Authorized JavaScript origin: `http://localhost:5173`
+- Authorized redirect URI: `http://localhost:5173/auth/callback`
+
+Production giữ các giá trị `https://production.nhathungdev.site` và
+`https://production.nhathungdev.site/auth/callback`. Không đưa Google client secret
+vào frontend env.
 
 ## Files theo môi trường
 
@@ -100,7 +133,7 @@ lặp `/course-module/course-module` hoặc thêm `/api/v2` hai lần.
 - Bốn base URLs trỏ đúng environment và HTTPS.
 - CORS/preflight hoạt động với Authorization và upload.
 - SPA fallback hoạt động trên deep link.
-- Login, refresh, logout và protected route đã được kiểm tra nhanh.
+- Login mật khẩu/Google, refresh, logout và protected route đã được kiểm tra nhanh.
 - Upload/download, payment polling và chat pagination được kiểm tra nếu release
   chạm vào chúng.
 - Source maps/logging policy phù hợp; không lộ secret/PII.
@@ -111,12 +144,13 @@ lặp `/course-module/course-module` hoặc thêm `/api/v2` hai lần.
 
 1. Mở `/` và hard reload.
 2. Mở `/login`, thử thông tin sai và đúng bằng tài khoản dùng để kiểm tra.
-3. Reload khi đã login để kiểm tra hydration.
-4. Chờ/giả lập token expiry để kiểm tra refresh.
-5. Mở một deep link protected trực tiếp.
-6. Thử user sai role.
-7. Gọi mỗi module ít nhất một endpoint.
-8. Kiểm tra browser console/network không có mixed content, CORS hoặc HTML trả
+3. Thử Google login, hủy consent và hard reload `/auth/callback`.
+4. Reload khi đã login để kiểm tra hydration.
+5. Chờ/giả lập token expiry để kiểm tra refresh.
+6. Mở một deep link protected trực tiếp.
+7. Thử user sai role.
+8. Gọi mỗi module ít nhất một endpoint.
+9. Kiểm tra browser console/network không có mixed content, CORS hoặc HTML trả
    nhầm cho API.
 
 ## Rollback

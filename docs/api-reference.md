@@ -3,11 +3,11 @@
 ## Phạm vi và cách đọc
 
 Catalog này phản ánh API objects đã khai báo trong `src/entities/apis` sau lần
-audit bốn backend modules. Tổng cộng: 31 controllers, 169 methods.
+audit bốn backend modules. Tổng cộng: 31 controllers, 171 methods.
 
 | Module | Controllers | Methods | Base URL env |
 | --- | ---: | ---: | --- |
-| Authentication | 3 | 11 | `VITE_AUTH_API_BASE_URL` |
+| Authentication | 3 | 13 | `VITE_AUTH_API_BASE_URL` |
 | Course Management | 12 | 72 | `VITE_COURSE_API_BASE_URL` |
 | Payment | 1 | 3 | `VITE_PAYMENT_API_BASE_URL` |
 | System Management | 15 | 83 | `VITE_SYSTEM_API_BASE_URL` |
@@ -47,9 +47,10 @@ File: `src/entities/apis/authen-module/google.api.ts`
 | Method | Endpoint |
 | --- | --- |
 | `getAuthUrl` | `GET /api/v2/Google/GetGoogleAuthUrl?redirectUri=...` |
+| `login` | `POST /api/v2/Google/web/Login` |
 
-Companion: `googleQueryOptions`. Google login callback/action chưa expose do
-backend route ambiguity; xem phần excluded routes.
+Companion: `googleMutationOptions`. Hai request thuộc auth lifecycle, không tự
+refresh token khi nhận 401.
 
 ### UserController — `userApi`
 
@@ -57,6 +58,7 @@ File: `src/entities/apis/authen-module/user.api.ts`
 
 | Method | Endpoint | Cảnh báo |
 | --- | --- | --- |
+| `getCurrent` | `GET /api/v2/User` | Lấy user hiện tại sau khi thiết lập token |
 | `pagination` | `POST /api/v2/User/Pagingnation` | Backend spelling; response entity có sensitive identity fields |
 
 Companion: `userQueryOptions`. Không dùng trên production UI trước khi backend
@@ -363,7 +365,6 @@ Companion: `userNotificationQueryOptions`, `userNotificationMutationOptions`.
 
 | Backend action | Lý do |
 | --- | --- |
-| `GoogleController.Login` | Controller/action attributes tạo duplicated/ambiguous route; chờ backend sửa |
 | `CourseController.Disable` | Absolute template bypass module/controller prefix; chờ backend sửa |
 
 `ExamController.Disable` ở Course module vẫn hợp lệ và đã được khai báo.

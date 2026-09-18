@@ -41,7 +41,7 @@ Dự án sử dụng 4 microservice riêng biệt:
 
 | Module | Base URL (env var) | Default |
 |--------|-------------------|---------|
-| **auth** | `VITE_AUTH_API_BASE_URL` | `https://production.nhathungdev.site/authen-module` |
+| **auth** | `VITE_AUTH_API_BASE_URL` | `/authen-module` |
 | **payment** | `VITE_PAYMENT_API_BASE_URL` | `https://production.nhathungdev.site/payment-module` |
 | **system** | `VITE_SYSTEM_API_BASE_URL` | `https://production.nhathungdev.site/system-module` |
 | **course** | `VITE_COURSE_API_BASE_URL` | `https://production.nhathungdev.site/course-module` |
