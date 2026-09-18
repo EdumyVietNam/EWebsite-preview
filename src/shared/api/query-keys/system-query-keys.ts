@@ -100,6 +100,7 @@ export const systemQueryKeys = {
       'instructor-application-requirements',
     ),
     notificationTypes: createCatalogQueryKeys('notification-types'),
+    occupations: createCatalogQueryKeys('occupations'),
     provinces: createCatalogQueryKeys('provinces'),
     subjectCategories: createCatalogQueryKeys('subject-categories'),
     tags: createCatalogQueryKeys('tags'),
