@@ -5,6 +5,7 @@ import { useForm, useWatch } from 'react-hook-form'
 import type { ZodType } from 'zod'
 import {
   authMutationOptions,
+  catOccupationQueryOptions,
   catProvinceQueryOptions,
 } from '@/entities'
 import type { RegisterRequest } from '@/entities/dtos'
@@ -22,6 +23,7 @@ export interface RegisterFormValues {
   gender: string
   provinceId: string
   wardId: string
+  occupationId: string
   address: string
   acceptTerms: boolean
 }
@@ -36,6 +38,7 @@ export const toRegisterRequest = (
   dateOfBirth: `${values.dateOfBirth}T00:00:00.000Z`,
   gender: Number(values.gender) as Gender,
   wardId: Number(values.wardId),
+  occupationId: values.occupationId ? Number(values.occupationId) : null,
   address: values.address.trim() || null,
 })
 
@@ -46,6 +49,7 @@ export const useRegister = (
   const sessionStatus = useAuthStore((state) => state.sessionStatus)
   const registerMutation = useMutation(authMutationOptions.register())
   const provinceQuery = useQuery(catProvinceQueryOptions.getActive())
+  const occupationQuery = useQuery(catOccupationQueryOptions.getActive())
   const {
     register,
     control,
@@ -64,6 +68,7 @@ export const useRegister = (
       gender: '',
       provinceId: '',
       wardId: '',
+      occupationId: '',
       address: '',
       acceptTerms: false,
     },
@@ -96,6 +101,7 @@ export const useRegister = (
     errors,
     isAuthenticated: sessionStatus === 'authenticated',
     isPending: registerMutation.isPending,
+    occupationQuery,
     provinceQuery,
     register,
     selectedProvinceId,

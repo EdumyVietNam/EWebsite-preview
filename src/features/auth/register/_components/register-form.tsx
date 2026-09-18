@@ -1,7 +1,10 @@
 import { useMemo, useState, type FormEventHandler } from 'react'
 import type { FieldErrors, UseFormRegister } from 'react-hook-form'
 import { Link } from 'react-router-dom'
-import type { ProvinceResponse } from '@/entities/viewmodels'
+import type {
+  OccupationResponse,
+  ProvinceResponse,
+} from '@/entities/viewmodels'
 import { SP_CONSTANT } from '@/shared/constants/localize'
 import { useLocaleRouter, useTranslationCustom } from '@/shared/hooks'
 import {
@@ -12,6 +15,7 @@ import {
   MailIcon,
   MapPinIcon,
   ShowIcon,
+  SuitcaseIcon,
   User01Icon,
   UserAddIcon,
 } from '@/shared/icons'
@@ -21,24 +25,32 @@ import styles from '../pages/register.module.scss'
 interface RegisterFormProps {
   errors: FieldErrors<RegisterFormValues>
   isPending: boolean
+  isOccupationError: boolean
+  isOccupationLoading: boolean
   isProvinceError: boolean
   isProvinceLoading: boolean
+  occupations: OccupationResponse[]
   provinces: ProvinceResponse[]
   register: UseFormRegister<RegisterFormValues>
   selectedProvinceId: string
   submit: FormEventHandler<HTMLFormElement>
+  retryOccupations: () => void
   retryProvinces: () => void
 }
 
 export const RegisterForm = ({
   errors,
   isPending,
+  isOccupationError,
+  isOccupationLoading,
   isProvinceError,
   isProvinceLoading,
+  occupations,
   provinces,
   register,
   selectedProvinceId,
   submit,
+  retryOccupations,
   retryProvinces,
 }: RegisterFormProps) => {
   const { t } = useTranslationCustom({
@@ -60,6 +72,19 @@ export const RegisterForm = ({
         ?.children ?? []
     )
   }, [provinceOptions, selectedProvinceId])
+  const occupationOptions = useMemo(
+    () =>
+      occupations
+        .filter((occupation) => occupation.parentId === null)
+        .flatMap((occupation) => [
+          { id: occupation.id, name: occupation.name },
+          ...(occupation.children ?? []).map((child) => ({
+            id: child.id,
+            name: `— ${child.name}`,
+          })),
+        ]),
+    [occupations],
+  )
   const inputClass = (hasError: boolean) =>
     `${styles.inputWrapper} ${hasError ? styles.inputWrapperError : ''}`
 
@@ -329,6 +354,47 @@ export const RegisterForm = ({
             {t('province.error')}{' '}
             <button type="button" onClick={retryProvinces}>
               {t('province.retry')}
+            </button>
+          </p>
+        )}
+
+        <div className={styles.field}>
+          <label htmlFor="register-occupation">
+            {t('fields.occupation')}
+          </label>
+          <div className={inputClass(Boolean(errors.occupationId))}>
+            <SuitcaseIcon aria-hidden focusable={false} />
+            <select
+              {...register('occupationId')}
+              id="register-occupation"
+              disabled={isOccupationLoading || isOccupationError}
+              aria-invalid={Boolean(errors.occupationId)}
+            >
+              <option value="">
+                {isOccupationLoading
+                  ? t('occupation.loading')
+                  : t('placeholders.occupation')}
+              </option>
+              {occupationOptions.map((occupation) => (
+                <option key={occupation.id} value={occupation.id}>
+                  {occupation.name}
+                </option>
+              ))}
+            </select>
+            <ChevronDownIcon className={styles.chevron} aria-hidden />
+          </div>
+          {errors.occupationId && (
+            <p className={styles.fieldError} role="alert">
+              {errors.occupationId.message}
+            </p>
+          )}
+        </div>
+
+        {isOccupationError && (
+          <p className={styles.queryError} role="alert">
+            {t('occupation.error')}{' '}
+            <button type="button" onClick={retryOccupations}>
+              {t('occupation.retry')}
             </button>
           </p>
         )}

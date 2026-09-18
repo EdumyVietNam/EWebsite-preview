@@ -79,6 +79,7 @@
         "gender": "Giới tính",
         "province": "Tỉnh / Thành phố",
         "ward": "Phường / Xã",
+        "occupation": "Ngành nghề",
         "address": "Địa chỉ"
       },
       "placeholders": {
@@ -90,6 +91,7 @@
         "gender": "Chọn giới tính",
         "province": "Chọn tỉnh / thành phố",
         "ward": "Chọn phường / xã",
+        "occupation": "Chọn ngành nghề (không bắt buộc)",
         "address": "Số nhà, tên đường, khu phố..."
       },
       "gender": {
@@ -115,6 +117,11 @@
       "province": {
         "loading": "Đang tải tỉnh thành...",
         "error": "Không thể tải danh sách tỉnh thành.",
+        "retry": "Thử lại"
+      },
+      "occupation": {
+        "loading": "Đang tải ngành nghề...",
+        "error": "Không thể tải danh sách ngành nghề.",
         "retry": "Thử lại"
       },
       "validation": {

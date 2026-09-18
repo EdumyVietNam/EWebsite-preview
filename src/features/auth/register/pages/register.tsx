@@ -44,6 +44,7 @@ const RegisterPage = () => {
           }),
           provinceId: z.string().min(1, t('validation.provinceRequired')),
           wardId: z.string().min(1, t('validation.wardRequired')),
+          occupationId: z.string(),
           address: z.string().trim().max(250, t('validation.addressMax')),
           acceptTerms: z.boolean().refine(Boolean, {
             message: t('validation.termsRequired'),
@@ -59,6 +60,7 @@ const RegisterPage = () => {
     errors,
     isAuthenticated,
     isPending,
+    occupationQuery,
     provinceQuery,
     register,
     selectedProvinceId,
@@ -80,12 +82,16 @@ const RegisterPage = () => {
       <RegisterForm
         errors={errors}
         isPending={isPending}
+        isOccupationError={occupationQuery.isError}
+        isOccupationLoading={occupationQuery.isPending}
         isProvinceError={provinceQuery.isError}
         isProvinceLoading={provinceQuery.isPending}
+        occupations={occupationQuery.data ?? []}
         provinces={provinceQuery.data ?? []}
         register={register}
         selectedProvinceId={selectedProvinceId}
         submit={submit}
+        retryOccupations={() => void occupationQuery.refetch()}
         retryProvinces={() => void provinceQuery.refetch()}
       />
     </main>

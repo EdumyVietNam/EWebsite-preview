@@ -79,6 +79,7 @@
         "gender": "Gender",
         "province": "Province / City",
         "ward": "Ward / Commune",
+        "occupation": "Occupation",
         "address": "Address"
       },
       "placeholders": {
@@ -90,6 +91,7 @@
         "gender": "Select gender",
         "province": "Select a province or city",
         "ward": "Select a ward or commune",
+        "occupation": "Select an occupation (optional)",
         "address": "House number, street, neighborhood..."
       },
       "gender": {
@@ -115,6 +117,11 @@
       "province": {
         "loading": "Loading provinces...",
         "error": "Unable to load provinces.",
+        "retry": "Try again"
+      },
+      "occupation": {
+        "loading": "Loading occupations...",
+        "error": "Unable to load occupations.",
         "retry": "Try again"
       },
       "validation": {
