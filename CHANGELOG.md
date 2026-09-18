@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.4.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.3.0...v1.4.0) (2026-09-18)
+
+
+### Features
+
+* add google auth mutations ([3730880](https://github.com/EdumyVietNam/EWebsite/commit/3730880c166d050ff68fc49fa4f9efb7ca4fc5b7))
+* add google oauth flow ([de1bf81](https://github.com/EdumyVietNam/EWebsite/commit/de1bf8111fee9577b96a262541321d31880c9cac))
+* wire google login into ui ([98bb51e](https://github.com/EdumyVietNam/EWebsite/commit/98bb51e69cfdcb17e308cfe1c44cb4a306ee4e88))
+
 ## [1.3.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.2.1...v1.3.0) (2026-09-18)
 
 
