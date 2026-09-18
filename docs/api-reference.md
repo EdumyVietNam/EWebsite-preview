@@ -378,8 +378,6 @@ Khi thêm/xóa/đổi endpoint:
 
 1. Audit controller source và authorization policy.
 2. Cập nhật contract, API object, key và options factory.
-3. Cập nhật tuple/count trong query coverage test nếu cần.
-4. Cập nhật row/catalog này.
-5. Ghi backend drift/security finding mới vào `backend-contract-audit.md`.
-6. Chạy lint, test và build.
-
+3. Cập nhật row/catalog này.
+4. Ghi backend drift/security finding mới vào `backend-contract-audit.md`.
+5. Chạy lint và build.

@@ -180,14 +180,14 @@ error code. Luôn có fallback cho code chưa biết.
 - Currency/percentage/count format bằng `Intl.NumberFormat`.
 - Payload gửi backend không được đổi numeric/date format theo locale.
 
-## Test i18n
+## Kiểm tra i18n
 
 - Mọi locale có cùng required key và placeholders.
 - Missing key dùng fallback, không render key khó hiểu ở production.
-- Test plural 0/1/n và interpolation escaping.
-- Test layout với bản dịch dài.
-- Test language persistence và `<html lang>`.
-- Test error-code mapping và unknown fallback.
+- Kiểm tra plural 0/1/n và interpolation escaping.
+- Kiểm tra layout với bản dịch dài.
+- Kiểm tra language persistence và `<html lang>`.
+- Kiểm tra error-code mapping và unknown fallback.
 
 ## Checklist thêm nội dung i18n
 
@@ -200,4 +200,4 @@ error code. Luôn có fallback cho code chưa biết.
 - Language preference không trộn auth store.
 - Navigation, auth redirect và return URL luôn giữ locale segment.
 - Backend error code mới có fallback rõ ràng.
-- Chạy parity tests, lint và build để bắt key sai/thiếu.
+- Đối chiếu parity giữa các locale, sau đó chạy lint và build để bắt key sai/thiếu.

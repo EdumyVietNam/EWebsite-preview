@@ -146,7 +146,7 @@ cho đến khi backend sửa. Không tự đoán URL callback. Sau khi backend s
 2. Thêm API method + mutation key/options.
 3. Validate callback state/nonce theo contract.
 4. Lưu token qua `setTokens`.
-5. Bổ sung tests và API reference.
+5. Kiểm tra lại callback flow và cập nhật API reference.
 
 ## Hiển thị UI theo status
 
@@ -157,7 +157,7 @@ cho đến khi backend sửa. Không tự đoán URL callback. Sau khi backend s
 Không dùng `Boolean(accessToken)` làm điều kiện duy nhất vì token có thể malformed
 hoặc đang được refresh.
 
-## Các case phải test
+## Các trường hợp phải kiểm tra
 
 - Không có token sau hydration.
 - Access token hợp lệ.
@@ -177,4 +177,4 @@ hoặc đang được refresh.
 - Không dùng raw decoded claims làm backend authorization.
 - Token mới cập nhật atomically qua `setTokens`.
 - Query cache được clear khi mất phiên/logout.
-- Tests interceptor, bootstrap, JWT và redirect vẫn pass.
+- Interceptor, bootstrap, JWT và redirect đã được kiểm tra lại.

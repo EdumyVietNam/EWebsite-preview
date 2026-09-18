@@ -264,5 +264,4 @@ hiển thị toast lỗi cho cancellation do navigation hoặc query replacement
 - Có `signal` và upload progress nếu phù hợp.
 - Auth lifecycle flags đúng và không bị lạm dụng.
 - API object/barrel/query option/query key đã cập nhật.
-- Coverage test và API reference đã cập nhật.
-
+- API reference đã cập nhật.

@@ -2,12 +2,12 @@
 
 ## Cách chẩn đoán chung
 
-1. Xác định lỗi compile, lint, test, browser render hay network.
+1. Xác định lỗi compile, lint, browser render hay network.
 2. Đọc error đầu tiên, không chỉ error cuối chuỗi.
 3. Kiểm tra Network tab: full URL, method, status, request/response payload.
 4. Kiểm tra app state/token mà không copy secret vào issue.
 5. So sánh API file với backend controller và audit.
-6. Tạo reproduction nhỏ, sau đó thêm regression test.
+6. Tạo reproduction nhỏ và ghi lại các bước xác nhận lỗi.
 
 ## API gọi sai URL hoặc 404
 
@@ -117,7 +117,7 @@ hình devtools.
 
 Payment poll dựa numeric `OrderStatus`; job poll dựa string status
 `Pending/Processing`. Kiểm tra backend serialization và nested response shape.
-Nếu backend thêm terminal status, cập nhật condition và behavior test.
+Nếu backend thêm terminal status, cập nhật condition và kiểm tra lại polling.
 
 ## Upload lỗi hoặc progress không chạy
 
@@ -156,17 +156,6 @@ browser nhưng không rewrite asset/API paths.
 Kiểm tra có ai import Tailwind preflight/base reset không. Dự án chủ động chỉ
 import theme và utilities. Kiểm tra thêm global `.ant-*` overrides.
 
-## Test query coverage fail
-
-Thông báo thường nghĩa là:
-
-- thêm API method nhưng chưa thêm options method cùng tên;
-- duplicate cùng tên giữa query và mutation options;
-- thêm controller mới nhưng chưa đăng ký tuple;
-- expected controller/endpoint count chưa cập nhật.
-
-Đừng xóa coverage assertion để làm test pass; hoàn thiện mapping tương ứng.
-
 ## Khi cần báo lỗi cho backend
 
 Cung cấp:
@@ -179,4 +168,3 @@ Cung cấp:
 - reproduction steps.
 
 Không gửi password, JWT, refresh/reset token hoặc full sensitive entity payload.
-

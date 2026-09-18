@@ -37,7 +37,6 @@ bundle vào JavaScript phía trình duyệt nên luôn được xem là public.
 | --- | --- | --- |
 | `npm run dev` | Dev server và HMR | Trong lúc phát triển |
 | `npm run lint` | ESLint toàn repository | Trước commit/PR |
-| `npm test` | Vitest chạy một lần | Trước commit/PR |
 | `npm run build` | TypeScript project build và Vite production build | Bắt buộc trước merge |
 | `npm run preview` | Phục vụ thư mục build ở local | Kiểm tra artifact gần production |
 
@@ -45,7 +44,6 @@ Quy trình xác nhận tối thiểu:
 
 ```bash
 npm run lint
-npm test
 npm run build
 ```
 
@@ -130,6 +128,5 @@ alias, chọn TypeScript version từ workspace rồi reload TypeScript server.
 - Dependencies cài thành công.
 - `.env` trỏ đúng môi trường.
 - Dev server chạy và điều hướng được `/`, `/login`.
-- `lint`, `test`, `build` đều pass.
+- `lint` và `build` đều pass.
 - Không có token, password hay secret được commit.
-

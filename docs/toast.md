@@ -170,4 +170,4 @@ viewport trong page, layout, modal hoặc từng feature.
 - Field validation vẫn hiển thị inline và có ARIA phù hợp.
 - Message gọi thủ công dùng i18n key.
 - Submit button bị disable khi mutation pending để tránh gửi trùng.
-- Chạy `npm run lint`, `npm test` và `npm run build` trước khi merge.
+- Chạy `npm run lint` và `npm run build` trước khi merge.
