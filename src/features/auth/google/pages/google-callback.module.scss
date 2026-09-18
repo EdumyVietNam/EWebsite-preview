@@ -1,0 +1,121 @@
+@use '@/app/styles/variables' as *;
+
+.shell {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  padding: 1.5rem;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at top, rgba($color-primary-200, 0.3), transparent 42%),
+    $color-background-secondary;
+}
+
+.card {
+  display: flex;
+  width: min(100%, 28rem);
+  padding: clamp(2rem, 6vw, 3rem);
+  align-items: center;
+  flex-direction: column;
+  border: 1px solid $color-border-default;
+  border-radius: 1.25rem;
+  background: $color-surface-default;
+  box-shadow: 0 1.25rem 3.75rem rgb(15 23 42 / 10%);
+  text-align: center;
+
+  h1 {
+    margin: 1.5rem 0 0.625rem;
+    color: $color-text-primary;
+    font-size: $font-size-heading-5;
+    font-weight: $font-weight-bold;
+    line-height: $line-height-heading;
+  }
+
+  p {
+    margin: 0;
+    color: $color-text-secondary;
+    font-size: $font-size-body-normal;
+    line-height: $line-height-body;
+  }
+}
+
+.brand {
+  display: inline-flex;
+  margin-bottom: 2rem;
+  align-items: center;
+  gap: 0.625rem;
+  color: $color-text-primary;
+  font-size: $font-size-heading-6;
+  font-weight: $font-weight-bold;
+  text-decoration: none;
+
+  img {
+    width: 2.25rem;
+    height: 2.25rem;
+    object-fit: contain;
+  }
+}
+
+.spinner,
+.errorIcon {
+  display: grid;
+  width: 3.5rem;
+  height: 3.5rem;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.spinner {
+  border: 0.25rem solid $color-primary-100;
+  border-top-color: $color-primary-500;
+  animation: spin 0.8s linear infinite;
+}
+
+.errorIcon {
+  background: $color-error-50;
+  color: $color-error-600;
+  font-size: 1.75rem;
+  font-weight: $font-weight-bold;
+}
+
+.primaryLink {
+  display: inline-flex;
+  min-height: 2.875rem;
+  padding: 0.75rem 1.25rem;
+  margin-top: 1.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  background: $color-primary-500;
+  color: $color-text-inverse;
+  font-weight: $font-weight-bold;
+  text-decoration: none;
+  transition: background-color 0.2s, transform 0.2s;
+
+  &:hover {
+    background: $color-primary-400;
+    transform: translateY(-1px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-border-focus;
+    outline-offset: 3px;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 1.6s;
+  }
+
+  .primaryLink {
+    transition: none;
+  }
+}

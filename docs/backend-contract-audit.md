@@ -33,11 +33,11 @@ owner of the shared database schema.
 
 ## API coverage
 
-The frontend declares 169 active application endpoints across 31 controllers:
+The frontend declares 171 active application endpoints across 31 controllers:
 
 | Gateway module | Controllers | Endpoints |
 | --- | ---: | ---: |
-| `authen-module` | 3 | 11 |
+| `authen-module` | 3 | 13 |
 | `course-module` | 12 | 72 |
 | `payment-module` | 1 | 3 |
 | `system-module` | 15 | 83 |
@@ -80,9 +80,8 @@ authoritative.
 - Several upload/import/payment endpoints return an anonymous object already
   containing `success`/`data`; the global result filter wraps that object again.
   Their response types intentionally preserve this nested shape.
-- `GoogleController.Login` combines `[controller]/[action]` with
-  `[HttpPost("Web/[action]")]`, producing an ambiguous duplicated action route.
-  It is intentionally not exposed until the backend route is corrected.
+- Authentication `GoogleController` now uses `[Route("[controller]")]`; its
+  web login action is exposed as `POST /Google/web/Login`.
 - `CourseController.Disable` uses the absolute template
   `[HttpDelete("/[action]/{id}")]`, bypassing the module/controller prefix. It is
   intentionally not exposed until the backend route is corrected.

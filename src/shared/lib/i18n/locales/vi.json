@@ -49,6 +49,7 @@
         "showPassword": "Hiện mật khẩu",
         "hidePassword": "Ẩn mật khẩu",
         "google": "Đăng nhập với Google",
+        "googlePending": "Đang kết nối Google...",
         "register": "Đăng ký ngay"
       },
       "divider": "Hoặc đăng nhập bằng",
@@ -63,7 +64,8 @@
         "passwordRequired": "Vui lòng nhập mật khẩu"
       },
       "errors": {
-        "missingAccessToken": "Máy chủ không trả về access token"
+        "missingAccessToken": "Máy chủ không trả về access token",
+        "googleStartFailed": "Không thể bắt đầu đăng nhập với Google. Vui lòng thử lại."
       }
     },
     "register": {
@@ -156,6 +158,23 @@
       "retry": "Thử kích hoạt lại",
       "login": "Đăng nhập",
       "backToLogin": "Quay lại đăng nhập"
+    },
+    "googleCallback": {
+      "loading": {
+        "title": "Đang hoàn tất đăng nhập",
+        "description": "Vui lòng chờ trong giây lát, chúng tôi đang xác thực tài khoản Google của bạn."
+      },
+      "error": {
+        "title": "Không thể đăng nhập với Google",
+        "backToLogin": "Quay lại đăng nhập"
+      },
+      "errors": {
+        "accessDenied": "Bạn đã hủy yêu cầu đăng nhập với Google.",
+        "googleError": "Google không thể hoàn tất yêu cầu đăng nhập.",
+        "expiredTransaction": "Phiên đăng nhập Google không tồn tại hoặc đã hết hạn.",
+        "invalidCallback": "Thông tin phản hồi từ Google không hợp lệ.",
+        "missingAccessToken": "Máy chủ không trả về access token."
+      }
     }
   },
   "errors": {
@@ -178,6 +197,7 @@
     "register": "Đăng ký",
     "checkEmail": "Kiểm tra email",
     "activeAccount": "Kích hoạt tài khoản",
+    "googleCallback": "Đăng nhập Google",
     "management": "Quản trị",
     "teaching": "Giảng dạy",
     "notFound": "Không tìm thấy trang"

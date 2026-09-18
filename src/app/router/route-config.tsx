@@ -1,6 +1,7 @@
 import {
   ActiveAccountPage,
   CheckEmailPage,
+  GoogleCallbackPage,
   HomePage,
   LoginPage,
   ManagementDashboardPage,
@@ -20,6 +21,15 @@ import {
 } from "@/shared/icons";
 
 export const DEFAULT_ROUTE_FAVICON = "/favicon.png";
+
+export const googleCallbackRoute: AppRouteConfig = {
+  id: "google-callback",
+  path: "auth/callback",
+  titleKey: RouteTitleKey.GoogleCallback,
+  element: <GoogleCallbackPage />,
+  layout: AppLayout.Standalone,
+  showInBreadcrumb: false,
+};
 
 export const appRoutes: AppRouteConfig[] = [
   {

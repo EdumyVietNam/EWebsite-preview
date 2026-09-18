@@ -7,7 +7,7 @@ export const appConfig = {
   api: {
     auth: getApiUrl(
       import.meta.env.VITE_AUTH_API_BASE_URL,
-      "https://production.nhathungdev.site/authen-module",
+      "/authen-module",
     ),
     payment: getApiUrl(
       import.meta.env.VITE_PAYMENT_API_BASE_URL,
@@ -22,5 +22,9 @@ export const appConfig = {
       "https://production.nhathungdev.site/course-module",
     ),
     timeout: 30_000,
+  },
+  oauth: {
+    googleRedirectUri:
+      import.meta.env.VITE_GOOGLE_REDIRECT_URI?.trim() || null,
   },
 } as const;

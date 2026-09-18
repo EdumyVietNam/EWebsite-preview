@@ -15,6 +15,9 @@ export const CheckEmailPage = lazy(
 export const ActiveAccountPage = lazy(
   () => import('@/features/auth/register/pages/active-account'),
 )
+export const GoogleCallbackPage = lazy(
+  () => import('@/features/auth/google/pages/google-callback'),
+)
 export const ManagementDashboardPage = lazy(
   () => import('@/features/admin/dashboard/pages/dashboard'),
 )

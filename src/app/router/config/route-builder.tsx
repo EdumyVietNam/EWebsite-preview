@@ -23,7 +23,7 @@ const createRouteHandle = (route: AppRouteConfig): AppRouteHandle => ({
   },
 });
 
-const createLeafRoute = (route: AppRouteConfig): RouteObject => {
+export const createLeafRoute = (route: AppRouteConfig): RouteObject => {
   const shared = {
     element: route.element,
     handle: createRouteHandle(route),

@@ -16,6 +16,7 @@ export const RouteTitleKey = {
   Register: 'register',
   CheckEmail: 'checkEmail',
   ActiveAccount: 'activeAccount',
+  GoogleCallback: 'googleCallback',
   Management: 'management',
   Teaching: 'teaching',
   NotFound: 'notFound',

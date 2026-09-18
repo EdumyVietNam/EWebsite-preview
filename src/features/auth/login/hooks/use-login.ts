@@ -1,21 +1,20 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { useMutation } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import type { ZodType } from 'zod'
-import { authMutationOptions, userQueryOptions } from '@/entities'
-import { authQueryKeys, getApiError } from '@/shared/api'
+import { authMutationOptions } from '@/entities'
+import { getApiError } from '@/shared/api'
 import { resolveDefaultLandingPath } from '@/shared/auth'
 import { SP_CONSTANT } from '@/shared/constants/localize'
 import { useLocaleRouter, useTranslationCustom } from '@/shared/hooks'
 import {
-  clearAuthTokens,
-  getAccessToken,
   getAuthRoles,
   useAuthStore,
 } from '@/shared/stores'
 import { toast } from '@/shared/ui'
 import { getSafeReturnUrl } from '@/shared/utils'
+import { useCompleteAuthentication } from '../../_shared/hooks/use-complete-authentication'
 
 export interface LoginFormValues {
   email: string
@@ -36,11 +35,7 @@ export const useLogin = (
     buildPath(resolveDefaultLandingPath(roles)),
   )
   const sessionStatus = useAuthStore((state) => state.sessionStatus)
-  const stageTokens = useAuthStore((state) => state.stageTokens)
-  const completeAuthentication = useAuthStore(
-    (state) => state.completeAuthentication,
-  )
-  const queryClient = useQueryClient()
+  const completeAuthentication = useCompleteAuthentication()
   const [isLoadingCurrentUser, setIsLoadingCurrentUser] = useState(false)
   const loginMutation = useMutation(authMutationOptions.login())
   const resolvedLanguage = i18n.resolvedLanguage ?? i18n.language
@@ -73,24 +68,14 @@ export const useLogin = (
         }
 
         setIsLoadingCurrentUser(true)
-        stageTokens({
-          accessToken: response.accessToken,
-          refreshToken: response.refreshToken,
-        })
-
-        if (!getAccessToken()) {
-          setIsLoadingCurrentUser(false)
-          toast.error(t('errors.missingAccessToken'))
-          return
-        }
-
-        queryClient.removeQueries({ queryKey: authQueryKeys.currentUser() })
-
         try {
-          const currentUser = await queryClient.fetchQuery(
-            userQueryOptions.getCurrent(),
+          await completeAuthentication(
+            {
+              accessToken: response.accessToken,
+              refreshToken: response.refreshToken,
+            },
+            t('errors.missingAccessToken'),
           )
-          completeAuthentication(currentUser)
 
           const destination = getSafeReturnUrl(
             requestedReturnUrl,
@@ -99,8 +84,6 @@ export const useLogin = (
           setIsLoadingCurrentUser(false)
           navigate(destination, { replace: true })
         } catch (error) {
-          clearAuthTokens()
-          queryClient.removeQueries({ queryKey: authQueryKeys.currentUser() })
           setIsLoadingCurrentUser(false)
           toast.error(getApiError(error).message)
         }

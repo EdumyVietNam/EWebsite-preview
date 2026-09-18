@@ -138,15 +138,20 @@ Các action này:
 
 ## Google login
 
-Frontend hiện chỉ expose `googleApi.getAuthUrl`. Backend `GoogleController.Login`
-có route attributes tạo route action trùng/ambiguous nên bị loại khỏi API layer
-cho đến khi backend sửa. Không tự đoán URL callback. Sau khi backend sửa:
+Frontend dùng Authorization Code flow qua hai endpoint:
 
-1. Audit route và payload thật.
-2. Thêm API method + mutation key/options.
-3. Validate callback state/nonce theo contract.
-4. Lưu token qua `setTokens`.
-5. Kiểm tra lại callback flow và cập nhật API reference.
+1. `GET /api/v2/Google/GetGoogleAuthUrl?redirectUri=...` để lấy URL Google.
+2. FE tạo `state`, lưu transaction tối đa 10 phút trong `sessionStorage`, gắn
+   `state` vào authorization URL và chuyển trình duyệt sang Google.
+3. Google trả về route không localize `/auth/callback`.
+4. Callback kiểm tra `state`, rồi gọi `POST /api/v2/Google/web/Login` với
+   `{ code, redirectUri }`.
+5. FE stage token, gọi `GET /api/v2/User`, hoàn tất Zustand session và điều hướng
+   theo safe `returnUrl` hoặc role mặc định.
+
+Callback xóa query chứa authorization code khỏi address bar ngay khi đọc. Các
+request Google thuộc auth lifecycle nên không tự refresh hoặc clear phiên do
+401. Redirect URI phải khớp tuyệt đối với Google Console và giữa hai request.
 
 ## Hiển thị UI theo status
 
