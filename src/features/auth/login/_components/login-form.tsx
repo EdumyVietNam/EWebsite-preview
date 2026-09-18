@@ -9,7 +9,9 @@ import styles from '../pages/login.module.scss'
 
 interface LoginFormProps {
   errors: FieldErrors<LoginFormValues>
+  isGooglePending: boolean
   isPending: boolean
+  onGoogleLogin: () => void
   register: UseFormRegister<LoginFormValues>
   submit: FormEventHandler<HTMLFormElement>
 }
@@ -42,7 +44,9 @@ const GoogleIcon = () => (
 
 export const LoginForm = ({
   errors,
+  isGooglePending,
   isPending,
+  onGoogleLogin,
   register,
   submit,
 }: LoginFormProps) => {
@@ -144,9 +148,14 @@ export const LoginForm = ({
         <span>{t('divider')}</span>
       </div>
 
-      <button className={styles.googleButton} type="button" disabled>
+      <button
+        className={styles.googleButton}
+        type="button"
+        disabled={isGooglePending || isPending}
+        onClick={onGoogleLogin}
+      >
         <GoogleIcon />
-        {t('actions.google')}
+        {isGooglePending ? t('actions.googlePending') : t('actions.google')}
       </button>
 
       <p className={styles.signupHint}>

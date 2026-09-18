@@ -49,6 +49,7 @@
         "showPassword": "Show password",
         "hidePassword": "Hide password",
         "google": "Continue with Google",
+        "googlePending": "Connecting to Google...",
         "register": "Sign up now"
       },
       "divider": "Or continue with",
@@ -63,7 +64,8 @@
         "passwordRequired": "Please enter your password"
       },
       "errors": {
-        "missingAccessToken": "The server did not return an access token"
+        "missingAccessToken": "The server did not return an access token",
+        "googleStartFailed": "Unable to start Google sign-in. Please try again."
       }
     },
     "register": {
@@ -156,6 +158,23 @@
       "retry": "Try activation again",
       "login": "Sign in",
       "backToLogin": "Back to sign in"
+    },
+    "googleCallback": {
+      "loading": {
+        "title": "Completing sign-in",
+        "description": "Please wait while we verify your Google account."
+      },
+      "error": {
+        "title": "Unable to sign in with Google",
+        "backToLogin": "Back to sign in"
+      },
+      "errors": {
+        "accessDenied": "You cancelled the Google sign-in request.",
+        "googleError": "Google could not complete the sign-in request.",
+        "expiredTransaction": "The Google sign-in session is missing or has expired.",
+        "invalidCallback": "The response from Google is invalid.",
+        "missingAccessToken": "The server did not return an access token."
+      }
     }
   },
   "errors": {
@@ -178,6 +197,7 @@
     "register": "Sign up",
     "checkEmail": "Check email",
     "activeAccount": "Activate account",
+    "googleCallback": "Google sign-in",
     "management": "Management",
     "teaching": "Teaching",
     "notFound": "Page not found"

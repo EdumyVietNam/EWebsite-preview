@@ -9,6 +9,7 @@ export const SP_CONSTANT = {
     register: "auth.register",
     checkEmail: "auth.checkEmail",
     activeAccount: "auth.activeAccount",
+    googleCallback: "auth.googleCallback",
     apiErrors: "errors",
     home: "pages.home",
     notFound: "pages.notFound",

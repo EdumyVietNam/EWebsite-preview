@@ -6,7 +6,9 @@ export const getSafeReturnUrl = (
     !returnUrl ||
     !returnUrl.startsWith('/') ||
     returnUrl.startsWith('//') ||
-    /^\/(?:(?:vi|en)\/)?login(?:[/?#]|$)/i.test(returnUrl)
+    /^\/(?:(?:vi|en)\/)?(?:login|auth\/callback)(?:[/?#]|$)/i.test(
+      returnUrl,
+    )
   ) {
     return fallbackUrl
   }

@@ -6,6 +6,7 @@ import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter, useTranslationCustom } from "@/shared/hooks";
 import { CheckIcon } from "@/shared/icons";
 import { LoginForm } from "../_components/login-form";
+import { useGoogleLogin } from "../../google/hooks/use-google-login";
 import { useLogin } from "../hooks/use-login";
 import styles from "./login.module.scss";
 
@@ -24,6 +25,10 @@ const LoginPage = () => {
   );
   const { errors, isAuthenticated, isPending, register, returnUrl, submit } =
     useLogin(loginSchema);
+  const {
+    isPending: isGooglePending,
+    startGoogleLogin,
+  } = useGoogleLogin();
 
   if (isAuthenticated) {
     return <Navigate to={returnUrl} replace />;
@@ -82,7 +87,9 @@ const LoginPage = () => {
         </div>
         <LoginForm
           errors={errors}
+          isGooglePending={isGooglePending}
           isPending={isPending}
+          onGoogleLogin={startGoogleLogin}
           register={register}
           submit={submit}
         />
