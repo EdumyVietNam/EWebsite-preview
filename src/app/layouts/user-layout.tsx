@@ -1,28 +1,23 @@
-import { useState } from "react";
-import { Link, Outlet } from "react-router-dom";
+import { useState } from 'react'
+import { Link, NavLink, Outlet, useMatches } from 'react-router-dom'
+import { Avatar, Drawer, Dropdown, Grid, type MenuProps } from 'antd'
+import { authApi } from '@/entities'
+import { Button } from '@/shared/components'
+import { LanguageSwitcher } from '@/shared/components/language/change-language'
+import { SP_CONSTANT } from '@/shared/constants/localize'
+import { useLocaleRouter, useLogout, useTranslationCustom } from '@/shared/hooks'
 import {
-  Avatar,
-  Button,
-  Drawer,
-  Dropdown,
-  Grid,
-  Layout,
-  Menu,
-  type MenuProps,
-} from "antd";
-import { authApi } from "@/entities";
-import { LanguageSwitcher } from "@/shared/components/language/change-language";
-import { SP_CONSTANT } from "@/shared/constants/localize";
-import {
-  useLocaleRouter,
-  useLogout,
-  useTranslationCustom,
-} from "@/shared/hooks";
-import { ChevronDownIcon, LogOutIcon } from "@/shared/icons";
-import { useAuthStore } from "@/shared/stores";
-import { USER_NAVIGATION_ROUTE_IDS } from "@/app/router/route-config";
-import { useLayoutNavigation } from "@/app/router/config/route-navigation";
-import styles from "./user-layout.module.scss";
+  BellIcon,
+  ChevronDownIcon,
+  LogOutIcon,
+  MailIcon,
+  MenuAlt01Icon,
+  SearchMagnifyingGlassIcon,
+  ShoppingCart01Icon,
+} from '@/shared/icons'
+import { useAuthStore } from '@/shared/stores'
+import type { AppRouteHandle } from '@/app/router/config/route-types'
+import styles from './user-layout.module.scss'
 
 const getUserInitials = (name: string) =>
   name
@@ -30,76 +25,135 @@ const getUserInitials = (name: string) =>
     .split(/\s+/)
     .slice(0, 2)
     .map((part) => Array.from(part)[0])
-    .join("")
-    .toLocaleUpperCase();
+    .join('')
+    .toLocaleUpperCase()
 
 export const UserLayout = () => {
-  const [drawerOpen, setDrawerOpen] = useState(false);
-  const screens = Grid.useBreakpoint();
-  const isDesktop = Boolean(screens.md);
-  const { buildPath } = useLocaleRouter();
-  const { items, selectedKeys, navigateTo } = useLayoutNavigation(
-    USER_NAVIGATION_ROUTE_IDS,
-  );
+  const [drawerOpen, setDrawerOpen] = useState(false)
+  const matches = useMatches()
+  const routeMetadata = matches
+    .map((match) => (match.handle as AppRouteHandle | undefined)?.routeMetadata)
+    .filter((metadata) => metadata !== undefined)
+    .at(-1)
+  const hasLeftSide = routeMetadata?.leftSide ?? false
+  const hasRightSide = routeMetadata?.rightSide ?? false
+  const screens = Grid.useBreakpoint()
+  const isDesktop = Boolean(screens.xl)
+  const { buildPath } = useLocaleRouter()
   const { t } = useTranslationCustom({
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.layouts,
-  });
-  const currentUser = useAuthStore((state) => state.currentUser);
-  const sessionStatus = useAuthStore((state) => state.sessionStatus);
-  const { logout, isLoggingOut } = useLogout({
-    revokeSession: authApi.logout,
-  });
+  })
+  const currentUser = useAuthStore((state) => state.currentUser)
+  const sessionStatus = useAuthStore((state) => state.sessionStatus)
+  const { logout, isLoggingOut } = useLogout({ revokeSession: authApi.logout })
   const isAuthenticated =
-    sessionStatus === "authenticated" && currentUser !== null;
+    sessionStatus === 'authenticated' && currentUser !== null
   const displayName = currentUser
     ? currentUser.fullName?.trim() || currentUser.userName || currentUser.email
-    : "";
-  const accountItems: MenuProps["items"] = [
+    : ''
+  const accountItems: MenuProps['items'] = [
     {
-      key: "logout",
+      key: 'logout',
       icon: <LogOutIcon aria-hidden focusable={false} />,
-      label: isLoggingOut ? t("loggingOut") : t("logout"),
+      label: isLoggingOut ? t('loggingOut') : t('logout'),
       disabled: isLoggingOut,
       onClick: logout,
     },
-  ];
+  ]
 
-  const menu = (
-    <Menu
-      mode={isDesktop ? "horizontal" : "inline"}
-      selectedKeys={selectedKeys}
-      items={items.map(({ key, label, icon }) => ({ key, label, icon }))}
-      onClick={({ key }) => {
-        navigateTo(key);
-        setDrawerOpen(false);
-      }}
-    />
-  );
+  const renderNavigation = (mobile = false) => (
+    <nav
+      aria-label={t('public.navigationLabel')}
+      className={mobile ? styles.drawerNavigation : styles.navigation}
+    >
+      <NavLink
+        className={({ isActive }) =>
+          `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`
+        }
+        end
+        onClick={() => setDrawerOpen(false)}
+        to={buildPath('/')}
+      >
+        {t('public.home')}
+      </NavLink>
+      {(['courses', 'exams', 'instructors'] as const).map((key) => (
+        <span
+          className={styles.navPlaceholder}
+          key={key}
+          title={t('public.comingSoon')}
+        >
+          {t(`public.${key}`)}
+        </span>
+      ))}
+      <NavLink
+        className={({ isActive }) =>
+          `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`
+        }
+        onClick={() => setDrawerOpen(false)}
+        to={buildPath('/help-center')}
+      >
+        {t('public.helpCenter')}
+      </NavLink>
+    </nav>
+  )
 
   return (
-    <Layout className={styles.shell}>
-      <Layout.Header className={styles.header}>
+    <div className={styles.shell}>
+      <header className={styles.header}>
         <div className={styles.headerInner}>
-          <Link className={styles.brand} to={buildPath("/")}>
-            Edumy
+          <Link className={styles.brand} to={buildPath('/')}>
+            <img alt="" aria-hidden src="/favicon.png" />
+            <span>EDUMY</span>
           </Link>
-          {isDesktop && <nav className={styles.navigation}>{menu}</nav>}
+
+          {renderNavigation()}
+
           <div className={styles.actions}>
-            <LanguageSwitcher />
+            <label className={styles.searchBox} title={t('public.comingSoon')}>
+              <SearchMagnifyingGlassIcon aria-hidden focusable={false} />
+              <input
+                aria-label={t('public.search')}
+                disabled
+                placeholder={t('public.search')}
+                type="search"
+              />
+            </label>
+
+            <div className={styles.quickActions}>
+              <Button
+                appearance="icon"
+                aria-label={t('public.cart')}
+                disabled
+                icon={<ShoppingCart01Icon aria-hidden focusable={false} />}
+                title={t('public.comingSoon')}
+              />
+              <Button
+                appearance="icon"
+                aria-label={t('public.notifications')}
+                disabled
+                icon={<BellIcon aria-hidden focusable={false} />}
+                title={t('public.comingSoon')}
+              />
+            </div>
+
+            <div className={styles.desktopLanguage}>
+              <LanguageSwitcher />
+            </div>
+
             {isAuthenticated ? (
               <Dropdown
                 menu={{ items: accountItems }}
                 placement="bottomRight"
-                trigger={["click"]}
+                trigger={['click']}
               >
                 <button
-                  aria-label={t("accountMenu", { name: displayName })}
+                  aria-label={t('accountMenu', { name: displayName })}
                   className={styles.accountTrigger}
                   type="button"
                 >
                   <Avatar
                     className={styles.avatar}
-                    size={34}
+                    size={32}
                     src={currentUser.avatarUrl || undefined}
                   >
                     {getUserInitials(displayName)}
@@ -113,39 +167,181 @@ export const UserLayout = () => {
                 </button>
               </Dropdown>
             ) : (
-              <Link className={styles.loginLink} to={buildPath("/login")}>
-                {t("login")}
+              <Link className={styles.loginLink} to={buildPath('/login')}>
+                {t('login')}
               </Link>
             )}
-            {!isDesktop && (
-              <Button
-                aria-label={t("openMenu")}
-                type="text"
-                onClick={() => setDrawerOpen(true)}
-              >
-                ☰
-              </Button>
-            )}
+
+            <button
+              aria-expanded={drawerOpen && !isDesktop}
+              aria-label={t('openMenu')}
+              className={styles.menuTrigger}
+              onClick={() => setDrawerOpen(true)}
+              type="button"
+            >
+              <MenuAlt01Icon aria-hidden focusable={false} />
+            </button>
           </div>
         </div>
-      </Layout.Header>
+      </header>
 
       <Drawer
+        className={styles.mobileDrawer}
         open={!isDesktop && drawerOpen}
         placement="right"
-        title="Edumy"
-        width={280}
+        title={
+          <Link
+            className={styles.brand}
+            onClick={() => setDrawerOpen(false)}
+            to={buildPath('/')}
+          >
+            <img alt="" aria-hidden src="/favicon.png" />
+            <span>EDUMY</span>
+          </Link>
+        }
+        width="min(340px, 100vw)"
         onClose={() => setDrawerOpen(false)}
       >
-        {menu}
+        <div className={styles.drawerBody}>
+          {renderNavigation(true)}
+          <div className={styles.drawerDivider} />
+          <LanguageSwitcher />
+          {isAuthenticated ? (
+            <button
+              className={styles.drawerLogout}
+              disabled={isLoggingOut}
+              onClick={() => {
+                setDrawerOpen(false)
+                logout()
+              }}
+              type="button"
+            >
+              <LogOutIcon aria-hidden focusable={false} />
+              {isLoggingOut ? t('loggingOut') : t('logout')}
+            </button>
+          ) : (
+            <Link
+              className={styles.drawerLogin}
+              onClick={() => setDrawerOpen(false)}
+              to={buildPath('/login')}
+            >
+              {t('login')}
+            </Link>
+          )}
+        </div>
       </Drawer>
 
-      <Layout.Content className={styles.content}>
-        <Outlet />
-      </Layout.Content>
-      <Layout.Footer className={styles.footer}>
-        © {new Date().getFullYear()} {t("copyright")}
-      </Layout.Footer>
-    </Layout>
-  );
-};
+      <main className={styles.content}>
+        <div
+          className={[
+            styles.contentGrid,
+            hasLeftSide && hasRightSide
+              ? styles.withBothSides
+              : hasLeftSide
+                ? styles.withLeftSide
+                : hasRightSide
+                  ? styles.withRightSide
+                  : '',
+          ]
+            .filter(Boolean)
+            .join(' ')}
+        >
+          {hasLeftSide && (
+            <aside className={styles.leftSide}>
+              {routeMetadata?.leftSideContent}
+            </aside>
+          )}
+          <div className={styles.mainColumn}>
+            <Outlet />
+          </div>
+          {hasRightSide && (
+            <aside className={styles.rightSide}>
+              {routeMetadata?.rightSideContent}
+            </aside>
+          )}
+        </div>
+      </main>
+
+      <footer className={styles.footer}>
+        <div className={styles.footerMain}>
+          <div className={styles.footerBrand}>
+            <Link className={styles.footerLogo} to={buildPath('/')}>
+              <img alt="" aria-hidden src="/favicon.png" />
+              <span>EDUMY</span>
+            </Link>
+            <p>{t('public.footerDescription')}</p>
+            <div className={styles.socials}>
+              {(['f', '▶', 'Z', '♪'] as const).map((symbol, index) => (
+                <span
+                  className={styles.socialPlaceholder}
+                  key={symbol}
+                  title={`${['Facebook', 'YouTube', 'Zalo', 'TikTok'][index]} — ${t('public.comingSoon')}`}
+                >
+                  {symbol}
+                </span>
+              ))}
+              <a
+                aria-label={t('public.email')}
+                className={styles.socialLink}
+                href="mailto:quangnhathung2005@gmail.com"
+              >
+                <MailIcon aria-hidden focusable={false} />
+              </a>
+            </div>
+          </div>
+
+          <div className={styles.footerColumn}>
+            <h2>{t('public.aboutTitle')}</h2>
+            <ul>
+              {(['about', 'careers', 'partnership', 'guide'] as const).map((key) => (
+                <li key={key}>
+                  <span title={t('public.comingSoon')}>{t(`public.${key}`)}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className={styles.footerColumn}>
+            <h2>{t('public.coursesTitle')}</h2>
+            <ul>
+              {(['web', 'it', 'ai', 'languages', 'softSkills'] as const).map((key) => (
+                <li key={key}>
+                  <span title={t('public.comingSoon')}>{t(`public.${key}`)}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className={styles.footerColumn}>
+            <h2>{t('public.supportTitle')}</h2>
+            <ul>
+              <li><Link to={buildPath('/help-center')}>{t('public.helpCenter')}</Link></li>
+              {(['faq', 'terms', 'privacy', 'refund'] as const).map((key) => (
+                <li key={key}>
+                  <span title={t('public.comingSoon')}>{t(`public.${key}`)}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className={styles.footerColumn}>
+            <h2>{t('public.contactTitle')}</h2>
+            <ul className={styles.contactList}>
+              <li><span aria-hidden>📍</span><span>{t('public.address')}</span></li>
+              <li><span aria-hidden>📞</span><a href="tel:+84838557433">0838 557 433</a></li>
+              <li><span aria-hidden>✉️</span><a href="mailto:quangnhathung2005@gmail.com">quangnhathung2005@gmail.com</a></li>
+              <li><span aria-hidden>🌐</span><Link to={buildPath('/')}>production.nhathungdev.site</Link></li>
+            </ul>
+          </div>
+        </div>
+
+        <div className={styles.footerBottom}>
+          <div className={styles.footerBottomInner}>
+            <span>{t('public.copyright', { year: new Date().getFullYear() })}</span>
+            <Link to={buildPath('/help-center')}>{t('public.helpCenter')}</Link>
+          </div>
+        </div>
+      </footer>
+    </div>
+  )
+}
