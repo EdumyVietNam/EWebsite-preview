@@ -1,0 +1,612 @@
+@use '@/app/styles/variables' as *;
+
+.page {
+  padding-block: 0 clamp(3rem, 6vw, 5rem);
+  background: $color-background-secondary;
+}
+
+.inner {
+  width: 100%;
+  max-width: 80rem;
+  margin: 0 auto;
+}
+
+.loading {
+  display: grid;
+  min-height: 50vh;
+  place-items: center;
+  color: $color-text-secondary;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  margin-inline: calc(-1 * var(--public-inline-gutter));
+  padding-block: clamp(2rem, 5vw, 4rem);
+  padding-inline: var(--public-inline-gutter);
+  background:
+    radial-gradient(circle at 83% 21%, rgb(147 180 255 / 48%), transparent 36%),
+    linear-gradient(120deg, $color-primary-50, $color-primary-100 72%, $color-primary-200);
+}
+
+.heroInner {
+  display: grid;
+  width: 100%;
+  max-width: 80rem;
+  min-height: 22rem;
+  align-items: center;
+  grid-template-columns: minmax(0, 1.2fr) minmax(16rem, 0.8fr);
+  gap: 2rem;
+  margin: 0 auto;
+}
+
+.heroCopy {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.eyebrow,
+.sectionEyebrow {
+  color: $color-primary-600;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  max-width: 44rem;
+  margin: 0.8rem 0 1.25rem;
+  color: $color-text-primary;
+  font-size: clamp(2.25rem, 4.2vw, 4rem);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+
+.heroCopy > p {
+  max-width: 39rem;
+  margin: 0;
+  color: $color-text-secondary;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+.heroActions,
+.finalActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.heroActions {
+  margin-top: 2rem;
+}
+
+.heroActions a,
+.finalActions a {
+  display: inline-flex;
+  box-sizing: border-box;
+  min-height: 2.8rem;
+  padding: 0.7rem 1.15rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border-radius: 0.7rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-border-focus;
+    outline-offset: 2px;
+  }
+
+  svg {
+    width: 1rem;
+    height: 1rem;
+  }
+}
+
+.primaryAction {
+  background: $color-primary-500;
+  box-shadow: 0 0.45rem 1rem rgb(37 88 229 / 19%);
+  color: $color-neutral-0;
+
+  &:hover {
+    background: $color-primary-600;
+    color: $color-neutral-0;
+  }
+}
+
+.secondaryAction {
+  border: 1px solid $color-primary-200;
+  background: $color-neutral-0;
+  color: $color-primary-700;
+
+  &:hover {
+    background: $color-primary-50;
+    color: $color-primary-700;
+  }
+}
+
+.heroNote {
+  display: flex;
+  max-width: 38rem;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  color: $color-text-tertiary;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+
+  svg {
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+    color: $color-primary-600;
+  }
+}
+
+.heroVisual {
+  position: relative;
+  min-height: 21rem;
+}
+
+.visualHalo {
+  position: absolute;
+  inset: 1rem 7%;
+  border: 1px solid rgb(37 88 229 / 18%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2.5rem rgb(37 88 229 / 4%), 0 0 0 5rem rgb(37 88 229 / 3%);
+}
+
+.visualMainCard {
+  position: absolute;
+  top: 15%;
+  left: 4%;
+  display: grid;
+  width: 70%;
+  min-height: 13rem;
+  padding: 1.5rem;
+  gap: 0.8rem;
+  border: 1px solid $color-border-default;
+  border-radius: 1.2rem;
+  background: $color-neutral-0;
+  box-shadow: 0 1.5rem 3rem rgb(15 23 42 / 15%);
+  color: $color-text-primary;
+  font-weight: 800;
+  transform: rotate(-6deg);
+}
+
+.visualSymbol {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border-radius: 0.8rem;
+  background: $color-primary-50;
+  color: $color-primary-600;
+
+  svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}
+
+.visualCoursePreview {
+  display: grid;
+  gap: 0.3rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid $color-border-default;
+
+  strong {
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  span {
+    color: $color-text-secondary;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.45;
+  }
+}
+
+.visualSmallCard {
+  position: absolute;
+  right: 0;
+  bottom: 8%;
+  display: flex;
+  padding: 1rem 1.2rem;
+  align-items: center;
+  gap: 0.65rem;
+  border: 1px solid $color-primary-100;
+  border-radius: 0.85rem;
+  background: $color-neutral-0;
+  box-shadow: 0 0.75rem 1.5rem rgb(15 23 42 / 12%);
+  color: $color-primary-700;
+  font-size: 0.875rem;
+  font-weight: 800;
+  transform: rotate(5deg);
+
+  svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}
+
+.visualAvatar {
+  position: absolute;
+  top: 0;
+  right: 6%;
+  display: grid;
+  width: 3.5rem;
+  height: 3.5rem;
+  place-items: center;
+  border: 4px solid $color-neutral-0;
+  border-radius: 50%;
+  background: $color-secondary-100;
+  color: $color-secondary-600;
+  box-shadow: 0 0.5rem 1rem rgb(15 23 42 / 10%);
+
+  svg {
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+}
+
+.section {
+  margin-top: clamp(3.5rem, 7vw, 6rem);
+}
+
+.sectionHeading {
+  max-width: 44rem;
+  margin-bottom: 1.8rem;
+
+  h2 {
+    margin: 0.5rem 0 0.75rem;
+    color: $color-text-primary;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+  }
+
+  p {
+    margin: 0;
+    color: $color-text-secondary;
+    line-height: 1.65;
+  }
+}
+
+.benefitGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.benefitCard,
+.stepCard {
+  min-width: 0;
+  padding: 1.5rem;
+  border: 1px solid $color-border-default;
+  border-radius: 1rem;
+  background: $color-neutral-0;
+  box-shadow: 0 0.25rem 0.8rem rgb(15 23 42 / 3%);
+
+  h3 {
+    margin: 1.15rem 0 0.5rem;
+    color: $color-text-primary;
+    font-size: 1.0625rem;
+  }
+
+  p {
+    margin: 0;
+    color: $color-text-secondary;
+    font-size: 0.875rem;
+    line-height: 1.65;
+  }
+}
+
+.cardIcon,
+.stepIcon {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border-radius: 0.8rem;
+  background: $color-primary-50;
+  color: $color-primary-600;
+
+  svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}
+
+.processSection {
+  scroll-margin-top: 6rem;
+}
+
+.stepsGrid {
+  display: grid;
+  padding: 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  list-style: none;
+}
+
+.stepCard {
+  position: relative;
+  padding-top: 1.75rem;
+}
+
+.stepNumber {
+  position: absolute;
+  top: 1.15rem;
+  right: 1.25rem;
+  color: $color-primary-200;
+  font-size: 1.65rem;
+  font-weight: 800;
+}
+
+.processNote {
+  margin: 1rem 0 0;
+  color: $color-text-tertiary;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.workspace {
+  display: grid;
+  margin-top: clamp(3.5rem, 7vw, 6rem);
+  padding: clamp(1.75rem, 4vw, 3rem);
+  align-items: center;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 3rem;
+  border-radius: 1.25rem;
+  background: $color-neutral-800;
+  color: $color-neutral-0;
+}
+
+.workspaceIntro {
+  h2 {
+    margin: 0.65rem 0 1rem;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    line-height: 1.2;
+  }
+
+  p {
+    max-width: 30rem;
+    margin: 0 0 1.25rem;
+    color: $color-neutral-300;
+    line-height: 1.65;
+  }
+}
+
+.workspace .sectionEyebrow {
+  color: $color-primary-300;
+}
+
+.plannedBadge {
+  display: inline-flex;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: 999px;
+  color: $color-neutral-300;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.capabilityList {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.capability {
+  display: flex;
+  padding: 1rem;
+  align-items: flex-start;
+  gap: 0.85rem;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 0.8rem;
+  background: rgb(255 255 255 / 6%);
+
+  > span {
+    display: grid;
+    width: 1.5rem;
+    height: 1.5rem;
+    flex: none;
+    place-items: center;
+    border-radius: 50%;
+    background: rgb(147 180 255 / 18%);
+    color: $color-primary-300;
+
+    svg {
+      width: 0.9rem;
+      height: 0.9rem;
+    }
+  }
+
+  strong {
+    font-size: 0.9rem;
+  }
+
+  p {
+    margin: 0.35rem 0 0;
+    color: $color-neutral-300;
+    font-size: 0.8125rem;
+    line-height: 1.55;
+  }
+}
+
+.faqList {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.faqItem {
+  overflow: hidden;
+  border: 1px solid $color-border-default;
+  border-radius: 0.85rem;
+  background: $color-neutral-0;
+
+  &[open] {
+    border-color: $color-primary-200;
+  }
+
+  summary {
+    display: flex;
+    min-height: 3.8rem;
+    padding: 1rem 1.25rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    color: $color-text-primary;
+    cursor: pointer;
+    font-weight: 700;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-border-focus;
+      outline-offset: -3px;
+    }
+
+    svg {
+      width: 1rem;
+      height: 1rem;
+      flex: none;
+      color: $color-neutral-500;
+      transition: transform 0.2s ease;
+    }
+  }
+
+  &[open] summary svg {
+    transform: rotate(180deg);
+  }
+
+  p {
+    margin: 0;
+    padding: 0 1.25rem 1.2rem;
+    color: $color-text-secondary;
+    font-size: 0.875rem;
+    line-height: 1.7;
+  }
+}
+
+.finalCta {
+  display: flex;
+  margin-top: clamp(3.5rem, 7vw, 6rem);
+  padding: clamp(1.75rem, 4vw, 2.75rem);
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  border: 1px solid $color-primary-100;
+  border-radius: 1.2rem;
+  background: linear-gradient(115deg, $color-primary-50, $color-neutral-0);
+
+  h2 {
+    margin: 0.5rem 0;
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+  }
+
+  p {
+    max-width: 37rem;
+    margin: 0;
+    color: $color-text-secondary;
+    line-height: 1.6;
+  }
+}
+
+.finalActions {
+  flex: none;
+
+  a:first-child {
+    background: $color-primary-500;
+    color: $color-neutral-0;
+
+    &:hover {
+      background: $color-primary-600;
+    }
+  }
+
+  a:last-child {
+    border: 1px solid $color-primary-200;
+    background: $color-neutral-0;
+    color: $color-primary-700;
+  }
+}
+
+@media (max-width: 1100px) {
+  .benefitGrid,
+  .stepsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .heroInner,
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .heroVisual {
+    display: none;
+  }
+
+  .finalCta {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding-block: 2rem;
+  }
+
+  .heroInner {
+    min-height: 0;
+  }
+
+  .benefitGrid,
+  .stepsGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .heroActions a {
+    width: 100%;
+  }
+
+  .finalActions {
+    width: 100%;
+
+    a {
+      width: 100%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroActions a,
+  .finalActions a,
+  .faqItem summary svg {
+    transition: none;
+  }
+
+  .heroActions a:hover,
+  .finalActions a:hover {
+    transform: none;
+  }
+}

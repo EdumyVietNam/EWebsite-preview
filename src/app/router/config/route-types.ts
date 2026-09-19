@@ -12,10 +12,16 @@ export type AppLayout = (typeof AppLayout)[keyof typeof AppLayout]
 
 export const RouteTitleKey = {
   Home: 'home',
+  HelpCenter: 'helpCenter',
+  Instructors: 'instructors',
   Login: 'login',
   Register: 'register',
   CheckEmail: 'checkEmail',
   ActiveAccount: 'activeAccount',
+  ForgotPassword: 'forgotPassword',
+  ResetEmail: 'resetEmail',
+  ResetPassword: 'resetPassword',
+  ResetSuccess: 'resetSuccess',
   GoogleCallback: 'googleCallback',
   Management: 'management',
   Teaching: 'teaching',
@@ -38,6 +44,11 @@ export interface AppRouteConfig {
   navigationIcon?: ReactNode
   breadcrumbParentId?: string
   showInBreadcrumb?: boolean
+  leftSide?: boolean
+  rightSide?: boolean
+  leftSideContent?: ReactNode
+  rightSideContent?: ReactNode
+  noPadding?: boolean
 }
 
 export interface AppRouteMetadata {
@@ -48,6 +59,11 @@ export interface AppRouteMetadata {
   navigationIcon?: ReactNode
   breadcrumbParentId?: string
   showInBreadcrumb: boolean
+  leftSide: boolean
+  rightSide: boolean
+  leftSideContent?: ReactNode
+  rightSideContent?: ReactNode
+  noPadding: boolean
 }
 
 export interface AppRouteHandle {

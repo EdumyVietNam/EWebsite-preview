@@ -274,6 +274,18 @@
   gap: clamp(0.75rem, 2vh, 1.25rem);
 }
 
+.forgotPasswordLink {
+  display: block;
+  margin-top: 0.5rem;
+  text-align: right;
+  color: $color-primary-600;
+  font-size: 0.875rem;
+  font-weight: $font-weight-bold;
+  text-decoration: none;
+
+  &:hover { text-decoration: underline; }
+}
+
 .field {
   min-width: 0;
 

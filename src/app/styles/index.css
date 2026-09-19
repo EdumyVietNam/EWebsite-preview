@@ -123,6 +123,34 @@
 }
 
 @layer base {
+  html {
+    scrollbar-color: var(--color-neutral-300) var(--color-neutral-50);
+    scrollbar-width: thin;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-neutral-50);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border: 2px solid var(--color-neutral-50);
+    border-radius: 999px;
+    background: var(--color-neutral-300);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-neutral-400);
+  }
+
+  ::-webkit-scrollbar-corner {
+    background: var(--color-neutral-50);
+  }
+
   body {
     color: var(--color-text-primary);
     font-family: var(--font-sans);

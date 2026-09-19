@@ -3,6 +3,12 @@ import { lazy } from 'react'
 export const HomePage = lazy(
   () => import('@/features/common/home/pages/home'),
 )
+export const HelpCenterPage = lazy(
+  () => import('@/features/common/help-center/pages/help-center'),
+)
+export const InstructorsPage = lazy(
+  () => import('@/features/common/instructors/pages/instructors'),
+)
 export const LoginPage = lazy(
   () => import('@/features/auth/login/pages/login'),
 )
@@ -14,6 +20,18 @@ export const CheckEmailPage = lazy(
 )
 export const ActiveAccountPage = lazy(
   () => import('@/features/auth/register/pages/active-account'),
+)
+export const ForgotPasswordPage = lazy(
+  () => import('@/features/auth/password/pages/forgot-password'),
+)
+export const ResetEmailPage = lazy(
+  () => import('@/features/auth/password/pages/reset-email'),
+)
+export const ResetPasswordPage = lazy(
+  () => import('@/features/auth/password/pages/reset-password'),
+)
+export const ResetSuccessPage = lazy(
+  () => import('@/features/auth/password/pages/reset-success'),
 )
 export const GoogleCallbackPage = lazy(
   () => import('@/features/auth/google/pages/google-callback'),

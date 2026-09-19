@@ -1,12 +1,18 @@
 import {
   ActiveAccountPage,
   CheckEmailPage,
+  ForgotPasswordPage,
   GoogleCallbackPage,
+  HelpCenterPage,
   HomePage,
+  InstructorsPage,
   LoginPage,
   ManagementDashboardPage,
   NotFoundPage,
   RegisterPage,
+  ResetEmailPage,
+  ResetPasswordPage,
+  ResetSuccessPage,
   TeachingDashboardPage,
 } from "./config/route-components";
 import {
@@ -38,6 +44,20 @@ export const appRoutes: AppRouteConfig[] = [
     titleKey: RouteTitleKey.Home,
     element: <HomePage />,
     navigationIcon: <House01Icon aria-hidden focusable={false} />,
+  },
+  {
+    id: "instructors",
+    path: "instructors",
+    titleKey: RouteTitleKey.Instructors,
+    element: <InstructorsPage />,
+    showInBreadcrumb: false,
+  },
+  {
+    id: "help-center",
+    path: "help-center",
+    titleKey: RouteTitleKey.HelpCenter,
+    element: <HelpCenterPage />,
+    showInBreadcrumb: false,
   },
   {
     id: "login",
@@ -72,6 +92,38 @@ export const appRoutes: AppRouteConfig[] = [
     showInBreadcrumb: false,
   },
   {
+    id: "forgot-password",
+    path: "forgot-password",
+    titleKey: RouteTitleKey.ForgotPassword,
+    element: <ForgotPasswordPage />,
+    layout: AppLayout.Standalone,
+    showInBreadcrumb: false,
+  },
+  {
+    id: "reset-email",
+    path: "reset-email",
+    titleKey: RouteTitleKey.ResetEmail,
+    element: <ResetEmailPage />,
+    layout: AppLayout.Standalone,
+    showInBreadcrumb: false,
+  },
+  {
+    id: "reset-password",
+    path: "reset-password",
+    titleKey: RouteTitleKey.ResetPassword,
+    element: <ResetPasswordPage />,
+    layout: AppLayout.Standalone,
+    showInBreadcrumb: false,
+  },
+  {
+    id: "reset-success",
+    path: "reset-success",
+    titleKey: RouteTitleKey.ResetSuccess,
+    element: <ResetSuccessPage />,
+    layout: AppLayout.Standalone,
+    showInBreadcrumb: false,
+  },
+  {
     id: "management",
     path: "system-admin",
     titleKey: RouteTitleKey.Management,
@@ -99,7 +151,7 @@ export const appRoutes: AppRouteConfig[] = [
 
 export const ADMIN_NAVIGATION_ROUTE_IDS = ["management"] as const;
 export const INSTRUCTOR_NAVIGATION_ROUTE_IDS = ["teaching"] as const;
-export const USER_NAVIGATION_ROUTE_IDS = ["home"] as const;
+export const USER_NAVIGATION_ROUTE_IDS = ["home", "instructors", "help-center"] as const;
 
 export const getAppRouteById = (routeId: string) =>
   appRoutes.find((route) => route.id === routeId);

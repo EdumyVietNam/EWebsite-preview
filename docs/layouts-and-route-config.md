@@ -74,6 +74,8 @@ Không tự nối `/${language}` trong page hoặc component.
 | ID           | Path tương đối | URL ví dụ        | Layout       | Quyền truy cập        | `showInBreadcrumb` |
 | ------------ | -------------- | ---------------- | ------------ | --------------------- | ------------------ |
 | `home`       | index          | `/vi`            | `User`       | Public                | Có                 |
+| `instructors` | `instructors` | `/vi/instructors` | `User`      | Public                | Không              |
+| `help-center` | `help-center` | `/vi/help-center` | `User`      | Public                | Không              |
 | `login`      | `login`        | `/vi/login`      | `Standalone` | Public                | Không              |
 | `management` | `system-admin`     | `/vi/system-admin`     | `Admin`      | Admin hoặc Maintainer | Có                 |
 | `teaching`   | `instructor-panel` | `/vi/instructor-panel` | `Instructor` | Instructor            | Có                 |
@@ -98,7 +100,16 @@ Nếu không truyền `layout`, route dùng `AppLayout.User`.
 - cung cấp `Suspense` fallback chung cho các page và layout lazy;
 - render nhánh route hiện tại qua `Outlet`.
 
-`UserLayout` có navbar responsive, content và footer. `AdminLayout` và
+`UserLayout` có navbar responsive, content và footer lấy từ thiết kế
+`Design/Web/Home`. Navbar có Trang chủ, Giảng viên và Help Center là liên kết hoạt động;
+các mục Khóa học, Bài thi, tìm kiếm, giỏ hàng và thông báo hiện
+chưa có route/chức năng nên được hiển thị ở trạng thái chưa khả dụng. Menu
+mobile nằm trong drawer. Khu vực tài khoản lấy user từ auth store và dùng
+luồng logout hiện có. Header và vùng content dùng chung gutter ngang; khi
+route bật `leftSide`/`rightSide`, ba vùng nội dung vẫn nằm trong gutter này.
+Route `/instructors` giới thiệu chương trình giảng viên cho khách/học viên;
+người có role `Instructor` được chuyển tới `/instructor-panel`.
+`AdminLayout` và
 `InstructorLayout` dùng chung `DashboardShell`, gồm sidebar trên desktop,
 drawer trên mobile, breadcrumb và language switcher. Trạng thái đóng/mở
 sidebar hoặc drawer là local UI state, không lưu trong auth store.
@@ -121,6 +132,11 @@ interface AppRouteConfig {
   navigationIcon?: ReactNode;
   breadcrumbParentId?: string;
   showInBreadcrumb?: boolean;
+  leftSide?: boolean;
+  rightSide?: boolean;
+  leftSideContent?: ReactNode;
+  rightSideContent?: ReactNode;
+  noPadding?: boolean;
 }
 ```
 
@@ -143,6 +159,34 @@ những điều kiện này.
 | `navigationIcon`     | `ReactNode`, tùy chọn           | Dùng icon React từ `@/shared/icons`, không dùng URL favicon                                | Hiển thị icon cạnh label trong navigation                                       | `useLayoutNavigation()` đưa field này vào Ant Design `Menu`. Field này không tự đưa route vào menu; vẫn phải thêm `id` vào danh sách navigation tương ứng                                                                    |
 | `breadcrumbParentId` | `string`, tùy chọn              | Phải trỏ tới một route `id` tồn tại và không được tạo chuỗi cha có vòng lặp               | Tạo quan hệ cha-con logic cho breadcrumb khi URL vẫn được khai báo phẳng        | `useRouteBreadcrumbs()` lần theo ID này trong `appRoutes`, đưa các route cha lên đầu chuỗi và tạo link có locale. Field này không tạo nested route, không đổi URL và không kế thừa guard                                     |
 | `showInBreadcrumb`   | `boolean`, tùy chọn             | Mặc định `true`; đặt `false` cho route không muốn hiển thị breadcrumb                     | Bật hoặc tắt toàn bộ breadcrumb của route hiện tại                              | `useRouteBreadcrumbs()` trả mảng rỗng nếu metadata của match sâu nhất có giá trị `false`. Field này không ảnh hưởng title, navigation hoặc quyền truy cập                                                                    |
+| `leftSide`           | `boolean`, tùy chọn             | Mặc định `false`; chỉ áp dụng cho `UserLayout`                                             | Bật cột bên trái của vùng nội dung public                                       | `UserLayout` đọc metadata của route hiện tại và render vùng `left` bên cạnh `main`; trên màn hình hẹp, vùng này xếp sau `main`                                                                                                 |
+| `rightSide`          | `boolean`, tùy chọn             | Mặc định `false`; chỉ áp dụng cho `UserLayout`                                             | Bật cột bên phải của vùng nội dung public                                      | `UserLayout` đọc metadata của route hiện tại và render vùng `right` bên cạnh `main`; trên màn hình hẹp, vùng này xếp sau `main`                                                                                                |
+| `leftSideContent`    | `ReactNode`, tùy chọn           | Chỉ render khi `leftSide: true`                                                           | Nội dung của cột bên trái                                                       | Khai báo component hoặc JSX trong route config; nếu bỏ trống, cột trái vẫn được dành chỗ nhưng không có nội dung                                                                                                             |
+| `rightSideContent`   | `ReactNode`, tùy chọn           | Chỉ render khi `rightSide: true`                                                          | Nội dung của cột bên phải                                                      | Khai báo component hoặc JSX trong route config; nếu bỏ trống, cột phải vẫn được dành chỗ nhưng không có nội dung                                                                                                            |
+| `noPadding`          | `boolean`, tùy chọn             | Mặc định `false`; chỉ áp dụng cho `UserLayout`                                             | Bỏ padding ngang và dọc do layout đặt cho vùng content                          | Đặt `noPadding: true` trên route cần nội dung full-bleed. Không thay đổi padding riêng bên trong page, header hoặc footer                                                                                                    |
+
+Ví dụ cho một route dùng cả hai cột phụ:
+
+```tsx
+{
+  id: 'course-detail',
+  path: 'courses/:courseId',
+  titleKey: RouteTitleKey.CourseDetail,
+  element: <CourseDetailPage />,
+  leftSide: true,
+  leftSideContent: <CourseNavigation />,
+  rightSide: true,
+  rightSideContent: <CourseSummary />,
+}
+```
+
+Ví dụ trên minh họa contract; các component và title key cần được khai báo
+khi tạo route thật. Nếu hai cờ là `false`, nội dung chính vẫn chiếm toàn bộ
+chiều rộng như trước.
+
+Với trang cần tự kiểm soát khoảng cách hoặc nền tràn mép, đặt `noPadding: true`
+trong route config. Cờ này chỉ bỏ padding của `UserLayout`, không ghi đè CSS
+riêng của page.
 
 Không dùng một field `icon` chung cho favicon và menu: favicon là URL asset,
 còn navigation icon là React node.
@@ -330,8 +374,8 @@ route config.
 
 ## Navigation và breadcrumb
 
-Ba danh sách ID trong `src/app/router/route-config.tsx` quyết định menu của
-từng shell:
+Ba danh sách ID trong `src/app/router/route-config.tsx` cung cấp danh sách
+route điều hướng cho các shell:
 
 ```ts
 ADMIN_NAVIGATION_ROUTE_IDS;
@@ -339,8 +383,11 @@ INSTRUCTOR_NAVIGATION_ROUTE_IDS;
 USER_NAVIGATION_ROUTE_IDS;
 ```
 
-`useLayoutNavigation()` bỏ qua ID không tồn tại, tạo path có locale và đánh
-dấu item đang active khi URL bằng path hoặc nằm dưới path đó.
+`AdminLayout` và `InstructorLayout` dùng `useLayoutNavigation()` để bỏ qua ID
+không tồn tại, tạo path có locale và đánh dấu item đang active khi URL bằng
+path hoặc nằm dưới path đó. Navbar của `UserLayout` hiện được dựng trực tiếp
+để theo thiết kế Home; các link hoạt động vẫn dùng `useLocaleRouter()` để giữ
+locale trong URL.
 
 `useRouteBreadcrumbs()`:
 

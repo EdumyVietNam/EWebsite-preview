@@ -33,10 +33,17 @@ File: `src/entities/apis/authen-module/auth.api.ts`
 | `getProfile` | `GET /api/v2/Auth/GetProfile?userId=...` | Query profile |
 | `forgotPassword` | `POST /api/v2/Auth/ForgotPassword` | Auth lifecycle |
 | `resetPassword` | `POST /api/v2/Auth/ResetPassword` | Auth lifecycle |
+
 | `activate` | `POST /api/v2/Auth/Active?token=...` | Auth lifecycle |
 | `refreshToken` | `POST /api/v2/Auth/RefrestToken` | Backend spelling là `RefrestToken` |
 | `logout` | `POST /api/v2/Auth/Logout/:userId` | Auth lifecycle |
 | `changePassword` | `POST /api/v2/Auth/ChangePassword` | Protected request thông thường |
+
+`forgotPassword` nhận `{ email }` và trả `204` kể cả khi email không tồn tại.
+`resetPassword` nhận `{ token, newPassword }`, thành công trả `204`; token sai,
+hết hạn hoặc mật khẩu không đạt chính sách trả `400`. FE dùng base URL auth
+`/authen-module`; hai endpoint không yêu cầu phiên đăng nhập và không tự refresh
+token khi lỗi `401`.
 
 Companion: `authQueryOptions`, `authMutationOptions`.
 

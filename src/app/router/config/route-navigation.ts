@@ -83,6 +83,11 @@ export const useRouteBreadcrumbs = () => {
           navigationIcon: parentRoute.navigationIcon,
           breadcrumbParentId: parentRoute.breadcrumbParentId,
           showInBreadcrumb: parentRoute.showInBreadcrumb ?? true,
+          leftSide: parentRoute.leftSide ?? false,
+          rightSide: parentRoute.rightSide ?? false,
+          leftSideContent: parentRoute.leftSideContent,
+          rightSideContent: parentRoute.rightSideContent,
+          noPadding: parentRoute.noPadding ?? false,
         }
       : undefined;
   }

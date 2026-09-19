@@ -133,6 +133,9 @@ export const LoginForm = ({
               {errors.password.message}
             </p>
           )}
+          <Link className={styles.forgotPasswordLink} to={buildPath('/forgot-password')}>
+            {t('actions.forgotPassword')}
+          </Link>
         </div>
 
         <button

@@ -1,6 +1,11 @@
 {
   "common": {
     "loading": "Loading...",
+    "pageLoadError": {
+      "title": "Unable to load this page",
+      "description": "The connection or page version may have changed. Reload to continue.",
+      "reload": "Reload page"
+    },
     "session": {
       "restoring": "Restoring your session..."
     },
@@ -50,7 +55,8 @@
         "hidePassword": "Hide password",
         "google": "Continue with Google",
         "googlePending": "Connecting to Google...",
-        "register": "Sign up now"
+        "register": "Sign up now",
+        "forgotPassword": "Forgot password?"
       },
       "divider": "Or continue with",
       "signupPrompt": "Don't have an account?",
@@ -159,6 +165,46 @@
       "login": "Sign in",
       "backToLogin": "Back to sign in"
     },
+    "forgotPassword": {
+      "title": "Forgot password",
+      "description": "Enter your account email to receive a password reset link.",
+      "email": "Email",
+      "emailPlaceholder": "Enter your email address",
+      "invalidEmail": "Please enter a valid email address",
+      "submit": "Send request",
+      "pending": "Sending...",
+      "backToLogin": "Back to sign in"
+    },
+    "resetEmail": {
+      "title": "Check your email",
+      "description": "If this email has an EDUMY account, you will receive password reset instructions.",
+      "tip": "Check your spam folder too. The link is valid for a short time.",
+      "retry": "Send another request",
+      "backToLogin": "Back to sign in"
+    },
+    "resetPassword": {
+      "title": "Reset your password",
+      "description": "Create a new password for your account.",
+      "newPassword": "New password",
+      "passwordPlaceholder": "At least 8 characters",
+      "confirmPassword": "Confirm new password",
+      "confirmPlaceholder": "Enter your new password again",
+      "passwordMin": "Password must be at least 8 characters",
+      "confirmRequired": "Please confirm your password",
+      "passwordMismatch": "Passwords do not match",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "missingToken": "This password reset link is invalid or missing a token.",
+      "requestNewLink": "Request a new link",
+      "submit": "Reset password",
+      "pending": "Resetting...",
+      "backToLogin": "Back to sign in"
+    },
+    "resetSuccess": {
+      "title": "Password reset successful",
+      "description": "Your new password has been saved. Please sign in again to continue.",
+      "login": "Sign in now"
+    },
     "googleCallback": {
       "loading": {
         "title": "Completing sign-in",
@@ -193,10 +239,16 @@
   },
   "routes": {
     "home": "Home",
+    "helpCenter": "Help Center",
+    "instructors": "Instructors",
     "login": "Sign in",
     "register": "Sign up",
     "checkEmail": "Check email",
     "activeAccount": "Activate account",
+    "forgotPassword": "Forgot password",
+    "resetEmail": "Check email",
+    "resetPassword": "Reset password",
+    "resetSuccess": "Password reset successful",
     "googleCallback": "Google sign-in",
     "management": "Management",
     "teaching": "Teaching",
@@ -211,11 +263,260 @@
     "loggingOut": "Signing out...",
     "adminPortal": "Administration portal",
     "instructorPortal": "Instructor portal",
-    "copyright": "Edumy online learning platform"
+    "copyright": "Edumy online learning platform",
+    "public": {
+      "navigationLabel": "Main navigation",
+      "home": "Home",
+      "courses": "Courses",
+      "exams": "Exams",
+      "instructors": "Instructors",
+      "helpCenter": "Help Center",
+      "comingSoon": "Coming soon",
+      "search": "Search courses...",
+      "cart": "Cart",
+      "notifications": "Notifications",
+      "email": "Email EDUMY",
+      "footerDescription": "EDUMY helps you discover courses, track progress, and build skills through a seamless online learning experience.",
+      "aboutTitle": "About EDUMY",
+      "about": "About us",
+      "careers": "Careers",
+      "partnership": "Training partnerships",
+      "guide": "User guide",
+      "coursesTitle": "Courses",
+      "web": "Web development",
+      "it": "Information technology",
+      "ai": "AI & Machine Learning",
+      "languages": "Languages",
+      "softSkills": "Soft skills",
+      "supportTitle": "Support",
+      "faq": "Frequently asked questions",
+      "terms": "Terms of service",
+      "privacy": "Privacy policy",
+      "refund": "Complaints & refunds",
+      "contactTitle": "Contact",
+      "address": "77 Bui Xuan Phai, Phu My Hung Ward, District 7, Ho Chi Minh City",
+      "copyright": "© {{year}} EDUMY. Graduation project — Faculty of Information Technology, Ho Chi Minh City University of Industry and Trade."
+    }
   },
   "pages": {
     "home": {
       "title": "Application initialized"
+    },
+    "instructors": {
+      "loading": "Checking access...",
+      "eyebrow": "TEACH WITH EDUMY",
+      "title": "Share your expertise. Shape a new learning journey.",
+      "description": "EDUMY aims to give instructors a space to build courses, organize assessments, and support learners throughout their journey.",
+      "registerAction": "Create an EDUMY account",
+      "contactAction": "Ask about teaching with us",
+      "processAction": "Explore the process",
+      "heroNote": "Online instructor applications are in development. The information below describes the planned process.",
+      "visualCourse": "Your course",
+      "visualCourseSample": "Designing effective lessons",
+      "visualCourseContents": "Video lessons · Resources · Assessments",
+      "visualAssessment": "Assessment",
+      "benefitsEyebrow": "WHY JOIN",
+      "benefitsTitle": "One place to focus on teaching",
+      "benefitsDescription": "Tools are designed to help instructors organize content clearly and understand learner outcomes.",
+      "benefits": {
+        "course": { "title": "Structured learning content", "description": "Organize courses into sections and lessons with video, resources, and reading material." },
+        "assessment": { "title": "Flexible assessment", "description": "Design questions and exams with time limits, passing scores, and useful feedback." },
+        "progress": { "title": "See learning progress", "description": "Use progress and results to adjust how you support learners." },
+        "community": { "title": "Connect with learners", "description": "Create space for discussion, answers, and feedback on your teaching content." }
+      },
+      "processEyebrow": "YOUR PATH",
+      "processTitle": "How to become an instructor",
+      "processDescription": "The planned process provides a clear review before teaching access is granted.",
+      "steps": {
+        "account": { "title": "Create and verify an account", "description": "Register with email, activate your account, and complete your basic profile." },
+        "profile": { "title": "Prepare your experience", "description": "Add your specialty, teaching experience, and relevant evidence such as a CV or certificates." },
+        "review": { "title": "Submit and await review", "description": "An administrator reviews the file and may request more information, approve it, or reject it with a reason." },
+        "teach": { "title": "Start teaching", "description": "After approval, your account receives the Instructor role and access to the teaching area." }
+      },
+      "processNote": "The online application step is not available on this website yet. Contact EDUMY to ask about teaching partnerships.",
+      "workspaceEyebrow": "INSTRUCTOR WORKSPACE",
+      "workspaceTitle": "Tools from preparation to assessment",
+      "workspaceDescription": "The planned system lets instructors manage the course and assessment lifecycle in one workspace.",
+      "plannedBadge": "Detailed tools are in development",
+      "capabilities": {
+        "curriculum": { "title": "Courses and learning materials", "description": "Create courses, arrange sections and lessons, and manage draft, review, and published states." },
+        "questionBank": { "title": "Question bank and exams", "description": "Write questions, configure exams, and manage attempts linked to courses." },
+        "feedback": { "title": "Grading and feedback", "description": "Review results, grade essays, and give comments to help learners improve." }
+      },
+      "faqEyebrow": "GOOD TO KNOW",
+      "faqTitle": "Frequently asked questions",
+      "faq": {
+        "requirements": { "question": "What should I prepare before applying?", "answer": "You need a verified EDUMY account and information about your specialty and teaching experience, plus relevant evidence such as a CV, degree, or certificate. Specific requirements may change when the application form is released." },
+        "approval": { "question": "How is an application reviewed?", "answer": "In the planned process, an administrator checks the documents and professional experience. The outcome may be approval, a request for more information, or rejection with a reason. EDUMY has not announced a fixed review time." },
+        "application": { "question": "Can I apply online now?", "answer": "Not yet. The website does not currently offer an instructor application form. You can create an account and contact the EDUMY team about future opportunities; do not send sensitive documents until an official submission channel is available." }
+      },
+      "ctaEyebrow": "NEXT STEP",
+      "ctaTitle": "Ready to share your expertise?",
+      "ctaDescription": "Create an account to get started, or contact EDUMY if you already have one and want to learn about teaching opportunities.",
+      "helpAction": "Visit the help center"
+    },
+    "helpCenter": {
+      "eyebrow": "EDUMY SUPPORT",
+      "title": "How can we help you?",
+      "description": "Find answers for your learning journey — from account setup to courses, assessments, and features currently in development.",
+      "searchLabel": "Search the help center",
+      "searchPlaceholder": "Search topics or questions...",
+      "registerAction": "Create an account",
+      "loginAction": "Sign in",
+      "visualLearn": "Learn",
+      "visualAssess": "Assess",
+      "topicsEyebrow": "EXPLORE GUIDES",
+      "topicsTitle": "What do you need help with?",
+      "topicsDescription": "Choose a topic to browse related questions and see each feature's availability.",
+      "faqEyebrow": "QUICK ANSWERS",
+      "faqTitle": "Frequently asked questions",
+      "faqDescription": "Guidance is checked against the current website and EDUMY's planned workflows.",
+      "filterLabel": "Filter questions by topic",
+      "allTopics": "All topics",
+      "resultCount": "Questions: {{count}}",
+      "available": "Available now",
+      "planned": "In development",
+      "availableExplanation": "you can use this on the current website",
+      "plannedExplanation": "planned workflow without a complete website experience yet",
+      "emptyTitle": "No matching questions",
+      "emptyDescription": "Try another search or browse all topics.",
+      "clearFilters": "Clear filters",
+      "contactTitle": "Still need a hand?",
+      "contactDescription": "Describe the issue to the EDUMY team so we can investigate and respond.",
+      "contactHint": "Never email passwords, verification codes, tokens, or card details.",
+      "contactAction": "Email support",
+      "topics": {
+        "account": {
+          "title": "Account & sign-in",
+          "description": "Registration, email activation, and secure access."
+        },
+        "learning": {
+          "title": "Courses & learning",
+          "description": "Find courses, enroll, and track your progress."
+        },
+        "assessment": {
+          "title": "Exams & assessment",
+          "description": "Exam access, time limits, and results."
+        },
+        "payment": {
+          "title": "Payments",
+          "description": "Orders, discounts, and access after payment."
+        },
+        "instructor": {
+          "title": "Instructors",
+          "description": "Applications and the approval process."
+        },
+        "administration": {
+          "title": "Administration",
+          "description": "Users, permissions, and catalogs."
+        },
+        "ai": {
+          "title": "AI-assisted tools",
+          "description": "Learning assistance and question drafting."
+        },
+        "support": {
+          "title": "Technical support",
+          "description": "Troubleshooting and getting help."
+        }
+      },
+      "articles": {
+        "register": {
+          "question": "How do I create an EDUMY account?",
+          "answer": "Open Register, enter your name, email, password, date of birth, and gender, then accept the terms. Province, ward, and occupation are optional. After submitting the form, check your email and activate your account before signing in."
+        },
+        "activation": {
+          "question": "How do I activate my account by email?",
+          "answer": "Open the email EDUMY sends after registration and follow its activation link. The website reads the token in the link and confirms your account. If the link is invalid or expired, or the email is missing, contact support with your registered email address; do not forward the full activation link."
+        },
+        "googleLogin": {
+          "question": "Can I sign in with Google?",
+          "answer": "Yes. Select Google on the sign-in page and complete authentication with Google. EDUMY finishes your session when you return. If you cancel or encounter an error, try again or share the error message with support."
+        },
+        "passwordReset": {
+          "question": "What if I forget my password?",
+          "answer": "On the sign-in page, select Forgot password, enter your email, and check your inbox (including spam). If the email has an EDUMY account, you will receive a link to set a new password. The link is valid for 15 minutes; request another one if it expires. Never share your password or reset link."
+        },
+        "findCourse": {
+          "question": "How will I find the right course?",
+          "answer": "The planned course catalog supports keyword search and filters for category, course type, and price. Course details will show the curriculum, instructor, price, and reviews. Course search is still in development on this website."
+        },
+        "enrollCourse": {
+          "question": "How do free and paid course enrollments differ?",
+          "answer": "The planned workflow requires sign-in before enrollment. A free course grants access after successful enrollment; a paid course grants access only after payment is confirmed. Existing enrollment will take you to the course instead of creating a duplicate. This flow is not available on the current website yet."
+        },
+        "studyProgress": {
+          "question": "How is learning progress tracked?",
+          "answer": "In the planned experience, lessons are grouped into sections. Completing a lesson updates your progress, and some lessons may require earlier lessons first. The learning and progress pages are still in development."
+        },
+        "certificate": {
+          "question": "When will I receive a completion certificate?",
+          "answer": "A certificate may be issued when you satisfy all requirements of a course that supports certificates. Not every course offers one. The certificate viewing and download experience is not complete yet."
+        },
+        "examAccess": {
+          "question": "Why can't I start an exam?",
+          "answer": "The planned system requires you to sign in and have access to the exam. Some exams belong to a course or require a separate enrollment or purchase; opening times and attempt limits may also apply. The exam page is not available on this website yet."
+        },
+        "examAttempt": {
+          "question": "Will my answers be saved if I disconnect or time runs out?",
+          "answer": "The specification includes a countdown, saving answers during the attempt, and automatic submission when time expires. Resuming depends on remaining time and exam settings. This is planned behavior; the exam interface is not available yet."
+        },
+        "examResults": {
+          "question": "How are scores and answers handled?",
+          "answer": "In the planned workflow, objective questions are graded automatically after submission. Essays may require instructor review and feedback. Results, passing scores, and answers are shown according to exam settings. Result viewing is still in development."
+        },
+        "checkout": {
+          "question": "How will course or exam payments work?",
+          "answer": "The planned workflow creates a pending order, applies an eligible discount if available, then redirects to a payment provider. Course or exam access is granted only after the transaction is confirmed. Checkout is not available on this website yet; do not pay through off-platform instructions."
+        },
+        "paymentIssue": {
+          "question": "What if I paid but still do not have access?",
+          "answer": "When checkout becomes available, check the order status before attempting another payment. If payment succeeded but access is missing, contact support with the order ID, time, and amount. Never share a card number, OTP, or sensitive banking details."
+        },
+        "becomeInstructor": {
+          "question": "How can I apply to become an instructor?",
+          "answer": "The planned workflow asks signed-in users to complete a professional profile, upload supporting documents, and submit an instructor application. An administrator reviews the documents. The application form is not complete on the current website."
+        },
+        "instructorReview": {
+          "question": "How is an instructor application reviewed?",
+          "answer": "Applications can be pending, require additional documents, be approved, or be rejected with a reason. Approval adds the instructor role and sends a result notification. Application tracking is still in development."
+        },
+        "createCourse": {
+          "question": "How will instructors create and publish courses?",
+          "answer": "The planned workflow lets instructors set a course description, image, price, and category, then add sections, lessons, videos, and resources. A course moves through draft, review, and published states. The instructor course-management interface is not complete yet."
+        },
+        "createExam": {
+          "question": "How will instructors build assessments?",
+          "answer": "Instructors will manage a question bank and configure time limits, passing scores, attempt limits, and shuffling. Objective questions may be graded automatically; essays need manual review. Exam authoring and grading interfaces are in development."
+        },
+        "manageUsers": {
+          "question": "What can administrators manage?",
+          "answer": "The specification includes searching and filtering users, locking or unlocking accounts, reviewing profiles, managing roles, and approving instructor applications. The administration area currently has only a dashboard shell; management tools are being built."
+        },
+        "manageCatalogs": {
+          "question": "Where are system catalogs managed?",
+          "answer": "Administrators are expected to manage shared catalogs used by forms and content, such as provinces, occupations, course types, and exam types. The administration interface is not complete yet."
+        },
+        "aiTutor": {
+          "question": "How will the AI learning assistant help?",
+          "answer": "The proposal describes an assistant that answers questions in the context of a specific course's materials, not only general knowledge. This is an advanced planned feature; the current website does not offer an AI assistant yet."
+        },
+        "aiQuestions": {
+          "question": "Can AI create questions from learning materials?",
+          "answer": "The proposal plans an AI tool that analyzes documents or lesson content and suggests multiple-choice questions and answers for instructor review. This feature does not have a website interface yet."
+        },
+        "emailNotReceived": {
+          "question": "I did not receive my activation email",
+          "answer": "Check spam and promotions folders, search for EDUMY, confirm the address you entered, and allow a few minutes. The website does not yet have a resend-activation button. If the email still does not arrive, contact support with your registered address."
+        },
+        "loginIssue": {
+          "question": "Why does sign-in fail even with the right details?",
+          "answer": "Check that your account is activated, the email has no extra spaces, and the password uses the correct capitalization. For Google sign-in, choose the intended Google account. If the issue continues, send support a screenshot of the error and the time it occurred; never send your password."
+        },
+        "contactSupport": {
+          "question": "What should I include in a support request?",
+          "answer": "Describe what you did before the issue, the page URL, time, device and browser, and a screenshot if possible. For account issues, include your registered email; for future payment issues, include the order ID. Never share passwords, tokens, OTPs, or card numbers."
+        }
+      }
     },
     "notFound": {
       "code": "Error 404",

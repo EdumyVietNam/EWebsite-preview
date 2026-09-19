@@ -136,6 +136,26 @@ Các action này:
 - reset/activation token lấy từ link phải được xem là secret, không log và không
   lưu lâu dài.
 
+Luồng quên mật khẩu hiện tại:
+
+1. Từ `/login`, mở `/forgot-password`; FE gửi `{ email }` tới
+   `POST /authen-module/api/v2/Auth/ForgotPassword`.
+2. API trả `204 No Content` cho email tồn tại hoặc không tồn tại. FE luôn chuyển
+   tới `/reset-email` với thông điệp chung để tránh dò tài khoản.
+3. BE gửi link `https://production.nhathungdev.site/reset-password?token=<token>`;
+   `FrontendSettings__ResetPasswordBaseUrl` do env trên server cấu hình.
+   Route FE tự thêm tiền tố ngôn ngữ và giữ query token.
+4. Trang `/reset-password` đọc token, loại khỏi URL, giữ trong bộ nhớ và gửi
+   `{ token, newPassword }` tới `POST /authen-module/api/v2/Auth/ResetPassword`.
+   Thành công `204` sẽ xóa phiên/cache cục bộ, chuyển `/reset-success` và yêu cầu
+   đăng nhập lại. Token thiếu, sai hoặc hết hạn có liên kết yêu cầu email mới.
+
+BE xác thực chữ ký, issuer, audience, hạn dùng, purpose và SecurityStamp của
+reset JWT. Token hết hạn theo `Security.PasswordResetExpiryMinutes` (mặc định 15
+phút). Sau khi đặt lại mật khẩu, BE vô hiệu hóa refresh token của tài khoản.
+Các link reset được tạo trước phiên bản BE có claim `purpose=password_reset`
+sẽ không còn hợp lệ; người dùng cần yêu cầu link mới.
+
 ## Google login
 
 Frontend dùng Authorization Code flow qua hai endpoint:
