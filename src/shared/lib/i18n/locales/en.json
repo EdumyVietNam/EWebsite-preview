@@ -55,7 +55,8 @@
         "hidePassword": "Hide password",
         "google": "Continue with Google",
         "googlePending": "Connecting to Google...",
-        "register": "Sign up now"
+        "register": "Sign up now",
+        "forgotPassword": "Forgot password?"
       },
       "divider": "Or continue with",
       "signupPrompt": "Don't have an account?",
@@ -164,6 +165,46 @@
       "login": "Sign in",
       "backToLogin": "Back to sign in"
     },
+    "forgotPassword": {
+      "title": "Forgot password",
+      "description": "Enter your account email to receive a password reset link.",
+      "email": "Email",
+      "emailPlaceholder": "Enter your email address",
+      "invalidEmail": "Please enter a valid email address",
+      "submit": "Send request",
+      "pending": "Sending...",
+      "backToLogin": "Back to sign in"
+    },
+    "resetEmail": {
+      "title": "Check your email",
+      "description": "If this email has an EDUMY account, you will receive password reset instructions.",
+      "tip": "Check your spam folder too. The link is valid for a short time.",
+      "retry": "Send another request",
+      "backToLogin": "Back to sign in"
+    },
+    "resetPassword": {
+      "title": "Reset your password",
+      "description": "Create a new password for your account.",
+      "newPassword": "New password",
+      "passwordPlaceholder": "At least 8 characters",
+      "confirmPassword": "Confirm new password",
+      "confirmPlaceholder": "Enter your new password again",
+      "passwordMin": "Password must be at least 8 characters",
+      "confirmRequired": "Please confirm your password",
+      "passwordMismatch": "Passwords do not match",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "missingToken": "This password reset link is invalid or missing a token.",
+      "requestNewLink": "Request a new link",
+      "submit": "Reset password",
+      "pending": "Resetting...",
+      "backToLogin": "Back to sign in"
+    },
+    "resetSuccess": {
+      "title": "Password reset successful",
+      "description": "Your new password has been saved. Please sign in again to continue.",
+      "login": "Sign in now"
+    },
     "googleCallback": {
       "loading": {
         "title": "Completing sign-in",
@@ -204,6 +245,10 @@
     "register": "Sign up",
     "checkEmail": "Check email",
     "activeAccount": "Activate account",
+    "forgotPassword": "Forgot password",
+    "resetEmail": "Check email",
+    "resetPassword": "Reset password",
+    "resetSuccess": "Password reset successful",
     "googleCallback": "Google sign-in",
     "management": "Management",
     "teaching": "Teaching",

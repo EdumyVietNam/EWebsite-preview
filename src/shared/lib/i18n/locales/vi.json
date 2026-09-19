@@ -55,7 +55,8 @@
         "hidePassword": "Ẩn mật khẩu",
         "google": "Đăng nhập với Google",
         "googlePending": "Đang kết nối Google...",
-        "register": "Đăng ký ngay"
+        "register": "Đăng ký ngay",
+        "forgotPassword": "Quên mật khẩu?"
       },
       "divider": "Hoặc đăng nhập bằng",
       "signupPrompt": "Chưa có tài khoản?",
@@ -164,6 +165,46 @@
       "login": "Đăng nhập",
       "backToLogin": "Quay lại đăng nhập"
     },
+    "forgotPassword": {
+      "title": "Quên mật khẩu",
+      "description": "Nhập email tài khoản để nhận liên kết đặt lại mật khẩu.",
+      "email": "Email",
+      "emailPlaceholder": "Nhập địa chỉ email của bạn",
+      "invalidEmail": "Vui lòng nhập email hợp lệ",
+      "submit": "Gửi yêu cầu",
+      "pending": "Đang gửi...",
+      "backToLogin": "Quay lại đăng nhập"
+    },
+    "resetEmail": {
+      "title": "Kiểm tra email của bạn",
+      "description": "Nếu email này có tài khoản EDUMY, bạn sẽ nhận được hướng dẫn đặt lại mật khẩu.",
+      "tip": "Kiểm tra cả thư mục Spam. Liên kết chỉ có hiệu lực trong thời gian ngắn.",
+      "retry": "Gửi yêu cầu khác",
+      "backToLogin": "Quay lại đăng nhập"
+    },
+    "resetPassword": {
+      "title": "Đặt lại mật khẩu",
+      "description": "Tạo mật khẩu mới cho tài khoản của bạn.",
+      "newPassword": "Mật khẩu mới",
+      "passwordPlaceholder": "Tối thiểu 8 ký tự",
+      "confirmPassword": "Xác nhận mật khẩu mới",
+      "confirmPlaceholder": "Nhập lại mật khẩu mới",
+      "passwordMin": "Mật khẩu phải có ít nhất 8 ký tự",
+      "confirmRequired": "Vui lòng xác nhận mật khẩu",
+      "passwordMismatch": "Mật khẩu xác nhận không khớp",
+      "showPassword": "Hiện mật khẩu",
+      "hidePassword": "Ẩn mật khẩu",
+      "missingToken": "Liên kết đặt lại mật khẩu không hợp lệ hoặc thiếu token.",
+      "requestNewLink": "Yêu cầu liên kết mới",
+      "submit": "Đặt lại mật khẩu",
+      "pending": "Đang đặt lại...",
+      "backToLogin": "Quay lại đăng nhập"
+    },
+    "resetSuccess": {
+      "title": "Đặt lại mật khẩu thành công",
+      "description": "Mật khẩu mới đã được lưu. Vui lòng đăng nhập lại để tiếp tục.",
+      "login": "Đăng nhập ngay"
+    },
     "googleCallback": {
       "loading": {
         "title": "Đang hoàn tất đăng nhập",
@@ -204,6 +245,10 @@
     "register": "Đăng ký",
     "checkEmail": "Kiểm tra email",
     "activeAccount": "Kích hoạt tài khoản",
+    "forgotPassword": "Quên mật khẩu",
+    "resetEmail": "Kiểm tra email",
+    "resetPassword": "Đặt lại mật khẩu",
+    "resetSuccess": "Đặt lại mật khẩu thành công",
     "googleCallback": "Đăng nhập Google",
     "management": "Quản trị",
     "teaching": "Giảng dạy",

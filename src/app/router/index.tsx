@@ -22,6 +22,10 @@ const router = createBrowserRouter([
   { path: "/register", element: <CanonicalLocaleRedirect /> },
   { path: "/check-email", element: <CanonicalLocaleRedirect /> },
   { path: "/active-account", element: <CanonicalLocaleRedirect /> },
+  { path: "/forgot-password", element: <CanonicalLocaleRedirect /> },
+  { path: "/reset-email", element: <CanonicalLocaleRedirect /> },
+  { path: "/reset-password", element: <CanonicalLocaleRedirect /> },
+  { path: "/reset-success", element: <CanonicalLocaleRedirect /> },
   {
     element: <RootLayout />,
     errorElement: <RouteErrorPage />,
