@@ -20,17 +20,24 @@
 
 .hero {
   position: relative;
-  display: grid;
   overflow: hidden;
-  min-height: 30rem;
-  padding: clamp(2rem, 5vw, 4rem);
+  margin-inline: calc(-1 * var(--public-inline-gutter));
+  padding-block: clamp(2rem, 5vw, 4rem);
+  padding-inline: var(--public-inline-gutter);
+  background:
+    radial-gradient(circle at 83% 21%, rgb(147 180 255 / 48%), transparent 36%),
+    linear-gradient(120deg, $color-primary-50, $color-primary-100 72%, $color-primary-200);
+}
+
+.heroInner {
+  display: grid;
+  width: 100%;
+  max-width: 80rem;
+  min-height: 22rem;
   align-items: center;
   grid-template-columns: minmax(0, 1.2fr) minmax(16rem, 0.8fr);
   gap: 2rem;
-  border-radius: 1.5rem;
-  background:
-    radial-gradient(circle at 83% 21%, rgb(188 217 255 / 48%), transparent 31%),
-    linear-gradient(120deg, $color-neutral-0, $color-primary-50 72%, $color-primary-100);
+  margin: 0 auto;
 }
 
 .heroCopy {
@@ -543,7 +550,7 @@
 }
 
 @media (max-width: 900px) {
-  .hero,
+  .heroInner,
   .workspace {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -560,9 +567,11 @@
 
 @media (max-width: 600px) {
   .hero {
+    padding-block: 2rem;
+  }
+
+  .heroInner {
     min-height: 0;
-    padding: 2rem 1.5rem;
-    border-radius: 1rem;
   }
 
   .benefitGrid,

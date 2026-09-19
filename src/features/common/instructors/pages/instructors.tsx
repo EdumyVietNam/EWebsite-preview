@@ -57,8 +57,8 @@ const InstructorsPage = () => {
 
   return (
     <div className={styles.page}>
-      <div className={styles.inner}>
-        <section className={styles.hero} aria-labelledby="instructors-title">
+      <section className={styles.hero} aria-labelledby="instructors-title">
+        <div className={styles.heroInner}>
           <div className={styles.heroCopy}>
             <span className={styles.eyebrow}>{t('eyebrow')}</span>
             <h1 id="instructors-title">{t('title')}</h1>
@@ -104,8 +104,10 @@ const InstructorsPage = () => {
               <UsersGroupIcon focusable={false} />
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
+      <div className={styles.inner}>
         <section className={styles.section} aria-labelledby="benefits-title">
           <div className={styles.sectionHeading}>
             <span className={styles.sectionEyebrow}>{t('benefitsEyebrow')}</span>
