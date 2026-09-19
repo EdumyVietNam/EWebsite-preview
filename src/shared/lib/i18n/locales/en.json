@@ -1,6 +1,11 @@
 {
   "common": {
     "loading": "Loading...",
+    "pageLoadError": {
+      "title": "Unable to load this page",
+      "description": "The connection or page version may have changed. Reload to continue.",
+      "reload": "Reload page"
+    },
     "session": {
       "restoring": "Restoring your session..."
     },

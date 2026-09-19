@@ -1,0 +1,46 @@
+@use '@/app/styles/variables' as *;
+
+.page {
+  display: grid;
+  min-height: 100vh;
+  padding: 1.5rem;
+  place-items: center;
+  background: $color-background-secondary;
+}
+
+.card {
+  box-sizing: border-box;
+  width: min(100%, 28rem);
+  padding: clamp(1.5rem, 5vw, 2rem);
+  border: 1px solid $color-border-default;
+  border-radius: 1rem;
+  background: $color-surface-card;
+  box-shadow: 0 0.75rem 2rem rgb(15 23 42 / 8%);
+  text-align: center;
+
+  h1 {
+    margin: 0 0 0.75rem;
+    font-size: 1.5rem;
+  }
+
+  p {
+    margin: 0 0 1.5rem;
+    color: $color-text-secondary;
+    line-height: 1.5;
+  }
+
+  button {
+    min-height: 2.5rem;
+    padding: 0.5rem 1.25rem;
+    border: 0;
+    border-radius: 0.625rem;
+    background: $color-primary-500;
+    color: $color-neutral-0;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid $color-border-focus;
+      outline-offset: 2px;
+    }
+  }
+}

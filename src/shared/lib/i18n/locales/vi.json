@@ -1,6 +1,11 @@
 {
   "common": {
     "loading": "Đang tải...",
+    "pageLoadError": {
+      "title": "Không thể tải trang",
+      "description": "Kết nối hoặc phiên bản trang vừa thay đổi. Hãy tải lại để tiếp tục.",
+      "reload": "Tải lại trang"
+    },
     "session": {
       "restoring": "Đang khôi phục phiên đăng nhập..."
     },

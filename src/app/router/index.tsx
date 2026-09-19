@@ -1,6 +1,7 @@
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { lazy, type FC } from "react";
 import { RootLayout } from "@/app/layouts/root-layout";
+import { RouteErrorPage } from "./config/route-error-page";
 import { appRoutes, googleCallbackRoute } from "./route-config";
 import {
   buildConfiguredRoutes,
@@ -23,6 +24,7 @@ const router = createBrowserRouter([
   { path: "/active-account", element: <CanonicalLocaleRedirect /> },
   {
     element: <RootLayout />,
+    errorElement: <RouteErrorPage />,
     children: [createLeafRoute(googleCallbackRoute)],
   },
   {
@@ -31,6 +33,7 @@ const router = createBrowserRouter([
     children: [
       {
         element: <RootLayout />,
+        errorElement: <RouteErrorPage />,
         children: buildConfiguredRoutes(appRoutes),
       },
     ],
