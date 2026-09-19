@@ -257,11 +257,167 @@
       "title": "Ứng dụng đã được khởi tạo"
     },
     "helpCenter": {
-      "eyebrow": "EDUMY SUPPORT",
-      "title": "Trung tâm trợ giúp",
-      "description": "Bạn cần hỗ trợ khi sử dụng EDUMY? Hãy liên hệ với chúng tôi qua email; đội ngũ sẽ phản hồi sớm nhất có thể.",
-      "contactTitle": "Liên hệ qua email",
-      "contactDescription": "Gửi câu hỏi hoặc mô tả vấn đề bạn gặp phải đến địa chỉ:"
+      "eyebrow": "HỖ TRỢ EDUMY",
+      "title": "Chúng tôi có thể giúp gì cho bạn?",
+      "description": "Tìm câu trả lời cho hành trình học tập của bạn — từ tạo tài khoản đến khóa học, bài thi và các nghiệp vụ đang được phát triển.",
+      "searchLabel": "Tìm kiếm trong trung tâm trợ giúp",
+      "searchPlaceholder": "Tìm theo chủ đề hoặc câu hỏi...",
+      "registerAction": "Tạo tài khoản",
+      "loginAction": "Đăng nhập",
+      "visualLearn": "Học tập",
+      "visualAssess": "Đánh giá",
+      "topicsEyebrow": "KHÁM PHÁ HƯỚNG DẪN",
+      "topicsTitle": "Bạn cần hỗ trợ về chủ đề nào?",
+      "topicsDescription": "Chọn một chủ đề để xem các câu hỏi liên quan và trạng thái triển khai của từng tính năng.",
+      "faqEyebrow": "GIẢI ĐÁP NHANH",
+      "faqTitle": "Câu hỏi thường gặp",
+      "faqDescription": "Thông tin được đối chiếu giữa luồng hiện có trên website và nghiệp vụ dự kiến của EDUMY.",
+      "filterLabel": "Lọc câu hỏi theo chủ đề",
+      "allTopics": "Tất cả",
+      "resultCount": "{{count}} câu hỏi",
+      "available": "Đang sử dụng",
+      "planned": "Đang phát triển",
+      "availableExplanation": "có thể thao tác trên website hiện tại",
+      "plannedExplanation": "nghiệp vụ dự kiến, chưa có giao diện hoàn chỉnh",
+      "emptyTitle": "Không tìm thấy câu hỏi phù hợp",
+      "emptyDescription": "Thử từ khóa khác hoặc xem lại tất cả chủ đề.",
+      "clearFilters": "Xóa bộ lọc",
+      "contactTitle": "Bạn vẫn cần hỗ trợ?",
+      "contactDescription": "Gửi mô tả vấn đề cho nhóm EDUMY để được kiểm tra và phản hồi.",
+      "contactHint": "Không gửi mật khẩu, mã xác thực, token hoặc thông tin thẻ qua email.",
+      "contactAction": "Gửi email hỗ trợ",
+      "topics": {
+        "account": {
+          "title": "Tài khoản & đăng nhập",
+          "description": "Đăng ký, kích hoạt email và truy cập an toàn."
+        },
+        "learning": {
+          "title": "Khóa học & học tập",
+          "description": "Tìm khóa học, ghi danh và theo dõi tiến độ."
+        },
+        "assessment": {
+          "title": "Bài thi & đánh giá",
+          "description": "Quyền làm bài, thời gian thi và kết quả."
+        },
+        "payment": {
+          "title": "Thanh toán",
+          "description": "Đơn hàng, ưu đãi và quyền truy cập sau thanh toán."
+        },
+        "instructor": {
+          "title": "Giảng viên",
+          "description": "Hồ sơ ứng tuyển và quy trình xét duyệt."
+        },
+        "administration": {
+          "title": "Quản trị hệ thống",
+          "description": "Quản lý người dùng, quyền và danh mục."
+        },
+        "ai": {
+          "title": "Công cụ hỗ trợ AI",
+          "description": "Trợ lý học tập và hỗ trợ tạo câu hỏi."
+        },
+        "support": {
+          "title": "Hỗ trợ kỹ thuật",
+          "description": "Xử lý lỗi thường gặp và liên hệ trợ giúp."
+        }
+      },
+      "articles": {
+        "register": {
+          "question": "Làm thế nào để tạo tài khoản EDUMY?",
+          "answer": "Mở trang Đăng ký, nhập họ tên, email, mật khẩu, ngày sinh và giới tính rồi chấp nhận điều khoản. Tỉnh/thành phố, phường/xã và ngành nghề có thể để trống. Sau khi gửi biểu mẫu, hãy kiểm tra email để kích hoạt tài khoản trước khi đăng nhập."
+        },
+        "activation": {
+          "question": "Tôi kích hoạt tài khoản qua email như thế nào?",
+          "answer": "Mở email EDUMY gửi sau khi đăng ký và nhấn liên kết kích hoạt. Website sẽ đọc token trong liên kết và xác nhận tài khoản. Nếu liên kết lỗi, đã hết hạn hoặc không tìm thấy email, hãy liên hệ hỗ trợ và cho biết địa chỉ email đăng ký; không gửi nguyên liên kết kích hoạt."
+        },
+        "googleLogin": {
+          "question": "Tôi có thể đăng nhập bằng Google không?",
+          "answer": "Có. Tại trang Đăng nhập, chọn nút Google và hoàn tất xác thực trên trang của Google. Sau khi quay lại EDUMY, hệ thống sẽ hoàn tất phiên đăng nhập. Nếu quá trình bị hủy hoặc gặp lỗi, hãy thử lại hoặc gửi thông tin lỗi cho bộ phận hỗ trợ."
+        },
+        "passwordReset": {
+          "question": "Quên mật khẩu thì làm gì?",
+          "answer": "Theo thiết kế, người dùng sẽ yêu cầu đặt lại mật khẩu qua email xác thực. Luồng đặt lại mật khẩu trên website hiện chưa hoàn thiện; vui lòng liên hệ hỗ trợ nếu bạn không thể đăng nhập. Không gửi mật khẩu hiện tại qua email."
+        },
+        "findCourse": {
+          "question": "Tìm khóa học phù hợp bằng cách nào?",
+          "answer": "Theo nghiệp vụ dự kiến, danh sách khóa học sẽ cho phép tìm theo từ khóa, lọc danh mục, loại khóa học và khoảng giá; trang chi tiết hiển thị nội dung, giảng viên, học phí và đánh giá. Chức năng tìm kiếm khóa học trên website hiện đang phát triển."
+        },
+        "enrollCourse": {
+          "question": "Đăng ký khóa học miễn phí và trả phí khác nhau thế nào?",
+          "answer": "Theo thiết kế, bạn cần đăng nhập để ghi danh. Khóa học miễn phí sẽ cấp quyền học sau khi đăng ký thành công; khóa học trả phí chỉ được kích hoạt sau khi hệ thống xác nhận thanh toán. Nếu đã ghi danh, hệ thống sẽ đưa bạn vào khóa học thay vì tạo đăng ký trùng. Luồng này chưa mở trên website hiện tại."
+        },
+        "studyProgress": {
+          "question": "Tiến độ học tập được ghi nhận ra sao?",
+          "answer": "Theo thiết kế, bài học được sắp xếp theo chương. Khi hoàn thành bài học, hệ thống cập nhật tiến độ cá nhân; một số bài có thể yêu cầu hoàn thành bài trước đó. Trang học tập và theo dõi tiến độ đang được phát triển."
+        },
+        "certificate": {
+          "question": "Khi nào tôi nhận được chứng nhận hoàn thành?",
+          "answer": "Theo thiết kế, chứng nhận có thể được cấp khi bạn hoàn thành toàn bộ yêu cầu của khóa học có hỗ trợ chứng nhận. Không phải mọi khóa học đều cấp chứng nhận. Giao diện xem và tải chứng nhận hiện chưa hoàn thiện."
+        },
+        "examAccess": {
+          "question": "Tại sao tôi chưa thể vào làm bài thi?",
+          "answer": "Theo thiết kế, bạn cần đăng nhập và có quyền truy cập đề thi. Một số đề thi có thể gắn với khóa học hoặc yêu cầu đăng ký/mua riêng; hệ thống còn kiểm tra thời gian mở và giới hạn lượt làm. Trang bài thi hiện chưa mở trên website."
+        },
+        "examAttempt": {
+          "question": "Bài làm có được lưu khi mất kết nối hoặc hết giờ không?",
+          "answer": "Theo đặc tả, bài thi có bộ đếm thời gian, lưu câu trả lời trong quá trình làm và tự nộp khi hết giờ. Khả năng tiếp tục bài làm phụ thuộc thời gian còn lại và cấu hình đề thi. Đây là luồng dự kiến, chưa có giao diện làm bài trên website hiện tại."
+        },
+        "examResults": {
+          "question": "Điểm và đáp án được xử lý như thế nào?",
+          "answer": "Theo thiết kế, câu hỏi khách quan được chấm tự động sau khi nộp; bài tự luận có thể cần giảng viên chấm và phản hồi. Kết quả, điểm đạt và đáp án hiển thị theo cấu hình bài thi. Tính năng xem kết quả đang phát triển."
+        },
+        "checkout": {
+          "question": "Thanh toán khóa học hoặc đề thi diễn ra thế nào?",
+          "answer": "Theo thiết kế, hệ thống tạo đơn hàng ở trạng thái chờ, áp dụng ưu đãi hợp lệ nếu có và chuyển sang cổng thanh toán. Quyền học hoặc làm bài chỉ được cấp sau khi giao dịch được xác nhận thành công. Website hiện chưa mở luồng mua hàng; không chuyển tiền theo hướng dẫn ngoài hệ thống."
+        },
+        "paymentIssue": {
+          "question": "Nếu đã thanh toán nhưng chưa có quyền truy cập thì sao?",
+          "answer": "Khi luồng thanh toán được mở, hãy kiểm tra trạng thái đơn hàng trước khi thanh toán lại. Nếu giao dịch đã thành công nhưng quyền truy cập chưa cập nhật, liên hệ hỗ trợ kèm mã đơn hàng, thời gian và số tiền giao dịch. Không gửi số thẻ, mã OTP hoặc thông tin ngân hàng nhạy cảm."
+        },
+        "becomeInstructor": {
+          "question": "Làm sao đăng ký trở thành giảng viên?",
+          "answer": "Theo nghiệp vụ, người dùng đã đăng nhập sẽ bổ sung hồ sơ năng lực, giấy tờ chuyên môn và gửi yêu cầu trở thành giảng viên. Hồ sơ được chuyển cho quản trị viên thẩm định. Biểu mẫu ứng tuyển giảng viên trên website hiện chưa hoàn thiện."
+        },
+        "instructorReview": {
+          "question": "Hồ sơ giảng viên được xét duyệt như thế nào?",
+          "answer": "Theo thiết kế, hồ sơ có thể ở trạng thái chờ xử lý, cần bổ sung, được duyệt hoặc bị từ chối kèm lý do. Khi được duyệt, tài khoản sẽ nhận vai trò giảng viên và thông báo kết quả. Chức năng theo dõi hồ sơ đang phát triển."
+        },
+        "createCourse": {
+          "question": "Giảng viên tạo và xuất bản khóa học ra sao?",
+          "answer": "Theo thiết kế, giảng viên tạo khóa học với mô tả, ảnh, giá và danh mục; sau đó xây dựng chương học, bài học và tải video hoặc tài liệu. Khóa học đi qua trạng thái nháp, chờ duyệt và xuất bản. Giao diện quản lý khóa học của giảng viên hiện chưa hoàn thiện."
+        },
+        "createExam": {
+          "question": "Giảng viên tạo bài kiểm tra như thế nào?",
+          "answer": "Theo thiết kế, giảng viên quản lý ngân hàng câu hỏi rồi cấu hình đề thi: thời gian, điểm đạt, số lượt làm và tùy chọn xáo trộn. Câu hỏi khách quan có thể chấm tự động; tự luận cần chấm thủ công. Giao diện soạn đề và chấm bài đang phát triển."
+        },
+        "manageUsers": {
+          "question": "Quản trị viên quản lý tài khoản và quyền gì?",
+          "answer": "Theo đặc tả, quản trị viên có thể tra cứu, lọc, khóa/mở khóa người dùng, xem hồ sơ, quản lý vai trò và xét duyệt yêu cầu giảng viên. Khu vực quản trị hiện chỉ có trang khung; các thao tác quản lý đang được xây dựng."
+        },
+        "manageCatalogs": {
+          "question": "Các danh mục hệ thống được quản lý ở đâu?",
+          "answer": "Theo thiết kế, quản trị viên quản lý tập trung danh mục dùng cho biểu mẫu và nội dung như tỉnh/thành phố, ngành nghề, loại khóa học và loại đề thi. Giao diện quản trị danh mục hiện chưa hoàn thiện."
+        },
+        "aiTutor": {
+          "question": "Trợ lý AI sẽ hỗ trợ học viên như thế nào?",
+          "answer": "Đề cương định hướng trợ lý giải đáp câu hỏi trong ngữ cảnh tài liệu của từng khóa học, không chỉ trả lời kiến thức chung. Đây là tính năng nâng cao theo kế hoạch; website hiện chưa có trợ lý AI để sử dụng."
+        },
+        "aiQuestions": {
+          "question": "AI có thể tạo câu hỏi từ học liệu không?",
+          "answer": "Theo đề cương, công cụ AI dự kiến phân tích tài liệu hoặc nội dung bài giảng để gợi ý câu hỏi trắc nghiệm và đáp án cho giảng viên kiểm tra lại. Chức năng này chưa có giao diện trên website hiện tại."
+        },
+        "emailNotReceived": {
+          "question": "Tôi không nhận được email kích hoạt tài khoản",
+          "answer": "Kiểm tra thư rác, quảng cáo và tìm email theo tên EDUMY; xác nhận địa chỉ email đã nhập đúng và chờ thêm ít phút. Website hiện chưa có nút gửi lại email kích hoạt. Nếu vẫn không thấy, hãy liên hệ hỗ trợ kèm địa chỉ email đăng ký."
+        },
+        "loginIssue": {
+          "question": "Đăng nhập thất bại dù đã nhập đúng thông tin",
+          "answer": "Hãy kiểm tra tài khoản đã được kích hoạt, email không có khoảng trắng thừa và mật khẩu đúng chữ hoa/chữ thường. Nếu dùng Google, hãy đăng nhập bằng đúng tài khoản Google đã chọn. Nếu lỗi tiếp diễn, gửi ảnh chụp thông báo lỗi và thời điểm xảy ra cho bộ phận hỗ trợ; tuyệt đối không gửi mật khẩu."
+        },
+        "contactSupport": {
+          "question": "Cần cung cấp gì khi liên hệ hỗ trợ?",
+          "answer": "Hãy mô tả thao tác trước khi lỗi xuất hiện, đường dẫn trang, thời điểm, thiết bị/trình duyệt và ảnh chụp màn hình nếu có. Với vấn đề tài khoản, cung cấp email đăng ký; với giao dịch sau khi tính năng mở, cung cấp mã đơn hàng. Không gửi mật khẩu, token, mã OTP hoặc số thẻ."
+        }
+      }
     },
     "notFound": {
       "code": "Lỗi 404",
