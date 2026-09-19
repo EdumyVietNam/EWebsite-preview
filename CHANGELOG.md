@@ -1,5 +1,26 @@
 # Changelog
 
+## [1.5.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.4.0...v1.5.0) (2026-09-19)
+
+
+### Features
+
+* add button component ([4c5e848](https://github.com/EdumyVietNam/EWebsite/commit/4c5e848d7f42d7763a1761734a516acf43a725bf))
+* add forgot-password and reset-password flow ([2a5977b](https://github.com/EdumyVietNam/EWebsite/commit/2a5977bac0a335869ad5627db0a9e65773a0d8cc))
+* add Help Center page ([7145d64](https://github.com/EdumyVietNam/EWebsite/commit/7145d646ee739d76c7e8005325f9dd367618ea89))
+* add Instructors landing page ([d4a604f](https://github.com/EdumyVietNam/EWebsite/commit/d4a604fe278e37cdffddbe21d1880e348297d26c))
+* add left/right side columns to UserLayout ([bc46c56](https://github.com/EdumyVietNam/EWebsite/commit/bc46c56a4528eb1bb627aad28feaa4c11532437b))
+* add leftSide/rightSide properties to route config types ([41f196c](https://github.com/EdumyVietNam/EWebsite/commit/41f196c284ee993278170776cd1ab871bc573327))
+* add noPadding route config for full-bleed content ([17c38d6](https://github.com/EdumyVietNam/EWebsite/commit/17c38d6c6af013cd7a702aeeaaa03da591a05a2b))
+* add route error page for lazy-load failures ([2b54a81](https://github.com/EdumyVietNam/EWebsite/commit/2b54a816bfb8d01d7cb35871dedc1365ca3f8ca8))
+* rewrite Help Center with topics, articles, and FAQ ([91ce189](https://github.com/EdumyVietNam/EWebsite/commit/91ce1891198aa9b264cb481f55894e37b62b62ec))
+
+
+### Bug Fixes
+
+* polish help-center and instructors pages ([2e0f16a](https://github.com/EdumyVietNam/EWebsite/commit/2e0f16a78eb946e70dc719b0fed4368a8b68c90e))
+* refine header flex sizing for navigation and search ([8fa0a97](https://github.com/EdumyVietNam/EWebsite/commit/8fa0a977321c45b06dabc651ab9663ae20ad56e3))
+
 ## [1.4.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.3.0...v1.4.0) (2026-09-18)
 
 
