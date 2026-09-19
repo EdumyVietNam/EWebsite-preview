@@ -1,7 +1,7 @@
 @use '@/app/styles/variables' as *;
 
 .page {
-  padding-block: clamp(1.5rem, 4vw, 3rem) clamp(3rem, 6vw, 5rem);
+  padding-block: 0 clamp(3rem, 6vw, 5rem);
   background: $color-background-secondary;
 }
 
@@ -200,17 +200,23 @@
   }
 }
 
-.visualLines {
-  width: 88%;
-  height: 2.2rem;
-  background: linear-gradient(
-    to bottom,
-    $color-neutral-100 0 0.42rem,
-    transparent 0.42rem 0.9rem,
-    $color-neutral-100 0.9rem 1.32rem,
-    transparent 1.32rem 1.8rem,
-    $color-neutral-100 1.8rem 2.2rem
-  );
+.visualCoursePreview {
+  display: grid;
+  gap: 0.3rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid $color-border-default;
+
+  strong {
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  span {
+    color: $color-text-secondary;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.45;
+  }
 }
 
 .visualSmallCard {

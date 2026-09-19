@@ -312,6 +312,8 @@
       "processAction": "Tìm hiểu quy trình",
       "heroNote": "Trang ứng tuyển trực tuyến đang được phát triển. Thông tin dưới đây mô tả quy trình dự kiến của hệ thống.",
       "visualCourse": "Khóa học của bạn",
+      "visualCourseSample": "Thiết kế bài giảng hiệu quả",
+      "visualCourseContents": "Video bài giảng · Tài liệu · Bài kiểm tra",
       "visualAssessment": "Bài kiểm tra",
       "benefitsEyebrow": "VÌ SAO NÊN THAM GIA",
       "benefitsTitle": "Một nơi để tập trung vào việc giảng dạy",
@@ -432,7 +434,7 @@
         },
         "passwordReset": {
           "question": "Quên mật khẩu thì làm gì?",
-          "answer": "Theo thiết kế, người dùng sẽ yêu cầu đặt lại mật khẩu qua email xác thực. Luồng đặt lại mật khẩu trên website hiện chưa hoàn thiện; vui lòng liên hệ hỗ trợ nếu bạn không thể đăng nhập. Không gửi mật khẩu hiện tại qua email."
+          "answer": "Ở trang Đăng nhập, chọn Quên mật khẩu, nhập email và kiểm tra hộp thư (kể cả Spam). Nếu email có tài khoản EDUMY, bạn sẽ nhận được liên kết để đặt mật khẩu mới. Liên kết có hiệu lực 15 phút; nếu hết hạn, hãy yêu cầu liên kết khác. Không gửi mật khẩu hoặc liên kết này cho người khác."
         },
         "findCourse": {
           "question": "Tìm khóa học phù hợp bằng cách nào?",

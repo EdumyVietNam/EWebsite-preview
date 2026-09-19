@@ -94,7 +94,10 @@ const InstructorsPage = () => {
                 <BookOpenIcon focusable={false} />
               </span>
               <span>{t('visualCourse')}</span>
-              <span className={styles.visualLines} />
+              <div className={styles.visualCoursePreview}>
+                <strong>{t('visualCourseSample')}</strong>
+                <span>{t('visualCourseContents')}</span>
+              </div>
             </div>
             <div className={styles.visualSmallCard}>
               <FileCheckIcon focusable={false} />

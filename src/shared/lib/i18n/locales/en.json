@@ -312,6 +312,8 @@
       "processAction": "Explore the process",
       "heroNote": "Online instructor applications are in development. The information below describes the planned process.",
       "visualCourse": "Your course",
+      "visualCourseSample": "Designing effective lessons",
+      "visualCourseContents": "Video lessons · Resources · Assessments",
       "visualAssessment": "Assessment",
       "benefitsEyebrow": "WHY JOIN",
       "benefitsTitle": "One place to focus on teaching",
@@ -432,7 +434,7 @@
         },
         "passwordReset": {
           "question": "What if I forget my password?",
-          "answer": "The planned workflow lets users request an email-based password reset. The website's reset flow is not complete yet; contact support if you cannot sign in. Never email your current password."
+          "answer": "On the sign-in page, select Forgot password, enter your email, and check your inbox (including spam). If the email has an EDUMY account, you will receive a link to set a new password. The link is valid for 15 minutes; request another one if it expires. Never share your password or reset link."
         },
         "findCourse": {
           "question": "How will I find the right course?",

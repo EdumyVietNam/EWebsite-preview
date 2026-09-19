@@ -3,6 +3,7 @@ import type { ComponentType, SVGProps } from "react";
 import { Link } from "react-router-dom";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter, useTranslationCustom } from "@/shared/hooks";
+import { useAuthStore } from "@/shared/stores";
 import {
   ArrowRightMDIcon,
   BookOpenIcon,
@@ -47,7 +48,7 @@ const articles = [
   { id: "register", topic: "account", state: "available" },
   { id: "activation", topic: "account", state: "available" },
   { id: "googleLogin", topic: "account", state: "available" },
-  { id: "passwordReset", topic: "account", state: "planned" },
+  { id: "passwordReset", topic: "account", state: "available" },
   { id: "findCourse", topic: "learning", state: "planned" },
   { id: "enrollCourse", topic: "learning", state: "planned" },
   { id: "studyProgress", topic: "learning", state: "planned" },
@@ -88,6 +89,7 @@ const HelpCenterPage = () => {
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.helpCenter,
   });
   const { buildPath } = useLocaleRouter();
+  const sessionStatus = useAuthStore((state) => state.sessionStatus);
   const faqRef = useRef<HTMLElement>(null);
   const [activeTopic, setActiveTopic] = useState<TopicId | "all">("all");
   const [search, setSearch] = useState("");
@@ -131,13 +133,15 @@ const HelpCenterPage = () => {
                 value={search}
               />
             </label>
-            <div className={styles.heroLinks}>
-              <Link to={buildPath("/register")}>
-                {t("registerAction")}
-                <ArrowRightMDIcon aria-hidden focusable={false} />
-              </Link>
-              <Link to={buildPath("/login")}>{t("loginAction")}</Link>
-            </div>
+            {sessionStatus === "anonymous" && (
+              <div className={styles.heroLinks}>
+                <Link to={buildPath("/register")}>
+                  {t("registerAction")}
+                  <ArrowRightMDIcon aria-hidden focusable={false} />
+                </Link>
+                <Link to={buildPath("/login")}>{t("loginAction")}</Link>
+              </div>
+            )}
           </div>
           <div className={styles.heroVisual} aria-hidden="true">
             <div className={styles.visualRing} />
