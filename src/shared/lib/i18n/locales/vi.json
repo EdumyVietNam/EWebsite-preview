@@ -193,6 +193,7 @@
   },
   "routes": {
     "home": "Trang chủ",
+    "helpCenter": "Trung tâm trợ giúp",
     "login": "Đăng nhập",
     "register": "Đăng ký",
     "checkEmail": "Kiểm tra email",
@@ -211,11 +212,51 @@
     "loggingOut": "Đang đăng xuất...",
     "adminPortal": "Khu vực quản trị",
     "instructorPortal": "Khu vực giảng viên",
-    "copyright": "Nền tảng học trực tuyến Edumy"
+    "copyright": "Nền tảng học trực tuyến Edumy",
+    "public": {
+      "navigationLabel": "Điều hướng chính",
+      "home": "Trang chủ",
+      "courses": "Khóa học",
+      "exams": "Bài thi",
+      "instructors": "Giảng viên",
+      "helpCenter": "Trung tâm trợ giúp",
+      "comingSoon": "Tính năng sắp ra mắt",
+      "search": "Tìm kiếm khóa học...",
+      "cart": "Giỏ hàng",
+      "notifications": "Thông báo",
+      "email": "Gửi email cho EDUMY",
+      "footerDescription": "EDUMY giúp bạn khám phá khóa học, theo dõi tiến độ và phát triển kỹ năng trong một trải nghiệm học tập trực tuyến liền mạch.",
+      "aboutTitle": "Về EDUMY",
+      "about": "Giới thiệu",
+      "careers": "Tuyển dụng",
+      "partnership": "Hợp tác đào tạo",
+      "guide": "Hướng dẫn sử dụng",
+      "coursesTitle": "Khóa học",
+      "web": "Lập trình Web",
+      "it": "Công nghệ thông tin",
+      "ai": "AI & Machine Learning",
+      "languages": "Ngoại ngữ",
+      "softSkills": "Kỹ năng mềm",
+      "supportTitle": "Hỗ trợ",
+      "faq": "Câu hỏi thường gặp",
+      "terms": "Điều khoản dịch vụ",
+      "privacy": "Chính sách bảo mật",
+      "refund": "Khiếu nại & bồi hoàn",
+      "contactTitle": "Liên hệ",
+      "address": "77 Bùi Xuân Phái, Phường Phú Mỹ Hưng, Quận 7, TP.HCM",
+      "copyright": "© {{year}} EDUMY. Đề tài khóa luận tốt nghiệp — Khoa CNTT, Đại học Công Thương TP.HCM."
+    }
   },
   "pages": {
     "home": {
       "title": "Ứng dụng đã được khởi tạo"
+    },
+    "helpCenter": {
+      "eyebrow": "EDUMY SUPPORT",
+      "title": "Trung tâm trợ giúp",
+      "description": "Bạn cần hỗ trợ khi sử dụng EDUMY? Hãy liên hệ với chúng tôi qua email; đội ngũ sẽ phản hồi sớm nhất có thể.",
+      "contactTitle": "Liên hệ qua email",
+      "contactDescription": "Gửi câu hỏi hoặc mô tả vấn đề bạn gặp phải đến địa chỉ:"
     },
     "notFound": {
       "code": "Lỗi 404",

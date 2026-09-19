@@ -3,6 +3,9 @@ import { lazy } from 'react'
 export const HomePage = lazy(
   () => import('@/features/common/home/pages/home'),
 )
+export const HelpCenterPage = lazy(
+  () => import('@/features/common/help-center/pages/help-center'),
+)
 export const LoginPage = lazy(
   () => import('@/features/auth/login/pages/login'),
 )

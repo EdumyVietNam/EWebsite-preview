@@ -193,6 +193,7 @@
   },
   "routes": {
     "home": "Home",
+    "helpCenter": "Help Center",
     "login": "Sign in",
     "register": "Sign up",
     "checkEmail": "Check email",
@@ -211,11 +212,51 @@
     "loggingOut": "Signing out...",
     "adminPortal": "Administration portal",
     "instructorPortal": "Instructor portal",
-    "copyright": "Edumy online learning platform"
+    "copyright": "Edumy online learning platform",
+    "public": {
+      "navigationLabel": "Main navigation",
+      "home": "Home",
+      "courses": "Courses",
+      "exams": "Exams",
+      "instructors": "Instructors",
+      "helpCenter": "Help Center",
+      "comingSoon": "Coming soon",
+      "search": "Search courses...",
+      "cart": "Cart",
+      "notifications": "Notifications",
+      "email": "Email EDUMY",
+      "footerDescription": "EDUMY helps you discover courses, track progress, and build skills through a seamless online learning experience.",
+      "aboutTitle": "About EDUMY",
+      "about": "About us",
+      "careers": "Careers",
+      "partnership": "Training partnerships",
+      "guide": "User guide",
+      "coursesTitle": "Courses",
+      "web": "Web development",
+      "it": "Information technology",
+      "ai": "AI & Machine Learning",
+      "languages": "Languages",
+      "softSkills": "Soft skills",
+      "supportTitle": "Support",
+      "faq": "Frequently asked questions",
+      "terms": "Terms of service",
+      "privacy": "Privacy policy",
+      "refund": "Complaints & refunds",
+      "contactTitle": "Contact",
+      "address": "77 Bui Xuan Phai, Phu My Hung Ward, District 7, Ho Chi Minh City",
+      "copyright": "© {{year}} EDUMY. Graduation project — Faculty of Information Technology, Ho Chi Minh City University of Industry and Trade."
+    }
   },
   "pages": {
     "home": {
       "title": "Application initialized"
+    },
+    "helpCenter": {
+      "eyebrow": "EDUMY SUPPORT",
+      "title": "Help Center",
+      "description": "Need help using EDUMY? Email us with your question and our team will respond as soon as possible.",
+      "contactTitle": "Contact us by email",
+      "contactDescription": "Send your question or describe the issue to:"
     },
     "notFound": {
       "code": "Error 404",

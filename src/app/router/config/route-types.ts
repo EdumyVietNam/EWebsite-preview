@@ -12,6 +12,7 @@ export type AppLayout = (typeof AppLayout)[keyof typeof AppLayout]
 
 export const RouteTitleKey = {
   Home: 'home',
+  HelpCenter: 'helpCenter',
   Login: 'login',
   Register: 'register',
   CheckEmail: 'checkEmail',
