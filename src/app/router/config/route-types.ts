@@ -39,6 +39,10 @@ export interface AppRouteConfig {
   navigationIcon?: ReactNode
   breadcrumbParentId?: string
   showInBreadcrumb?: boolean
+  leftSide?: boolean
+  rightSide?: boolean
+  leftSideContent?: ReactNode
+  rightSideContent?: ReactNode
 }
 
 export interface AppRouteMetadata {
@@ -49,6 +53,10 @@ export interface AppRouteMetadata {
   navigationIcon?: ReactNode
   breadcrumbParentId?: string
   showInBreadcrumb: boolean
+  leftSide: boolean
+  rightSide: boolean
+  leftSideContent?: ReactNode
+  rightSideContent?: ReactNode
 }
 
 export interface AppRouteHandle {

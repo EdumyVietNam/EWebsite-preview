@@ -20,6 +20,10 @@ const createRouteHandle = (route: AppRouteConfig): AppRouteHandle => ({
     navigationIcon: route.navigationIcon,
     breadcrumbParentId: route.breadcrumbParentId,
     showInBreadcrumb: route.showInBreadcrumb ?? true,
+    leftSide: route.leftSide ?? false,
+    rightSide: route.rightSide ?? false,
+    leftSideContent: route.leftSideContent,
+    rightSideContent: route.rightSideContent,
   },
 });
 
