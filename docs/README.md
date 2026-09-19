@@ -37,8 +37,9 @@ runtime, pull request phải cập nhật tài liệu liên quan trong cùng tha
 3. [Internationalization](./internationalization.md)
 4. [Styling và UI](./styling-and-ui.md)
 5. [Design tokens](./design-tokens.md)
-6. [Configuration và deployment](./configuration-and-deployment.md)
-7. [Troubleshooting](./troubleshooting.md)
+6. [Button dùng chung](./buttons/README.md)
+7. [Configuration và deployment](./configuration-and-deployment.md)
+8. [Troubleshooting](./troubleshooting.md)
 
 ## Bản đồ tài liệu
 
@@ -61,6 +62,7 @@ runtime, pull request phải cập nhật tài liệu liên quan trong cùng tha
 | [Xử lý lỗi](./error-handling.md) | Hiển thị lỗi HTTP nhất quán |
 | [Styling và UI](./styling-and-ui.md) | Tailwind, Ant Design và SCSS |
 | [Design tokens](./design-tokens.md) | Sử dụng typography và màu trong Tailwind, SCSS, TypeScript, Ant Design |
+| [Button dùng chung](./buttons/README.md) | Chọn variant, dùng icon/badge và các props kế thừa Ant Design |
 | [Configuration và deployment](./configuration-and-deployment.md) | Env, build, reverse proxy và release |
 | [Security](./security.md) | Threat boundaries và checklist bảo mật |
 | [Troubleshooting](./troubleshooting.md) | Chẩn đoán lỗi thường gặp |
