@@ -136,6 +136,7 @@ interface AppRouteConfig {
   rightSide?: boolean;
   leftSideContent?: ReactNode;
   rightSideContent?: ReactNode;
+  noPadding?: boolean;
 }
 ```
 
@@ -162,6 +163,7 @@ những điều kiện này.
 | `rightSide`          | `boolean`, tùy chọn             | Mặc định `false`; chỉ áp dụng cho `UserLayout`                                             | Bật cột bên phải của vùng nội dung public                                      | `UserLayout` đọc metadata của route hiện tại và render vùng `right` bên cạnh `main`; trên màn hình hẹp, vùng này xếp sau `main`                                                                                                |
 | `leftSideContent`    | `ReactNode`, tùy chọn           | Chỉ render khi `leftSide: true`                                                           | Nội dung của cột bên trái                                                       | Khai báo component hoặc JSX trong route config; nếu bỏ trống, cột trái vẫn được dành chỗ nhưng không có nội dung                                                                                                             |
 | `rightSideContent`   | `ReactNode`, tùy chọn           | Chỉ render khi `rightSide: true`                                                          | Nội dung của cột bên phải                                                      | Khai báo component hoặc JSX trong route config; nếu bỏ trống, cột phải vẫn được dành chỗ nhưng không có nội dung                                                                                                            |
+| `noPadding`          | `boolean`, tùy chọn             | Mặc định `false`; chỉ áp dụng cho `UserLayout`                                             | Bỏ padding ngang và dọc do layout đặt cho vùng content                          | Đặt `noPadding: true` trên route cần nội dung full-bleed. Không thay đổi padding riêng bên trong page, header hoặc footer                                                                                                    |
 
 Ví dụ cho một route dùng cả hai cột phụ:
 
@@ -181,6 +183,10 @@ Ví dụ cho một route dùng cả hai cột phụ:
 Ví dụ trên minh họa contract; các component và title key cần được khai báo
 khi tạo route thật. Nếu hai cờ là `false`, nội dung chính vẫn chiếm toàn bộ
 chiều rộng như trước.
+
+Với trang cần tự kiểm soát khoảng cách hoặc nền tràn mép, đặt `noPadding: true`
+trong route config. Cờ này chỉ bỏ padding của `UserLayout`, không ghi đè CSS
+riêng của page.
 
 Không dùng một field `icon` chung cho favicon và menu: favicon là URL asset,
 còn navigation icon là React node.

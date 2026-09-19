@@ -244,6 +244,7 @@ export const UserLayout = () => {
         <div
           className={[
             styles.contentGrid,
+            routeMetadata?.noPadding ? styles.noPadding : '',
             hasLeftSide && hasRightSide
               ? styles.withBothSides
               : hasLeftSide

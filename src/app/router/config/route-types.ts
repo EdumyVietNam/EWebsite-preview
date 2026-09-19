@@ -44,6 +44,7 @@ export interface AppRouteConfig {
   rightSide?: boolean
   leftSideContent?: ReactNode
   rightSideContent?: ReactNode
+  noPadding?: boolean
 }
 
 export interface AppRouteMetadata {
@@ -58,6 +59,7 @@ export interface AppRouteMetadata {
   rightSide: boolean
   leftSideContent?: ReactNode
   rightSideContent?: ReactNode
+  noPadding: boolean
 }
 
 export interface AppRouteHandle {

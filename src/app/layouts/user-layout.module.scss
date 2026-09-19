@@ -300,6 +300,10 @@
   gap: 1.5rem;
 }
 
+.contentGrid.noPadding {
+  padding: 0;
+}
+
 .withLeftSide {
   grid-template-areas: 'left main';
   grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);

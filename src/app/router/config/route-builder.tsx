@@ -24,6 +24,7 @@ const createRouteHandle = (route: AppRouteConfig): AppRouteHandle => ({
     rightSide: route.rightSide ?? false,
     leftSideContent: route.leftSideContent,
     rightSideContent: route.rightSideContent,
+    noPadding: route.noPadding ?? false,
   },
 });
 

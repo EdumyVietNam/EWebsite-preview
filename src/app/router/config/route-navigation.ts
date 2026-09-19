@@ -87,6 +87,7 @@ export const useRouteBreadcrumbs = () => {
           rightSide: parentRoute.rightSide ?? false,
           leftSideContent: parentRoute.leftSideContent,
           rightSideContent: parentRoute.rightSideContent,
+          noPadding: parentRoute.noPadding ?? false,
         }
       : undefined;
   }
