@@ -2,7 +2,7 @@
 
 .page {
   min-height: 60vh;
-  padding: clamp(3.5rem, 8vw, 6rem) 1.5rem;
+  padding-block: clamp(3.5rem, 8vw, 6rem);
   background: $color-background-secondary;
 }
 

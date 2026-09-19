@@ -104,7 +104,9 @@ Nếu không truyền `layout`, route dùng `AppLayout.User`.
 các mục Khóa học, Bài thi, Giảng viên, tìm kiếm, giỏ hàng và thông báo hiện
 chưa có route/chức năng nên được hiển thị ở trạng thái chưa khả dụng. Menu
 mobile nằm trong drawer. Khu vực tài khoản lấy user từ auth store và dùng
-luồng logout hiện có. `AdminLayout` và
+luồng logout hiện có. Header và vùng content dùng chung gutter ngang; khi
+route bật `leftSide`/`rightSide`, ba vùng nội dung vẫn nằm trong gutter này.
+`AdminLayout` và
 `InstructorLayout` dùng chung `DashboardShell`, gồm sidebar trên desktop,
 drawer trên mobile, breadcrumb và language switcher. Trạng thái đóng/mở
 sidebar hoặc drawer là local UI state, không lưu trong auth store.
