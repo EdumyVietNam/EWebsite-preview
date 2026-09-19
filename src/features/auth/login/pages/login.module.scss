@@ -274,17 +274,10 @@
   gap: clamp(0.75rem, 2vh, 1.25rem);
 }
 
-.passwordLabelRow {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.75rem;
-  margin-bottom: 0.5rem;
-
-  label { margin-bottom: 0; }
-}
-
 .forgotPasswordLink {
+  display: block;
+  margin-top: 0.5rem;
+  text-align: right;
   color: $color-primary-600;
   font-size: 0.875rem;
   font-weight: $font-weight-bold;

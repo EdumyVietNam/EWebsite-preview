@@ -97,12 +97,7 @@ export const LoginForm = ({
         </div>
 
         <div className={styles.field}>
-          <div className={styles.passwordLabelRow}>
-            <label htmlFor="login-password">{t('fields.password')}</label>
-            <Link className={styles.forgotPasswordLink} to={buildPath('/forgot-password')}>
-              {t('actions.forgotPassword')}
-            </Link>
-          </div>
+          <label htmlFor="login-password">{t('fields.password')}</label>
           <div
             className={`${styles.inputWrapper} ${errors.password ? styles.inputWrapperError : ''}`}
           >
@@ -138,6 +133,9 @@ export const LoginForm = ({
               {errors.password.message}
             </p>
           )}
+          <Link className={styles.forgotPasswordLink} to={buildPath('/forgot-password')}>
+            {t('actions.forgotPassword')}
+          </Link>
         </div>
 
         <button
