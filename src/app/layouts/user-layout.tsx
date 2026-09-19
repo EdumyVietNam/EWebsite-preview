@@ -76,7 +76,7 @@ export const UserLayout = () => {
       >
         {t('public.home')}
       </NavLink>
-      {(['courses', 'exams', 'instructors'] as const).map((key) => (
+      {(['courses', 'exams'] as const).map((key) => (
         <span
           className={styles.navPlaceholder}
           key={key}
@@ -85,6 +85,15 @@ export const UserLayout = () => {
           {t(`public.${key}`)}
         </span>
       ))}
+      <NavLink
+        className={({ isActive }) =>
+          `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`
+        }
+        onClick={() => setDrawerOpen(false)}
+        to={buildPath('/instructors')}
+      >
+        {t('public.instructors')}
+      </NavLink>
       <NavLink
         className={({ isActive }) =>
           `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`
@@ -293,11 +302,16 @@ export const UserLayout = () => {
           <div className={styles.footerColumn}>
             <h2>{t('public.aboutTitle')}</h2>
             <ul>
-              {(['about', 'careers', 'partnership', 'guide'] as const).map((key) => (
+              {(['about', 'careers', 'guide'] as const).map((key) => (
                 <li key={key}>
                   <span title={t('public.comingSoon')}>{t(`public.${key}`)}</span>
                 </li>
               ))}
+              <li>
+                <Link to={buildPath('/instructors')}>
+                  {t('public.partnership')}
+                </Link>
+              </li>
             </ul>
           </div>
 

@@ -199,6 +199,7 @@
   "routes": {
     "home": "Trang chủ",
     "helpCenter": "Trung tâm trợ giúp",
+    "instructors": "Giảng viên",
     "login": "Đăng nhập",
     "register": "Đăng ký",
     "checkEmail": "Kiểm tra email",
@@ -255,6 +256,57 @@
   "pages": {
     "home": {
       "title": "Ứng dụng đã được khởi tạo"
+    },
+    "instructors": {
+      "loading": "Đang kiểm tra quyền truy cập...",
+      "eyebrow": "GIẢNG DẠY CÙNG EDUMY",
+      "title": "Chia sẻ kiến thức, tạo nên hành trình học tập mới",
+      "description": "EDUMY hướng tới một không gian để giảng viên xây dựng khóa học, tổ chức đánh giá và đồng hành cùng học viên trong suốt quá trình học.",
+      "registerAction": "Tạo tài khoản EDUMY",
+      "contactAction": "Liên hệ về hợp tác giảng dạy",
+      "processAction": "Tìm hiểu quy trình",
+      "heroNote": "Trang ứng tuyển trực tuyến đang được phát triển. Thông tin dưới đây mô tả quy trình dự kiến của hệ thống.",
+      "visualCourse": "Khóa học của bạn",
+      "visualAssessment": "Bài kiểm tra",
+      "benefitsEyebrow": "VÌ SAO NÊN THAM GIA",
+      "benefitsTitle": "Một nơi để tập trung vào việc giảng dạy",
+      "benefitsDescription": "Các công cụ được thiết kế để giúp giảng viên tổ chức nội dung rõ ràng và theo dõi kết quả học tập hiệu quả.",
+      "benefits": {
+        "course": { "title": "Xây dựng học liệu có cấu trúc", "description": "Sắp xếp khóa học theo chương, bài học; kết hợp video, tài liệu và nội dung đọc." },
+        "assessment": { "title": "Đánh giá linh hoạt", "description": "Thiết kế câu hỏi, bài kiểm tra với thời gian, điểm đạt và phản hồi phù hợp." },
+        "progress": { "title": "Theo dõi hành trình học", "description": "Quan sát tiến độ và kết quả để điều chỉnh cách hỗ trợ học viên." },
+        "community": { "title": "Kết nối với học viên", "description": "Tạo không gian trao đổi, giải đáp và nhận phản hồi về nội dung giảng dạy." }
+      },
+      "processEyebrow": "LỘ TRÌNH THAM GIA",
+      "processTitle": "Các bước để trở thành giảng viên",
+      "processDescription": "Quy trình dự kiến giúp hồ sơ được xem xét rõ ràng trước khi cấp quyền giảng dạy.",
+      "steps": {
+        "account": { "title": "Tạo và xác thực tài khoản", "description": "Đăng ký bằng email, kích hoạt tài khoản và hoàn thiện thông tin cơ bản." },
+        "profile": { "title": "Chuẩn bị hồ sơ năng lực", "description": "Bổ sung giới thiệu chuyên môn, kinh nghiệm, chứng chỉ và tài liệu chứng minh phù hợp." },
+        "review": { "title": "Gửi yêu cầu và chờ xét duyệt", "description": "Quản trị viên kiểm tra hồ sơ, có thể yêu cầu bổ sung, phê duyệt hoặc từ chối kèm lý do." },
+        "teach": { "title": "Bắt đầu giảng dạy", "description": "Sau khi được duyệt, tài khoản nhận role Giảng viên và có quyền vào khu vực giảng dạy." }
+      },
+      "processNote": "Bước gửi hồ sơ ứng tuyển chưa được mở trên website hiện tại; bạn có thể liên hệ EDUMY để hỏi thêm về hợp tác giảng dạy.",
+      "workspaceEyebrow": "KHÔNG GIAN GIẢNG DẠY",
+      "workspaceTitle": "Công cụ hỗ trợ từ chuẩn bị đến đánh giá",
+      "workspaceDescription": "Theo định hướng hệ thống, giảng viên sẽ quản lý vòng đời khóa học và bài thi trong một khu vực làm việc thống nhất.",
+      "plannedBadge": "Các chức năng chi tiết đang phát triển",
+      "capabilities": {
+        "curriculum": { "title": "Quản lý khóa học và học liệu", "description": "Tạo khóa học, sắp xếp chương/bài, quản lý trạng thái nháp, chờ duyệt và xuất bản." },
+        "questionBank": { "title": "Ngân hàng câu hỏi và bài thi", "description": "Soạn câu hỏi, cấu hình bài kiểm tra và quản lý lượt làm bài theo khóa học." },
+        "feedback": { "title": "Chấm điểm và phản hồi", "description": "Theo dõi kết quả, chấm bài tự luận và gửi nhận xét để học viên cải thiện." }
+      },
+      "faqEyebrow": "THÔNG TIN CẦN BIẾT",
+      "faqTitle": "Câu hỏi thường gặp",
+      "faq": {
+        "requirements": { "question": "Tôi cần chuẩn bị gì trước khi ứng tuyển?", "answer": "Bạn cần có tài khoản EDUMY đã xác thực và chuẩn bị thông tin chuyên môn, kinh nghiệm giảng dạy cùng tài liệu năng lực phù hợp như CV, bằng cấp hoặc chứng chỉ. Yêu cầu cụ thể có thể thay đổi khi biểu mẫu ứng tuyển được phát hành." },
+        "approval": { "question": "Hồ sơ được xét duyệt như thế nào?", "answer": "Theo quy trình dự kiến, quản trị viên kiểm tra tính hợp lệ của giấy tờ và năng lực chuyên môn. Kết quả có thể là được duyệt, cần bổ sung hoặc bị từ chối kèm lý do. EDUMY chưa công bố thời gian xử lý cố định." },
+        "application": { "question": "Tôi có thể nộp hồ sơ trực tuyến ngay không?", "answer": "Chưa. Website hiện chưa có biểu mẫu ứng tuyển giảng viên. Bạn có thể tạo tài khoản trước và liên hệ đội ngũ EDUMY để hỏi về lộ trình hợp tác; không gửi giấy tờ nhạy cảm khi chưa có kênh tiếp nhận chính thức." }
+      },
+      "ctaEyebrow": "BƯỚC TIẾP THEO",
+      "ctaTitle": "Sẵn sàng chia sẻ chuyên môn của bạn?",
+      "ctaDescription": "Tạo tài khoản để bắt đầu, hoặc liên hệ với EDUMY nếu bạn đã có tài khoản và muốn tìm hiểu cơ hội hợp tác giảng dạy.",
+      "helpAction": "Xem trung tâm trợ giúp"
     },
     "helpCenter": {
       "eyebrow": "HỖ TRỢ EDUMY",

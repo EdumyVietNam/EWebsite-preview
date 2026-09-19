@@ -74,6 +74,7 @@ Không tự nối `/${language}` trong page hoặc component.
 | ID           | Path tương đối | URL ví dụ        | Layout       | Quyền truy cập        | `showInBreadcrumb` |
 | ------------ | -------------- | ---------------- | ------------ | --------------------- | ------------------ |
 | `home`       | index          | `/vi`            | `User`       | Public                | Có                 |
+| `instructors` | `instructors` | `/vi/instructors` | `User`      | Public                | Không              |
 | `help-center` | `help-center` | `/vi/help-center` | `User`      | Public                | Không              |
 | `login`      | `login`        | `/vi/login`      | `Standalone` | Public                | Không              |
 | `management` | `system-admin`     | `/vi/system-admin`     | `Admin`      | Admin hoặc Maintainer | Có                 |
@@ -100,12 +101,14 @@ Nếu không truyền `layout`, route dùng `AppLayout.User`.
 - render nhánh route hiện tại qua `Outlet`.
 
 `UserLayout` có navbar responsive, content và footer lấy từ thiết kế
-`Design/Web/Home`. Navbar có Trang chủ và Help Center là liên kết hoạt động;
-các mục Khóa học, Bài thi, Giảng viên, tìm kiếm, giỏ hàng và thông báo hiện
+`Design/Web/Home`. Navbar có Trang chủ, Giảng viên và Help Center là liên kết hoạt động;
+các mục Khóa học, Bài thi, tìm kiếm, giỏ hàng và thông báo hiện
 chưa có route/chức năng nên được hiển thị ở trạng thái chưa khả dụng. Menu
 mobile nằm trong drawer. Khu vực tài khoản lấy user từ auth store và dùng
 luồng logout hiện có. Header và vùng content dùng chung gutter ngang; khi
 route bật `leftSide`/`rightSide`, ba vùng nội dung vẫn nằm trong gutter này.
+Route `/instructors` giới thiệu chương trình giảng viên cho khách/học viên;
+người có role `Instructor` được chuyển tới `/instructor-panel`.
 `AdminLayout` và
 `InstructorLayout` dùng chung `DashboardShell`, gồm sidebar trên desktop,
 drawer trên mobile, breadcrumb và language switcher. Trạng thái đóng/mở

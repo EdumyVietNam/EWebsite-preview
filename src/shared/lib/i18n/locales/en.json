@@ -199,6 +199,7 @@
   "routes": {
     "home": "Home",
     "helpCenter": "Help Center",
+    "instructors": "Instructors",
     "login": "Sign in",
     "register": "Sign up",
     "checkEmail": "Check email",
@@ -255,6 +256,57 @@
   "pages": {
     "home": {
       "title": "Application initialized"
+    },
+    "instructors": {
+      "loading": "Checking access...",
+      "eyebrow": "TEACH WITH EDUMY",
+      "title": "Share your expertise. Shape a new learning journey.",
+      "description": "EDUMY aims to give instructors a space to build courses, organize assessments, and support learners throughout their journey.",
+      "registerAction": "Create an EDUMY account",
+      "contactAction": "Ask about teaching with us",
+      "processAction": "Explore the process",
+      "heroNote": "Online instructor applications are in development. The information below describes the planned process.",
+      "visualCourse": "Your course",
+      "visualAssessment": "Assessment",
+      "benefitsEyebrow": "WHY JOIN",
+      "benefitsTitle": "One place to focus on teaching",
+      "benefitsDescription": "Tools are designed to help instructors organize content clearly and understand learner outcomes.",
+      "benefits": {
+        "course": { "title": "Structured learning content", "description": "Organize courses into sections and lessons with video, resources, and reading material." },
+        "assessment": { "title": "Flexible assessment", "description": "Design questions and exams with time limits, passing scores, and useful feedback." },
+        "progress": { "title": "See learning progress", "description": "Use progress and results to adjust how you support learners." },
+        "community": { "title": "Connect with learners", "description": "Create space for discussion, answers, and feedback on your teaching content." }
+      },
+      "processEyebrow": "YOUR PATH",
+      "processTitle": "How to become an instructor",
+      "processDescription": "The planned process provides a clear review before teaching access is granted.",
+      "steps": {
+        "account": { "title": "Create and verify an account", "description": "Register with email, activate your account, and complete your basic profile." },
+        "profile": { "title": "Prepare your experience", "description": "Add your specialty, teaching experience, and relevant evidence such as a CV or certificates." },
+        "review": { "title": "Submit and await review", "description": "An administrator reviews the file and may request more information, approve it, or reject it with a reason." },
+        "teach": { "title": "Start teaching", "description": "After approval, your account receives the Instructor role and access to the teaching area." }
+      },
+      "processNote": "The online application step is not available on this website yet. Contact EDUMY to ask about teaching partnerships.",
+      "workspaceEyebrow": "INSTRUCTOR WORKSPACE",
+      "workspaceTitle": "Tools from preparation to assessment",
+      "workspaceDescription": "The planned system lets instructors manage the course and assessment lifecycle in one workspace.",
+      "plannedBadge": "Detailed tools are in development",
+      "capabilities": {
+        "curriculum": { "title": "Courses and learning materials", "description": "Create courses, arrange sections and lessons, and manage draft, review, and published states." },
+        "questionBank": { "title": "Question bank and exams", "description": "Write questions, configure exams, and manage attempts linked to courses." },
+        "feedback": { "title": "Grading and feedback", "description": "Review results, grade essays, and give comments to help learners improve." }
+      },
+      "faqEyebrow": "GOOD TO KNOW",
+      "faqTitle": "Frequently asked questions",
+      "faq": {
+        "requirements": { "question": "What should I prepare before applying?", "answer": "You need a verified EDUMY account and information about your specialty and teaching experience, plus relevant evidence such as a CV, degree, or certificate. Specific requirements may change when the application form is released." },
+        "approval": { "question": "How is an application reviewed?", "answer": "In the planned process, an administrator checks the documents and professional experience. The outcome may be approval, a request for more information, or rejection with a reason. EDUMY has not announced a fixed review time." },
+        "application": { "question": "Can I apply online now?", "answer": "Not yet. The website does not currently offer an instructor application form. You can create an account and contact the EDUMY team about future opportunities; do not send sensitive documents until an official submission channel is available." }
+      },
+      "ctaEyebrow": "NEXT STEP",
+      "ctaTitle": "Ready to share your expertise?",
+      "ctaDescription": "Create an account to get started, or contact EDUMY if you already have one and want to learn about teaching opportunities.",
+      "helpAction": "Visit the help center"
     },
     "helpCenter": {
       "eyebrow": "EDUMY SUPPORT",

@@ -4,6 +4,7 @@ import {
   GoogleCallbackPage,
   HelpCenterPage,
   HomePage,
+  InstructorsPage,
   LoginPage,
   ManagementDashboardPage,
   NotFoundPage,
@@ -39,6 +40,13 @@ export const appRoutes: AppRouteConfig[] = [
     titleKey: RouteTitleKey.Home,
     element: <HomePage />,
     navigationIcon: <House01Icon aria-hidden focusable={false} />,
+  },
+  {
+    id: "instructors",
+    path: "instructors",
+    titleKey: RouteTitleKey.Instructors,
+    element: <InstructorsPage />,
+    showInBreadcrumb: false,
   },
   {
     id: "help-center",
@@ -107,7 +115,7 @@ export const appRoutes: AppRouteConfig[] = [
 
 export const ADMIN_NAVIGATION_ROUTE_IDS = ["management"] as const;
 export const INSTRUCTOR_NAVIGATION_ROUTE_IDS = ["teaching"] as const;
-export const USER_NAVIGATION_ROUTE_IDS = ["home", "help-center"] as const;
+export const USER_NAVIGATION_ROUTE_IDS = ["home", "instructors", "help-center"] as const;
 
 export const getAppRouteById = (routeId: string) =>
   appRoutes.find((route) => route.id === routeId);

@@ -6,6 +6,9 @@ export const HomePage = lazy(
 export const HelpCenterPage = lazy(
   () => import('@/features/common/help-center/pages/help-center'),
 )
+export const InstructorsPage = lazy(
+  () => import('@/features/common/instructors/pages/instructors'),
+)
 export const LoginPage = lazy(
   () => import('@/features/auth/login/pages/login'),
 )

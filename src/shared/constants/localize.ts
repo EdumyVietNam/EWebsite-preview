@@ -13,6 +13,7 @@ export const SP_CONSTANT = {
     apiErrors: "errors",
     home: "pages.home",
     helpCenter: "pages.helpCenter",
+    instructors: "pages.instructors",
     notFound: "pages.notFound",
     routes: "routes",
     layouts: "layouts",
