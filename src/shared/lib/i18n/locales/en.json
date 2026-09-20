@@ -413,17 +413,12 @@
       "codePlaceholder": "For example: ONLINE",
       "namePlaceholder": "For example: Online learning",
       "descriptionPlaceholder": "Briefly describe the format (optional)",
-      "activate": "Activate",
-      "deactivate": "Deactivate",
       "cancel": "Cancel",
       "save": "Save changes",
       "create": "Create format",
       "created": "Course format created.",
       "updated": "Course format updated.",
       "deleted": "Course format deleted.",
-      "deleteTitle": "Delete course format?",
-      "deleteDescription": "Delete “{{name}}”? This is not possible while courses still use the format.",
-      "confirmDelete": "Delete format",
       "validation": { "codeRequired": "Enter a format code.", "codeTooLong": "The code must be 50 characters or fewer.", "nameRequired": "Enter a format name.", "nameTooLong": "The name must be 255 characters or fewer." }
     },
     "profileInformation": {

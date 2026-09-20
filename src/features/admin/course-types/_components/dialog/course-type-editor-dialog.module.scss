@@ -1,7 +1,183 @@
 @use '@/app/styles/variables' as *;
 
-.dialogIntro { margin: 0 0 1.2rem; color: $color-text-secondary; font-size: .85rem; line-height: 1.5; }
-.form { display: grid; gap: 1rem; }
-.field { display: grid; gap: .4rem; label { color: $color-text-primary; font-size: .85rem; font-weight: 700; span { color: $color-error-600; } } input, textarea { width: 100%; min-width: 0; padding: .65rem .8rem; border: 1px solid $color-border-default; border-radius: .6rem; outline: 0; background: $color-neutral-0; color: $color-text-primary; font: inherit; font-size: .85rem; transition: border-color .2s, box-shadow .2s; &:focus { border-color: $color-border-focus; box-shadow: 0 0 0 3px $color-primary-100; } &[aria-invalid='true'] { border-color: $color-error-600; } } textarea { resize: vertical; } small { color: $color-error-600; font-size: .75rem; } }
-.statusControl { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .75rem; border: 1px solid $color-border-light; border-radius: .65rem; background: $color-neutral-50; }
-.dialogActions { display: flex; justify-content: flex-end; gap: .65rem; padding-top: .5rem; }
+.editorDialog.editorDialog {
+  :global(.ant-modal-content) {
+    box-sizing: border-box;
+    max-width: 100%;
+    max-height: calc(100dvh - 2rem);
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: $color-neutral-50;
+    box-shadow: 0 1rem 2.5rem rgba($color-neutral-900, 0.12);
+  }
+
+  :global(.ant-modal-header) {
+    background: transparent;
+  }
+
+  :global(.ant-modal-body) {
+    min-width: 0;
+  }
+}
+
+.dialogIntro {
+  margin: 0 0 1.2rem;
+  color: $color-text-secondary;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.form {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  gap: 1rem;
+}
+
+.field {
+  display: grid;
+  min-width: 0;
+  gap: 0.4rem;
+
+  label {
+    color: $color-text-primary;
+    font-size: 0.85rem;
+    font-weight: 700;
+
+    span {
+      color: $color-error-600;
+    }
+  }
+
+  input,
+  textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid $color-border-default;
+    border-radius: 0.6rem;
+    outline: 0;
+    background: $color-neutral-0;
+    color: $color-text-primary;
+    font: inherit;
+    font-size: 0.85rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+
+    &:focus {
+      border-color: $color-border-focus;
+      box-shadow: 0 0 0 3px $color-primary-100;
+    }
+
+    &[aria-invalid='true'] {
+      border-color: $color-error-600;
+    }
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  small {
+    overflow-wrap: anywhere;
+    color: $color-error-600;
+    font-size: 0.75rem;
+  }
+}
+
+.statusControl {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0.25rem 0;
+}
+
+.statusSwitch {
+  position: relative;
+  width: 5rem;
+  height: 2.4rem;
+  padding: 0;
+  border: 1px solid $color-neutral-300;
+  border-radius: 999px;
+  background: $color-neutral-200;
+  color: $color-neutral-700;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+
+  &[data-checked='true'] {
+    border-color: $color-success-600;
+    background: $color-success-600;
+    color: $color-neutral-0;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-border-focus;
+    outline-offset: 3px;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  &[data-checked='true'] .switchText {
+    left: 0.7rem;
+  }
+
+  &[data-checked='false'] .switchText {
+    right: 0.55rem;
+  }
+
+  &[data-checked='true'] .switchThumb {
+    transform: translateX(2.8rem);
+  }
+}
+
+.switchText {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.switchThumb {
+  position: absolute;
+  top: 0.2rem;
+  left: 0.2rem;
+  width: 1.875rem;
+  height: 1.875rem;
+  border-radius: 50%;
+  background: $color-neutral-0;
+  box-shadow: 0 1px 4px rgba($color-neutral-900, 0.22);
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.dialogActions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+
+  :global(.ant-btn) {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: 2.75rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .dialogActions :global(.ant-btn) {
+    padding-inline: 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .statusSwitch,
+  .switchThumb {
+    transition: none;
+  }
+}

@@ -413,17 +413,12 @@
       "codePlaceholder": "Ví dụ: ONLINE",
       "namePlaceholder": "Ví dụ: Học trực tuyến",
       "descriptionPlaceholder": "Mô tả ngắn về hình thức khóa học (không bắt buộc)",
-      "activate": "Bật hoạt động",
-      "deactivate": "Tắt hoạt động",
       "cancel": "Hủy",
       "save": "Lưu thay đổi",
       "create": "Tạo hình thức",
       "created": "Đã tạo hình thức khóa học.",
       "updated": "Đã cập nhật hình thức khóa học.",
       "deleted": "Đã xóa hình thức khóa học.",
-      "deleteTitle": "Xóa hình thức khóa học?",
-      "deleteDescription": "Bạn có chắc muốn xóa “{{name}}”? Không thể xóa nếu hình thức này đang được khóa học sử dụng.",
-      "confirmDelete": "Xóa hình thức",
       "validation": { "codeRequired": "Vui lòng nhập mã hình thức.", "codeTooLong": "Mã không được quá 50 ký tự.", "nameRequired": "Vui lòng nhập tên hình thức.", "nameTooLong": "Tên không được quá 255 ký tự." }
     },
     "profileInformation": {

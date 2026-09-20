@@ -7,7 +7,6 @@ import { Button, Dialog } from "@/shared/components";
 import { GeneralStatus } from "@/shared/constants";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useTranslationCustom } from "@/shared/hooks";
-import { CourseTypeStatusBadge } from "../status";
 import styles from "./course-type-editor-dialog.module.scss";
 
 export type CourseTypeEditorState =
@@ -77,6 +76,7 @@ export const CourseTypeEditorDialog = ({
       footer={null}
       onCancel={busy ? undefined : onClose}
       open
+      rootClassName={styles.editorDialog}
       title={t(editor.mode === "edit" ? "editTitle" : "createTitle")}
       width={520}
     >
@@ -118,14 +118,19 @@ export const CourseTypeEditorDialog = ({
         </div>
         {record && (
           <div className={styles.statusControl}>
-            <CourseTypeStatusBadge status={status} />
-            <Button
-              appearance="outline"
+            <button
+              aria-checked={status === GeneralStatus.Active}
+              aria-label={t("columns.status")}
+              className={styles.statusSwitch}
+              data-checked={status === GeneralStatus.Active}
               disabled={busy}
               onClick={() => setValue("status", status === GeneralStatus.Active ? GeneralStatus.InActive : GeneralStatus.Active, { shouldDirty: true })}
+              role="switch"
+              type="button"
             >
-              {t(status === GeneralStatus.Active ? "deactivate" : "activate")}
-            </Button>
+              <span className={styles.switchText}>{status === GeneralStatus.Active ? "ON" : "OFF"}</span>
+              <span aria-hidden="true" className={styles.switchThumb} />
+            </button>
           </div>
         )}
         <div className={styles.dialogActions}>
