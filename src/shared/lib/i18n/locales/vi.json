@@ -601,7 +601,7 @@
         "review": { "title": "Gửi yêu cầu và chờ xét duyệt", "description": "Quản trị viên kiểm tra hồ sơ, có thể yêu cầu bổ sung, phê duyệt hoặc từ chối kèm lý do." },
         "teach": { "title": "Bắt đầu giảng dạy", "description": "Sau khi được duyệt, tài khoản nhận role Giảng viên và có quyền vào khu vực giảng dạy." }
       },
-      "processNote": "Bạn có thể gửi yêu cầu trong hồ sơ cá nhân. Việc tải lên tài liệu minh chứng sẽ được hoàn thiện ở bước tiếp theo.",
+      "processNote": "Bạn có thể hoàn thiện hồ sơ minh chứng và gửi yêu cầu trở thành giảng viên trong hồ sơ cá nhân.",
       "workspaceEyebrow": "KHÔNG GIAN GIẢNG DẠY",
       "workspaceTitle": "Công cụ hỗ trợ từ chuẩn bị đến đánh giá",
       "workspaceDescription": "Theo định hướng hệ thống, giảng viên sẽ quản lý vòng đời khóa học và bài thi trong một khu vực làm việc thống nhất.",

@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Alert, Skeleton } from "antd";
 import { Link, Navigate } from "react-router-dom";
 import {
+  catInstructorApplicationRequirementQueryOptions,
   instructorRequestMutationOptions,
   instructorRequestQueryOptions,
   profileQueryOptions,
@@ -31,6 +32,7 @@ const ProfileInstructorApplicationPage = () => {
   const [confirmOpen, setConfirmOpen] = useState(false);
   const requestsQuery = useQuery(instructorRequestQueryOptions.getMyGroupedByStatus());
   const documentsQuery = useQuery(profileQueryOptions.getMyDocuments());
+  const requirementsQuery = useQuery(catInstructorApplicationRequirementQueryOptions.getActive());
   const createMutation = useMutation(instructorRequestMutationOptions.create(queryClient));
   const groups = requestsQuery.data;
   const requests = [...(groups?.pending ?? []), ...(groups?.approved ?? []), ...(groups?.denied ?? [])]
@@ -47,9 +49,13 @@ const ProfileInstructorApplicationPage = () => {
     && currentUser.occupationId != null
     && currentUser.levelId != null,
   );
-  const documentCount = documentsQuery.data?.filter(
-    (document) => document.status === GeneralStatus.Active,
-  ).length ?? 0;
+  const activeRequirements = requirementsQuery.data?.filter(
+    (requirement) => requirement.status === GeneralStatus.Active,
+  ) ?? [];
+  const requiredIds = new Set(activeRequirements.map((requirement) => requirement.id));
+  const documentCount = new Set(documentsQuery.data?.filter(
+    (document) => document.status === GeneralStatus.Active && requiredIds.has(document.applicationTypeId),
+  ).map((document) => document.applicationTypeId) ?? []).size;
 
   const submitRequest = async () => {
     if (!canSubmit || !currentUser) return;
@@ -106,12 +112,18 @@ const ProfileInstructorApplicationPage = () => {
             <p>{t("documentsDescription")}</p>
           </div>
           <span className={styles.documentCount}>
-            {documentsQuery.isPending
+            {documentsQuery.isPending || requirementsQuery.isPending
               ? t("checking")
-              : documentsQuery.isError
+              : documentsQuery.isError || requirementsQuery.isError
                 ? t("documentsUnknown")
-                : t("documentsCount", { count: formatNumber(documentCount, language) })}
+                : t("documentsProgress", {
+                    completed: formatNumber(documentCount, language),
+                    total: formatNumber(activeRequirements.length, language),
+                  })}
           </span>
+          <Link className={styles.rowLink} to={buildPath("/profile/documents")}>
+            {t("viewDocuments")}
+          </Link>
         </div>
         <p className={styles.advisory}>{t("checkNote")}</p>
       </section>

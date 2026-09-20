@@ -25,7 +25,6 @@ const initials = (name: string) =>
 
 const unavailableItems = [
   { key: "payments", icon: <CreditCard01Icon aria-hidden focusable={false} /> },
-  { key: "documents", icon: <FileCheckIcon aria-hidden focusable={false} /> },
 ] as const;
 
 export const ProfileSidebar = () => {
@@ -105,6 +104,15 @@ export const ProfileSidebar = () => {
             </span>
           </Tooltip>
         ))}
+        <Tooltip title={t("sidebar.documents")} placement="top" mouseEnterDelay={0.1}>
+          <NavLink
+            className={({ isActive }) => isActive ? styles.activeNavItem : styles.navItem}
+            to={buildPath("/profile/documents")}
+          >
+            <FileCheckIcon aria-hidden focusable={false} />
+            <span className={styles.navText}>{t("sidebar.documents")}</span>
+          </NavLink>
+        </Tooltip>
         <Tooltip title={t("sidebar.becomeInstructor")} placement="top" mouseEnterDelay={0.1}>
           <NavLink
             className={({ isActive }) => isActive ? styles.activeNavItem : styles.navItem}

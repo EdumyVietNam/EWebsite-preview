@@ -601,7 +601,7 @@
         "review": { "title": "Submit and await review", "description": "An administrator reviews the file and may request more information, approve it, or reject it with a reason." },
         "teach": { "title": "Start teaching", "description": "After approval, your account receives the Instructor role and access to the teaching area." }
       },
-      "processNote": "You can submit a request from your profile. The supporting-document upload screen is still being completed.",
+      "processNote": "You can complete your supporting documents and submit an instructor request from your profile.",
       "workspaceEyebrow": "INSTRUCTOR WORKSPACE",
       "workspaceTitle": "Tools from preparation to assessment",
       "workspaceDescription": "The planned system lets instructors manage the course and assessment lifecycle in one workspace.",
