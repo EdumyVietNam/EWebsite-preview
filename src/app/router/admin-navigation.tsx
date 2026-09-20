@@ -31,7 +31,7 @@ interface AdminNavigationGroup {
   items: readonly AdminNavigationItem[];
 }
 
-// Các mục bên dưới chỉ là cấu trúc menu, chưa có route hoặc màn hình nghiệp vụ.
+// Mục có routeId là trang đã triển khai; các mục còn lại tiếp tục ở trạng thái disabled.
 export const ADMIN_NAVIGATION_GROUPS: readonly AdminNavigationGroup[] = [
   {
     key: "permissions",
@@ -50,6 +50,7 @@ export const ADMIN_NAVIGATION_GROUPS: readonly AdminNavigationGroup[] = [
       {
         key: "courseTypes",
         icon: <BookOpenIcon aria-hidden focusable={false} />,
+        routeId: "admin-course-types",
       }, // CAT_CourseType
       {
         key: "documentTypes",

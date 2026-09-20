@@ -1,6 +1,7 @@
 import { AuthorizationPolicy } from "@/shared/auth";
 import {
   ActiveAccountPage,
+  AdminCourseTypesPage,
   CheckEmailPage,
   ForgotPasswordPage,
   GoogleCallbackPage,
@@ -192,6 +193,16 @@ export const appRoutes: AppRouteConfig[] = [
     layout: AppLayout.Admin,
     policy: AuthorizationPolicy.Public, // public to test.
     navigationIcon: <SettingsIcon aria-hidden focusable={false} />,
+  },
+  {
+    id: "admin-course-types",
+    path: "system-admin/course-types",
+    titleKey: RouteTitleKey.AdminCourseTypes,
+    element: <AdminCourseTypesPage />,
+    layout: AppLayout.Admin,
+    requireAuth: true,
+    breadcrumbParentId: "management",
+    navigationIcon: <BookOpenIcon aria-hidden focusable={false} />,
   },
   {
     id: "teaching",

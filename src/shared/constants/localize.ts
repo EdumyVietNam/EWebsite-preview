@@ -24,6 +24,7 @@ export const SP_CONSTANT = {
     profileExams: "pages.profileExams",
     profileInstructorApplication: "pages.profileInstructorApplication",
     profileDocuments: "pages.profileDocuments",
+    adminCourseTypes: "pages.adminCourseTypes",
     notFound: "pages.notFound",
     routes: "routes",
     layouts: "layouts",

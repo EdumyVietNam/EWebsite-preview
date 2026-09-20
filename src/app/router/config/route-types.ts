@@ -30,6 +30,7 @@ export const RouteTitleKey = {
   ResetSuccess: "resetSuccess",
   GoogleCallback: "googleCallback",
   Management: "management",
+  AdminCourseTypes: "adminCourseTypes",
   Teaching: "teaching",
   NotFound: "notFound",
 } as const;

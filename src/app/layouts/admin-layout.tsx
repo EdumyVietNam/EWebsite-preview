@@ -39,9 +39,6 @@ const initialsOf = (name: string) =>
 
 export const AdminLayout = () => {
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [expandedGroups, setExpandedGroups] = useState<Set<string>>(
-    () => new Set(),
-  );
   const isDesktop = Boolean(Grid.useBreakpoint().lg);
   const location = useLocation();
   const matches = useMatches();
@@ -66,6 +63,13 @@ export const AdminLayout = () => {
         location.pathname === path || location.pathname.startsWith(`${path}/`),
     )
     .sort((a, b) => b.path.length - a.path.length)[0];
+  const [expandedGroups, setExpandedGroups] = useState<Set<string>>(
+    () => new Set(
+      ADMIN_NAVIGATION_GROUPS
+        .filter((group) => group.items.some((item) => item.routeId === activeItem?.key))
+        .map((group) => group.key),
+    ),
+  );
   const currentTitle = breadcrumbs.at(-1)?.title ?? t("admin.overview");
   const parentTitle = breadcrumbs.at(-2)?.title ?? t("admin.workspace");
 
