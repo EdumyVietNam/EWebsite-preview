@@ -3,7 +3,7 @@ import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
 import type { CreateCourseTypeRequest } from "@/entities/dtos";
 import type { CourseTypeResponse } from "@/entities/viewmodels";
-import { Button, Dialog, DialogActions } from "@/shared/components";
+import { Button, Dialog, DialogActions, ToggleSwitch } from "@/shared/components";
 import { GeneralStatus } from "@/shared/constants";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useTranslationCustom } from "@/shared/hooks";
@@ -117,19 +117,12 @@ export const CourseTypeEditorDialog = ({
         </div>
         {record && (
           <div className={styles.statusControl}>
-            <button
-              aria-checked={status === GeneralStatus.Active}
+            <ToggleSwitch
               aria-label={t("columns.status")}
-              className={styles.statusSwitch}
-              data-checked={status === GeneralStatus.Active}
+              checked={status === GeneralStatus.Active}
               disabled={busy}
-              onClick={() => setValue("status", status === GeneralStatus.Active ? GeneralStatus.InActive : GeneralStatus.Active, { shouldDirty: true })}
-              role="switch"
-              type="button"
-            >
-              <span className={styles.switchText}>{status === GeneralStatus.Active ? "ON" : "OFF"}</span>
-              <span aria-hidden="true" className={styles.switchThumb} />
-            </button>
+              onCheckedChange={(checked) => setValue("status", checked ? GeneralStatus.Active : GeneralStatus.InActive, { shouldDirty: true })}
+            />
           </div>
         )}
         <DialogActions>

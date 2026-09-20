@@ -1,14 +1,15 @@
-# Table, Tabs, Dialog và Drawer
+# Table, Tabs, Dialog, Drawer và ToggleSwitch
 
-Bốn component tại `src/shared/components` kế thừa Ant Design 6, dùng màu và
-typography EDUMY. Import từ barrel chung:
+`Table`, `Tabs`, `Dialog` và `Drawer` kế thừa Ant Design 6. `ToggleSwitch` là
+công tắc ON/OFF dùng chung; tất cả dùng màu và typography EDUMY. Import từ
+barrel chung:
 
 ```tsx
-import { Button, Table, Tabs, Dialog, DialogActions, Drawer } from '@/shared/components'
-import type { TableProps, TabsProps, DialogProps, DrawerProps } from '@/shared/components'
+import { Button, Table, Tabs, Dialog, DialogActions, Drawer, ToggleSwitch } from '@/shared/components'
+import type { TableProps, TabsProps, DialogProps, DrawerProps, ToggleSwitchProps } from '@/shared/components'
 ```
 
-Props và callback của AntD vẫn được truyền nguyên vẹn. `className`,
+Với các wrapper AntD, props và callback vẫn được truyền nguyên vẹn. `className`,
 `rootClassName`, `classNames`, `styles`, `style`, `ref` (nếu AntD hỗ trợ) và
 `getContainer` có thể dùng để tùy biến từng màn hình. Style mặc định được gắn
 qua `rootClassName`, không ghi đè class của caller.
@@ -120,4 +121,20 @@ quản lý trạng thái mở/đóng.
 >
   <FilterForm />
 </Drawer>
+```
+
+## ToggleSwitch
+
+`ToggleSwitch` là controlled component: truyền `checked` và
+`onCheckedChange`. Cần `aria-label` khi không có nhãn hiển thị. Mặc định hiển
+thị `ON`/`OFF`; có thể đổi bằng `checkedText` và `uncheckedText`. Nút có
+`type="button"`, dùng được với bàn phím và tự giảm chuyển động theo thiết lập
+hệ thống.
+
+```tsx
+<ToggleSwitch
+  aria-label="Trạng thái hoạt động"
+  checked={isActive}
+  onCheckedChange={setIsActive}
+/>
 ```
