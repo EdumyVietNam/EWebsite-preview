@@ -11,7 +11,6 @@ import {
   ChevronDownIcon,
   FileCheckIcon,
   FileDocumentIcon,
-  MailIcon,
   ShieldCheckIcon,
   UserAddIcon,
   UsersGroupIcon,
@@ -65,13 +64,13 @@ const InstructorsPage = () => {
             <p>{t('description')}</p>
             <div className={styles.heroActions}>
               {isAuthenticated ? (
-                <a
+                <Link
                   className={styles.primaryAction}
-                  href="mailto:quangnhathung2005@gmail.com?subject=EDUMY%20-%20%C4%90%C4%83ng%20k%C3%BD%20gi%E1%BA%A3ng%20vi%C3%AAn"
+                  to={buildPath('/profile/instructor-application')}
                 >
                   {t('contactAction')}
                   <ArrowRightMDIcon aria-hidden focusable={false} />
-                </a>
+                </Link>
               ) : (
                 <Link className={styles.primaryAction} to={buildPath('/register')}>
                   {t('registerAction')}
@@ -203,10 +202,10 @@ const InstructorsPage = () => {
           </div>
           <div className={styles.finalActions}>
             {isAuthenticated ? (
-              <a href="mailto:quangnhathung2005@gmail.com?subject=EDUMY%20-%20%C4%90%C4%83ng%20k%C3%BD%20gi%E1%BA%A3ng%20vi%C3%AAn">
-                <MailIcon aria-hidden focusable={false} />
+              <Link to={buildPath('/profile/instructor-application')}>
+                <FileDocumentIcon aria-hidden focusable={false} />
                 {t('contactAction')}
-              </a>
+              </Link>
             ) : (
               <Link to={buildPath('/register')}>
                 <UserAddIcon aria-hidden focusable={false} />

@@ -7,9 +7,8 @@ import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter, useTranslationCustom } from "@/shared/hooks";
 import { FileDocumentIcon } from "@/shared/icons";
 import { formatDate, formatNumber } from "@/shared/lib/i18n";
-import { ProfileCollectionLayout } from "@/features/user/_components/profile-collection-layout";
-import { ProfileCollectionPagination } from "@/features/user/_components/profile-collection-pagination";
-import { ProfileEmptyState } from "@/features/user/_components/profile-empty-state";
+import { ProfileCollectionLayout, ProfileCollectionPagination } from "@/features/user/_components/collection";
+import { ProfileEmptyState } from "@/features/user/_components/feedback";
 import styles from "./exams.module.scss";
 
 const pageSize = 6;

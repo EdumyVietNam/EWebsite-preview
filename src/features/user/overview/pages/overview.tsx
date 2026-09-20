@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Alert, Skeleton } from "antd";
-import { ProfileSidebar } from "@/features/user/_components/profile-sidebar";
-import { ProfileEmptyState } from "@/features/user/_components/profile-empty-state";
+import { ProfileSidebar } from "@/features/user/_components/navigation";
+import { ProfileEmptyState } from "@/features/user/_components/feedback";
 import { profileQueryOptions } from "@/entities";
 import { Button, MetricCard, type MetricCardItem } from "@/shared/components";
 import { SP_CONSTANT } from "@/shared/constants/localize";

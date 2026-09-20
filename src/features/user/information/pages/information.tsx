@@ -11,7 +11,7 @@ import {
   profileApi,
   profileMutationOptions,
 } from "@/entities";
-import { ProfileSidebar } from "@/features/user/_components/profile-sidebar";
+import { ProfileSidebar } from "@/features/user/_components/navigation";
 import { Button } from "@/shared/components";
 import { getApiError } from "@/shared/api";
 import { authQueryKeys } from "@/shared/api";

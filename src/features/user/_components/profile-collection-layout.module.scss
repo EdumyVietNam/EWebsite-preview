@@ -1,9 +1,0 @@
-@use '@/app/styles/variables' as *;
-
-.page { width: 100%; min-width: 0; padding-block: 2rem 4.5rem; }
-.layout { display: grid; grid-template-columns: 17.5rem minmax(0, 1fr); align-items: start; gap: 1.5rem; width: 100%; min-width: 0; }
-.main { min-width: 0; }
-.heading { margin-bottom: 1.25rem; h1 { margin: 0 0 0.35rem; color: $color-text-primary; font-size: 1.375rem; font-weight: 800; line-height: 1.25; } p { margin: 0; color: $color-text-secondary; font-size: 0.875rem; line-height: 1.5; } }
-
-@media (max-width: 900px) { .layout { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 640px) { .page { padding-block: 1.5rem 3rem; } }

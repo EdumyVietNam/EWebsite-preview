@@ -1,5 +1,5 @@
 import { Avatar, Tooltip } from "antd";
-import { Link, NavLink } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter, useTranslationCustom } from "@/shared/hooks";
 import {
@@ -106,13 +106,13 @@ export const ProfileSidebar = () => {
           </Tooltip>
         ))}
         <Tooltip title={t("sidebar.becomeInstructor")} placement="top" mouseEnterDelay={0.1}>
-          <Link
-            className={styles.navItem}
-            to={buildPath("/instructors")}
+          <NavLink
+            className={({ isActive }) => isActive ? styles.activeNavItem : styles.navItem}
+            to={buildPath("/profile/instructor-application")}
           >
             <UsersGroupIcon aria-hidden focusable={false} />
             <span className={styles.navText}>{t("sidebar.becomeInstructor")}</span>
-          </Link>
+          </NavLink>
         </Tooltip>
       </nav>
     </aside>

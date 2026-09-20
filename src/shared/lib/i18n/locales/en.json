@@ -250,6 +250,7 @@
     "profileInformation": "Personal information",
     "profileCourses": "My courses",
     "profileExams": "My exams",
+    "profileInstructorApplication": "Become an instructor",
     "login": "Sign in",
     "register": "Sign up",
     "checkEmail": "Check email",
@@ -489,6 +490,48 @@
       "unavailable": "The exam-taking page is under development",
       "pagination": "Exam pages"
     },
+    "profileInstructorApplication": {
+      "eyebrow": "Profile / Instructor",
+      "title": "Apply to become an instructor",
+      "description": "Review your profile and send an instructor access request to EDUMY.",
+      "viewStatus": "View status",
+      "checkTitle": "Before you apply",
+      "checkDescription": "Your personal information and supporting documents come from your current profile.",
+      "profileTitle": "Personal information",
+      "profileDescription": "Name, date of birth, gender, address, location, occupation, and education level.",
+      "profileReady": "Filled in",
+      "profileNeedsWork": "Needs details",
+      "viewProfile": "View information",
+      "documentsTitle": "Supporting documents",
+      "documentsDescription": "Documents you have uploaded to support the review.",
+      "documentsCount": "{{count}} documents",
+      "documentsUnknown": "Unable to check",
+      "checking": "Checking",
+      "checkNote": "These checks help you prepare; the system does not yet verify which documents are required. You can still submit a request for review.",
+      "requestTitle": "Instructor application",
+      "requestDescription": "Ask EDUMY to review and grant instructor access to your account.",
+      "recordName": "Instructor application - {{name}}",
+      "recordDescription": "Request for instructor access submitted from the user's profile.",
+      "backToProfile": "Back to profile",
+      "submit": "Submit request",
+      "confirmTitle": "Confirm submission",
+      "confirmDescription": "After submission, your request will be pending review. You cannot send another request while one is pending or approved.",
+      "submitted": "Your instructor request has been submitted.",
+      "alreadyPending": "You already have a pending request. Follow its status below.",
+      "alreadyApproved": "Your request has been approved. Sign in again to refresh your instructor access if needed.",
+      "limitReached": "You have reached the limit of three requests.",
+      "statusTitle": "Review history",
+      "statusDescription": "Follow your submitted requests and EDUMY's responses.",
+      "statusError": "Could not load your request status. Please try again.",
+      "retry": "Try again",
+      "noRequests": "You haven't submitted a request yet.",
+      "fallbackRequestName": "Instructor request",
+      "submittedOn": "Submitted on {{date}}",
+      "reviewNote": "Feedback: {{note}}",
+      "pending": "Pending",
+      "approved": "Approved",
+      "denied": "Denied"
+    },
     "home": {
       "title": "Application initialized"
     },
@@ -498,9 +541,9 @@
       "title": "Share your expertise. Shape a new learning journey.",
       "description": "EDUMY aims to give instructors a space to build courses, organize assessments, and support learners throughout their journey.",
       "registerAction": "Create an EDUMY account",
-      "contactAction": "Ask about teaching with us",
+      "contactAction": "Apply to teach",
       "processAction": "Explore the process",
-      "heroNote": "Online instructor applications are in development. The information below describes the planned process.",
+      "heroNote": "Sign in to submit an instructor request and track its status from your profile.",
       "visualCourse": "Your course",
       "visualCourseSample": "Designing effective lessons",
       "visualCourseContents": "Video lessons · Resources · Assessments",
@@ -523,7 +566,7 @@
         "review": { "title": "Submit and await review", "description": "An administrator reviews the file and may request more information, approve it, or reject it with a reason." },
         "teach": { "title": "Start teaching", "description": "After approval, your account receives the Instructor role and access to the teaching area." }
       },
-      "processNote": "The online application step is not available on this website yet. Contact EDUMY to ask about teaching partnerships.",
+      "processNote": "You can submit a request from your profile. The supporting-document upload screen is still being completed.",
       "workspaceEyebrow": "INSTRUCTOR WORKSPACE",
       "workspaceTitle": "Tools from preparation to assessment",
       "workspaceDescription": "The planned system lets instructors manage the course and assessment lifecycle in one workspace.",
@@ -536,13 +579,13 @@
       "faqEyebrow": "GOOD TO KNOW",
       "faqTitle": "Frequently asked questions",
       "faq": {
-        "requirements": { "question": "What should I prepare before applying?", "answer": "You need a verified EDUMY account and information about your specialty and teaching experience, plus relevant evidence such as a CV, degree, or certificate. Specific requirements may change when the application form is released." },
+        "requirements": { "question": "What should I prepare before applying?", "answer": "You need a verified EDUMY account and should complete your profile and prepare evidence such as a CV, degree, or certificate. The system does not yet verify every required document." },
         "approval": { "question": "How is an application reviewed?", "answer": "In the planned process, an administrator checks the documents and professional experience. The outcome may be approval, a request for more information, or rejection with a reason. EDUMY has not announced a fixed review time." },
-        "application": { "question": "Can I apply online now?", "answer": "Not yet. The website does not currently offer an instructor application form. You can create an account and contact the EDUMY team about future opportunities; do not send sensitive documents until an official submission channel is available." }
+        "application": { "question": "Can I apply online now?", "answer": "Yes. After signing in, open Profile > Become an instructor to submit a request and track its status. A dedicated supporting-document upload screen is not available yet." }
       },
       "ctaEyebrow": "NEXT STEP",
       "ctaTitle": "Ready to share your expertise?",
-      "ctaDescription": "Create an account to get started, or contact EDUMY if you already have one and want to learn about teaching opportunities.",
+      "ctaDescription": "Create an account to get started, or open your profile to apply if you are already signed in.",
       "helpAction": "Visit the help center"
     },
     "helpCenter": {
@@ -664,11 +707,11 @@
         },
         "becomeInstructor": {
           "question": "How can I apply to become an instructor?",
-          "answer": "The planned workflow asks signed-in users to complete a professional profile, upload supporting documents, and submit an instructor application. An administrator reviews the documents. The application form is not complete on the current website."
+          "answer": "After signing in, open Profile > Become an instructor to review your details, submit a request, and track its status. The supporting-document management screen is still in development."
         },
         "instructorReview": {
           "question": "How is an instructor application reviewed?",
-          "answer": "Applications can be pending, require additional documents, be approved, or be rejected with a reason. Approval adds the instructor role and sends a result notification. Application tracking is still in development."
+          "answer": "Requests can be pending, approved, or denied with feedback. You can track these states in the Become an instructor page of your profile."
         },
         "createCourse": {
           "question": "How will instructors create and publish courses?",
