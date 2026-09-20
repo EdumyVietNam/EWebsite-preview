@@ -19,6 +19,10 @@
     },
     "toast": {
       "dismiss": "Press to dismiss notification"
+    },
+    "components": {
+      "table": { "empty": "No data" },
+      "dialog": { "confirm": "Confirm", "cancel": "Cancel" }
     }
   },
   "auth": {

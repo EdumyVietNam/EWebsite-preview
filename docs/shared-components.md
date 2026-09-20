@@ -1,0 +1,96 @@
+# Table, Tabs, Dialog và Drawer
+
+Bốn component tại `src/shared/components` kế thừa Ant Design 6, dùng màu và
+typography EDUMY. Import từ barrel chung:
+
+```tsx
+import { Table, Tabs, Dialog, Drawer } from '@/shared/components'
+import type { TableProps, TabsProps, DialogProps, DrawerProps } from '@/shared/components'
+```
+
+Props và callback của AntD vẫn được truyền nguyên vẹn. `className`,
+`rootClassName`, `classNames`, `styles`, `style`, `ref` (nếu AntD hỗ trợ) và
+`getContainer` có thể dùng để tùy biến từng màn hình. Style mặc định được gắn
+qua `rootClassName`, không ghi đè class của caller.
+Ở layout hoặc route tải sớm, import trực tiếp từ thư mục component (ví dụ
+`@/shared/components/drawer`) để tránh tải mã Table/Dialog chưa dùng.
+
+## Table
+
+`Table<T>` giữ generic record type cùng các static helper của AntD như
+`Table.Column`, `Table.ColumnGroup`, `Table.Summary` và selection constants.
+Mặc định cuộn ngang bên trong bảng khi nội dung rộng hơn viewport; truyền
+`scroll` để thay thế. Empty text mặc định theo ngôn ngữ hiện tại và có thể
+override bằng `locale`.
+
+```tsx
+type Row = { id: number; name: string }
+const columns: TableProps<Row>['columns'] = [
+  { title: 'Tên', dataIndex: 'name', key: 'name' },
+]
+
+<Table<Row>
+  rowKey="id"
+  columns={columns}
+  dataSource={rows}
+  loading={isLoading}
+  pagination={{ current: page, total, onChange: setPage }}
+/>
+```
+
+Server pagination, sorting và filtering vẫn do caller xử lý qua `onChange`;
+wrapper không tự gọi API hay thay đổi dữ liệu.
+
+## Tabs
+
+`Tabs` nhận toàn bộ `TabsProps`, `items`, `activeKey`, `onChange`,
+`destroyOnHidden`, `tabPlacement` và `type` của AntD. `Tabs.TabPane` vẫn có
+để tương thích, nhưng `items` là cách khai báo gọn hơn.
+
+```tsx
+<Tabs
+  activeKey={activeTab}
+  onChange={setActiveTab}
+  items={[
+    { key: 'overview', label: 'Tổng quan', children: <Overview /> },
+    { key: 'history', label: 'Lịch sử', children: <History /> },
+  ]}
+/>
+```
+
+## Dialog
+
+`Dialog` là wrapper của `Modal`, dùng `open`, `onCancel`, `onOk`, `footer`,
+`confirmLoading`, `mask`, `keyboard` và các props native khác. Nhãn xác nhận/hủy
+mặc định theo i18n; `okText` và `cancelText` có thể override. Dialog là
+controlled component, caller quản lý trạng thái mở/đóng.
+
+```tsx
+<Dialog
+  title="Xác nhận thay đổi"
+  open={isOpen}
+  onCancel={() => setOpen(false)}
+  onOk={save}
+  confirmLoading={isSaving}
+>
+  Nội dung xác nhận
+</Dialog>
+```
+
+## Drawer
+
+`Drawer` giữ `placement`, `open`, `onClose`, `footer`, `extra`, `loading`,
+`getContainer` và các props native. Chiều rộng mặc định tối đa `28rem` nhưng
+không vượt viewport; truyền `width` hoặc `size` để đổi theo nhu cầu. Caller
+quản lý trạng thái mở/đóng.
+
+```tsx
+<Drawer
+  title="Bộ lọc"
+  open={isOpen}
+  onClose={() => setOpen(false)}
+  placement="right"
+>
+  <FilterForm />
+</Drawer>
+```

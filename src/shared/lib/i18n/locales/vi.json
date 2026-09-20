@@ -19,6 +19,10 @@
     },
     "toast": {
       "dismiss": "Nhấn để đóng thông báo"
+    },
+    "components": {
+      "table": { "empty": "Không có dữ liệu" },
+      "dialog": { "confirm": "Xác nhận", "cancel": "Hủy" }
     }
   },
   "auth": {

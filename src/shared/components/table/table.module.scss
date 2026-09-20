@@ -1,0 +1,39 @@
+@use '@/app/styles/variables' as *;
+
+.table {
+  width: 100%;
+  min-width: 0;
+  color: $color-text-primary;
+  font-family: $font-sans;
+
+  :global(.ant-table) {
+    overflow: hidden;
+    border: 1px solid $color-border-default;
+    border-radius: 0.875rem;
+    background: $color-surface-default;
+  }
+
+  :global(.ant-table-thead > tr > th) {
+    border-bottom-color: $color-border-default;
+    background: $color-background-secondary;
+    color: $color-text-secondary;
+    font-size: $font-size-body-small;
+    font-weight: $font-weight-bold;
+  }
+
+  :global(.ant-table-tbody > tr > td) {
+    border-bottom-color: $color-border-light;
+    color: $color-text-primary;
+    font-size: $font-size-body-small;
+    line-height: 1.5;
+  }
+
+  :global(.ant-table-tbody > tr:hover > td) {
+    background: $color-surface-hover;
+  }
+
+  :global(.ant-table-pagination) {
+    font-family: $font-sans;
+    font-size: $font-size-body-small;
+  }
+}
