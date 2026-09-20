@@ -166,7 +166,7 @@ Frontend dùng Authorization Code flow qua hai endpoint:
 3. Google trả về route không localize `/auth/callback`.
 4. Callback kiểm tra `state`, rồi gọi `POST /api/v2/Google/web/Login` với
    `{ code, redirectUri }`.
-5. FE stage token, gọi `GET /api/v2/User`, hoàn tất Zustand session và điều hướng
+5. FE stage token, gọi `GET /system-module/api/v2/Profile`, hoàn tất Zustand session và điều hướng
    theo safe `returnUrl` hoặc role mặc định.
 
 Callback xóa query chứa authorization code khỏi address bar ngay khi đọc. Các

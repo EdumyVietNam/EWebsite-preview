@@ -9,6 +9,10 @@ import {
 } from '@/entities/queries/shared'
 
 export const profileQueryOptions = {
+  getCurrent: () => queryOptions({
+    queryKey: authQueryKeys.currentUser(),
+    queryFn: ({ signal }) => profileApi.getCurrent({ signal }),
+  }),
   getDashboard: () => queryOptions({
     queryKey: systemQueryKeys.profileDashboard(),
     queryFn: ({ signal }) => profileApi.getDashboard({ signal }),

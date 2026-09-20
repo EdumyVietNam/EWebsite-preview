@@ -1,5 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query'
-import { userQueryOptions } from '@/entities'
+import { profileQueryOptions } from '@/entities'
 import { authQueryKeys } from '@/shared/api'
 import {
   clearAuthTokens,
@@ -27,7 +27,7 @@ export const useCompleteAuthentication = () => {
 
     try {
       const currentUser = await queryClient.fetchQuery(
-        userQueryOptions.getCurrent(),
+        profileQueryOptions.getCurrent(),
       )
       completeAuthentication(currentUser)
       return currentUser

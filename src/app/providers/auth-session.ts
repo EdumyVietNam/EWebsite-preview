@@ -1,6 +1,6 @@
 import type { RefreshTokenResponse } from '@/entities/dtos'
 import { authApi } from '@/entities/apis/authen-module/auth.api'
-import { userApi } from '@/entities/apis/authen-module/user.api'
+import { profileApi } from '@/entities/apis/system-module/profile.api'
 import {
   decodeAccessToken,
   isAccessTokenFresh,
@@ -14,7 +14,7 @@ type LoadCurrentUser = () => Promise<CurrentUser>
 const refreshSession: RefreshSession = (refreshToken) =>
   authApi.refreshToken({ refreshToken })
 
-const loadCurrentUser: LoadCurrentUser = () => userApi.getCurrent()
+const loadCurrentUser: LoadCurrentUser = () => profileApi.getCurrent()
 
 const establishSession = async (
   tokens: AuthTokens,

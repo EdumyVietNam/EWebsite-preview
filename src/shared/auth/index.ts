@@ -13,5 +13,6 @@ export {
   AuthorizationPolicy,
   type CurrentUser,
   type JwtClaims,
+  type ProfileCatalogItem,
   type SessionStatus,
 } from "./types";

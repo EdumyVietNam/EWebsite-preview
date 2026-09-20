@@ -67,7 +67,6 @@ File: `src/entities/apis/authen-module/user.api.ts`
 
 | Method | Endpoint | Cảnh báo |
 | --- | --- | --- |
-| `getCurrent` | `GET /api/v2/User` | Lấy user hiện tại sau khi thiết lập token |
 | `pagination` | `POST /api/v2/User/Pagingnation` | Backend spelling; response entity có sensitive identity fields |
 
 Companion: `userQueryOptions`. Không dùng trên production UI trước khi backend
@@ -379,6 +378,7 @@ File: `src/entities/apis/system-module/profile.api.ts`
 
 | Method | Endpoint | Ghi chú |
 | --- | --- | --- |
+| `getCurrent` | `GET /api/v2/Profile` | User hiện tại, vai trò và các object tỉnh/thành, nghề nghiệp, trình độ |
 | `update` | `PUT /api/v2/Profile` | Profile DTO |
 | `uploadAvatar` | `PUT /api/v2/Profile/avatar` | Multipart |
 | `deleteUser` | `DELETE /api/v2/Profile/:userId` | Soft-delete theo backend behavior |

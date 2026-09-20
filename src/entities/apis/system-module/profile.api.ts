@@ -1,4 +1,5 @@
 import type { UpdateProfileRequest } from "@/entities/dtos";
+import type { CurrentUser } from "@/shared/auth";
 import type {
   ProfileDashboardResponse,
   ProfileResponse,
@@ -22,6 +23,12 @@ export interface UploadUserDocumentInput {
 }
 
 export const profileApi = {
+  getCurrent: (options?: ApiCallOptions) =>
+    request<CurrentUser>({
+      method: "GET",
+      url: path,
+      signal: options?.signal,
+    }),
   getDashboard: (options?: ApiCallOptions) =>
     request<ProfileDashboardResponse>({
       method: "GET",
