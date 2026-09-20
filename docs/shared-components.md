@@ -4,7 +4,7 @@ Bốn component tại `src/shared/components` kế thừa Ant Design 6, dùng m�
 typography EDUMY. Import từ barrel chung:
 
 ```tsx
-import { Table, Tabs, Dialog, Drawer } from '@/shared/components'
+import { Button, Table, Tabs, Dialog, DialogActions, Drawer } from '@/shared/components'
 import type { TableProps, TabsProps, DialogProps, DrawerProps } from '@/shared/components'
 ```
 
@@ -74,7 +74,8 @@ Khi trang có khung bảng flex với chiều cao cố định và phân trang r
 `Dialog` là wrapper của `Modal`, dùng `open`, `onCancel`, `onOk`, `footer`,
 `confirmLoading`, `mask`, `keyboard` và các props native khác. Nhãn xác nhận/hủy
 mặc định theo i18n; `okText` và `cancelText` có thể override. Dialog là
-controlled component, caller quản lý trạng thái mở/đóng.
+controlled component, caller quản lý trạng thái mở/đóng. Nền dialog xám nhạt,
+khác với nền trắng của input; nội dung dài tự cuộn trong giới hạn viewport.
 
 ```tsx
 <Dialog
@@ -85,6 +86,21 @@ controlled component, caller quản lý trạng thái mở/đóng.
   confirmLoading={isSaving}
 >
   Nội dung xác nhận
+</Dialog>
+```
+
+Với form dùng `footer={null}`, đặt hai nút trong `DialogActions` để chúng có
+cùng chiều rộng và chiều cao:
+
+```tsx
+<Dialog open={open} footer={null} onCancel={close} title="Chỉnh sửa">
+  <form onSubmit={save}>
+    {/* fields */}
+    <DialogActions>
+      <Button onClick={close}>Hủy</Button>
+      <Button appearance="primary" htmlType="submit">Lưu</Button>
+    </DialogActions>
+  </form>
 </Dialog>
 ```
 

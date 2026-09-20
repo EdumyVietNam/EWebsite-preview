@@ -3,7 +3,7 @@ import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
 import type { CreateCourseTypeRequest } from "@/entities/dtos";
 import type { CourseTypeResponse } from "@/entities/viewmodels";
-import { Button, Dialog } from "@/shared/components";
+import { Button, Dialog, DialogActions } from "@/shared/components";
 import { GeneralStatus } from "@/shared/constants";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useTranslationCustom } from "@/shared/hooks";
@@ -76,7 +76,6 @@ export const CourseTypeEditorDialog = ({
       footer={null}
       onCancel={busy ? undefined : onClose}
       open
-      rootClassName={styles.editorDialog}
       title={t(editor.mode === "edit" ? "editTitle" : "createTitle")}
       width={520}
     >
@@ -133,12 +132,12 @@ export const CourseTypeEditorDialog = ({
             </button>
           </div>
         )}
-        <div className={styles.dialogActions}>
+        <DialogActions>
           <Button disabled={busy} onClick={onClose}>{t("cancel")}</Button>
           <Button appearance="primary" htmlType="submit" loading={busy}>
             {t(editor.mode === "edit" ? "save" : "create")}
           </Button>
-        </div>
+        </DialogActions>
       </form>
     </Dialog>
   );

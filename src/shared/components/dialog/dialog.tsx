@@ -1,9 +1,14 @@
+import type { ComponentProps } from 'react'
 import { Modal as AntModal, type ModalProps as AntModalProps } from 'antd'
 import { SP_CONSTANT } from '@/shared/constants/localize'
 import { useTranslationCustom } from '@/shared/hooks'
 import styles from './dialog.module.scss'
 
 export type DialogProps = AntModalProps
+
+export const DialogActions = ({ className, ...props }: ComponentProps<'div'>) => (
+  <div {...props} className={[styles.actions, className].filter(Boolean).join(' ')} />
+)
 
 /** Controlled AntD Modal with project typography and localized default actions. */
 export const Dialog = ({
