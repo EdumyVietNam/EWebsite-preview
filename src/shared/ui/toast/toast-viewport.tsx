@@ -1,6 +1,6 @@
 import { SP_CONSTANT } from '@/shared/constants/localize'
 import { useTranslationCustom } from '@/shared/hooks'
-import { OctagonWarningIcon } from '@/shared/icons'
+import { CircleCheckIcon, OctagonWarningIcon } from '@/shared/icons'
 import { useToastStore } from './toast-store'
 import styles from './toast.module.scss'
 
@@ -22,7 +22,7 @@ export const ToastViewport = () => {
       {toasts.map((item) => (
         <button
           aria-label={`${item.message}. ${t('dismiss')}`}
-          className={`${styles.toast} ${
+          className={`${styles.toast} ${item.type === 'success' ? styles.toastSuccess : ''} ${
             item.status === 'exiting'
               ? styles.toastExiting
               : styles.toastVisible
@@ -37,7 +37,11 @@ export const ToastViewport = () => {
           onMouseLeave={() => resume(item.id)}
         >
           <span className={styles.icon}>
-            <OctagonWarningIcon aria-hidden focusable={false} />
+            {item.type === 'success' ? (
+              <CircleCheckIcon aria-hidden focusable={false} />
+            ) : (
+              <OctagonWarningIcon aria-hidden focusable={false} />
+            )}
           </span>
           <span className={styles.message}>{item.message}</span>
         </button>

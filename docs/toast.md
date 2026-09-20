@@ -2,9 +2,10 @@
 
 ## Mục đích
 
-Toast dùng để hiển thị lỗi tổng quát khi người dùng submit form. Nội dung lỗi
-được lấy từ `getApiError(error).message`, vì vậy ưu tiên message backend trả về
-và tự dùng fallback i18n khi backend không cung cấp message.
+Toast dùng để hiển thị lỗi tổng quát khi người dùng submit form và thông báo
+thành công cho các thao tác cần xác nhận. Nội dung lỗi được lấy từ
+`getApiError(error).message`, vì vậy ưu tiên message backend trả về và tự dùng
+fallback i18n khi backend không cung cấp message.
 
 Toast không tự áp dụng cho:
 
@@ -97,16 +98,17 @@ sẽ tạo toast toàn cục và việc gọi lại sẽ gây trùng thông báo
 
 ## Gọi toast thủ công
 
-Dùng public export `toast` cho lỗi phía client hoặc response thành công nhưng
-thiếu dữ liệu bắt buộc:
+Dùng public export `toast` cho lỗi phía client, response thành công nhưng
+thiếu dữ liệu bắt buộc, hoặc để xác nhận một thao tác đã hoàn tất:
 
 ```ts
 import { toast } from '@/shared/ui'
 
 toast.error(t('errors.missingAccessToken'))
+toast.success(t('pages.profileInformation.saved'))
 ```
 
-`toast.error()` trả về ID nếu cần đóng toast bằng code:
+`toast.error()` và `toast.success()` đều trả về ID nếu cần đóng toast bằng code:
 
 ```ts
 const toastId = toast.error(t('errors.missingAccessToken'))
@@ -114,8 +116,9 @@ const toastId = toast.error(t('errors.missingAccessToken'))
 toast.dismiss(toastId)
 ```
 
-Nội dung thủ công phải lấy từ i18n; không hardcode chuỗi hiển thị trong
-component.
+Chỉ gọi `toast.success()` sau khi mutation thành công; không gọi khi request
+thất bại. Nội dung thủ công phải lấy từ i18n; không hardcode chuỗi hiển thị
+trong component.
 
 ## Khi nào không bật `showErrorToast`
 
