@@ -2,6 +2,7 @@ export { catCourseTypeMutationOptions, catCourseTypeQueryOptions } from './cat-c
 export { catDocumentTypeMutationOptions, catDocumentTypeQueryOptions } from './cat-document-type.query'
 export { catExamCategoryMutationOptions, catExamCategoryQueryOptions } from './cat-exam-category.query'
 export { catGradingRuleMutationOptions, catGradingRuleQueryOptions } from './cat-grading-rule.query'
+export { catLevelMutationOptions, catLevelQueryOptions } from './cat-level.query'
 export {
   catInstructorApplicationRequirementMutationOptions,
   catInstructorApplicationRequirementQueryOptions,

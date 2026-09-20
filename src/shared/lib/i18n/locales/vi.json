@@ -405,7 +405,7 @@
       "occupation": "Nghề nghiệp",
       "occupationPlaceholder": "Chọn nghề nghiệp",
       "level": "Trình độ",
-      "levelUnavailable": "Chưa thể đọc dữ liệu hiện tại",
+      "levelPlaceholder": "Chọn trình độ",
       "catalogUnavailable": "Chưa tải được danh mục. Các lựa chọn hiện tại được giữ nguyên khi lưu.",
       "accountTitle": "Thông tin tài khoản",
       "accountDescription": "Thông tin liên hệ đang gắn với tài khoản của bạn.",

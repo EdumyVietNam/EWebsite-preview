@@ -405,7 +405,7 @@
       "occupation": "Occupation",
       "occupationPlaceholder": "Select occupation",
       "level": "Education level",
-      "levelUnavailable": "Current value unavailable",
+      "levelPlaceholder": "Select education level",
       "catalogUnavailable": "Catalogs could not be loaded. Your current selections will be preserved when saving.",
       "accountTitle": "Account information",
       "accountDescription": "Contact details linked to your account.",

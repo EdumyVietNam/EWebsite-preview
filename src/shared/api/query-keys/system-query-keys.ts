@@ -110,6 +110,7 @@ export const systemQueryKeys = {
     documentTypes: createCatalogQueryKeys('document-types'),
     examCategories: createCatalogQueryKeys('exam-categories'),
     gradingRules: createCatalogQueryKeys('grading-rules'),
+    levels: createCatalogQueryKeys('levels'),
     instructorApplicationRequirements: createCatalogQueryKeys(
       'instructor-application-requirements',
     ),

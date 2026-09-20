@@ -6,6 +6,7 @@ import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
 import {
   catOccupationQueryOptions,
+  catLevelQueryOptions,
   catProvinceQueryOptions,
   profileApi,
   profileMutationOptions,
@@ -48,6 +49,7 @@ interface ProfileFormValues {
   provinceId: string;
   wardId: string;
   occupationId: string;
+  levelId: string;
 }
 
 const getFormValues = (user: CurrentUser | null): ProfileFormValues => ({
@@ -61,6 +63,7 @@ const getFormValues = (user: CurrentUser | null): ProfileFormValues => ({
       : String(user.province?.parentId ?? user.provinceId),
   wardId: user?.province?.parentId == null ? "" : String(user.provinceId),
   occupationId: user?.occupationId == null ? "" : String(user.occupationId),
+  levelId: user?.levelId == null ? "" : String(user.levelId),
 });
 
 const isValidDate = (value: string) => {
@@ -84,6 +87,7 @@ const ProfileInformationPage = () => {
   );
   const provinceQuery = useQuery(catProvinceQueryOptions.getActive());
   const occupationQuery = useQuery(catOccupationQueryOptions.getActive());
+  const levelQuery = useQuery(catLevelQueryOptions.getActive());
   const displayName =
     currentUser?.fullName.trim() ||
     currentUser?.userName ||
@@ -103,6 +107,7 @@ const ProfileInformationPage = () => {
     provinceId: z.string(),
     wardId: z.string(),
     occupationId: z.string(),
+    levelId: z.string(),
   });
   const {
     register,
@@ -126,6 +131,7 @@ const ProfileInformationPage = () => {
       ?.filter((occupation) => occupation.parentId === null)
       .flatMap((occupation) => [occupation, ...(occupation.children ?? [])]) ??
     [];
+  const levelOptions = levelQuery.data ?? [];
 
   const save = handleSubmit(async (values) => {
     if (!currentUser) return;
@@ -143,7 +149,7 @@ const ProfileInformationPage = () => {
           ? Number(values.provinceId)
           : null,
       occupationId: values.occupationId ? Number(values.occupationId) : null,
-      levelId: currentUser.levelId,
+      levelId: values.levelId ? Number(values.levelId) : null,
     };
 
     try {
@@ -159,7 +165,8 @@ const ProfileInformationPage = () => {
           response.occupationId === currentUser.occupationId
             ? currentUser.occupation
             : null,
-        level: currentUser.level,
+        level:
+          response.levelId === currentUser.levelId ? currentUser.level : null,
       };
       useAuthStore.getState().completeAuthentication(nextUser);
       queryClient.setQueryData(authQueryKeys.currentUser(), nextUser);
@@ -188,13 +195,15 @@ const ProfileInformationPage = () => {
       if (
         !uploadedUserId ||
         useAuthStore.getState().currentUser?.id !== uploadedUserId
-      ) return;
+      )
+        return;
       toast.success(t("avatarQueued"));
       setTimeout(async () => {
         if (useAuthStore.getState().currentUser?.id !== uploadedUserId) return;
         try {
           const refreshedUser = await profileApi.getCurrent();
-          if (useAuthStore.getState().currentUser?.id !== uploadedUserId) return;
+          if (useAuthStore.getState().currentUser?.id !== uploadedUserId)
+            return;
           useAuthStore.getState().completeAuthentication(refreshedUser);
           queryClient.setQueryData(authQueryKeys.currentUser(), refreshedUser);
         } catch (error) {
@@ -391,13 +400,30 @@ const ProfileInformationPage = () => {
                 </label>
                 <label>
                   <span>{t("level")}</span>
-                  <input
-                    disabled
-                    value={currentUser?.level?.name || t("notProvided")}
-                  />
+                  <select
+                    {...register("levelId")}
+                    disabled={levelQuery.isPending || levelQuery.isError}
+                  >
+                    <option value="">{t("levelPlaceholder")}</option>
+                    {currentUser?.levelId != null &&
+                      !levelOptions.some(
+                        (item) => item.id === currentUser.levelId,
+                      ) && (
+                        <option value={currentUser.levelId}>
+                          {currentUser.level?.name || `#${currentUser.levelId}`}
+                        </option>
+                      )}
+                    {levelOptions.map((item) => (
+                      <option key={item.id} value={item.id}>
+                        {item.name || `#${item.id}`}
+                      </option>
+                    ))}
+                  </select>
                 </label>
               </div>
-              {(provinceQuery.isError || occupationQuery.isError) && (
+              {(provinceQuery.isError ||
+                occupationQuery.isError ||
+                levelQuery.isError) && (
                 <p className={styles.catalogNote}>{t("catalogUnavailable")}</p>
               )}
               <div className={styles.actions}>

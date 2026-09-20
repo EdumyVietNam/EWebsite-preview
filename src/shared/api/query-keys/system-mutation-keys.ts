@@ -18,6 +18,7 @@ export const systemMutationKeys = {
     documentTypes: createCatalogMutationKeys('document-types'),
     examCategories: createCatalogMutationKeys('exam-categories'),
     gradingRules: createCatalogMutationKeys('grading-rules'),
+    levels: createCatalogMutationKeys('levels'),
     instructorApplicationRequirements: createCatalogMutationKeys(
       'instructor-application-requirements',
     ),

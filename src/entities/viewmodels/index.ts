@@ -35,6 +35,7 @@ export type {
   InstructorRequestResponse,
 } from './instructor-request-response'
 export type { LessonResponse } from './lesson-response'
+export type { LevelResponse } from './level-response'
 export type { NotificationTypeResponse } from './notification-type-response'
 export type { OccupationResponse } from './occupation-response'
 export type { PaperOptionResponse } from './paper-option-response'

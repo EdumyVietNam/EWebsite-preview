@@ -281,7 +281,7 @@ Companion: `paymentOrderQueryOptions`, `paymentOrderMutationOptions`.
 
 ### Catalog controllers
 
-Mười catalog controllers dùng chung pattern sáu endpoint:
+Mười hai catalog controllers dùng chung pattern sáu endpoint:
 
 ```text
 GET    <root>                 -> getActive
@@ -299,7 +299,9 @@ DELETE <root>/:id             -> delete
 | `catExamCategoryApi` | `/api/v2/CatExamCategory` | `cat-exam-category` |
 | `catGradingRuleApi` | `/api/v2/CatGradingRule` | `cat-grading-rule` |
 | `catInstructorApplicationRequirementApi` | `/api/v2/CatInstructorApplicationRequirement` | `cat-instructor-application-requirement` |
+| `catLevelApi` | `/api/v2/CatLevel` | `cat-level` |
 | `catNotificationTypeApi` | `/api/v2/CatNotificationType` | `cat-notification-type` |
+| `catOccupationApi` | `/api/v2/Occupation` | `cat-occupation` |
 | `catProvinceApi` | `/api/v2/CatProvince` | `cat-province` |
 | `catSubjectCategoryApi` | `/api/v2/CatSubjectCategory` | `cat-subject-category` |
 | `catTagApi` | `/api/v2/CatTag` | `cat-tag` |
@@ -307,6 +309,8 @@ DELETE <root>/:id             -> delete
 
 Mỗi API có `*QueryOptions` và `*MutationOptions` tương ứng. Mutation create,
 update, delete invalidate catalog list/detail phù hợp.
+Riêng `CatLevel`: `GET` danh sách cho phép anonymous; phân trang, xem chi tiết
+và các thao tác ghi yêu cầu Admin/Maintainer.
 
 ### InstructorRequestController — `instructorRequestApi`
 
