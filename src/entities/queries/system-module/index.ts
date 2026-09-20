@@ -6,6 +6,10 @@ export {
   catInstructorApplicationRequirementMutationOptions,
   catInstructorApplicationRequirementQueryOptions,
 } from './cat-instructor-application-requirement.query'
+export {
+  instructorRequestMutationOptions,
+  instructorRequestQueryOptions,
+} from './instructor-request.query'
 export { catNotificationTypeMutationOptions, catNotificationTypeQueryOptions } from './cat-notification-type.query'
 export { catOccupationMutationOptions, catOccupationQueryOptions } from './cat-occupation.query'
 export { catProvinceMutationOptions, catProvinceQueryOptions } from './cat-province.query'

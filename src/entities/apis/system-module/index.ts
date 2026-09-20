@@ -3,6 +3,7 @@ export { catDocumentTypeApi } from "./cat-document-type.api";
 export { catExamCategoryApi } from "./cat-exam-category.api";
 export { catGradingRuleApi } from "./cat-grading-rule.api";
 export { catInstructorApplicationRequirementApi } from "./cat-instructor-application-requirement.api";
+export { instructorRequestApi } from './instructor-request.api'
 export { catNotificationTypeApi } from "./cat-notification-type.api";
 export { catOccupationApi } from './cat-occupation.api'
 export { catProvinceApi } from "./cat-province.api";

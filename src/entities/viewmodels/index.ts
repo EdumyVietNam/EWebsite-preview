@@ -30,6 +30,10 @@ export type { ExamResultQuestionResponse } from './exam-result-question-response
 export type { ExamResultResponse } from './exam-result-response'
 export type { GradingRuleResponse } from './grading-rule-response'
 export type { InstructorApplicationRequirementResponse } from './instructor-application-requirement-response'
+export type {
+  InstructorRequestGroupedResponse,
+  InstructorRequestResponse,
+} from './instructor-request-response'
 export type { LessonResponse } from './lesson-response'
 export type { NotificationTypeResponse } from './notification-type-response'
 export type { OccupationResponse } from './occupation-response'

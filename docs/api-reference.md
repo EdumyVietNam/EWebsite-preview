@@ -3,14 +3,15 @@
 ## Phạm vi và cách đọc
 
 Catalog này phản ánh API objects đã khai báo trong `src/entities/apis` sau lần
-audit bốn backend modules. Tổng cộng: 31 controllers, 171 methods.
+audit bốn backend modules, cộng với `InstructorRequestController`. Tổng cộng:
+32 controllers, 178 methods.
 
 | Module | Controllers | Methods | Base URL env |
 | --- | ---: | ---: | --- |
 | Authentication | 3 | 13 | `VITE_AUTH_API_BASE_URL` |
 | Course Management | 12 | 72 | `VITE_COURSE_API_BASE_URL` |
 | Payment | 1 | 3 | `VITE_PAYMENT_API_BASE_URL` |
-| System Management | 15 | 83 | `VITE_SYSTEM_API_BASE_URL` |
+| System Management | 16 | 90 | `VITE_SYSTEM_API_BASE_URL` |
 
 Mỗi row dùng format `HTTP_VERB frontendMethod -> route`. Route được nối vào base
 URL của module. Request/response signature chi tiết nằm ngay trong API file và
@@ -297,6 +298,28 @@ DELETE <root>/:id             -> delete
 
 Mỗi API có `*QueryOptions` và `*MutationOptions` tương ứng. Mutation create,
 update, delete invalidate catalog list/detail phù hợp.
+
+### InstructorRequestController — `instructorRequestApi`
+
+File: `src/entities/apis/system-module/instructor-request.api.ts`
+
+| Method | Endpoint | Quyền |
+| --- | --- | --- |
+| `getActive` | `GET /api/v2/InstructorRequest` | Admin/Maintainer |
+| `pagination` | `POST /api/v2/InstructorRequest/Pagination` | Admin/Maintainer |
+| `getById` | `GET /api/v2/InstructorRequest/:id` | Chủ đơn hoặc Admin/Maintainer |
+| `create` | `POST /api/v2/InstructorRequest` | Người dùng đăng nhập |
+| `update` | `PUT /api/v2/InstructorRequest/:id` | Chủ đơn hoặc Admin/Maintainer, đơn chờ duyệt |
+| `getGroupedByStatus` | `GET /api/v2/InstructorRequest/grouped-by-status` | Admin/Maintainer |
+| `getMyGroupedByStatus` | `GET /api/v2/InstructorRequest/my/grouped-by-status` | Người dùng đăng nhập |
+
+Companion: `instructorRequestQueryOptions`, `instructorRequestMutationOptions`.
+`InstructorRequestGroupedResponse` gồm `pending`, `approved`, `denied`.
+Request tạo/sửa kế thừa `BaseCreateRequest` và có `note`, nhưng controller hiện
+chỉ lưu `code`, `name`, `description`; `userId`, trạng thái, metadata tạo do BE
+quyết định. BE chặn đơn đang mở trùng, tối đa ba đơn mỗi user. Pagination dùng
+`PagingRequest` chung nhưng hiện cố định sắp xếp theo thời gian tạo giảm dần,
+không áp dụng `sortBy`/`isDescending`.
 
 ### ChatController — `chatApi`
 
