@@ -1,5 +1,50 @@
 # Changelog
 
+## [1.6.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.5.0...v1.6.0) (2026-09-20)
+
+
+### Features
+
+* add admin course types page ([e2c8e21](https://github.com/EdumyVietNam/EWebsite/commit/e2c8e21e46b4f862a0f47131dfd7f2c2041f8475))
+* add CatLevel catalog and enable level select in profile ([db376be](https://github.com/EdumyVietNam/EWebsite/commit/db376bedf84377308adb7b724d50f313ffdade68))
+* add fillHeight prop to Table and unify shared table styles ([681ebf6](https://github.com/EdumyVietNam/EWebsite/commit/681ebf6e2391fd437ea757b57c282234adef179c))
+* add generic catalog management system for all admin catalog pages ([f0545ce](https://github.com/EdumyVietNam/EWebsite/commit/f0545ce1e1bbf597a34e37ba99fe53216c38d010))
+* add Instructor Application page and reorganize profile components ([819bc1f](https://github.com/EdumyVietNam/EWebsite/commit/819bc1fc9661e2320b51a24b65c1a39cc0fd510f))
+* add InstructorRequest entity layer ([b7d9992](https://github.com/EdumyVietNam/EWebsite/commit/b7d99921d75d14a70b7cc43ca76b4e8a6ac887f5))
+* add own-courses/exam pagination, course disable, and profile dashboard ([a190ed6](https://github.com/EdumyVietNam/EWebsite/commit/a190ed6268602045aa43a9dea52a40a365411a28))
+* add Profile Courses and Exams pages ([f4fb0c7](https://github.com/EdumyVietNam/EWebsite/commit/f4fb0c7a40f146ca9ed6eeb5acbb0d41d1f657ec))
+* add profile documents page ([a685ba1](https://github.com/EdumyVietNam/EWebsite/commit/a685ba120012dd29f84d0b50b5f72f4389b127a4))
+* add Profile Information page ([71b819a](https://github.com/EdumyVietNam/EWebsite/commit/71b819aec7c7e7ecd4f8f117f66c5e0c7ea13832))
+* add Profile Overview page with MetricCard component ([8de6c58](https://github.com/EdumyVietNam/EWebsite/commit/8de6c5810155110dabcea236159927bbd617558e))
+* add rich footer to instructor layout ([9291be7](https://github.com/EdumyVietNam/EWebsite/commit/9291be756a805bffbccf77828c35b920b7f1b4e2))
+* add shared Table, Tabs, Dialog, and Drawer components ([73d5b43](https://github.com/EdumyVietNam/EWebsite/commit/73d5b43227d708326246290a0459f0976cd838e3))
+* add success type to toast system ([4ae2b68](https://github.com/EdumyVietNam/EWebsite/commit/4ae2b6800581591db11152ed6631a2de81e838f8))
+* config public rorute policy ([643a978](https://github.com/EdumyVietNam/EWebsite/commit/643a978797da5808f049c66164c08eaff0f51ad6))
+* enable profile information form with save and move getCurrent API ([9cf9ef7](https://github.com/EdumyVietNam/EWebsite/commit/9cf9ef76b5b53f1d87414d0f37a01e73712601e5))
+* extend noPadding support to InstructorLayout ([eed3713](https://github.com/EdumyVietNam/EWebsite/commit/eed3713cb2af161f6ec2eb1467dc15ef233b8f94))
+* extract DialogActions into shared Dialog component ([4dcf5f7](https://github.com/EdumyVietNam/EWebsite/commit/4dcf5f7a7d7e3f214ccc3b0f85af1c68bbaa45c7))
+* extract shared CatalogDeleteDialog for admin catalog pages ([b8c56e5](https://github.com/EdumyVietNam/EWebsite/commit/b8c56e5ed398c18f19242bdf41e4351de5b5b2e3))
+* extract shared ToggleSwitch component ([946170a](https://github.com/EdumyVietNam/EWebsite/commit/946170a3bc53e8fab42dc9c6f8d3d9669e0286f5))
+* rewrite AdminLayout with dedicated sidebar navigation ([cbd79f5](https://github.com/EdumyVietNam/EWebsite/commit/cbd79f5213cc33e94c28d32272e1ef3b16923694))
+* rewrite InstructorLayout with dedicated sidebar ([91ba499](https://github.com/EdumyVietNam/EWebsite/commit/91ba49993d8e13dfc14e0cc4b276164aedace40f))
+* track document uploads via job progress API ([53bbded](https://github.com/EdumyVietNam/EWebsite/commit/53bbded5a2b2a1cf1639aa8e8c63d45c9bcdb689))
+
+
+### Bug Fixes
+
+* - base button height ([db0196e](https://github.com/EdumyVietNam/EWebsite/commit/db0196e5a1eca810d312f74eb2fce825ae8473ff))
+* add box-sizing border-box to instructor layout content ([023d245](https://github.com/EdumyVietNam/EWebsite/commit/023d245474ae1470b46527903e704c742875274e))
+* ĐỔI HÀNH VI CỦA UPLOAD AVATAR(ĐANG DÙNG TRICK) QUAY LẠI THÌ XEM COMMIT NÀY ([725628d](https://github.com/EdumyVietNam/EWebsite/commit/725628d094809de6ad180bb5ad9a551905f9f1af))
+* make profile sidebar icon-only on narrow screens ([d21d23c](https://github.com/EdumyVietNam/EWebsite/commit/d21d23cc2b4ce862c04767f99e22eecaae7a604c))
+* polish instructor sidebar nav sizing and drawer styling ([5615389](https://github.com/EdumyVietNam/EWebsite/commit/561538983bd1a04078203b798d7432bc82da9ac6))
+* polish profile sidebar responsive nav with hover effects ([874c145](https://github.com/EdumyVietNam/EWebsite/commit/874c145bed62a9d543d945ba8b8ecda6d8570a73))
+* refine instructor document check with requirement categories ([5922a27](https://github.com/EdumyVietNam/EWebsite/commit/5922a2768e3028edd7cef6316b43872bf8f62893))
+* reload page after avatar refresh to sync profile state ([71f24a4](https://github.com/EdumyVietNam/EWebsite/commit/71f24a4d03495d4ee25bee31e58451ae2a49d2fd))
+* screen responsive variable ([21eb232](https://github.com/EdumyVietNam/EWebsite/commit/21eb232099bc0be7c46ab935f1cab1cd7fbebf81))
+* simplify admin footer styling and trim i18n copy ([e7d2cd4](https://github.com/EdumyVietNam/EWebsite/commit/e7d2cd4d6cfbc7e38a8beb631fbfd418f8abc06f))
+* tighten instructor content padding and remove max-width ([d2fcc48](https://github.com/EdumyVietNam/EWebsite/commit/d2fcc48ac5e72236475bd4e83888c2c166856bdc))
+* use toast.success for profile save confirmation ([02ed964](https://github.com/EdumyVietNam/EWebsite/commit/02ed964e5b3b773fc2254bf06066e508f8367482))
+
 ## [1.5.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.4.0...v1.5.0) (2026-09-19)
 
 
