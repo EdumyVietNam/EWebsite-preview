@@ -1,38 +1,25 @@
 import { useQuery } from "@tanstack/react-query";
-import { Alert, Avatar, Skeleton } from "antd";
-import { Link } from "react-router-dom";
+import { Alert, Skeleton } from "antd";
+import { ProfileSidebar } from "@/features/user/_components/profile-sidebar";
 import { profileQueryOptions } from "@/entities";
 import { Button, MetricCard, type MetricCardItem } from "@/shared/components";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter, useTranslationCustom } from "@/shared/hooks";
 import {
   BookOpenIcon,
-  CreditCard01Icon,
   FileCheckIcon,
   FileDocumentIcon,
-  MoreGridBigIcon,
   ShoppingCart01Icon,
-  UserCircleIcon,
-  UsersGroupIcon,
 } from "@/shared/icons";
 import { formatDate, formatNumber } from "@/shared/lib/i18n";
 import { useAuthStore } from "@/shared/stores";
 import styles from "./overview.module.scss";
 
-const initials = (name: string) =>
-  name
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((part) => Array.from(part)[0])
-    .join("")
-    .toLocaleUpperCase();
-
 const ProfileOverviewPage = () => {
   const { t } = useTranslationCustom({
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.profileOverview,
   });
-  const { language, buildPath } = useLocaleRouter();
+  const { language } = useLocaleRouter();
   const currentUser = useAuthStore((state) => state.currentUser);
   const { data, isPending, isError, refetch } = useQuery(
     profileQueryOptions.getDashboard(),
@@ -80,66 +67,10 @@ const ProfileOverviewPage = () => {
       ]
     : [];
 
-  const unavailableItems = [
-    {
-      key: "information",
-      icon: <UserCircleIcon aria-hidden focusable={false} />,
-    },
-    { key: "courses", icon: <BookOpenIcon aria-hidden focusable={false} /> },
-    { key: "exams", icon: <FileDocumentIcon aria-hidden focusable={false} /> },
-    {
-      key: "payments",
-      icon: <CreditCard01Icon aria-hidden focusable={false} />,
-    },
-    { key: "documents", icon: <FileCheckIcon aria-hidden focusable={false} /> },
-  ] as const;
-
   return (
     <div className={styles.page}>
       <div className={styles.layout}>
-        <aside className={styles.sidebar}>
-          <div className={styles.identity}>
-            <Avatar
-              aria-label={displayName}
-              className={styles.avatar}
-              size={{ xs: 40, sm: 40, md: 40, lg: 72 }}
-              src={currentUser?.avatarUrl || undefined}
-            >
-              {initials(displayName)}
-            </Avatar>
-            <strong className={styles.name}>{displayName}</strong>
-            <span className={styles.email}>{currentUser?.email}</span>
-          </div>
-          <nav aria-label={t("sidebar.label")} className={styles.sideNav}>
-            <Link
-              aria-current="page"
-              className={styles.activeNavItem}
-              title={t("sidebar.overview")}
-              to={buildPath("/profile")}
-            >
-              <MoreGridBigIcon aria-hidden focusable={false} />
-              <span className={styles.navText}>{t("sidebar.overview")}</span>
-            </Link>
-            {unavailableItems.map(({ key, icon }) => (
-              <span
-                className={styles.disabledNavItem}
-                key={key}
-                title={`${t(`sidebar.${key}`)} — ${t("comingSoon")}`}
-              >
-                {icon}
-                <span className={styles.navText}>{t(`sidebar.${key}`)}</span>
-              </span>
-            ))}
-            <Link
-              className={styles.navItem}
-              title={t("sidebar.becomeInstructor")}
-              to={buildPath("/instructors")}
-            >
-              <UsersGroupIcon aria-hidden focusable={false} />
-              <span className={styles.navText}>{t("sidebar.becomeInstructor")}</span>
-            </Link>
-          </nav>
-        </aside>
+        <ProfileSidebar />
 
         <section
           aria-labelledby="profile-overview-title"
