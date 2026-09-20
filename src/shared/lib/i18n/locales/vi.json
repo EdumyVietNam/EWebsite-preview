@@ -266,6 +266,53 @@
     "logout": "Đăng xuất",
     "loggingOut": "Đang đăng xuất...",
     "adminPortal": "Khu vực quản trị",
+    "admin": {
+      "portalLabel": "Khu vực quản trị",
+      "navigationLabel": "Điều hướng quản trị",
+      "breadcrumbLabel": "Vị trí trang quản trị",
+      "workspace": "Không gian quản trị",
+      "overview": "Tổng quan",
+      "role": "Quản trị viên",
+      "backToLearning": "Về trang học viên",
+      "groups": {
+        "permissions": "Quyền và người dùng",
+        "catalogs": "Danh mục hệ thống",
+        "courses": "Khóa học",
+        "exams": "Đề thi",
+        "revenue": "Doanh thu"
+      },
+      "items": {
+        "users": "Quản lý người dùng",
+        "userRoles": "Phân quyền người dùng",
+        "instructorRequests": "Duyệt yêu cầu giảng viên",
+        "courseTypes": "Hình thức khóa học",
+        "documentTypes": "Loại tài liệu",
+        "examCategories": "Danh mục đề thi",
+        "gradingRules": "Quy tắc chấm điểm",
+        "instructorRequirements": "Yêu cầu ứng tuyển giảng viên",
+        "levels": "Trình độ học vấn",
+        "notificationTypes": "Loại thông báo",
+        "occupations": "Ngành nghề",
+        "provinces": "Tỉnh thành và phường xã",
+        "subjectCategories": "Danh mục môn học",
+        "tags": "Thẻ khóa học",
+        "voucherTypes": "Loại voucher",
+        "courses": "Quản lý khóa học",
+        "exams": "Quản lý đề thi",
+        "revenue": "Quản lý doanh thu"
+      },
+      "footer": {
+        "description": "Không gian điều hành Edumy, kết nối các khu vực quản lý tài khoản, danh mục, nội dung học tập và doanh thu.",
+        "securityTitle": "Bảo mật khi quản trị",
+        "securityDescription": "Chỉ dùng thiết bị tin cậy. Không chia sẻ mật khẩu, mã xác thực hoặc token truy cập.",
+        "navigationTitle": "Liên kết hữu ích",
+        "scopeTitle": "Phạm vi quản trị",
+        "scopeNote": "Các màn hình nghiệp vụ sẽ được mở khi hoàn thiện.",
+        "supportTitle": "Hỗ trợ quản trị",
+        "supportDescription": "Gặp sự cố về tài khoản, quyền truy cập hoặc quá trình vận hành? Đội ngũ Edumy sẵn sàng hỗ trợ.",
+        "emailAction": "Gửi email hỗ trợ"
+      }
+    },
     "instructorPortal": "Khu vực giảng viên",
     "instructor": {
       "portalLabel": "Khu vực giảng viên",

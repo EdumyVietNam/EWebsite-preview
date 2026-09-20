@@ -1,0 +1,349 @@
+@use "@/app/styles/variables" as *;
+
+.groupToggle {
+  display: flex;
+  width: 100%;
+  min-height: 40px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 19px 0 8px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: $color-neutral-400;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-align: left;
+  text-transform: uppercase;
+  transition: background 180ms ease, color 180ms ease;
+
+  &:hover,
+  &:focus-visible {
+    background: rgba($color-neutral-0, 0.08);
+    color: $color-neutral-0;
+  }
+
+  svg {
+    width: 14px;
+    height: 14px;
+    flex: 0 0 auto;
+    transition: transform 180ms ease;
+  }
+}
+
+.groupToggleExpanded svg {
+  transform: rotate(180deg);
+}
+
+.footer {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid $color-primary-200;
+  background:
+    radial-gradient(circle at 4% 12%, rgba($color-primary-300, 0.45), transparent 32%),
+    radial-gradient(circle at 98% 78%, rgba($color-secondary-200, 0.58), transparent 30%),
+    linear-gradient(115deg, $color-primary-50, $color-info-50 62%, $color-secondary-50);
+  color: $color-neutral-700;
+
+  &::before {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 4px;
+    background: linear-gradient(90deg, $color-primary-500, $color-info-500, $color-secondary-500);
+    content: "";
+  }
+}
+
+.footerInner {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 36px clamp(1rem, 3vw, 2rem) 20px;
+}
+
+.footerHero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.8fr);
+  align-items: center;
+  gap: 24px;
+  padding: clamp(24px, 3vw, 40px);
+  border-radius: 24px;
+  background: linear-gradient(115deg, $color-primary-700, $color-primary-500 58%, $color-info-500);
+  box-shadow: 0 18px 38px rgba($color-primary-700, 0.18);
+  color: $color-neutral-0;
+}
+
+.heroCopy {
+  min-width: 0;
+
+  p {
+    max-width: 620px;
+    margin: 14px 0 0;
+    color: rgba($color-neutral-0, 0.9);
+    font-size: 14px;
+    line-height: 1.65;
+  }
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 12px;
+  color: rgba($color-neutral-0, 0.76);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.footerLogo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: $color-neutral-0;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 0.035em;
+  text-decoration: none;
+
+  img {
+    box-sizing: border-box;
+    width: 46px;
+    height: 46px;
+    padding: 5px;
+    border-radius: 13px;
+    background: $color-neutral-0;
+    object-fit: contain;
+  }
+}
+
+.securityNote {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid rgba($color-neutral-0, 0.36);
+  border-radius: 18px;
+  background: rgba($color-neutral-0, 0.16);
+  backdrop-filter: blur(8px);
+
+  > svg {
+    width: 26px;
+    height: 26px;
+    flex: 0 0 auto;
+  }
+
+  strong {
+    display: block;
+    font-size: 14px;
+  }
+
+  p {
+    margin: 6px 0 0;
+    color: rgba($color-neutral-0, 0.9);
+    font-size: 12px;
+    line-height: 1.6;
+  }
+}
+
+.footerGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  padding: 24px 0;
+}
+
+.footerColumn {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 24px;
+  border: 1px solid rgba($color-primary-200, 0.8);
+  border-radius: 18px;
+  background: rgba($color-neutral-0, 0.8);
+  box-shadow: 0 10px 28px rgba($color-primary-900, 0.05);
+
+  h2 {
+    margin: 0 0 4px;
+    color: $color-primary-700;
+    font-size: 15px;
+    font-weight: 800;
+  }
+
+  > a:not(.emailAction) {
+    color: $color-neutral-700;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
+    transition: color 180ms ease, transform 180ms ease;
+
+    &:hover {
+      transform: translateX(3px);
+      color: $color-primary-600;
+    }
+  }
+
+  > p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+}
+
+.scopeList {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    position: relative;
+    padding-left: 15px;
+    color: $color-neutral-700;
+    font-size: 13px;
+    line-height: 1.4;
+
+    &::before {
+      position: absolute;
+      top: 0.5em;
+      left: 0;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: $color-info-500;
+      content: "";
+    }
+  }
+}
+
+.footerColumn .scopeNote {
+  margin-top: auto;
+  padding-top: 8px;
+  color: $color-neutral-500;
+  font-size: 11px;
+}
+
+.supportCard {
+  border-color: $color-secondary-200;
+  background: linear-gradient(145deg, $color-neutral-0, $color-secondary-50);
+}
+
+.supportHeading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  svg {
+    width: 22px;
+    height: 22px;
+    color: $color-secondary-600;
+  }
+
+  h2 {
+    margin: 0;
+  }
+}
+
+.emailAction {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 9px;
+  margin-top: auto;
+  padding: 10px 14px;
+  border-radius: 11px;
+  background: $color-primary-500;
+  color: $color-neutral-0;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 180ms ease, transform 180ms ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    background: $color-primary-600;
+    color: $color-neutral-0;
+  }
+
+  svg {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 auto;
+  }
+}
+
+.emailAddress {
+  max-width: 100%;
+  color: $color-neutral-600;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.footerBottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-top: 17px;
+  border-top: 1px solid rgba($color-primary-300, 0.55);
+  color: $color-neutral-600;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+@media (max-width: $breakpoint-xl) {
+  .footerGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .supportCard {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: $breakpoint-lg) {
+  .footerHero {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: $breakpoint-sm) {
+  .footerInner {
+    padding: 28px 16px 18px;
+  }
+
+  .footerHero {
+    padding: 22px;
+  }
+
+  .footerGrid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .supportCard {
+    grid-column: auto;
+  }
+
+  .footerBottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .groupToggle,
+  .groupToggle svg,
+  .footerColumn > a,
+  .emailAction {
+    transition: none;
+  }
+}

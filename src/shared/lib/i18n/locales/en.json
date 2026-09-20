@@ -266,6 +266,53 @@
     "logout": "Sign out",
     "loggingOut": "Signing out...",
     "adminPortal": "Administration portal",
+    "admin": {
+      "portalLabel": "Administration portal",
+      "navigationLabel": "Administration navigation",
+      "breadcrumbLabel": "Administration page location",
+      "workspace": "Administration workspace",
+      "overview": "Overview",
+      "role": "Administrator",
+      "backToLearning": "Back to learning",
+      "groups": {
+        "permissions": "Access and users",
+        "catalogs": "System catalogs",
+        "courses": "Courses",
+        "exams": "Exams",
+        "revenue": "Revenue"
+      },
+      "items": {
+        "users": "Manage users",
+        "userRoles": "User roles and permissions",
+        "instructorRequests": "Review instructor requests",
+        "courseTypes": "Course types",
+        "documentTypes": "Document types",
+        "examCategories": "Exam categories",
+        "gradingRules": "Grading rules",
+        "instructorRequirements": "Instructor application requirements",
+        "levels": "Education levels",
+        "notificationTypes": "Notification types",
+        "occupations": "Occupations",
+        "provinces": "Provinces and wards",
+        "subjectCategories": "Subject categories",
+        "tags": "Course tags",
+        "voucherTypes": "Voucher types",
+        "courses": "Manage courses",
+        "exams": "Manage exams",
+        "revenue": "Revenue management"
+      },
+      "footer": {
+        "description": "The Edumy operations space brings account, catalog, learning content, and revenue management areas together.",
+        "securityTitle": "Keep admin access secure",
+        "securityDescription": "Use a trusted device. Never share passwords, verification codes, or access tokens.",
+        "navigationTitle": "Useful links",
+        "scopeTitle": "Administration areas",
+        "scopeNote": "Management screens will become available as they are completed.",
+        "supportTitle": "Administration support",
+        "supportDescription": "Trouble with your account, access, or platform operations? The Edumy team is here to help.",
+        "emailAction": "Email support"
+      }
+    },
     "instructorPortal": "Instructor portal",
     "instructor": {
       "portalLabel": "Instructor area",

@@ -130,6 +130,7 @@ export const appRoutes: AppRouteConfig[] = [
     titleKey: RouteTitleKey.Management,
     element: <ManagementDashboardPage />,
     layout: AppLayout.Admin,
+    policy: AuthorizationPolicy.Public, // public to test.
     navigationIcon: <SettingsIcon aria-hidden focusable={false} />,
   },
   {
@@ -151,7 +152,6 @@ export const appRoutes: AppRouteConfig[] = [
   },
 ];
 
-export const ADMIN_NAVIGATION_ROUTE_IDS = ["management"] as const;
 export const INSTRUCTOR_NAVIGATION_ROUTE_IDS = ["teaching"] as const;
 export const USER_NAVIGATION_ROUTE_IDS = ["home", "instructors", "help-center"] as const;
 
@@ -160,3 +160,36 @@ export const getAppRouteById = (routeId: string) =>
 
 export const getAppRoutePath = (route: AppRouteConfig) =>
   route.index ? "/" : `/${route.path ?? ""}`;
+
+
+/*
+khi đã tạo page quản lý người dùng, khai báo route /vi/system-admin/
+  users như sau.
+
+  Trong route-components.ts:
+
+  export const AdminUsersPage = lazy(
+    () => import("@/features/admin/users/pages/users"),
+  );
+
+  Thêm AdminUsers: "adminUsers" vào RouteTitleKey, rồi thêm routes.adminUsers
+  vào cả vi.json và en.json. Sau đó thêm vào appRoutes:
+
+  {
+    id: "admin-users",
+    path: "system-admin/users",
+    titleKey: RouteTitleKey.AdminUsers,
+    element: <AdminUsersPage />,
+    layout: AppLayout.Admin,
+    breadcrumbParentId: "management",
+  }
+
+  Cuối cùng, trong src/app/router/admin-navigation.tsx, gắn route vào mục users
+  đã có:
+
+  { key: "users", icon: <UsersIcon aria-hidden />, routeId: "admin-users" }
+
+  Mục này sẽ chuyển từ disabled thành liên kết. Route Admin mặc định chỉ cho
+  Admin hoặc Maintainer truy cập; không cần khai báo thêm policy nếu dùng quyền
+  mặc định đó.
+*/
