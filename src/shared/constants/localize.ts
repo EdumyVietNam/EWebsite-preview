@@ -20,6 +20,8 @@ export const SP_CONSTANT = {
     instructors: "pages.instructors",
     profileOverview: "pages.profileOverview",
     profileInformation: "pages.profileInformation",
+    profileCourses: "pages.profileCourses",
+    profileExams: "pages.profileExams",
     notFound: "pages.notFound",
     routes: "routes",
     layouts: "layouts",

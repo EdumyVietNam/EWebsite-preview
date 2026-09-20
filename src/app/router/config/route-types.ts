@@ -16,6 +16,8 @@ export const RouteTitleKey = {
   Instructors: "instructors",
   Profile: "profile",
   ProfileInformation: "profileInformation",
+  ProfileCourses: "profileCourses",
+  ProfileExams: "profileExams",
   Login: "login",
   Register: "register",
   CheckEmail: "checkEmail",

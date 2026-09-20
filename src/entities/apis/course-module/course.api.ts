@@ -8,6 +8,7 @@ import type { Enrollment } from "@/entities/models";
 import type {
   CourseDocumentUploadResponse,
   CourseResponse,
+  OwnCourseResponse,
   CourseThumbnailUploadResponse,
   CourseVideoUploadResponse,
 } from "@/entities/viewmodels";
@@ -84,7 +85,7 @@ export const courseApi = {
       signal: options?.signal,
     }),
   ownCoursesPagination: (payload: CoursePagingRequest, options?: ApiCallOptions) =>
-    courseRequest<PagingResponse<CourseResponse>>({
+    courseRequest<PagingResponse<OwnCourseResponse>>({
       method: "POST",
       url: `${path}/OwnCoursesPagination`,
       data: payload,

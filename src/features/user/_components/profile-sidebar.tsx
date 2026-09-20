@@ -24,8 +24,6 @@ const initials = (name: string) =>
     .toLocaleUpperCase();
 
 const unavailableItems = [
-  { key: "courses", icon: <BookOpenIcon aria-hidden focusable={false} /> },
-  { key: "exams", icon: <FileDocumentIcon aria-hidden focusable={false} /> },
   { key: "payments", icon: <CreditCard01Icon aria-hidden focusable={false} /> },
   { key: "documents", icon: <FileCheckIcon aria-hidden focusable={false} /> },
 ] as const;
@@ -74,6 +72,24 @@ export const ProfileSidebar = () => {
           >
             <UserCircleIcon aria-hidden focusable={false} />
             <span className={styles.navText}>{t("sidebar.information")}</span>
+          </NavLink>
+        </Tooltip>
+        <Tooltip title={t("sidebar.courses")} placement="top" mouseEnterDelay={0.1}>
+          <NavLink
+            className={({ isActive }) => isActive ? styles.activeNavItem : styles.navItem}
+            to={buildPath("/profile/courses")}
+          >
+            <BookOpenIcon aria-hidden focusable={false} />
+            <span className={styles.navText}>{t("sidebar.courses")}</span>
+          </NavLink>
+        </Tooltip>
+        <Tooltip title={t("sidebar.exams")} placement="top" mouseEnterDelay={0.1}>
+          <NavLink
+            className={({ isActive }) => isActive ? styles.activeNavItem : styles.navItem}
+            to={buildPath("/profile/exams")}
+          >
+            <FileDocumentIcon aria-hidden focusable={false} />
+            <span className={styles.navText}>{t("sidebar.exams")}</span>
           </NavLink>
         </Tooltip>
         {unavailableItems.map(({ key, icon }) => (

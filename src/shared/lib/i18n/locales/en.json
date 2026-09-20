@@ -248,6 +248,8 @@
     "instructors": "Instructors",
     "profile": "My profile",
     "profileInformation": "Personal information",
+    "profileCourses": "My courses",
+    "profileExams": "My exams",
     "login": "Sign in",
     "register": "Sign up",
     "checkEmail": "Check email",
@@ -453,6 +455,39 @@
       "enrolledOn": "Enrolled on {{date}}",
       "progress": "{{value}}% progress",
       "examMeta": "{{date}} · {{minutes}} min"
+    },
+    "profileCourses": {
+      "title": "My courses",
+      "description": "View your enrolled courses and learning progress.",
+      "total": "{{count}} courses",
+      "search": "Search your courses",
+      "loading": "Loading courses",
+      "error": "Could not load your courses. Please try again.",
+      "retry": "Try again",
+      "empty": "You haven't enrolled in a course yet.",
+      "emptySearch": "No matching courses found.",
+      "lessons": "{{count}} lessons",
+      "exams": "{{count}} exams",
+      "enrolledOn": "Enrolled on {{date}}",
+      "progress": "{{value}}% progress",
+      "pagination": "Course pages"
+    },
+    "profileExams": {
+      "title": "My exams",
+      "description": "Exams you have enrolled in.",
+      "total": "{{count}} exams",
+      "search": "Search your exams",
+      "loading": "Loading exams",
+      "error": "Could not load your exams. Please try again.",
+      "retry": "Try again",
+      "empty": "You haven't enrolled in an exam yet.",
+      "emptySearch": "No matching exams found.",
+      "duration": "{{count}} minutes",
+      "questions": "{{count}} questions",
+      "enrolledOn": "Enrolled on {{date}}",
+      "takeExam": "Take exam",
+      "unavailable": "The exam-taking page is under development",
+      "pagination": "Exam pages"
     },
     "home": {
       "title": "Application initialized"

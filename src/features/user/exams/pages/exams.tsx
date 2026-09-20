@@ -1,0 +1,115 @@
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { Alert, Input, Skeleton } from "antd";
+import { examQueryOptions } from "@/entities";
+import { Button } from "@/shared/components";
+import { SP_CONSTANT } from "@/shared/constants/localize";
+import { useLocaleRouter, useTranslationCustom } from "@/shared/hooks";
+import { FileDocumentIcon } from "@/shared/icons";
+import { formatDate, formatNumber } from "@/shared/lib/i18n";
+import { ProfileCollectionLayout } from "@/features/user/_components/profile-collection-layout";
+import { ProfileCollectionPagination } from "@/features/user/_components/profile-collection-pagination";
+import styles from "./exams.module.scss";
+
+const pageSize = 6;
+
+const ProfileExamsPage = () => {
+  const { t } = useTranslationCustom({
+    keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.profileExams,
+  });
+  const { language } = useLocaleRouter();
+  const [page, setPage] = useState(1);
+  const [keyword, setKeyword] = useState("");
+  const { data, isPending, isError, refetch } = useQuery(
+    examQueryOptions.ownExamsPagination({
+      pageNumber: page,
+      pageSize,
+      keyword: keyword || null,
+    }),
+  );
+  const exams = data?.records ?? [];
+
+  return (
+    <ProfileCollectionLayout title={t("title")} description={t("description")}>
+      <div className={styles.toolbar}>
+        <p>{t("total", { count: formatNumber(data?.totalRecords ?? 0, language) })}</p>
+        <Input.Search
+          allowClear
+          aria-label={t("search")}
+          className={styles.search}
+          onSearch={(value) => {
+            setPage(1);
+            setKeyword(value.trim());
+          }}
+          placeholder={t("search")}
+        />
+      </div>
+
+      {isPending ? (
+        <div aria-busy="true" aria-label={t("loading")} className={styles.list}>
+          {Array.from({ length: 3 }, (_, index) => (
+            <div className={styles.card} key={index}>
+              <Skeleton.Image active className={styles.skeletonImage} />
+              <Skeleton active paragraph={{ rows: 2 }} title />
+            </div>
+          ))}
+        </div>
+      ) : isError ? (
+        <div className={styles.state}>
+          <Alert message={t("error")} showIcon type="error" />
+          <Button onClick={() => void refetch()}>{t("retry")}</Button>
+        </div>
+      ) : exams.length === 0 ? (
+        <div className={styles.state}>
+          <FileDocumentIcon aria-hidden focusable={false} />
+          <h2>{keyword ? t("emptySearch") : t("empty")}</h2>
+        </div>
+      ) : (
+        <>
+          <div className={styles.list}>
+            {exams.map((exam) => (
+              <article className={styles.card} key={exam.id}>
+                <div className={styles.cover}>
+                  <FileDocumentIcon aria-hidden focusable={false} />
+                  {exam.thumbnailUrl && (
+                    <img
+                      alt=""
+                      loading="lazy"
+                      onError={(event) => { event.currentTarget.hidden = true; }}
+                      src={exam.thumbnailUrl}
+                    />
+                  )}
+                </div>
+                <div className={styles.body}>
+                  {exam.examCategoryName && <span className={styles.category}>{exam.examCategoryName}</span>}
+                  <h2>{exam.title}</h2>
+                  <p className={styles.meta}>
+                    <span>{t("duration", { count: formatNumber(exam.durationMinutes, language) })}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{t("questions", { count: formatNumber(exam.totalQuestions, language) })}</span>
+                  </p>
+                  <p className={styles.enrolled}>
+                    {t("enrolledOn", { date: formatDate(exam.enrolledAt, language) })}
+                  </p>
+                </div>
+                <div className={styles.action}>
+                  <Button disabled>{t("takeExam")}</Button>
+                  <span>{t("unavailable")}</span>
+                </div>
+              </article>
+            ))}
+          </div>
+          <ProfileCollectionPagination
+            label={t("pagination")}
+            onChange={setPage}
+            page={page}
+            pageSize={pageSize}
+            total={data?.totalRecords ?? 0}
+          />
+        </>
+      )}
+    </ProfileCollectionLayout>
+  );
+};
+
+export default ProfileExamsPage;

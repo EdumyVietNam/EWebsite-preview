@@ -15,6 +15,12 @@ export const ProfileOverviewPage = lazy(
 export const ProfileInformationPage = lazy(
   () => import('@/features/user/information/pages/information'),
 )
+export const ProfileCoursesPage = lazy(
+  () => import('@/features/user/courses/pages/courses'),
+)
+export const ProfileExamsPage = lazy(
+  () => import('@/features/user/exams/pages/exams'),
+)
 export const LoginPage = lazy(
   () => import('@/features/auth/login/pages/login'),
 )

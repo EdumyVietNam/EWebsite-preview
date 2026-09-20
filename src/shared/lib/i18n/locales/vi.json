@@ -248,6 +248,8 @@
     "instructors": "Giảng viên",
     "profile": "Hồ sơ cá nhân",
     "profileInformation": "Thông tin cá nhân",
+    "profileCourses": "Khóa học của tôi",
+    "profileExams": "Đề thi của tôi",
     "login": "Đăng nhập",
     "register": "Đăng ký",
     "checkEmail": "Kiểm tra email",
@@ -453,6 +455,39 @@
       "enrolledOn": "Đăng ký ngày {{date}}",
       "progress": "Tiến độ {{value}}%",
       "examMeta": "{{date}} · {{minutes}} phút"
+    },
+    "profileCourses": {
+      "title": "Khóa học của tôi",
+      "description": "Theo dõi những khóa học bạn đã đăng ký và tiến độ học tập.",
+      "total": "{{count}} khóa học",
+      "search": "Tìm khóa học của bạn",
+      "loading": "Đang tải khóa học",
+      "error": "Không thể tải khóa học. Vui lòng thử lại.",
+      "retry": "Thử lại",
+      "empty": "Bạn chưa đăng ký khóa học nào.",
+      "emptySearch": "Không tìm thấy khóa học phù hợp.",
+      "lessons": "{{count}} bài học",
+      "exams": "{{count}} đề thi",
+      "enrolledOn": "Đăng ký ngày {{date}}",
+      "progress": "Tiến độ {{value}}%",
+      "pagination": "Phân trang khóa học"
+    },
+    "profileExams": {
+      "title": "Đề thi của tôi",
+      "description": "Danh sách đề thi bạn đã đăng ký.",
+      "total": "{{count}} đề thi",
+      "search": "Tìm đề thi của bạn",
+      "loading": "Đang tải đề thi",
+      "error": "Không thể tải đề thi. Vui lòng thử lại.",
+      "retry": "Thử lại",
+      "empty": "Bạn chưa đăng ký đề thi nào.",
+      "emptySearch": "Không tìm thấy đề thi phù hợp.",
+      "duration": "{{count}} phút",
+      "questions": "{{count}} câu hỏi",
+      "enrolledOn": "Đăng ký ngày {{date}}",
+      "takeExam": "Làm bài",
+      "unavailable": "Trang làm bài đang được phát triển",
+      "pagination": "Phân trang đề thi"
     },
     "home": {
       "title": "Ứng dụng đã được khởi tạo"
