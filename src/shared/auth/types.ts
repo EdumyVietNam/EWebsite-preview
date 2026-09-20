@@ -11,6 +11,7 @@ export const AuthRole = {
 export type AuthRole = (typeof AuthRole)[keyof typeof AuthRole];
 
 export const AuthorizationPolicy = {
+  Public: "Public",
   AdminOnly: "AdminOnly",
   AdminOrMaintainer: "AdminOrMaintainer",
   InstructorOnly: "InstructorOnly",

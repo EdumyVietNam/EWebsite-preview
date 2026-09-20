@@ -78,7 +78,7 @@ Không tự nối `/${language}` trong page hoặc component.
 | `help-center` | `help-center` | `/vi/help-center` | `User`      | Public                | Không              |
 | `login`      | `login`        | `/vi/login`      | `Standalone` | Public                | Không              |
 | `management` | `system-admin`     | `/vi/system-admin`     | `Admin`      | Admin hoặc Maintainer | Có                 |
-| `teaching`   | `instructor-panel` | `/vi/instructor-panel` | `Instructor` | Instructor            | Có                 |
+| `teaching`   | `instructor-panel` | `/vi/instructor-panel` | `Instructor` | Public (`policy: Public`) | Có                 |
 | `not-found`  | `*`            | `/vi/<unknown>`  | `Standalone` | Public                | Không              |
 
 Các route trên lấy page từ `config/route-components.ts` bằng `lazy()`.
@@ -109,10 +109,10 @@ luồng logout hiện có. Header và vùng content dùng chung gutter ngang; kh
 route bật `leftSide`/`rightSide`, ba vùng nội dung vẫn nằm trong gutter này.
 Route `/instructors` giới thiệu chương trình giảng viên cho khách/học viên;
 người có role `Instructor` được chuyển tới `/instructor-panel`.
-`AdminLayout` và
-`InstructorLayout` dùng chung `DashboardShell`, gồm sidebar trên desktop,
-drawer trên mobile, breadcrumb và language switcher. Trạng thái đóng/mở
-sidebar hoặc drawer là local UI state, không lưu trong auth store.
+`AdminLayout` dùng `DashboardShell`; `InstructorLayout` có shell riêng theo
+wireframe, với sidebar trên desktop, drawer trên mobile, breadcrumb và language
+switcher. Trạng thái đóng/mở sidebar hoặc drawer là local UI state, không lưu
+trong auth store.
 
 ## Contract của một route
 
@@ -153,8 +153,8 @@ những điều kiện này.
 | `titleKey`           | `RouteTitleKey`, bắt buộc       | Phải được thêm vào `RouteTitleKey` và tồn tại dưới `routes` trong cả `vi.json`, `en.json` | Cung cấp title đã dịch cho tab trình duyệt, menu và breadcrumb                  | `RouteHead` tạo `Edumy \| <title>`; `useLayoutNavigation()` và `useRouteBreadcrumbs()` gọi `t(titleKey)` để tạo label tương ứng với locale hiện tại                                                                          |
 | `element`            | `ReactNode`, bắt buộc           | Thông thường dùng component đã lazy import từ `config/route-components.ts`                | Là page thực tế được render khi route match và các guard cho phép truy cập      | `createLeafRoute()` gán trực tiếp field này vào `RouteObject.element`; page lazy được render bên trong `Suspense` của `RootLayout`                                                                                           |
 | `layout`             | `AppLayout`, tùy chọn           | Chọn một trong `User`, `Admin`, `Instructor`, `Standalone`; mặc định là `User`            | Quyết định shell giao diện, nhóm route và guard mặc định                        | `buildConfiguredRoutes()` nhóm route theo layout. User dùng `UserLayout`; Admin và Instructor dùng dashboard shell tương ứng; Standalone không có shell riêng                                                                |
-| `requireAuth`        | `boolean`, tùy chọn             | Chỉ có hiệu lực với route `User` không khai báo `policy`                                  | Yêu cầu có session hợp lệ nhưng không giới hạn role                             | Route được đặt dưới `RequireAuth`. Nếu anonymous, guard chuyển tới login kèm `returnUrl`. Nếu khai báo đồng thời `policy`, route đi theo nhánh policy và `RequirePolicy` tự xử lý cả authentication                          |
-| `policy`             | `AuthorizationPolicy`, tùy chọn | Dùng enum policy, không dùng role string trực tiếp                                        | Giới hạn route theo tập role được định nghĩa trong `AUTHORIZATION_POLICY_ROLES` | User route được bọc bằng `RequirePolicy(policy)`. Admin/Instructor route nhận thêm guard nếu policy khác policy kế thừa từ layout; khi đó người dùng phải vượt qua cả hai guard. Field này không được áp dụng cho Standalone |
+| `requireAuth`        | `boolean`, tùy chọn             | Chỉ có hiệu lực với route `User` không khai báo `policy`                                  | Yêu cầu có session hợp lệ nhưng không giới hạn role                             | Route được đặt dưới `RequireAuth`. Nếu anonymous, guard chuyển tới login kèm `returnUrl`. Nếu khai báo đồng thời `policy`, `policy` được ưu tiên; riêng `Public` bỏ qua cả yêu cầu đăng nhập                          |
+| `policy`             | `AuthorizationPolicy`, tùy chọn | Dùng enum policy, không dùng role string trực tiếp                                        | Giới hạn role hoặc mở công khai với `Public`                                    | `Public` bỏ guard kể cả guard mặc định của Admin/Instructor layout. Các policy còn lại vẫn kiểm tra session và role; policy khác mặc định của layout là điều kiện bổ sung. Field này không được áp dụng cho Standalone |
 | `favicon`            | `string`, tùy chọn              | Dùng URL asset mà browser truy cập được, thường từ `public`; mặc định `/favicon.png`      | Cho phép một route dùng favicon riêng                                           | `createRouteHandle()` ghi URL vào metadata; `RouteHead` lấy metadata của match sâu nhất và cập nhật thẻ `link[rel~="icon"]`                                                                                                  |
 | `navigationIcon`     | `ReactNode`, tùy chọn           | Dùng icon React từ `@/shared/icons`, không dùng URL favicon                                | Hiển thị icon cạnh label trong navigation                                       | `useLayoutNavigation()` đưa field này vào Ant Design `Menu`. Field này không tự đưa route vào menu; vẫn phải thêm `id` vào danh sách navigation tương ứng                                                                    |
 | `breadcrumbParentId` | `string`, tùy chọn              | Phải trỏ tới một route `id` tồn tại và không được tạo chuỗi cha có vòng lặp               | Tạo quan hệ cha-con logic cho breadcrumb khi URL vẫn được khai báo phẳng        | `useRouteBreadcrumbs()` lần theo ID này trong `appRoutes`, đưa các route cha lên đầu chuỗi và tạo link có locale. Field này không tạo nested route, không đổi URL và không kế thừa guard                                     |
@@ -211,6 +211,7 @@ còn navigation icon là React node.
 | Trang public có header/footer               | Không truyền `layout`, `requireAuth`, `policy`                     | Dùng `UserLayout`, ai cũng truy cập được               |
 | Trang user chỉ cần đăng nhập                | `requireAuth: true`                                                | Dùng `UserLayout`; anonymous được chuyển tới login     |
 | Trang user giới hạn role                    | `policy: AuthorizationPolicy.<Policy>`                             | Dùng `UserLayout` và kiểm tra cả session lẫn role      |
+| Trang public dùng Admin/Instructor layout   | `layout: AppLayout.Admin/Instructor`, `policy: AuthorizationPolicy.Public` | Ai cũng vào được shell và page, kể cả khách |
 | Trang quản trị                              | `layout: AppLayout.Admin`                                          | Dùng `AdminLayout`; mặc định chỉ Admin hoặc Maintainer |
 | Trang chỉ dành cho Admin trong khu quản trị | `layout: AppLayout.Admin`, `policy: AuthorizationPolicy.AdminOnly` | Phải qua cả policy của Admin layout và `AdminOnly`     |
 | Trang giảng viên                            | `layout: AppLayout.Instructor`                                     | Dùng `InstructorLayout`; mặc định chỉ Instructor       |
@@ -230,16 +231,17 @@ field vào config.
 | User public           | Không có guard                                                   |
 | User có `requireAuth` | Bọc trong `RequireAuth`                                          |
 | User có `policy`      | Bọc bằng `RequirePolicy(policy)`; guard này cũng xử lý anonymous |
-| Admin                 | Toàn nhánh bọc `AdminOrMaintainer`                               |
-| Instructor            | Toàn nhánh bọc `InstructorOnly`                                  |
+| Admin                 | Route thường bọc `AdminOrMaintainer`; route `Public` nằm ngoài guard nhưng vẫn dùng `AdminLayout` |
+| Instructor            | Route thường bọc `InstructorOnly`; route `Public` nằm ngoài guard nhưng vẫn dùng `InstructorLayout` |
 | Standalone            | Không có guard mặc định                                          |
 
-Nếu một route Admin hoặc Instructor khai báo `policy` khác policy mặc định của
-layout, route nhận thêm một `RequirePolicy`. Policy route không thể làm lỏng
-quyền của layout vì người dùng phải vượt qua cả guard ngoài và guard của route.
+Nếu một route Admin hoặc Instructor khai báo policy hạn chế khác policy mặc
+định của layout, route nhận thêm một `RequirePolicy` và phải vượt qua cả hai
+guard. `Public` là ngoại lệ chủ đích: route không nằm dưới guard của layout.
 
 Guard xử lý session theo quy tắc:
 
+- `Public`: cho phép ngay, không chờ kiểm tra session;
 - `hydrating` hoặc `refreshing`: hiển thị trạng thái kiểm tra session;
 - `anonymous`: chuyển tới `/:language/login` cùng `returnUrl`;
 - đã đăng nhập nhưng sai policy: render `NotFoundPage`;
@@ -330,7 +332,10 @@ requireAuth: true,
 ```
 
 Route User cần policy riêng dùng `policy` thay cho `requireAuth`. Route
-Instructor tự kế thừa `InstructorOnly` khi dùng `AppLayout.Instructor`.
+Instructor tự kế thừa `InstructorOnly` khi dùng `AppLayout.Instructor`, trừ
+khi route khai báo `policy: AuthorizationPolicy.Public`. Policy này mở trang ở
+mọi môi trường, không làm API backend thành public. Route `teaching` hiện dùng
+`Public` để mọi người xem được trang giảng viên.
 
 ### 5. Thêm vào navigation nếu cần
 
