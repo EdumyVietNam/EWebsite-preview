@@ -16,7 +16,14 @@
   .sidebar { position: static; display: flex; min-width: 0; align-items: center; gap: 0.75rem; padding: 0.75rem; }
   .identity { display: block; flex: none; padding: 0; border: 0; margin: 0; }
   .name, .email { display: none; }
-  .sideNav { display: flex; min-width: 0; flex: 1; gap: 0.25rem; overflow-x: auto; scrollbar-width: thin; }
-  .navItem, .activeNavItem, .disabledNavItem { width: 2.5rem; height: 2.5rem; min-height: 0; flex: none; justify-content: center; padding: 0; }
+  .sideNav { display: flex; min-width: 0; flex: 1; justify-content: safe center; gap: 0.25rem; overflow-x: auto; padding: 0.375rem 0.25rem; scrollbar-width: thin; }
+  .navItem, .activeNavItem, .disabledNavItem { width: 2.5rem; height: 2.5rem; min-height: 0; flex: none; justify-content: center; padding: 0; border-radius: 50%; }
+  .navItem, .activeNavItem { transition: background 220ms ease, color 220ms ease, box-shadow 220ms ease, transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .navItem:hover, .navItem:focus-visible, .activeNavItem:hover, .activeNavItem:focus-visible { box-shadow: 0 0.5rem 1rem rgb(15 23 42 / 16%); transform: translateY(-0.25rem) scale(1.1); }
   .navText { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+@media (max-width: 900px) and (prefers-reduced-motion: reduce) {
+  .navItem, .activeNavItem { transition: none; }
+  .navItem:hover, .navItem:focus-visible, .activeNavItem:hover, .activeNavItem:focus-visible { transform: none; }
 }
