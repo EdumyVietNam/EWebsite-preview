@@ -266,6 +266,7 @@
 }
 
 .content {
+  box-sizing: border-box;
   width: min(100%, 1320px);
   min-width: 0;
   flex: 1;
