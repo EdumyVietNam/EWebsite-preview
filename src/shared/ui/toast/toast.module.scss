@@ -39,6 +39,19 @@
   }
 }
 
+.toastSuccess {
+  border-color: $color-success-100;
+
+  &:focus-visible {
+    outline-color: $color-success-500;
+  }
+
+  .icon {
+    background: $color-success-50;
+    color: $color-success-600;
+  }
+}
+
 .toastVisible {
   animation: toast-enter 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
 

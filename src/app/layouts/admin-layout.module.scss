@@ -1,0 +1,293 @@
+@use "@/app/styles/variables" as *;
+
+.groupToggle {
+  display: flex;
+  width: 100%;
+  min-height: 40px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 19px 0 8px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: $color-neutral-400;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-align: left;
+  text-transform: uppercase;
+  transition: background 180ms ease, color 180ms ease;
+
+  &:hover,
+  &:focus-visible {
+    background: rgba($color-neutral-0, 0.08);
+    color: $color-neutral-0;
+  }
+
+  svg {
+    width: 14px;
+    height: 14px;
+    flex: 0 0 auto;
+    transition: transform 180ms ease;
+  }
+}
+
+.groupToggleExpanded svg {
+  transform: rotate(180deg);
+}
+
+.footer {
+  border-top: 1px solid $color-neutral-200;
+  background: $color-neutral-50;
+  color: $color-neutral-700;
+}
+
+.footerInner {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 22px clamp(1rem, 3vw, 2rem) 14px;
+}
+
+.footerHero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid $color-neutral-200;
+}
+
+.heroCopy {
+  min-width: 0;
+
+  p {
+    max-width: 620px;
+    margin: 7px 0 0;
+    color: $color-neutral-600;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+}
+
+.footerLogo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: $color-primary-700;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+
+  img {
+    box-sizing: border-box;
+    width: 32px;
+    height: 32px;
+    padding: 3px;
+    border-radius: 8px;
+    background: $color-neutral-0;
+    object-fit: contain;
+  }
+}
+
+.securityNote {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 10px;
+
+  > svg {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 auto;
+    color: $color-primary-500;
+  }
+
+  strong {
+    display: block;
+    color: $color-neutral-800;
+    font-size: 12px;
+  }
+
+  p {
+    margin: 3px 0 0;
+    color: $color-neutral-600;
+    font-size: 11px;
+    line-height: 1.5;
+  }
+}
+
+.footerGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  padding: 16px 0;
+}
+
+.footerColumn {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+
+  h2 {
+    margin: 0 0 3px;
+    color: $color-neutral-800;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  > a:not(.emailAction) {
+    color: $color-neutral-700;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+    text-decoration: none;
+    transition: color 180ms ease, transform 180ms ease;
+
+    &:hover {
+      transform: translateX(3px);
+      color: $color-primary-600;
+    }
+  }
+
+  > p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+}
+
+.scopeList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    position: relative;
+    padding-left: 11px;
+    color: $color-neutral-600;
+    font-size: 12px;
+    line-height: 1.4;
+
+    &::before {
+      position: absolute;
+      top: 0.5em;
+      left: 0;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: $color-primary-400;
+      content: "";
+    }
+  }
+}
+
+.footerColumn .scopeNote {
+  margin-top: 3px;
+  color: $color-neutral-500;
+  font-size: 11px;
+}
+
+.supportHeading {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  svg {
+    width: 17px;
+    height: 17px;
+    color: $color-primary-500;
+  }
+
+  h2 {
+    margin: 0;
+  }
+}
+
+.emailAction {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 7px;
+  margin-top: 4px;
+  padding: 6px 10px;
+  border: 1px solid $color-primary-200;
+  border-radius: 8px;
+  background: $color-primary-50;
+  color: $color-primary-700;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 180ms ease, transform 180ms ease;
+
+  &:hover {
+    transform: translateY(-1px);
+    background: $color-primary-100;
+    color: $color-primary-700;
+  }
+
+  svg {
+    width: 15px;
+    height: 15px;
+    flex: 0 0 auto;
+  }
+}
+
+.emailAddress {
+  max-width: 100%;
+  color: $color-neutral-500;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.footerBottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-top: 10px;
+  border-top: 1px solid $color-neutral-200;
+  color: $color-neutral-500;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+@media (max-width: $breakpoint-sm) {
+  .footerInner {
+    padding: 18px 16px 14px;
+  }
+
+  .footerHero {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding-bottom: 14px;
+  }
+
+  .footerGrid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .footerBottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .groupToggle,
+  .groupToggle svg,
+  .footerColumn > a,
+  .emailAction {
+    transition: none;
+  }
+}

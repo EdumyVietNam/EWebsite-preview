@@ -1,0 +1,463 @@
+import { useRef } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Avatar } from "antd";
+import { useForm, useWatch } from "react-hook-form";
+import { z } from "zod";
+import {
+  catOccupationQueryOptions,
+  catLevelQueryOptions,
+  catProvinceQueryOptions,
+  profileApi,
+  profileMutationOptions,
+} from "@/entities";
+import { ProfileSidebar } from "@/features/user/_components/navigation";
+import { Button } from "@/shared/components";
+import { getApiError } from "@/shared/api";
+import { authQueryKeys } from "@/shared/api";
+import { Gender, type Gender as GenderValue } from "@/shared/constants";
+import { SP_CONSTANT } from "@/shared/constants/localize";
+import { useTranslationCustom } from "@/shared/hooks";
+import { CameraIcon } from "@/shared/icons";
+import type { CurrentUser } from "@/shared/auth";
+import { useAuthStore } from "@/shared/stores";
+import { toast } from "@/shared/ui";
+import styles from "./information.module.scss";
+
+const allowedImageTypes = new Set([
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+  "image/bmp",
+]);
+const AVATAR_PROFILE_REFRESH_DELAY_MS = 2_000;
+
+const initials = (name: string) =>
+  name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => Array.from(part)[0])
+    .join("")
+    .toLocaleUpperCase();
+
+interface ProfileFormValues {
+  fullName: string;
+  dateOfBirth: string;
+  gender: string;
+  address: string;
+  provinceId: string;
+  wardId: string;
+  occupationId: string;
+  levelId: string;
+}
+
+const getFormValues = (user: CurrentUser | null): ProfileFormValues => ({
+  fullName: user?.fullName ?? "",
+  dateOfBirth: user?.dateOfBirth?.slice(0, 10) ?? "",
+  gender: user?.gender == null ? "" : String(user.gender),
+  address: user?.address ?? "",
+  provinceId:
+    user?.provinceId == null
+      ? ""
+      : String(user.province?.parentId ?? user.provinceId),
+  wardId: user?.province?.parentId == null ? "" : String(user.provinceId),
+  occupationId: user?.occupationId == null ? "" : String(user.occupationId),
+  levelId: user?.levelId == null ? "" : String(user.levelId),
+});
+
+const isValidDate = (value: string) => {
+  if (!value) return true;
+  const date = new Date(`${value}T00:00:00.000Z`);
+  return (
+    !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value
+  );
+};
+
+const ProfileInformationPage = () => {
+  const { t } = useTranslationCustom({
+    keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.profileInformation,
+  });
+  const currentUser = useAuthStore((state) => state.currentUser);
+  const queryClient = useQueryClient();
+  const inputRef = useRef<HTMLInputElement>(null);
+  const avatarMutation = useMutation(profileMutationOptions.uploadAvatar());
+  const updateMutation = useMutation(
+    profileMutationOptions.update(queryClient),
+  );
+  const provinceQuery = useQuery(catProvinceQueryOptions.getActive());
+  const occupationQuery = useQuery(catOccupationQueryOptions.getActive());
+  const levelQuery = useQuery(catLevelQueryOptions.getActive());
+  const displayName =
+    currentUser?.fullName.trim() ||
+    currentUser?.userName ||
+    currentUser?.email ||
+    "";
+  const schema = z.object({
+    fullName: z
+      .string()
+      .trim()
+      .min(1, t("validation.fullNameRequired"))
+      .max(150, t("validation.fullNameTooLong")),
+    dateOfBirth: z.string().refine(isValidDate, t("validation.invalidDate")),
+    gender: z
+      .string()
+      .refine((value) => value === "" || ["0", "1", "2"].includes(value)),
+    address: z.string(),
+    provinceId: z.string(),
+    wardId: z.string(),
+    occupationId: z.string(),
+    levelId: z.string(),
+  });
+  const {
+    register,
+    control,
+    handleSubmit,
+    setValue,
+    formState: { errors, isDirty },
+  } = useForm<ProfileFormValues>({
+    resolver: zodResolver(schema),
+    values: getFormValues(currentUser),
+  });
+  const selectedProvinceId = useWatch({ control, name: "provinceId" });
+  const provinceOptions =
+    provinceQuery.data?.filter((province) => province.parentId === null) ?? [];
+  const wardOptions =
+    provinceOptions.find(
+      (province) => province.id === Number(selectedProvinceId),
+    )?.children ?? [];
+  const occupationOptions =
+    occupationQuery.data
+      ?.filter((occupation) => occupation.parentId === null)
+      .flatMap((occupation) => [occupation, ...(occupation.children ?? [])]) ??
+    [];
+  const levelOptions = levelQuery.data ?? [];
+
+  const save = handleSubmit(async (values) => {
+    if (!currentUser) return;
+    const payload = {
+      fullName: values.fullName.trim(),
+      dateOfBirth: values.dateOfBirth
+        ? `${values.dateOfBirth}T00:00:00.000Z`
+        : null,
+      gender:
+        values.gender === "" ? null : (Number(values.gender) as GenderValue),
+      address: values.address.trim() || null,
+      provinceId: values.wardId
+        ? Number(values.wardId)
+        : values.provinceId
+          ? Number(values.provinceId)
+          : null,
+      occupationId: values.occupationId ? Number(values.occupationId) : null,
+      levelId: values.levelId ? Number(values.levelId) : null,
+    };
+
+    try {
+      const response = await updateMutation.mutateAsync(payload);
+      const nextUser: CurrentUser = {
+        ...currentUser,
+        ...response,
+        province:
+          response.provinceId === currentUser.provinceId
+            ? currentUser.province
+            : null,
+        occupation:
+          response.occupationId === currentUser.occupationId
+            ? currentUser.occupation
+            : null,
+        level:
+          response.levelId === currentUser.levelId ? currentUser.level : null,
+      };
+      useAuthStore.getState().completeAuthentication(nextUser);
+      queryClient.setQueryData(authQueryKeys.currentUser(), nextUser);
+      toast.success(t("saved"));
+      try {
+        const refreshedUser = await profileApi.getCurrent();
+        useAuthStore.getState().completeAuthentication(refreshedUser);
+        queryClient.setQueryData(authQueryKeys.currentUser(), refreshedUser);
+      } catch {
+        // Keep the confirmed update response if refreshing the catalog objects fails.
+      }
+    } catch (error) {
+      toast.error(getApiError(error).message);
+    }
+  });
+
+  const uploadAvatar = async (file: File | undefined) => {
+    if (!file) return;
+    if (!allowedImageTypes.has(file.type) || file.size === 0) {
+      toast.error(t("avatarInvalid"));
+      return;
+    }
+    const uploadedUserId = useAuthStore.getState().currentUser?.id;
+    try {
+      await avatarMutation.mutateAsync({ file });
+      if (
+        !uploadedUserId ||
+        useAuthStore.getState().currentUser?.id !== uploadedUserId
+      )
+        return;
+      toast.success(t("avatarQueued"));
+      setTimeout(async () => {
+        if (useAuthStore.getState().currentUser?.id !== uploadedUserId) return;
+        try {
+          const refreshedUser = await profileApi.getCurrent();
+          if (useAuthStore.getState().currentUser?.id !== uploadedUserId)
+            return;
+          useAuthStore.getState().completeAuthentication(refreshedUser);
+          queryClient.setQueryData(authQueryKeys.currentUser(), refreshedUser);
+          window.location.reload();
+        } catch (error) {
+          if (useAuthStore.getState().currentUser?.id === uploadedUserId) {
+            toast.error(getApiError(error).message);
+          }
+        }
+      }, AVATAR_PROFILE_REFRESH_DELAY_MS);
+    } catch (error) {
+      toast.error(getApiError(error).message);
+    }
+  };
+
+  return (
+    <div className={styles.page}>
+      <div className={styles.layout}>
+        <ProfileSidebar />
+        <section
+          aria-labelledby="profile-information-title"
+          className={styles.main}
+        >
+          <div className={styles.heading}>
+            <h1 id="profile-information-title">{t("title")}</h1>
+            <p>{t("description")}</p>
+          </div>
+
+          <div className={styles.card}>
+            <div className={styles.avatarBlock}>
+              <input
+                accept="image/jpeg,image/png,image/webp,image/bmp"
+                aria-label={t("avatarChoose")}
+                className={styles.fileInput}
+                disabled={avatarMutation.isPending}
+                onChange={(event) => {
+                  uploadAvatar(event.target.files?.[0]);
+                  event.target.value = "";
+                }}
+                ref={inputRef}
+                type="file"
+              />
+              <button
+                aria-label={t("avatarChoose")}
+                className={styles.avatarButton}
+                disabled={avatarMutation.isPending}
+                onClick={() => inputRef.current?.click()}
+                type="button"
+              >
+                <Avatar
+                  className={styles.avatar}
+                  size={92}
+                  src={currentUser?.avatarUrl || undefined}
+                >
+                  {initials(displayName)}
+                </Avatar>
+                <span className={styles.avatarEdit}>
+                  <CameraIcon aria-hidden focusable={false} />
+                </span>
+              </button>
+              <div className={styles.avatarInfo}>
+                <h2>{t("avatarTitle")}</h2>
+                <p>
+                  {avatarMutation.isPending
+                    ? t("avatarUploading")
+                    : t("avatarHint")}
+                </p>
+              </div>
+            </div>
+            <div className={styles.cardHeading}>
+              <h2>{t("formTitle")}</h2>
+              <p>{t("formDescription")}</p>
+            </div>
+            <form onSubmit={save}>
+              <div className={styles.formGrid}>
+                <label className={styles.fullWidth}>
+                  <span>{t("fullName")} *</span>
+                  <input
+                    aria-invalid={Boolean(errors.fullName)}
+                    {...register("fullName")}
+                    autoComplete="name"
+                  />
+                  {errors.fullName && (
+                    <small className={styles.fieldError} role="alert">
+                      {errors.fullName.message}
+                    </small>
+                  )}
+                </label>
+                <label>
+                  <span>{t("dateOfBirth")}</span>
+                  <input
+                    aria-invalid={Boolean(errors.dateOfBirth)}
+                    {...register("dateOfBirth")}
+                    type="date"
+                  />
+                  {errors.dateOfBirth && (
+                    <small className={styles.fieldError} role="alert">
+                      {errors.dateOfBirth.message}
+                    </small>
+                  )}
+                </label>
+                <label>
+                  <span>{t("gender")}</span>
+                  <select {...register("gender")}>
+                    <option value="">{t("genderPlaceholder")}</option>
+                    <option value={Gender.Male}>{t("genderMale")}</option>
+                    <option value={Gender.Female}>{t("genderFemale")}</option>
+                    <option value={Gender.Other}>{t("genderOther")}</option>
+                  </select>
+                </label>
+                <label className={styles.fullWidth}>
+                  <span>{t("address")}</span>
+                  <input
+                    {...register("address")}
+                    autoComplete="street-address"
+                  />
+                </label>
+                <label>
+                  <span>{t("province")}</span>
+                  <select
+                    {...register("provinceId", {
+                      onChange: () =>
+                        setValue("wardId", "", { shouldDirty: true }),
+                    })}
+                    disabled={provinceQuery.isPending || provinceQuery.isError}
+                  >
+                    <option value="">{t("provincePlaceholder")}</option>
+                    {currentUser?.provinceId != null &&
+                      currentUser.province?.parentId == null &&
+                      !provinceOptions.some(
+                        (item) => item.id === currentUser.provinceId,
+                      ) && (
+                        <option value={currentUser.provinceId}>
+                          {currentUser.province?.name ||
+                            `#${currentUser.provinceId}`}
+                        </option>
+                      )}
+                    {provinceOptions.map((item) => (
+                      <option key={item.id} value={item.id}>
+                        {item.name || `#${item.id}`}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  <span>{t("ward")}</span>
+                  <select
+                    {...register("wardId")}
+                    disabled={
+                      !selectedProvinceId ||
+                      provinceQuery.isPending ||
+                      provinceQuery.isError
+                    }
+                  >
+                    <option value="">{t("wardPlaceholder")}</option>
+                    {currentUser?.province?.parentId != null &&
+                      !wardOptions.some(
+                        (item) => item.id === currentUser.provinceId,
+                      ) && (
+                        <option value={currentUser.province.id}>
+                          {currentUser.province.name ||
+                            `#${currentUser.province.id}`}
+                        </option>
+                      )}
+                    {wardOptions.map((item) => (
+                      <option key={item.id} value={item.id}>
+                        {item.name || `#${item.id}`}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  <span>{t("occupation")}</span>
+                  <select
+                    {...register("occupationId")}
+                    disabled={
+                      occupationQuery.isPending || occupationQuery.isError
+                    }
+                  >
+                    <option value="">{t("occupationPlaceholder")}</option>
+                    {currentUser?.occupationId != null &&
+                      !occupationOptions.some(
+                        (item) => item.id === currentUser.occupationId,
+                      ) && (
+                        <option value={currentUser.occupationId}>
+                          {currentUser.occupation?.name ||
+                            `#${currentUser.occupationId}`}
+                        </option>
+                      )}
+                    {occupationOptions.map((item) => (
+                      <option key={item.id} value={item.id}>
+                        {item.name || `#${item.id}`}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  <span>{t("level")}</span>
+                  <select
+                    {...register("levelId")}
+                    disabled={levelQuery.isPending || levelQuery.isError}
+                  >
+                    <option value="">{t("levelPlaceholder")}</option>
+                    {currentUser?.levelId != null &&
+                      !levelOptions.some(
+                        (item) => item.id === currentUser.levelId,
+                      ) && (
+                        <option value={currentUser.levelId}>
+                          {currentUser.level?.name || `#${currentUser.levelId}`}
+                        </option>
+                      )}
+                    {levelOptions.map((item) => (
+                      <option key={item.id} value={item.id}>
+                        {item.name || `#${item.id}`}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+              {(provinceQuery.isError ||
+                occupationQuery.isError ||
+                levelQuery.isError) && (
+                <p className={styles.catalogNote}>{t("catalogUnavailable")}</p>
+              )}
+              <div className={styles.actions}>
+                <Button
+                  appearance="primary"
+                  disabled={!currentUser || !isDirty}
+                  htmlType="submit"
+                  loading={updateMutation.isPending}
+                >
+                  {updateMutation.isPending ? t("saving") : t("save")}
+                </Button>
+              </div>
+            </form>
+          </div>
+
+          <div className={`${styles.card} ${styles.accountCard}`}>
+            <h2>{t("accountTitle")}</h2>
+            <p>{t("accountDescription")}</p>
+            <div className={styles.accountGrid}>
+              <div>
+                <span>{t("email")}</span>
+                <strong>{currentUser?.email || t("notProvided")}</strong>
+              </div>
+              <div>
+                <span>{t("phone")}</span>
+                <strong>{currentUser?.phoneNumber || t("notProvided")}</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+};
+
+export default ProfileInformationPage;

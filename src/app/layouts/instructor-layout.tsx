@@ -1,20 +1,277 @@
-import { Outlet } from "react-router-dom";
+import { useState } from "react";
+import { Link, Outlet, useMatches } from "react-router-dom";
+import { Avatar, Grid } from "antd";
+import { Drawer } from "@/shared/components/drawer";
+import { LanguageSwitcher } from "@/shared/components/language/change-language";
 import { SP_CONSTANT } from "@/shared/constants/localize";
-import { useTranslationCustom } from "@/shared/hooks";
+import { useLocaleRouter, useTranslationCustom } from "@/shared/hooks";
+import {
+  AddPlusCircleIcon,
+  BookOpenIcon,
+  ChartBarVertical01Icon,
+  CloseMDIcon,
+  FileDocumentIcon,
+  House01Icon,
+  MenuAlt01Icon,
+  MoreGridBigIcon,
+  User01Icon,
+} from "@/shared/icons";
+import { useAuthStore } from "@/shared/stores";
 import { INSTRUCTOR_NAVIGATION_ROUTE_IDS } from "@/app/router/route-config";
-import { DashboardShell } from "./_components/dashboard-shell";
+import { useLayoutNavigation } from "@/app/router/config/route-navigation";
+import type { AppRouteHandle } from "@/app/router/config/route-types";
+import styles from "./instructor-layout.module.scss";
+
+const initialsOf = (name: string) =>
+  name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => Array.from(part)[0])
+    .join("")
+    .toLocaleUpperCase();
 
 export const InstructorLayout = () => {
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const matches = useMatches();
+  const routeMetadata = matches
+    .map((match) => (match.handle as AppRouteHandle | undefined)?.routeMetadata)
+    .filter((metadata) => metadata !== undefined)
+    .at(-1);
+  const isDesktop = Boolean(Grid.useBreakpoint().lg);
+  const { buildPath } = useLocaleRouter();
+  const { items, selectedKeys } = useLayoutNavigation(
+    INSTRUCTOR_NAVIGATION_ROUTE_IDS,
+  );
   const { t } = useTranslationCustom({
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.layouts,
   });
+  const currentUser = useAuthStore((state) => state.currentUser);
+  const displayName = currentUser
+    ? currentUser.fullName?.trim() || currentUser.userName || currentUser.email
+    : t("instructor.role");
+  const overviewPath = items[0]?.path ?? buildPath("/instructor-panel");
+  const overviewActive = selectedKeys.includes("teaching");
+  const upcoming = t("public.comingSoon");
+
+  const renderUnavailable = (
+    key:
+      | "myCourses"
+      | "createCourse"
+      | "courseContent"
+      | "exams"
+      | "analytics"
+      | "profile",
+    Icon: typeof BookOpenIcon,
+  ) => (
+    <span
+      aria-disabled="true"
+      className={`${styles.navLink} ${styles.navLinkDisabled}`}
+      key={key}
+      title={upcoming}
+    >
+      <Icon aria-hidden focusable={false} />
+      <span>{t(`instructor.${key}`)}</span>
+    </span>
+  );
+
+  const sidebarContent = (mobile: boolean) => (
+    <div className={styles.sidebarInner}>
+      <div className={styles.brandRow}>
+        <Link
+          className={styles.brand}
+          onClick={() => setDrawerOpen(false)}
+          to={buildPath("/")}
+        >
+          <span className={styles.brandMark}>
+            <img alt="" aria-hidden src="/favicon.png" />
+          </span>
+          <span className={styles.brandCopy}>
+            <strong>EDUMY</strong>
+            <small>{t("instructor.portalLabel")}</small>
+          </span>
+        </Link>
+        {mobile && (
+          <button
+            aria-label={t("closeMenu")}
+            className={styles.closeButton}
+            onClick={() => setDrawerOpen(false)}
+            type="button"
+          >
+            <CloseMDIcon aria-hidden focusable={false} />
+          </button>
+        )}
+      </div>
+
+      <nav
+        aria-label={t("instructor.navigationLabel")}
+        className={styles.navigation}
+      >
+        <p className={styles.navCaption}>{t("instructor.workspace")}</p>
+        <Link
+          aria-current={overviewActive ? "page" : undefined}
+          className={`${styles.navLink} ${overviewActive ? styles.navLinkActive : ""}`}
+          onClick={() => setDrawerOpen(false)}
+          to={overviewPath}
+        >
+          <MoreGridBigIcon aria-hidden focusable={false} />
+          <span>{t("instructor.overview")}</span>
+        </Link>
+
+        <p className={styles.navCaption}>{t("instructor.contentManagement")}</p>
+        {renderUnavailable("myCourses", BookOpenIcon)}
+        {renderUnavailable("createCourse", AddPlusCircleIcon)}
+        {renderUnavailable("courseContent", FileDocumentIcon)}
+
+        <p className={styles.navCaption}>
+          {t("instructor.assessmentAndReports")}
+        </p>
+        {renderUnavailable("exams", FileDocumentIcon)}
+        {renderUnavailable("analytics", ChartBarVertical01Icon)}
+
+        <p className={styles.navCaption}>{t("instructor.account")}</p>
+        {renderUnavailable("profile", User01Icon)}
+      </nav>
+
+      <div className={styles.sidebarBottom}>
+        <div className={styles.sidebarUser}>
+          <Avatar
+            className={styles.avatar}
+            size={38}
+            src={currentUser?.avatarUrl || undefined}
+          >
+            {initialsOf(displayName)}
+          </Avatar>
+          <div className={styles.userCopy}>
+            <strong title={displayName}>{displayName}</strong>
+            <span>{t("instructor.role")}</span>
+          </div>
+        </div>
+        <Link
+          className={styles.navLink}
+          onClick={() => setDrawerOpen(false)}
+          to={buildPath("/")}
+        >
+          <House01Icon aria-hidden focusable={false} />
+          <span>{t("instructor.backToLearning")}</span>
+        </Link>
+      </div>
+    </div>
+  );
 
   return (
-    <DashboardShell
-      navigationRouteIds={INSTRUCTOR_NAVIGATION_ROUTE_IDS}
-      portalTitle={t("instructorPortal")}
-    >
-      <Outlet />
-    </DashboardShell>
+    <div className={styles.layout}>
+      <aside
+        aria-label={t("instructor.navigationLabel")}
+        className={styles.sidebar}
+      >
+        {sidebarContent(false)}
+      </aside>
+      <Drawer
+        closable={false}
+        open={!isDesktop && drawerOpen}
+        placement="left"
+        rootClassName={styles.mobileDrawer}
+        styles={{
+          mask: { backgroundColor: "var(--instructor-drawer-mask)" },
+          wrapper: { backgroundColor: "var(--instructor-sidebar-bg)" },
+          section: {
+            backgroundColor: "var(--instructor-sidebar-bg)",
+            color: "var(--instructor-sidebar-text)",
+          },
+          body: {
+            padding: 0,
+            overflow: "hidden",
+            backgroundColor: "var(--instructor-sidebar-bg)",
+            color: "var(--instructor-sidebar-text)",
+          },
+        }}
+        width="min(280px, 88vw)"
+        onClose={() => setDrawerOpen(false)}
+      >
+        {sidebarContent(true)}
+      </Drawer>
+
+      <div className={styles.mainShell}>
+        <header className={styles.topbar}>
+          <button
+            aria-expanded={drawerOpen && !isDesktop}
+            aria-label={t("openMenu")}
+            className={styles.menuButton}
+            onClick={() => setDrawerOpen(true)}
+            type="button"
+          >
+            <MenuAlt01Icon aria-hidden focusable={false} />
+          </button>
+          <nav
+            aria-label={t("instructor.breadcrumbLabel")}
+            className={styles.breadcrumb}
+          >
+            <span>{t("instructor.workspace")}</span>
+            <span aria-hidden="true">/</span>
+            <strong>{t("instructor.overview")}</strong>
+          </nav>
+          <div className={styles.headerActions}>
+            <LanguageSwitcher />
+          </div>
+        </header>
+
+        <main
+          className={[styles.content, routeMetadata?.noPadding ? styles.noPadding : ""]
+            .filter(Boolean)
+            .join(" ")}
+          id="instructor-content"
+        >
+          <Outlet />
+        </main>
+        <footer className={styles.footer}>
+          <div className={styles.footerInner}>
+            <div className={styles.footerGrid}>
+              <div className={styles.footerBrand}>
+                <Link className={styles.footerLogo} to={buildPath("/")}>
+                  <img alt="" aria-hidden src="/favicon.png" />
+                  <span>EDUMY</span>
+                </Link>
+                <p>{t("instructor.footer.description")}</p>
+              </div>
+
+              <nav
+                aria-label={t("instructor.footer.navigationTitle")}
+                className={styles.footerColumn}
+              >
+                <h2>{t("instructor.footer.navigationTitle")}</h2>
+                <Link to={overviewPath}>{t("instructor.overview")}</Link>
+                <Link to={buildPath("/")}>{t("public.home")}</Link>
+                <Link to={buildPath("/instructors")}>
+                  {t("public.instructors")}
+                </Link>
+                <Link to={buildPath("/help-center")}>
+                  {t("public.helpCenter")}
+                </Link>
+              </nav>
+
+              <div className={styles.footerColumn}>
+                <h2>{t("instructor.footer.supportTitle")}</h2>
+                <p>{t("instructor.footer.supportDescription")}</p>
+                <a
+                  className={styles.supportLink}
+                  href="mailto:quangnhathung2005@gmail.com"
+                >
+                  {t("instructor.footer.emailAction")}
+                  <span>quangnhathung2005@gmail.com</span>
+                </a>
+              </div>
+            </div>
+
+            <div className={styles.footerBottom}>
+              <span>
+                {t("public.copyright", { year: new Date().getFullYear() })}
+              </span>
+              <span>{t("instructor.portalLabel")}</span>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
   );
 };

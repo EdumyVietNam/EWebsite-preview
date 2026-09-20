@@ -1,0 +1,140 @@
+# Table, Tabs, Dialog, Drawer và ToggleSwitch
+
+`Table`, `Tabs`, `Dialog` và `Drawer` kế thừa Ant Design 6. `ToggleSwitch` là
+công tắc ON/OFF dùng chung; tất cả dùng màu và typography EDUMY. Import từ
+barrel chung:
+
+```tsx
+import { Button, Table, Tabs, Dialog, DialogActions, Drawer, ToggleSwitch } from '@/shared/components'
+import type { TableProps, TabsProps, DialogProps, DrawerProps, ToggleSwitchProps } from '@/shared/components'
+```
+
+Với các wrapper AntD, props và callback vẫn được truyền nguyên vẹn. `className`,
+`rootClassName`, `classNames`, `styles`, `style`, `ref` (nếu AntD hỗ trợ) và
+`getContainer` có thể dùng để tùy biến từng màn hình. Style mặc định được gắn
+qua `rootClassName`, không ghi đè class của caller.
+Ở layout hoặc route tải sớm, import trực tiếp từ thư mục component (ví dụ
+`@/shared/components/drawer`) để tránh tải mã Table/Dialog chưa dùng.
+
+## Table
+
+`Table<T>` giữ generic record type cùng các static helper của AntD như
+`Table.Column`, `Table.ColumnGroup`, `Table.Summary` và selection constants.
+Mặc định bảng có đường phân cách cột, padding ô và typography đồng bộ; dùng
+`bordered={false}` nếu cần bỏ đường kẻ. Bảng cuộn ngang khi nội dung rộng hơn
+viewport; truyền `scroll={{}}` để tắt cuộn ngang. Empty text mặc định theo ngôn
+ngữ hiện tại và có thể override bằng `locale`.
+
+```tsx
+type Row = { id: number; name: string }
+const columns: TableProps<Row>['columns'] = [
+  { title: 'Tên', dataIndex: 'name', key: 'name' },
+]
+
+<Table<Row>
+  rowKey="id"
+  columns={columns}
+  dataSource={rows}
+  loading={isLoading}
+  pagination={{ current: page, total, onChange: setPage }}
+/>
+```
+
+Server pagination, sorting và filtering vẫn do caller xử lý qua `onChange`;
+wrapper không tự gọi API hay thay đổi dữ liệu.
+
+Khi trang có khung bảng flex với chiều cao cố định và phân trang riêng, dùng
+`fillHeight` để bảng lấp đầy phần trống. Prop này không tự đặt chiều cao cho khung:
+
+```tsx
+<div className={styles.tableFrame}>
+  <Table<Row> fillHeight scroll={{}} pagination={false} columns={columns} dataSource={rows} />
+  <Pagination current={page} total={total} onChange={setPage} />
+</div>
+```
+
+## Tabs
+
+`Tabs` nhận toàn bộ `TabsProps`, `items`, `activeKey`, `onChange`,
+`destroyOnHidden`, `tabPlacement` và `type` của AntD. `Tabs.TabPane` vẫn có
+để tương thích, nhưng `items` là cách khai báo gọn hơn.
+
+```tsx
+<Tabs
+  activeKey={activeTab}
+  onChange={setActiveTab}
+  items={[
+    { key: 'overview', label: 'Tổng quan', children: <Overview /> },
+    { key: 'history', label: 'Lịch sử', children: <History /> },
+  ]}
+/>
+```
+
+## Dialog
+
+`Dialog` là wrapper của `Modal`, dùng `open`, `onCancel`, `onOk`, `footer`,
+`confirmLoading`, `mask`, `keyboard` và các props native khác. Nhãn xác nhận/hủy
+mặc định theo i18n; `okText` và `cancelText` có thể override. Dialog là
+controlled component, caller quản lý trạng thái mở/đóng. Nền dialog xám nhạt,
+khác với nền trắng của input; nội dung dài tự cuộn trong giới hạn viewport.
+
+```tsx
+<Dialog
+  title="Xác nhận thay đổi"
+  open={isOpen}
+  onCancel={() => setOpen(false)}
+  onOk={save}
+  confirmLoading={isSaving}
+>
+  Nội dung xác nhận
+</Dialog>
+```
+
+Với form dùng `footer={null}`, đặt hai nút trong `DialogActions` để chúng có
+cùng chiều rộng và chiều cao:
+
+```tsx
+<Dialog open={open} footer={null} onCancel={close} title="Chỉnh sửa">
+  <form onSubmit={save}>
+    {/* fields */}
+    <DialogActions>
+      <Button onClick={close}>Hủy</Button>
+      <Button appearance="primary" htmlType="submit">Lưu</Button>
+    </DialogActions>
+  </form>
+</Dialog>
+```
+
+## Drawer
+
+`Drawer` giữ `placement`, `open`, `onClose`, `footer`, `extra`, `loading`,
+`getContainer` và các props native. Chiều rộng mặc định tối đa `28rem` nhưng
+không vượt viewport; truyền `width` hoặc `size` để đổi theo nhu cầu. Caller
+quản lý trạng thái mở/đóng.
+
+```tsx
+<Drawer
+  title="Bộ lọc"
+  open={isOpen}
+  onClose={() => setOpen(false)}
+  placement="right"
+>
+  <FilterForm />
+</Drawer>
+```
+
+## ToggleSwitch
+
+`ToggleSwitch` là controlled component: truyền `checked` và
+`onCheckedChange`. Cần `aria-label` khi không có nhãn hiển thị. Mặc định hiển
+thị `ON`/`OFF`; có thể đổi bằng `checkedText` và `uncheckedText`. Nút có
+`type="button"`, dùng được với bàn phím và tự giảm chuyển động theo thiết lập
+hệ thống.
+
+```tsx
+<ToggleSwitch
+  aria-label="Trạng thái hoạt động"
+  checked={isActive}
+  onCheckedChange={setIsActive}
+/>
+```

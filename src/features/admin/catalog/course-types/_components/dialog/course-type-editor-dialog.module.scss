@@ -1,0 +1,73 @@
+@use '@/app/styles/variables' as *;
+
+.dialogIntro {
+  margin: 0 0 1.2rem;
+  color: $color-text-secondary;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.form {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  gap: 1rem;
+}
+
+.field {
+  display: grid;
+  min-width: 0;
+  gap: 0.4rem;
+
+  label {
+    color: $color-text-primary;
+    font-size: 0.85rem;
+    font-weight: 700;
+
+    span {
+      color: $color-error-600;
+    }
+  }
+
+  input,
+  textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid $color-border-default;
+    border-radius: 0.6rem;
+    outline: 0;
+    background: $color-neutral-0;
+    color: $color-text-primary;
+    font: inherit;
+    font-size: 0.85rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+
+    &:focus {
+      border-color: $color-border-focus;
+      box-shadow: 0 0 0 3px $color-primary-100;
+    }
+
+    &[aria-invalid='true'] {
+      border-color: $color-error-600;
+    }
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  small {
+    overflow-wrap: anywhere;
+    color: $color-error-600;
+    font-size: 0.75rem;
+  }
+}
+
+.statusControl {
+  display: flex;
+  justify-content: flex-start;
+  padding: 0.25rem 0;
+}

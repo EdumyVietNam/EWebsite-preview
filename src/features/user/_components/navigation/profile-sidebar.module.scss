@@ -1,0 +1,171 @@
+@use "@/app/styles/variables" as *;
+
+.sidebar {
+  position: sticky;
+  top: 5.75rem;
+  padding: 1.5rem 1rem;
+  border: 1px solid $color-border-default;
+  border-radius: 1rem;
+  background: $color-surface-card;
+  box-shadow: 0 2px 10px rgb(15 23 42 / 4%);
+}
+.identity {
+  display: grid;
+  min-width: 0;
+  justify-items: center;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid $color-border-default;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+.avatar {
+  border: 3px solid $color-primary-100;
+  background: $color-primary-600;
+  color: $color-neutral-0;
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+.name {
+  max-width: 100%;
+  overflow: hidden;
+  margin-top: 0.75rem;
+  color: $color-text-primary;
+  font-size: 1rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.email {
+  max-width: 100%;
+  overflow: hidden;
+  margin-top: 0.25rem;
+  color: $color-text-tertiary;
+  font-size: 0.8125rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sideNav {
+  display: grid;
+  gap: 0.125rem;
+}
+.navItem,
+.activeNavItem,
+.disabledNavItem {
+  display: flex;
+  min-height: 2.25rem;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.4rem 0.875rem;
+  border-radius: 0.7rem;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.navItem {
+  color: $color-text-secondary;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    transform 0.2s;
+  &:hover {
+    background: $color-surface-hover;
+    color: $color-primary-600;
+    transform: translateY(-1px);
+  }
+  &:focus-visible {
+    outline: 2px solid $color-border-focus;
+    outline-offset: 2px;
+  }
+}
+.activeNavItem {
+  background: $color-surface-active;
+  color: $color-primary-600;
+}
+.disabledNavItem {
+  color: $color-neutral-400;
+  cursor: not-allowed;
+}
+.sideNav svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: none;
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    position: static;
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+  }
+  .identity {
+    display: block;
+    flex: none;
+    padding: 0;
+    border: 0;
+    margin: 0;
+  }
+  .name,
+  .email {
+    display: none;
+  }
+  .sideNav {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    justify-content: safe center;
+    gap: 0.25rem;
+    overflow-x: auto;
+    padding: 0.375rem 0.25rem;
+    scrollbar-width: thin;
+  }
+  .navItem,
+  .activeNavItem,
+  .disabledNavItem {
+    width: 2.5rem;
+    height: 2.5rem;
+    min-height: 0;
+    flex: none;
+    justify-content: center;
+    padding: 0;
+    border-radius: 50%;
+  }
+  .navItem,
+  .activeNavItem {
+    transition:
+      background 220ms ease,
+      color 220ms ease,
+      box-shadow 220ms ease,
+      transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .navItem:hover,
+  .navItem:focus-visible,
+  .activeNavItem:hover,
+  .activeNavItem:focus-visible {
+    box-shadow: 0 0.5rem 1rem rgb(15 23 42 / 16%);
+    transform: translateY(-0.25rem) scale(1.1);
+  }
+  .navText {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 900px) and (prefers-reduced-motion: reduce) {
+  .navItem,
+  .activeNavItem {
+    transition: none;
+  }
+  .navItem:hover,
+  .navItem:focus-visible,
+  .activeNavItem:hover,
+  .activeNavItem:focus-visible {
+    transform: none;
+  }
+}

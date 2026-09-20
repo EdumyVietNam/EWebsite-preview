@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { Link, NavLink, Outlet, useMatches } from 'react-router-dom'
-import { Avatar, Drawer, Dropdown, Grid, type MenuProps } from 'antd'
+import { Avatar, Dropdown, Grid, type MenuProps } from 'antd'
 import { authApi } from '@/entities'
-import { Button } from '@/shared/components'
+import { Button } from '@/shared/components/button'
+import { Drawer } from '@/shared/components/drawer'
 import { LanguageSwitcher } from '@/shared/components/language/change-language'
 import { SP_CONSTANT } from '@/shared/constants/localize'
 import { useLocaleRouter, useLogout, useTranslationCustom } from '@/shared/hooks'
@@ -14,6 +15,7 @@ import {
   MenuAlt01Icon,
   SearchMagnifyingGlassIcon,
   ShoppingCart01Icon,
+  UserCircleIcon,
 } from '@/shared/icons'
 import { useAuthStore } from '@/shared/stores'
 import type { AppRouteHandle } from '@/app/router/config/route-types'
@@ -52,6 +54,12 @@ export const UserLayout = () => {
     ? currentUser.fullName?.trim() || currentUser.userName || currentUser.email
     : ''
   const accountItems: MenuProps['items'] = [
+    {
+      key: 'profile',
+      icon: <UserCircleIcon aria-hidden focusable={false} />,
+      label: <Link to={buildPath('/profile')}>{t('profile')}</Link>,
+    },
+    { type: 'divider' },
     {
       key: 'logout',
       icon: <LogOutIcon aria-hidden focusable={false} />,
@@ -216,18 +224,28 @@ export const UserLayout = () => {
           <div className={styles.drawerDivider} />
           <LanguageSwitcher />
           {isAuthenticated ? (
-            <button
-              className={styles.drawerLogout}
-              disabled={isLoggingOut}
-              onClick={() => {
-                setDrawerOpen(false)
-                logout()
-              }}
-              type="button"
-            >
-              <LogOutIcon aria-hidden focusable={false} />
-              {isLoggingOut ? t('loggingOut') : t('logout')}
-            </button>
+            <>
+              <Link
+                className={styles.drawerProfile}
+                onClick={() => setDrawerOpen(false)}
+                to={buildPath('/profile')}
+              >
+                <UserCircleIcon aria-hidden focusable={false} />
+                {t('profile')}
+              </Link>
+              <button
+                className={styles.drawerLogout}
+                disabled={isLoggingOut}
+                onClick={() => {
+                  setDrawerOpen(false)
+                  logout()
+                }}
+                type="button"
+              >
+                <LogOutIcon aria-hidden focusable={false} />
+                {isLoggingOut ? t('loggingOut') : t('logout')}
+              </button>
+            </>
           ) : (
             <Link
               className={styles.drawerLogin}

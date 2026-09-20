@@ -9,7 +9,7 @@ import {
 import type { PagingRequest, PagingResponse } from "@/shared/types";
 
 const request = createApiRequester(systemApiClient);
-const path = "/api/v2/CatInstructorApplicationRequirement";
+const path = "/api/v2/InstructorApplicationRequirement";
 
 export const catInstructorApplicationRequirementApi = {
   getActive: (options?: ApiCallOptions) =>

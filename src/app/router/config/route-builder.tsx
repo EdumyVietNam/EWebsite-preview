@@ -44,13 +44,22 @@ const applyRoutePolicy = (
   inheritedPolicy?: AuthorizationPolicy,
 ): RouteObject => {
   const leaf = createLeafRoute(route);
-  if (!route.policy || route.policy === inheritedPolicy) return leaf;
+  if (
+    !route.policy ||
+    route.policy === AuthorizationPolicy.Public ||
+    route.policy === inheritedPolicy
+  ) {
+    return leaf;
+  }
 
   return {
     element: <RequirePolicy policy={route.policy} />,
     children: [leaf],
   };
 };
+
+const isPublicPolicy = (route: AppRouteConfig) =>
+  route.policy === AuthorizationPolicy.Public;
 
 export const buildConfiguredRoutes = (
   routes: readonly AppRouteConfig[],
@@ -62,14 +71,24 @@ export const buildConfiguredRoutes = (
   const fallbackRoutes = standaloneRoutes.filter((route) => route.path === "*");
   const userRoutes = byLayout(AppLayout.User);
   const publicUserRoutes = userRoutes.filter(
-    (route) => !route.requireAuth && !route.policy,
+    (route) => isPublicPolicy(route) || (!route.requireAuth && !route.policy),
   );
   const protectedUserRoutes = userRoutes.filter(
     (route) => route.requireAuth && !route.policy,
   );
-  const policyUserRoutes = userRoutes.filter((route) => route.policy);
+  const policyUserRoutes = userRoutes.filter(
+    (route) => route.policy && !isPublicPolicy(route),
+  );
   const adminRoutes = byLayout(AppLayout.Admin);
   const instructorRoutes = byLayout(AppLayout.Instructor);
+  const publicAdminRoutes = adminRoutes.filter(isPublicPolicy);
+  const protectedAdminRoutes = adminRoutes.filter(
+    (route) => !isPublicPolicy(route),
+  );
+  const publicInstructorRoutes = instructorRoutes.filter(isPublicPolicy);
+  const protectedInstructorRoutes = instructorRoutes.filter(
+    (route) => !isPublicPolicy(route),
+  );
 
   const configuredRoutes: RouteObject[] = [
     ...standaloneRoutes
@@ -95,13 +114,20 @@ export const buildConfiguredRoutes = (
     });
   }
 
-  if (adminRoutes.length > 0) {
+  if (publicAdminRoutes.length > 0) {
+    configuredRoutes.push({
+      element: <AdminLayout />,
+      children: publicAdminRoutes.map(createLeafRoute),
+    });
+  }
+
+  if (protectedAdminRoutes.length > 0) {
     configuredRoutes.push({
       element: <RequirePolicy policy={AuthorizationPolicy.AdminOrMaintainer} />,
       children: [
         {
           element: <AdminLayout />,
-          children: adminRoutes.map((route) =>
+          children: protectedAdminRoutes.map((route) =>
             applyRoutePolicy(route, AuthorizationPolicy.AdminOrMaintainer),
           ),
         },
@@ -109,13 +135,20 @@ export const buildConfiguredRoutes = (
     });
   }
 
-  if (instructorRoutes.length > 0) {
+  if (publicInstructorRoutes.length > 0) {
+    configuredRoutes.push({
+      element: <InstructorLayout />,
+      children: publicInstructorRoutes.map(createLeafRoute),
+    });
+  }
+
+  if (protectedInstructorRoutes.length > 0) {
     configuredRoutes.push({
       element: <RequirePolicy policy={AuthorizationPolicy.InstructorOnly} />,
       children: [
         {
           element: <InstructorLayout />,
-          children: instructorRoutes.map((route) =>
+          children: protectedInstructorRoutes.map((route) =>
             applyRoutePolicy(route, AuthorizationPolicy.InstructorOnly),
           ),
         },

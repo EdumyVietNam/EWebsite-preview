@@ -6,7 +6,7 @@ import type {
   UpdateExamRequest,
 } from '@/entities/dtos'
 import { examApi, type ImportWordQuestionsInput } from '@/entities/apis/course-module/exam.api'
-import { courseMutationKeys, courseQueryKeys } from '@/shared/api'
+import { courseMutationKeys, courseQueryKeys, systemQueryKeys } from '@/shared/api'
 import type { PagingRequest } from '@/shared/types'
 import {
   invalidateKeys,
@@ -34,6 +34,20 @@ export const examQueryOptions = {
       queryFn: ({ signal }) => examApi.pagination(request, { signal }),
     })
   },
+  instructorPagination: (params: PagingRequest) => {
+    const request = { ...params }
+    return queryOptions({
+      queryKey: courseQueryKeys.instructorExamList(request),
+      queryFn: ({ signal }) => examApi.instructorPagination(request, { signal }),
+    })
+  },
+  ownExamsPagination: (params: PagingRequest) => {
+    const request = { ...params }
+    return queryOptions({
+      queryKey: courseQueryKeys.ownExamList(request),
+      queryFn: ({ signal }) => examApi.ownExamsPagination(request, { signal }),
+    })
+  },
 } as const
 
 export const examMutationOptions = {
@@ -47,7 +61,8 @@ export const examMutationOptions = {
     mutationOptions({
       mutationKey: courseMutationKeys.exams.addToCart(),
       mutationFn: (examId: number) => examApi.addToCart(examId),
-      onSuccess: async () => invalidateKeys(queryClient, courseQueryKeys.enrollments()),
+      onSuccess: async () =>
+        invalidateKeys(queryClient, courseQueryKeys.enrollments(), systemQueryKeys.profileDashboard()),
     }),
   downloadTemplate: () =>
     mutationOptions({

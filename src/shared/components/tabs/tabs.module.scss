@@ -1,0 +1,49 @@
+@use '@/app/styles/variables' as *;
+
+.tabs {
+  min-width: 0;
+  color: $color-text-primary;
+  font-family: $font-sans;
+
+  :global(.ant-tabs-nav) {
+    margin-bottom: 1.25rem;
+  }
+
+  :global(.ant-tabs-tab) {
+    font-size: $font-size-body-small;
+    line-height: $line-height-body;
+    transition: transform 180ms ease, color 180ms ease;
+
+    &:hover {
+      transform: translateY(-1px);
+    }
+  }
+
+  :global(.ant-tabs-tab-btn) {
+    color: $color-text-secondary;
+
+    &:focus-visible {
+      border-radius: 0.25rem;
+      outline: 2px solid $color-border-focus;
+      outline-offset: 3px;
+    }
+  }
+
+  :global(.ant-tabs-tab-active .ant-tabs-tab-btn) {
+    color: $color-primary-600;
+    font-weight: $font-weight-bold;
+  }
+
+  :global(.ant-tabs-ink-bar) {
+    border-radius: 999px;
+    background: $color-primary-500;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tabs :global(.ant-tabs-tab) {
+    transition: none;
+
+    &:hover { transform: none; }
+  }
+}

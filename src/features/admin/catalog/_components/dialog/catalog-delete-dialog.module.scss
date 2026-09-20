@@ -1,0 +1,49 @@
+@use '@/app/styles/variables' as *;
+
+.confirmDialog {
+  :global(.ant-modal-content) {
+    display: flex;
+    aspect-ratio: 1;
+    flex-direction: column;
+  }
+
+  :global(.ant-modal-header),
+  :global(.ant-modal-footer) {
+    flex: none;
+  }
+
+  :global(.ant-modal-body) {
+    display: flex;
+    min-height: 0;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  :global(.ant-modal-content) :global(.ant-modal-footer) {
+    justify-content: center;
+    margin-top: 0;
+  }
+}
+
+.title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+
+  svg {
+    width: 1.5rem;
+    height: 1.5rem;
+    flex: none;
+    color: $color-error-600;
+  }
+}
+
+.message {
+  margin: 0;
+  color: $color-text-primary;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+}

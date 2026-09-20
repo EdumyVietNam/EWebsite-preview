@@ -11,6 +11,7 @@ export const AuthRole = {
 export type AuthRole = (typeof AuthRole)[keyof typeof AuthRole];
 
 export const AuthorizationPolicy = {
+  Public: "Public",
   AdminOnly: "AdminOnly",
   AdminOrMaintainer: "AdminOrMaintainer",
   InstructorOnly: "InstructorOnly",
@@ -33,7 +34,16 @@ export interface JwtClaims {
   roles: AuthRole[];
 }
 
-/** Thong tin nguoi dung hien tai tra ve tu GET /api/v2/User. */
+export interface ProfileCatalogItem {
+  id: number;
+  name: string | null;
+  code: string | null;
+  description: string | null;
+  status: GeneralStatus;
+  parentId: number | null;
+}
+
+/** Thông tin người dùng hiện tại trả về từ GET /api/v2/Profile. */
 export interface CurrentUser {
   id: string;
   userName: string;
@@ -47,6 +57,11 @@ export interface CurrentUser {
   gender: Gender | null;
   address: string | null;
   provinceId: number | null;
+  occupationId: number | null;
+  levelId: number | null;
+  province: ProfileCatalogItem | null;
+  occupation: ProfileCatalogItem | null;
+  level: ProfileCatalogItem | null;
   roles: string[];
   status: GeneralStatus;
   isGoogleLinked: boolean;

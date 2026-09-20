@@ -4,6 +4,7 @@ export const AUTHORIZATION_POLICY_ROLES: Record<
   AuthorizationPolicy,
   readonly AuthRole[]
 > = {
+  [AuthorizationPolicy.Public]: [],
   [AuthorizationPolicy.AdminOnly]: [AuthRole.Admin],
   [AuthorizationPolicy.AdminOrMaintainer]: [
     AuthRole.Admin,
@@ -27,7 +28,9 @@ export const hasAnyRole = (
 export const canAccessPolicy = (
   roles: readonly AuthRole[],
   policy: AuthorizationPolicy,
-) => hasAnyRole(roles, AUTHORIZATION_POLICY_ROLES[policy]);
+) =>
+  policy === AuthorizationPolicy.Public ||
+  hasAnyRole(roles, AUTHORIZATION_POLICY_ROLES[policy]);
 
 export type RouteAccessDecision = "loading" | "allow" | "login" | "not-found";
 
@@ -36,6 +39,7 @@ export const getRouteAccessDecision = (
   roles: readonly AuthRole[],
   policy?: AuthorizationPolicy,
 ): RouteAccessDecision => {
+  if (policy === AuthorizationPolicy.Public) return "allow";
   if (
     status === "hydrating" ||
     status === "refreshing" ||

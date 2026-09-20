@@ -8,6 +8,7 @@ import type { Enrollment } from "@/entities/models";
 import type {
   CourseDocumentUploadResponse,
   CourseResponse,
+  OwnCourseResponse,
   CourseThumbnailUploadResponse,
   CourseVideoUploadResponse,
 } from "@/entities/viewmodels";
@@ -83,6 +84,13 @@ export const courseApi = {
       data: payload,
       signal: options?.signal,
     }),
+  ownCoursesPagination: (payload: CoursePagingRequest, options?: ApiCallOptions) =>
+    courseRequest<PagingResponse<OwnCourseResponse>>({
+      method: "POST",
+      url: `${path}/OwnCoursesPagination`,
+      data: payload,
+      signal: options?.signal,
+    }),
   getById: (id: number, options?: ApiCallOptions) =>
     courseRequest<CourseResponse>({
       method: "GET",
@@ -93,6 +101,12 @@ export const courseApi = {
     courseRequest<void>({
       method: "DELETE",
       url: buildEndpoint(`${path}/:id`, { id }),
+      signal: options?.signal,
+    }),
+  disable: (id: number, options?: ApiCallOptions) =>
+    courseRequest<void>({
+      method: "DELETE",
+      url: buildEndpoint(`${path}/Disable/:id`, { id }),
       signal: options?.signal,
     }),
   update: (payload: UpdateCourseRequest, options?: ApiCallOptions) =>

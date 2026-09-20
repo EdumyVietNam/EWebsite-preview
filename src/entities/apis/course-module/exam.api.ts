@@ -8,6 +8,7 @@ import type { ExamEnrollment } from "@/entities/models";
 import type {
   ExamPaperResponse,
   ExamResponse,
+  OwnExamResponse,
   ExamResultResponse,
   QuestionImportResponse,
   WordQuestionImportResponse,
@@ -74,6 +75,21 @@ export const examApi = {
     courseRequest<PagingResponse<ExamResponse>>({
       method: "POST",
       url: `${path}/Pagination`,
+      data: payload,
+      signal: options?.signal,
+    }),
+  // Keep the backend's "Instuctor" spelling in the URL.
+  instructorPagination: (payload: PagingRequest, options?: ApiCallOptions) =>
+    courseRequest<PagingResponse<ExamResponse>>({
+      method: "POST",
+      url: `${path}/InstuctorPagination`,
+      data: payload,
+      signal: options?.signal,
+    }),
+  ownExamsPagination: (payload: PagingRequest, options?: ApiCallOptions) =>
+    courseRequest<PagingResponse<OwnExamResponse>>({
+      method: "POST",
+      url: `${path}/OwnExamsPagination`,
       data: payload,
       signal: options?.signal,
     }),

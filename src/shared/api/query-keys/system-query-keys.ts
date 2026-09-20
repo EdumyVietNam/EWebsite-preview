@@ -22,8 +22,24 @@ export const systemQueryKeys = {
   all: systemRootKey,
 
   profile: () => [...systemRootKey, 'profile'] as const,
+  profileDashboard: () =>
+    [...systemRootKey, 'profile', 'dashboard'] as const,
   profileDocuments: () =>
     [...systemRootKey, 'profile', 'documents'] as const,
+  jobProgress: (jobId: string) =>
+    [...systemRootKey, 'jobs', jobId, 'progress'] as const,
+
+  instructorRequests: () => [...systemRootKey, 'instructor-requests'] as const,
+  activeInstructorRequests: () =>
+    [...systemRootKey, 'instructor-requests', 'active'] as const,
+  instructorRequestList: (params: Readonly<PagingRequest>) =>
+    [...systemRootKey, 'instructor-requests', 'list', params] as const,
+  instructorRequestDetail: (id: number) =>
+    [...systemRootKey, 'instructor-requests', 'detail', id] as const,
+  instructorRequestsGrouped: () =>
+    [...systemRootKey, 'instructor-requests', 'grouped'] as const,
+  myInstructorRequestsGrouped: () =>
+    [...systemRootKey, 'instructor-requests', 'my', 'grouped'] as const,
 
   notifications: () => [...systemRootKey, 'notifications'] as const,
   notificationLists: () =>
@@ -96,6 +112,7 @@ export const systemQueryKeys = {
     documentTypes: createCatalogQueryKeys('document-types'),
     examCategories: createCatalogQueryKeys('exam-categories'),
     gradingRules: createCatalogQueryKeys('grading-rules'),
+    levels: createCatalogQueryKeys('levels'),
     instructorApplicationRequirements: createCatalogQueryKeys(
       'instructor-application-requirements',
     ),

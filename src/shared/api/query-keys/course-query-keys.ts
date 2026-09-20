@@ -29,6 +29,8 @@ export const courseQueryKeys = {
     [...courseRootKey, 'courses', 'list', params] as const,
   instructorCourseList: (params: Readonly<CoursePagingRequest>) =>
     [...courseRootKey, 'courses', 'instructor-list', params] as const,
+  ownCourseList: (params: Readonly<CoursePagingRequest>) =>
+    [...courseRootKey, 'courses', 'own-list', params] as const,
   courseDetails: () => [...courseRootKey, 'courses', 'detail'] as const,
   courseDetail: (courseId: number) =>
     [...courseRootKey, 'courses', 'detail', courseId] as const,
@@ -97,6 +99,10 @@ export const courseQueryKeys = {
   examLists: () => [...courseRootKey, 'exams', 'list'] as const,
   examList: (params: Readonly<PagingRequest>) =>
     [...courseRootKey, 'exams', 'list', params] as const,
+  instructorExamList: (params: Readonly<PagingRequest>) =>
+    [...courseRootKey, 'exams', 'instructor-list', params] as const,
+  ownExamList: (params: Readonly<PagingRequest>) =>
+    [...courseRootKey, 'exams', 'own-list', params] as const,
   examDetails: () => [...courseRootKey, 'exams', 'detail'] as const,
   examDetail: (examId: number) =>
     [...courseRootKey, 'exams', 'detail', examId] as const,

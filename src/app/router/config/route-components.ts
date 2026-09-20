@@ -9,6 +9,24 @@ export const HelpCenterPage = lazy(
 export const InstructorsPage = lazy(
   () => import('@/features/common/instructors/pages/instructors'),
 )
+export const ProfileOverviewPage = lazy(
+  () => import('@/features/user/overview/pages/overview'),
+)
+export const ProfileInformationPage = lazy(
+  () => import('@/features/user/information/pages/information'),
+)
+export const ProfileCoursesPage = lazy(
+  () => import('@/features/user/courses/pages/courses'),
+)
+export const ProfileExamsPage = lazy(
+  () => import('@/features/user/exams/pages/exams'),
+)
+export const ProfileInstructorApplicationPage = lazy(
+  () => import('@/features/user/instructor-application/pages/instructor-application'),
+)
+export const ProfileDocumentsPage = lazy(
+  () => import('@/features/user/documents/pages/documents'),
+)
 export const LoginPage = lazy(
   () => import('@/features/auth/login/pages/login'),
 )
@@ -39,6 +57,19 @@ export const GoogleCallbackPage = lazy(
 export const ManagementDashboardPage = lazy(
   () => import('@/features/admin/dashboard/pages/dashboard'),
 )
+export const AdminCourseTypesPage = lazy(
+  () => import('@/features/admin/catalog/course-types/pages/course-types'),
+)
+export const AdminDocumentTypesPage = lazy(() => import('@/features/admin/catalog/document-types/pages/document-types'))
+export const AdminExamCategoriesPage = lazy(() => import('@/features/admin/catalog/exam-categories/pages/exam-categories'))
+export const AdminInstructorRequirementsPage = lazy(() => import('@/features/admin/catalog/instructor-requirements/pages/instructor-requirements'))
+export const AdminLevelsPage = lazy(() => import('@/features/admin/catalog/levels/pages/levels'))
+export const AdminNotificationTypesPage = lazy(() => import('@/features/admin/catalog/notification-types/pages/notification-types'))
+export const AdminOccupationsPage = lazy(() => import('@/features/admin/catalog/occupations/pages/occupations'))
+export const AdminProvincesPage = lazy(() => import('@/features/admin/catalog/provinces/pages/provinces'))
+export const AdminSubjectCategoriesPage = lazy(() => import('@/features/admin/catalog/subject-categories/pages/subject-categories'))
+export const AdminTagsPage = lazy(() => import('@/features/admin/catalog/tags/pages/tags'))
+export const AdminVoucherTypesPage = lazy(() => import('@/features/admin/catalog/voucher-types/pages/voucher-types'))
 export const TeachingDashboardPage = lazy(
   () => import('@/features/instructor/dashboard/pages/dashboard'),
 )

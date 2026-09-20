@@ -8,7 +8,7 @@ export interface ToastItem {
   id: string
   message: string
   status: 'visible' | 'exiting'
-  type: 'error'
+  type: 'error' | 'success'
 }
 
 interface ToastRuntime {
@@ -19,7 +19,7 @@ interface ToastRuntime {
 
 interface ToastState {
   toasts: ToastItem[]
-  showError: (message: string) => string
+  show: (type: ToastItem['type'], message: string) => string
   dismiss: (id: string) => void
   pause: (id: string) => void
   resume: (id: string) => void
@@ -62,13 +62,13 @@ const scheduleDismiss = (id: string, remainingMs: number) => {
 
 export const useToastStore = create<ToastState>((set, get) => ({
   toasts: [],
-  showError: (message) => {
+  show: (type, message) => {
     const id = getNextToastId()
     const toast: ToastItem = {
       id,
       message,
       status: 'visible',
-      type: 'error',
+      type,
     }
     const currentToasts = get().toasts
     const overflowCount = Math.max(
@@ -133,6 +133,7 @@ export const useToastStore = create<ToastState>((set, get) => ({
 }))
 
 export const toast = {
-  error: (message: string) => useToastStore.getState().showError(message),
+  error: (message: string) => useToastStore.getState().show('error', message),
+  success: (message: string) => useToastStore.getState().show('success', message),
   dismiss: (id: string) => useToastStore.getState().dismiss(id),
 } as const

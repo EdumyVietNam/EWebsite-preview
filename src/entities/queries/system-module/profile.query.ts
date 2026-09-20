@@ -9,6 +9,14 @@ import {
 } from '@/entities/queries/shared'
 
 export const profileQueryOptions = {
+  getCurrent: () => queryOptions({
+    queryKey: authQueryKeys.currentUser(),
+    queryFn: ({ signal }) => profileApi.getCurrent({ signal }),
+  }),
+  getDashboard: () => queryOptions({
+    queryKey: systemQueryKeys.profileDashboard(),
+    queryFn: ({ signal }) => profileApi.getDashboard({ signal }),
+  }),
   getMyDocuments: () => queryOptions({
     queryKey: systemQueryKeys.profileDocuments(),
     queryFn: ({ signal }) => profileApi.getMyDocuments({ signal }),
@@ -27,17 +35,10 @@ export const profileMutationOptions = {
         authQueryKeys.currentUser(),
       ),
   }),
-  uploadAvatar: (queryClient: QueryClient) => mutationOptions({
+  uploadAvatar: () => mutationOptions({
     mutationKey: systemMutationKeys.profile.uploadAvatar(),
     mutationFn: ({ file, signal, onUploadProgress }: FileUploadMutationVariables) =>
       profileApi.uploadAvatar(file, { signal, onUploadProgress }),
-    onSuccess: async () =>
-      invalidateKeys(
-        queryClient,
-        systemQueryKeys.profile(),
-        authQueryKeys.profiles(),
-        authQueryKeys.currentUser(),
-      ),
   }),
   deleteUser: (queryClient: QueryClient) => mutationOptions({
     mutationKey: systemMutationKeys.profile.deleteUser(),

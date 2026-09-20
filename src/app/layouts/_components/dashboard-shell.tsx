@@ -3,12 +3,12 @@ import { Link } from "react-router-dom";
 import {
   Breadcrumb,
   Button,
-  Drawer,
   Grid,
   Layout,
   Menu,
   Typography,
 } from "antd";
+import { Drawer } from "@/shared/components/drawer";
 import { LanguageSwitcher } from "@/shared/components/language/change-language";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter, useTranslationCustom } from "@/shared/hooks";

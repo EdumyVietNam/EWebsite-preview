@@ -9,11 +9,16 @@ const createCatalogMutationKeys = (name: string) => ({
 
 export const systemMutationKeys = {
   all: root,
+  instructorRequests: {
+    create: () => [...resource('instructor-requests'), 'create'] as const,
+    update: () => [...resource('instructor-requests'), 'update'] as const,
+  },
   catalogs: {
     courseTypes: createCatalogMutationKeys('course-types'),
     documentTypes: createCatalogMutationKeys('document-types'),
     examCategories: createCatalogMutationKeys('exam-categories'),
     gradingRules: createCatalogMutationKeys('grading-rules'),
+    levels: createCatalogMutationKeys('levels'),
     instructorApplicationRequirements: createCatalogMutationKeys(
       'instructor-application-requirements',
     ),
