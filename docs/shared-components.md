@@ -19,9 +19,10 @@ qua `rootClassName`, không ghi đè class của caller.
 
 `Table<T>` giữ generic record type cùng các static helper của AntD như
 `Table.Column`, `Table.ColumnGroup`, `Table.Summary` và selection constants.
-Mặc định cuộn ngang bên trong bảng khi nội dung rộng hơn viewport; truyền
-`scroll` để thay thế. Empty text mặc định theo ngôn ngữ hiện tại và có thể
-override bằng `locale`.
+Mặc định bảng có đường phân cách cột, padding ô và typography đồng bộ; dùng
+`bordered={false}` nếu cần bỏ đường kẻ. Bảng cuộn ngang khi nội dung rộng hơn
+viewport; truyền `scroll={{}}` để tắt cuộn ngang. Empty text mặc định theo ngôn
+ngữ hiện tại và có thể override bằng `locale`.
 
 ```tsx
 type Row = { id: number; name: string }
@@ -40,6 +41,16 @@ const columns: TableProps<Row>['columns'] = [
 
 Server pagination, sorting và filtering vẫn do caller xử lý qua `onChange`;
 wrapper không tự gọi API hay thay đổi dữ liệu.
+
+Khi trang có khung bảng flex với chiều cao cố định và phân trang riêng, dùng
+`fillHeight` để bảng lấp đầy phần trống. Prop này không tự đặt chiều cao cho khung:
+
+```tsx
+<div className={styles.tableFrame}>
+  <Table<Row> fillHeight scroll={{}} pagination={false} columns={columns} dataSource={rows} />
+  <Pagination current={page} total={total} onChange={setPage} />
+</div>
+```
 
 ## Tabs
 

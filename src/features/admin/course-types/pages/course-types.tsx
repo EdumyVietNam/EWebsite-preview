@@ -250,9 +250,9 @@ const AdminCourseTypesPage = () => {
         )}
         <div className={styles.tableFrame}>
           <Table<CourseTypeResponse>
-            bordered
             columns={columns}
             dataSource={records}
+            fillHeight
             loading={listQuery.isPending || listQuery.isFetching}
             locale={{ emptyText: t("empty") }}
             pagination={false}

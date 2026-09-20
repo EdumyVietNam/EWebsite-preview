@@ -6,7 +6,13 @@
   color: $color-text-primary;
   font-family: $font-sans;
 
+  :global(.ant-spin-nested-loading),
+  :global(.ant-spin-container) {
+    min-width: 0;
+  }
+
   :global(.ant-table) {
+    min-width: 0;
     overflow: hidden;
     border: 1px solid $color-border-default;
     border-radius: 0.875rem;
@@ -32,8 +38,51 @@
     background: $color-surface-hover;
   }
 
+  :global(.ant-table-thead > tr > th),
+  :global(.ant-table-tbody > tr > td) {
+    padding: 0.65rem 0.5rem;
+  }
+
   :global(.ant-table-pagination) {
     font-family: $font-sans;
     font-size: $font-size-body-small;
+  }
+}
+
+.fillHeight {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+
+  :global(.ant-spin-nested-loading) {
+    min-height: 0;
+    flex: 1;
+  }
+
+  :global(.ant-spin-container) {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+  }
+
+  :global(.ant-table) {
+    flex: 1;
+  }
+
+  :global(.ant-table-container) {
+    height: 100%;
+  }
+}
+
+.noHorizontalScroll :global(.ant-table-content) {
+  overflow-x: hidden;
+}
+
+@media (max-width: 700px) {
+  .table :global(.ant-table-thead > tr > th),
+  .table :global(.ant-table-tbody > tr > td) {
+    padding-inline: 0.3rem;
+    font-size: 0.75rem;
   }
 }
