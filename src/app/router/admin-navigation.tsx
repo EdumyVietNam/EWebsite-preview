@@ -3,7 +3,6 @@ import {
   BellIcon,
   BookOpenIcon,
   ChartBarVertical01Icon,
-  FileCheckIcon,
   FileDocumentIcon,
   FolderIcon,
   LayersIcon,
@@ -55,37 +54,40 @@ export const ADMIN_NAVIGATION_GROUPS: readonly AdminNavigationGroup[] = [
       {
         key: "documentTypes",
         icon: <FileDocumentIcon aria-hidden focusable={false} />,
+        routeId: "admin-document-types",
       }, // CAT_DocumentType
       {
         key: "examCategories",
         icon: <FolderIcon aria-hidden focusable={false} />,
+        routeId: "admin-exam-categories",
       }, // CAT_ExamCategory
-      {
-        key: "gradingRules",
-        icon: <FileCheckIcon aria-hidden focusable={false} />,
-      }, // CAT_GradingRule
       {
         key: "instructorRequirements",
         icon: <UserCardIDIcon aria-hidden focusable={false} />,
+        routeId: "admin-instructor-requirements",
       }, // CAT_InstructorApplicationRequirement
-      { key: "levels", icon: <LayersIcon aria-hidden focusable={false} /> }, // CAT_Level
+      { key: "levels", icon: <LayersIcon aria-hidden focusable={false} />, routeId: "admin-levels" }, // CAT_Level
       {
         key: "notificationTypes",
         icon: <BellIcon aria-hidden focusable={false} />,
+        routeId: "admin-notification-types",
       }, // CAT_NotificationType
       {
         key: "occupations",
         icon: <UserCardIDIcon aria-hidden focusable={false} />,
+        routeId: "admin-occupations",
       }, // CAT_Occupation
-      { key: "provinces", icon: <MapPinIcon aria-hidden focusable={false} /> }, // CAT_Province
+      { key: "provinces", icon: <MapPinIcon aria-hidden focusable={false} />, routeId: "admin-provinces" }, // CAT_Province
       {
         key: "subjectCategories",
         icon: <BookOpenIcon aria-hidden focusable={false} />,
+        routeId: "admin-subject-categories",
       }, // CAT_SubjectCategory
-      { key: "tags", icon: <TagIcon aria-hidden focusable={false} /> }, // CAT_Tag
+      { key: "tags", icon: <TagIcon aria-hidden focusable={false} />, routeId: "admin-tags" }, // CAT_Tag
       {
         key: "voucherTypes",
         icon: <TicketVoucherIcon aria-hidden focusable={false} />,
+        routeId: "admin-voucher-types",
       }, // CAT_VoucherType
     ],
   },

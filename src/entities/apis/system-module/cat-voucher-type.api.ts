@@ -9,7 +9,7 @@ import {
 import type { PagingRequest, PagingResponse } from "@/shared/types";
 
 const request = createApiRequester(systemApiClient);
-const path = "/api/v2/CatVoucherType";
+const path = "/api/v2/VoucherType";
 
 export const catVoucherTypeApi = {
   getActive: (options?: ApiCallOptions) =>

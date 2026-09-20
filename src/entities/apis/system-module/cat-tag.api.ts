@@ -9,7 +9,7 @@ import {
 import type { PagingRequest, PagingResponse } from "@/shared/types";
 
 const request = createApiRequester(systemApiClient);
-const path = "/api/v2/CatTag";
+const path = "/api/v2/Tag";
 
 export const catTagApi = {
   getActive: (options?: ApiCallOptions) =>
