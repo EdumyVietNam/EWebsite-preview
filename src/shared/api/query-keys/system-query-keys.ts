@@ -22,6 +22,8 @@ export const systemQueryKeys = {
   all: systemRootKey,
 
   profile: () => [...systemRootKey, 'profile'] as const,
+  profileDashboard: () =>
+    [...systemRootKey, 'profile', 'dashboard'] as const,
   profileDocuments: () =>
     [...systemRootKey, 'profile', 'documents'] as const,
 

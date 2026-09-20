@@ -6,7 +6,7 @@ import {
   type UploadCourseThumbnailInput,
   type UploadCourseVideoInput,
 } from '@/entities/apis/course-module/course.api'
-import { courseMutationKeys, courseQueryKeys } from '@/shared/api'
+import { courseMutationKeys, courseQueryKeys, systemQueryKeys } from '@/shared/api'
 import { invalidateKeys, type UploadMutationVariables } from '@/entities/queries/shared'
 
 export const courseQueryOptions = {
@@ -29,6 +29,13 @@ export const courseQueryOptions = {
       queryFn: ({ signal }) => courseApi.instructorPagination(request, { signal }),
     })
   },
+  ownCoursesPagination: (params: CoursePagingRequest) => {
+    const request = { ...params }
+    return queryOptions({
+      queryKey: courseQueryKeys.ownCourseList(request),
+      queryFn: ({ signal }) => courseApi.ownCoursesPagination(request, { signal }),
+    })
+  },
   getById: (id: number) =>
     queryOptions({
       queryKey: courseQueryKeys.courseDetail(id),
@@ -48,7 +55,8 @@ export const courseMutationOptions = {
     mutationOptions({
       mutationKey: courseMutationKeys.courses.addToCart(),
       mutationFn: (courseId: number) => courseApi.addToCart(courseId),
-      onSuccess: async () => invalidateKeys(queryClient, courseQueryKeys.enrollments()),
+      onSuccess: async () =>
+        invalidateKeys(queryClient, courseQueryKeys.enrollments(), systemQueryKeys.profileDashboard()),
     }),
   delete: (queryClient: QueryClient) =>
     mutationOptions({
@@ -60,6 +68,13 @@ export const courseMutationOptions = {
           courseQueryKeys.courses(),
           courseQueryKeys.courseDetail(id),
         ),
+    }),
+  disable: (queryClient: QueryClient) =>
+    mutationOptions({
+      mutationKey: courseMutationKeys.courses.disable(),
+      mutationFn: (id: number) => courseApi.disable(id),
+      onSuccess: async (_, id) =>
+        invalidateKeys(queryClient, courseQueryKeys.courses(), courseQueryKeys.courseDetail(id)),
     }),
   update: (queryClient: QueryClient) =>
     mutationOptions({

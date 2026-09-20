@@ -1,5 +1,6 @@
 import type { UpdateProfileRequest } from "@/entities/dtos";
 import type {
+  ProfileDashboardResponse,
   ProfileResponse,
   UploadQueuedResponse,
   UserDocumentResponse,
@@ -21,6 +22,12 @@ export interface UploadUserDocumentInput {
 }
 
 export const profileApi = {
+  getDashboard: (options?: ApiCallOptions) =>
+    request<ProfileDashboardResponse>({
+      method: "GET",
+      url: `${path}/dashboard`,
+      signal: options?.signal,
+    }),
   update: (payload: UpdateProfileRequest, options?: ApiCallOptions) =>
     request<ProfileResponse>({
       method: "PUT",

@@ -9,6 +9,10 @@ import {
 } from '@/entities/queries/shared'
 
 export const profileQueryOptions = {
+  getDashboard: () => queryOptions({
+    queryKey: systemQueryKeys.profileDashboard(),
+    queryFn: ({ signal }) => profileApi.getDashboard({ signal }),
+  }),
   getMyDocuments: () => queryOptions({
     queryKey: systemQueryKeys.profileDocuments(),
     queryFn: ({ signal }) => profileApi.getMyDocuments({ signal }),

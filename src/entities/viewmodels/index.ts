@@ -42,6 +42,11 @@ export type { PaperQuestionResponse } from './paper-question-response'
 export type { PaymentOrderResponse } from './payment-order-response'
 export type { PaymentStatusResponse } from './payment-status-response'
 export type { ProfileResponse } from './profile-response'
+export type {
+  ProfileDashboardResponse,
+  RecentCourseEnrollmentResponse,
+  RecentExamEnrollmentResponse,
+} from './profile-dashboard-response'
 export type { ProvinceResponse } from './province-response'
 export type { QuestionImportResponse } from './question-import-response'
 export type { QuestionOptionResponse } from './question-option-response'

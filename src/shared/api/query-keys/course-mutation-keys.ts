@@ -18,6 +18,7 @@ export const courseMutationKeys = {
     update: () => [...resource('courses'), 'update'] as const,
     changeStatus: () => [...resource('courses'), 'change-status'] as const,
     delete: () => [...resource('courses'), 'delete'] as const,
+    disable: () => [...resource('courses'), 'disable'] as const,
     uploadVideo: () => [...resource('courses'), 'upload-video'] as const,
     uploadThumbnail: () => [...resource('courses'), 'upload-thumbnail'] as const,
     uploadDocument: () => [...resource('courses'), 'upload-document'] as const,

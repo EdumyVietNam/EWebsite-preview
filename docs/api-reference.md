@@ -3,15 +3,16 @@
 ## Phạm vi và cách đọc
 
 Catalog này phản ánh API objects đã khai báo trong `src/entities/apis` sau lần
-audit bốn backend modules, cộng với `InstructorRequestController`. Tổng cộng:
-32 controllers, 178 methods.
+audit bốn backend modules, cộng với `InstructorRequestController` và đối chiếu lại
+`CourseController`, `ExamController`, `ProfileController`. Tổng cộng:
+32 controllers, 183 methods.
 
 | Module | Controllers | Methods | Base URL env |
 | --- | ---: | ---: | --- |
 | Authentication | 3 | 13 | `VITE_AUTH_API_BASE_URL` |
-| Course Management | 12 | 72 | `VITE_COURSE_API_BASE_URL` |
+| Course Management | 12 | 76 | `VITE_COURSE_API_BASE_URL` |
 | Payment | 1 | 3 | `VITE_PAYMENT_API_BASE_URL` |
-| System Management | 16 | 90 | `VITE_SYSTEM_API_BASE_URL` |
+| System Management | 16 | 91 | `VITE_SYSTEM_API_BASE_URL` |
 
 Mỗi row dùng format `HTTP_VERB frontendMethod -> route`. Route được nối vào base
 URL của module. Request/response signature chi tiết nằm ngay trong API file và
@@ -126,8 +127,10 @@ File: `src/entities/apis/course-module/course.api.ts`
 | `getActive` | `GET /api/v2/Course` | Active list |
 | `pagination` | `POST /api/v2/Course/Pagination` | General paging |
 | `instructorPagination` | `POST /api/v2/Course/InstructorCoursePagination` | Instructor list |
+| `ownCoursesPagination` | `POST /api/v2/Course/OwnCoursesPagination` | Khóa học đã ghi danh của user hiện tại |
 | `getById` | `GET /api/v2/Course/:id` | Detail |
 | `delete` | `DELETE /api/v2/Course/:id` | Command |
+| `disable` | `DELETE /api/v2/Course/Disable/:id` | Route tương đối, dùng prefix chuẩn của course module |
 | `update` | `PUT /api/v2/Course/Update` | ID nằm trong payload |
 | `changeStatus` | `PUT /api/v2/Course/ChangeStatus` | ID/status nằm trong payload |
 | `uploadVideo` | `POST /api/v2/Course/UploadVideo/:lessonId` | Multipart; optional `encoderPreset` query |
@@ -186,6 +189,8 @@ File: `src/entities/apis/course-module/exam.api.ts`
 | `getActive` | `GET /api/v2/Exam/GetActive` | Active list |
 | `importQuestions` | `POST /api/v2/Exam/ImportQuestions` | Multipart |
 | `pagination` | `POST /api/v2/Exam/Pagination` | Paging |
+| `instructorPagination` | `POST /api/v2/Exam/InstuctorPagination` | Giữ nguyên lỗi chính tả `Instuctor` của BE |
+| `ownExamsPagination` | `POST /api/v2/Exam/OwnExamsPagination` | Đề thi đã ghi danh của user hiện tại; BE hiện yêu cầu role Instructor |
 | `createPaper` | `POST /api/v2/Exam/CreatePaper/:examId?count=...` | Creates attempt/paper |
 | `submit` | `POST /api/v2/Exam/SubmitExam/:attemptId` | Submit answers |
 | `delete` | `DELETE /api/v2/Exam/:id` | Command |
@@ -196,6 +201,11 @@ File: `src/entities/apis/course-module/exam.api.ts`
 | `importQuestionsFromWord` | `POST /api/v2/Exam/ImportQuestionFromWordTemplate/:examId` | Multipart |
 
 Companion: `examQueryOptions`, `examMutationOptions`.
+
+Hai điểm cần lưu ý từ backend: `InstuctorPagination` yêu cầu role Instructor
+nhưng hiện không lọc theo `CreatorId` (trả mọi đề đã Published);
+`OwnExamsPagination` lọc theo đề đã ghi danh của user nhưng cũng yêu cầu role
+Instructor. FE giữ nguyên contract hiện có, không tự sửa logic phân quyền này.
 
 ### JobController — `jobApi`
 
@@ -376,6 +386,7 @@ File: `src/entities/apis/system-module/profile.api.ts`
 | `uploadDocument` | `POST /api/v2/Profile/document` | Multipart + application type |
 | `getMyDocuments` | `GET /api/v2/Profile/documents` | Current user documents |
 | `deleteDocument` | `DELETE /api/v2/Profile/document/:id` | Delete document |
+| `getDashboard` | `GET /api/v2/Profile/dashboard` | Số lượng và 5 khóa học/đề thi gần đây của user hiện tại |
 
 Companion: `profileQueryOptions`, `profileMutationOptions`.
 

@@ -77,6 +77,21 @@ export const examApi = {
       data: payload,
       signal: options?.signal,
     }),
+  // Keep the backend's "Instuctor" spelling in the URL.
+  instructorPagination: (payload: PagingRequest, options?: ApiCallOptions) =>
+    courseRequest<PagingResponse<ExamResponse>>({
+      method: "POST",
+      url: `${path}/InstuctorPagination`,
+      data: payload,
+      signal: options?.signal,
+    }),
+  ownExamsPagination: (payload: PagingRequest, options?: ApiCallOptions) =>
+    courseRequest<PagingResponse<ExamResponse>>({
+      method: "POST",
+      url: `${path}/OwnExamsPagination`,
+      data: payload,
+      signal: options?.signal,
+    }),
   createPaper: (
     examId: number,
     count?: number | null,
