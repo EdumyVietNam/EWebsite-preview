@@ -302,14 +302,14 @@
         "revenue": "Revenue management"
       },
       "footer": {
-        "description": "The Edumy operations space brings account, catalog, learning content, and revenue management areas together.",
+        "description": "The operations and content management space for Edumy.",
         "securityTitle": "Keep admin access secure",
-        "securityDescription": "Use a trusted device. Never share passwords, verification codes, or access tokens.",
+        "securityDescription": "Never share passwords, verification codes, or access tokens.",
         "navigationTitle": "Useful links",
         "scopeTitle": "Administration areas",
-        "scopeNote": "Management screens will become available as they are completed.",
+        "scopeNote": "Sections will open as they are completed.",
         "supportTitle": "Administration support",
-        "supportDescription": "Trouble with your account, access, or platform operations? The Edumy team is here to help.",
+        "supportDescription": "Need help with your account or access? Contact the Edumy team.",
         "emailAction": "Email support"
       }
     },

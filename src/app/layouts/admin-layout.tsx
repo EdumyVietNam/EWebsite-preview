@@ -283,9 +283,6 @@ export const AdminLayout = () => {
           <div className={adminStyles.footerInner}>
             <div className={adminStyles.footerHero}>
               <div className={adminStyles.heroCopy}>
-                <span className={adminStyles.eyebrow}>
-                  {t("admin.portalLabel")}
-                </span>
                 <Link className={adminStyles.footerLogo} to={buildPath("/")}>
                   <img alt="" aria-hidden src="/favicon.png" />
                   <span>EDUMY</span>
@@ -329,7 +326,7 @@ export const AdminLayout = () => {
                 </p>
               </div>
 
-              <div className={`${adminStyles.footerColumn} ${adminStyles.supportCard}`}>
+              <div className={adminStyles.footerColumn}>
                 <div className={adminStyles.supportHeading}>
                   <HeadphonesIcon aria-hidden focusable={false} />
                   <h2>{t("admin.footer.supportTitle")}</h2>

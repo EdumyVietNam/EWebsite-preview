@@ -302,14 +302,14 @@
         "revenue": "Quản lý doanh thu"
       },
       "footer": {
-        "description": "Không gian điều hành Edumy, kết nối các khu vực quản lý tài khoản, danh mục, nội dung học tập và doanh thu.",
+        "description": "Không gian điều hành và quản lý nội dung Edumy.",
         "securityTitle": "Bảo mật khi quản trị",
-        "securityDescription": "Chỉ dùng thiết bị tin cậy. Không chia sẻ mật khẩu, mã xác thực hoặc token truy cập.",
+        "securityDescription": "Không chia sẻ mật khẩu, mã xác thực hoặc token truy cập.",
         "navigationTitle": "Liên kết hữu ích",
         "scopeTitle": "Phạm vi quản trị",
-        "scopeNote": "Các màn hình nghiệp vụ sẽ được mở khi hoàn thiện.",
+        "scopeNote": "Các mục sẽ mở khi hoàn thiện.",
         "supportTitle": "Hỗ trợ quản trị",
-        "supportDescription": "Gặp sự cố về tài khoản, quyền truy cập hoặc quá trình vận hành? Đội ngũ Edumy sẵn sàng hỗ trợ.",
+        "supportDescription": "Cần hỗ trợ tài khoản hoặc quyền truy cập? Liên hệ đội ngũ Edumy.",
         "emailAction": "Gửi email hỗ trợ"
       }
     },
