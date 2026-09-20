@@ -562,6 +562,7 @@
       "fileTooLarge": "File không được vượt quá 20 MB.",
       "uploadQueued": "Đã nhận file. Hệ thống đang xử lý tài liệu.",
       "uploadComplete": "Tài liệu đã được cập nhật thành công.",
+      "trackingFailed": "Không thể xử lý tài liệu. Vui lòng thử lại.",
       "uploadStillProcessing": "Chưa xác nhận xử lý xong. Hãy tải lại trang sau ít phút.",
       "deleted": "Đã xóa tài liệu.",
       "confirmDeleteTitle": "Xóa tài liệu?",

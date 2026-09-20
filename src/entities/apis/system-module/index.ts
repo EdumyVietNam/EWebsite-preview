@@ -5,6 +5,7 @@ export { catGradingRuleApi } from "./cat-grading-rule.api";
 export { catLevelApi } from './cat-level.api'
 export { catInstructorApplicationRequirementApi } from "./cat-instructor-application-requirement.api";
 export { instructorRequestApi } from './instructor-request.api'
+export { systemJobApi } from './job.api'
 export { catNotificationTypeApi } from "./cat-notification-type.api";
 export { catOccupationApi } from './cat-occupation.api'
 export { catProvinceApi } from "./cat-province.api";

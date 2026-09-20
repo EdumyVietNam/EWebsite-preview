@@ -11,6 +11,7 @@ export {
   instructorRequestMutationOptions,
   instructorRequestQueryOptions,
 } from './instructor-request.query'
+export { systemJobQueryOptions } from './job.query'
 export { catNotificationTypeMutationOptions, catNotificationTypeQueryOptions } from './cat-notification-type.query'
 export { catOccupationMutationOptions, catOccupationQueryOptions } from './cat-occupation.query'
 export { catProvinceMutationOptions, catProvinceQueryOptions } from './cat-province.query'

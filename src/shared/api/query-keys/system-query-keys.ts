@@ -26,6 +26,8 @@ export const systemQueryKeys = {
     [...systemRootKey, 'profile', 'dashboard'] as const,
   profileDocuments: () =>
     [...systemRootKey, 'profile', 'documents'] as const,
+  jobProgress: (jobId: string) =>
+    [...systemRootKey, 'jobs', jobId, 'progress'] as const,
 
   instructorRequests: () => [...systemRootKey, 'instructor-requests'] as const,
   activeInstructorRequests: () =>

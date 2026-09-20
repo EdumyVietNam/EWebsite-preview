@@ -562,6 +562,7 @@
       "fileTooLarge": "Files must not exceed 20 MB.",
       "uploadQueued": "File received. Your document is being processed.",
       "uploadComplete": "Your document has been updated.",
+      "trackingFailed": "The document could not be processed. Please try again.",
       "uploadStillProcessing": "Completion has not been confirmed. Please refresh after a few minutes.",
       "deleted": "Document deleted.",
       "confirmDeleteTitle": "Delete document?",

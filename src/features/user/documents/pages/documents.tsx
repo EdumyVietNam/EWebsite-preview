@@ -5,6 +5,7 @@ import {
   catInstructorApplicationRequirementQueryOptions,
   profileMutationOptions,
   profileQueryOptions,
+  systemJobQueryOptions,
 } from "@/entities";
 import type {
   InstructorApplicationRequirementResponse,
@@ -17,14 +18,18 @@ import { Button, Dialog } from "@/shared/components";
 import { GeneralStatus } from "@/shared/constants";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter, useTranslationCustom } from "@/shared/hooks";
-import { CloudUploadIcon, FileCheckIcon, FileDocumentIcon, TrashEmptyIcon } from "@/shared/icons";
+import {
+  CloudUploadIcon,
+  FileCheckIcon,
+  FileDocumentIcon,
+  TrashEmptyIcon,
+} from "@/shared/icons";
 import { formatDate, formatNumber } from "@/shared/lib/i18n";
 import { toast } from "@/shared/ui";
 import styles from "./documents.module.scss";
 
 const MAX_FILE_BYTES = 20 * 1024 * 1024;
-const POLL_INTERVAL_MS = 2_000;
-const UPLOAD_WAIT_MS = 60_000;
+const UPLOAD_WAIT_MS = 5 * 60_000;
 const allowedMimeByExtension: Record<string, string> = {
   jpg: "image/jpeg",
   jpeg: "image/jpeg",
@@ -38,8 +43,7 @@ const allowedMimeByExtension: Record<string, string> = {
 
 interface PendingUpload {
   requirementId: number;
-  previousDocumentId: number | null;
-  previousUploadedAt: string | null;
+  jobId: string;
   startedAt: number;
 }
 
@@ -70,14 +74,22 @@ const RequirementCard = ({
     <article className={styles.card}>
       <div className={styles.cardHeading}>
         <span aria-hidden="true" className={styles.cardIcon}>
-          {document ? <FileCheckIcon focusable={false} /> : <FileDocumentIcon focusable={false} />}
+          {document ? (
+            <FileCheckIcon focusable={false} />
+          ) : (
+            <FileDocumentIcon focusable={false} />
+          )}
         </span>
         <div className={styles.cardTitle}>
           <h2>{requirement.name}</h2>
           <p>{requirement.description || t("defaultDescription")}</p>
         </div>
         <span className={document ? styles.completeBadge : styles.missingBadge}>
-          {processing ? t("processing") : document ? t("uploaded") : t("missing")}
+          {processing
+            ? t("processing")
+            : document
+              ? t("uploaded")
+              : t("missing")}
         </span>
       </div>
 
@@ -85,8 +97,14 @@ const RequirementCard = ({
         <div className={styles.fileDetails}>
           <FileDocumentIcon aria-hidden focusable={false} />
           <div>
-            <strong title={document.fileName || undefined}>{document.fileName || t("unnamedFile")}</strong>
-            <span>{t("uploadedOn", { date: formatDate(document.uploadedAt, language) })}</span>
+            <strong title={document.fileName || undefined}>
+              {document.fileName || t("unnamedFile")}
+            </strong>
+            <span>
+              {t("uploadedOn", {
+                date: formatDate(document.uploadedAt, language),
+              })}
+            </span>
           </div>
         </div>
       ) : (
@@ -114,11 +132,17 @@ const RequirementCard = ({
         >
           {document ? t("replace") : t("upload")}
         </Button>
-        {document?.fileViewUrl && /^https?:\/\//i.test(document.fileViewUrl) && (
-          <a className={styles.viewLink} href={document.fileViewUrl} rel="noopener noreferrer" target="_blank">
-            {t("viewFile")}
-          </a>
-        )}
+        {document?.fileViewUrl &&
+          /^https?:\/\//i.test(document.fileViewUrl) && (
+            <a
+              className={styles.viewLink}
+              href={document.fileViewUrl}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              {t("viewFile")}
+            </a>
+          )}
         {document && (
           <Button
             aria-label={t("deleteFileFor", { name: requirement.name })}
@@ -141,56 +165,79 @@ const ProfileDocumentsPage = () => {
   });
   const { language } = useLocaleRouter();
   const queryClient = useQueryClient();
-  const [pendingUpload, setPendingUpload] = useState<PendingUpload | null>(null);
-  const [deleteTarget, setDeleteTarget] = useState<UserDocumentResponse | null>(null);
-  const requirementsQuery = useQuery(catInstructorApplicationRequirementQueryOptions.getActive());
-  const documentsQuery = useQuery({
-    ...profileQueryOptions.getMyDocuments(),
-    refetchInterval: pendingUpload ? POLL_INTERVAL_MS : false,
-  });
-  const uploadMutation = useMutation(profileMutationOptions.uploadDocument(queryClient));
-  const deleteMutation = useMutation(profileMutationOptions.deleteDocument(queryClient));
+  const [pendingUpload, setPendingUpload] = useState<PendingUpload | null>(
+    null,
+  );
+  const [deleteTarget, setDeleteTarget] = useState<UserDocumentResponse | null>(
+    null,
+  );
+  const requirementsQuery = useQuery(
+    catInstructorApplicationRequirementQueryOptions.getActive(),
+  );
+  const documentsQuery = useQuery(profileQueryOptions.getMyDocuments());
+  const jobProgressQuery = useQuery(
+    systemJobQueryOptions.trackingProgress(pendingUpload?.jobId ?? ""),
+  );
+  const uploadMutation = useMutation(
+    profileMutationOptions.uploadDocument(queryClient),
+  );
+  const deleteMutation = useMutation(
+    profileMutationOptions.deleteDocument(queryClient),
+  );
 
   const requirements = requirementsQuery.data ?? [];
   const documents = documentsQuery.data ?? [];
-  const activeRequirements = requirements.filter((item) => item.status === GeneralStatus.Active);
+  const activeRequirements = requirements.filter(
+    (item) => item.status === GeneralStatus.Active,
+  );
   const activeIds = new Set(activeRequirements.map((item) => item.id));
   const currentByRequirement = new Map<number, UserDocumentResponse>();
   for (const document of documents) {
-    if (document.status !== GeneralStatus.Active || !activeIds.has(document.applicationTypeId)) continue;
+    if (
+      document.status !== GeneralStatus.Active ||
+      !activeIds.has(document.applicationTypeId)
+    )
+      continue;
     const current = currentByRequirement.get(document.applicationTypeId);
-    if (!current || new Date(document.uploadedAt).getTime() > new Date(current.uploadedAt).getTime()) {
+    if (
+      !current ||
+      new Date(document.uploadedAt).getTime() >
+        new Date(current.uploadedAt).getTime()
+    ) {
       currentByRequirement.set(document.applicationTypeId, document);
     }
   }
   const historicalDocuments = documents.filter(
-    (document) => document.status === GeneralStatus.Active
-      && currentByRequirement.get(document.applicationTypeId)?.id !== document.id,
+    (document) =>
+      document.status === GeneralStatus.Active &&
+      currentByRequirement.get(document.applicationTypeId)?.id !== document.id,
   );
 
   useEffect(() => {
     if (!pendingUpload) return;
-    const current = documentsQuery.data
-      ?.filter((document) => document.applicationTypeId === pendingUpload.requirementId
-        && document.status === GeneralStatus.Active)
-      .sort((a, b) => new Date(b.uploadedAt).getTime() - new Date(a.uploadedAt).getTime())[0];
-    if (!current || (
-      current.id === pendingUpload.previousDocumentId
-      && current.uploadedAt === pendingUpload.previousUploadedAt
-    )) return;
+    const progress = jobProgressQuery.data;
+    if (progress?.jobId !== pendingUpload.jobId) return;
+    if (progress.status === "Completed") {
+      window.location.reload();
+      return;
+    }
+    if (progress.status !== "Failed") return;
     const timeout = window.setTimeout(() => {
       setPendingUpload(null);
-      toast.success(t("uploadComplete"));
+      toast.error(progress.error?.trim() || t("trackingFailed"));
     }, 0);
     return () => window.clearTimeout(timeout);
-  }, [documentsQuery.data, pendingUpload, t]);
+  }, [jobProgressQuery.data, pendingUpload, t]);
 
   useEffect(() => {
     if (!pendingUpload) return;
-    const timeout = window.setTimeout(() => {
-      setPendingUpload(null);
-      toast.error(t("uploadStillProcessing"));
-    }, Math.max(0, UPLOAD_WAIT_MS - (Date.now() - pendingUpload.startedAt)));
+    const timeout = window.setTimeout(
+      () => {
+        setPendingUpload(null);
+        toast.error(t("uploadStillProcessing"));
+      },
+      Math.max(0, UPLOAD_WAIT_MS - (Date.now() - pendingUpload.startedAt)),
+    );
     return () => window.clearTimeout(timeout);
   }, [pendingUpload, t]);
 
@@ -206,13 +253,18 @@ const ProfileDocumentsPage = () => {
     }
     if (uploadMutation.isPending || pendingUpload) return;
 
-    const current = currentByRequirement.get(requirementId);
     try {
-      await uploadMutation.mutateAsync({ file, applicationTypeId: requirementId });
+      const response = await uploadMutation.mutateAsync({
+        file,
+        applicationTypeId: requirementId,
+      });
+      if (!response.jobId?.trim()) {
+        toast.error(t("trackingFailed"));
+        return;
+      }
       setPendingUpload({
         requirementId,
-        previousDocumentId: current?.id ?? null,
-        previousUploadedAt: current?.uploadedAt ?? null,
+        jobId: response.jobId,
         startedAt: Date.now(),
       });
       toast.success(t("uploadQueued"));
@@ -234,7 +286,10 @@ const ProfileDocumentsPage = () => {
 
   const isLoading = requirementsQuery.isPending || documentsQuery.isPending;
   const isError = requirementsQuery.isError || documentsQuery.isError;
-  const busy = uploadMutation.isPending || deleteMutation.isPending || Boolean(pendingUpload);
+  const busy =
+    uploadMutation.isPending ||
+    deleteMutation.isPending ||
+    Boolean(pendingUpload);
 
   return (
     <ProfileCollectionLayout
@@ -243,25 +298,38 @@ const ProfileDocumentsPage = () => {
       description={t("description")}
     >
       {isLoading ? (
-        <div aria-busy="true" aria-label={t("loading")} className={styles.loading}>
+        <div
+          aria-busy="true"
+          aria-label={t("loading")}
+          className={styles.loading}
+        >
           <Skeleton active paragraph={{ rows: 5 }} />
         </div>
       ) : isError ? (
         <div className={styles.error}>
           <Alert message={t("loadError")} showIcon type="error" />
-          <Button onClick={() => { void requirementsQuery.refetch(); void documentsQuery.refetch(); }}>
+          <Button
+            onClick={() => {
+              void requirementsQuery.refetch();
+              void documentsQuery.refetch();
+            }}
+          >
             {t("retry")}
           </Button>
         </div>
       ) : (
         <>
           <div className={styles.summary}>
-            <span aria-hidden="true" className={styles.summaryIcon}><CloudUploadIcon focusable={false} /></span>
+            <span aria-hidden="true" className={styles.summaryIcon}>
+              <CloudUploadIcon focusable={false} />
+            </span>
             <div>
-              <strong>{t("progress", {
-                completed: formatNumber(currentByRequirement.size, language),
-                total: formatNumber(activeRequirements.length, language),
-              })}</strong>
+              <strong>
+                {t("progress", {
+                  completed: formatNumber(currentByRequirement.size, language),
+                  total: formatNumber(activeRequirements.length, language),
+                })}
+              </strong>
               <p>{t("formats")}</p>
             </div>
           </div>
@@ -293,10 +361,22 @@ const ProfileDocumentsPage = () => {
                   <li key={document.id}>
                     <FileDocumentIcon aria-hidden focusable={false} />
                     <span>{document.fileName || t("unnamedFile")}</span>
-                    {document.fileViewUrl && /^https?:\/\//i.test(document.fileViewUrl) && (
-                      <a href={document.fileViewUrl} rel="noopener noreferrer" target="_blank">{t("viewFile")}</a>
-                    )}
-                    <Button disabled={busy} onClick={() => setDeleteTarget(document)}>{t("delete")}</Button>
+                    {document.fileViewUrl &&
+                      /^https?:\/\//i.test(document.fileViewUrl) && (
+                        <a
+                          href={document.fileViewUrl}
+                          rel="noopener noreferrer"
+                          target="_blank"
+                        >
+                          {t("viewFile")}
+                        </a>
+                      )}
+                    <Button
+                      disabled={busy}
+                      onClick={() => setDeleteTarget(document)}
+                    >
+                      {t("delete")}
+                    </Button>
                   </li>
                 ))}
               </ul>
@@ -313,7 +393,11 @@ const ProfileDocumentsPage = () => {
         onCancel={() => setDeleteTarget(null)}
         onOk={() => void deleteDocument()}
       >
-        <p>{t("confirmDeleteDescription", { name: deleteTarget?.fileName || t("unnamedFile") })}</p>
+        <p>
+          {t("confirmDeleteDescription", {
+            name: deleteTarget?.fileName || t("unnamedFile"),
+          })}
+        </p>
       </Dialog>
     </ProfileCollectionLayout>
   );
