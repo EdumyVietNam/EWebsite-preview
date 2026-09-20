@@ -416,7 +416,6 @@
       "save": "Lưu thay đổi",
       "saving": "Đang lưu...",
       "saved": "Thông tin cá nhân đã được cập nhật.",
-      "cancel": "Hủy thay đổi",
       "validation": {
         "fullNameRequired": "Vui lòng nhập họ và tên",
         "fullNameTooLong": "Họ và tên không được quá 150 ký tự",

@@ -416,7 +416,6 @@
       "save": "Save changes",
       "saving": "Saving...",
       "saved": "Your profile has been updated.",
-      "cancel": "Discard changes",
       "validation": {
         "fullNameRequired": "Please enter your full name",
         "fullNameTooLong": "Full name must be at most 150 characters",

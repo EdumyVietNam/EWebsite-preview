@@ -1,279 +1,431 @@
-import { useRef, useState } from 'react'
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { Alert, Avatar } from 'antd'
-import { useForm, useWatch } from 'react-hook-form'
-import { z } from 'zod'
+import { useRef, useState } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Alert, Avatar } from "antd";
+import { useForm, useWatch } from "react-hook-form";
+import { z } from "zod";
 import {
   catOccupationQueryOptions,
   catProvinceQueryOptions,
   profileApi,
   profileMutationOptions,
-} from '@/entities'
-import { ProfileSidebar } from '@/features/user/_components/profile-sidebar'
-import { Button } from '@/shared/components'
-import { getApiError } from '@/shared/api'
-import { authQueryKeys } from '@/shared/api'
-import { Gender, type Gender as GenderValue } from '@/shared/constants'
-import { SP_CONSTANT } from '@/shared/constants/localize'
-import { useTranslationCustom } from '@/shared/hooks'
-import { CameraIcon } from '@/shared/icons'
-import type { CurrentUser } from '@/shared/auth'
-import { useAuthStore } from '@/shared/stores'
-import { toast } from '@/shared/ui'
-import styles from './information.module.scss'
+} from "@/entities";
+import { ProfileSidebar } from "@/features/user/_components/profile-sidebar";
+import { Button } from "@/shared/components";
+import { getApiError } from "@/shared/api";
+import { authQueryKeys } from "@/shared/api";
+import { Gender, type Gender as GenderValue } from "@/shared/constants";
+import { SP_CONSTANT } from "@/shared/constants/localize";
+import { useTranslationCustom } from "@/shared/hooks";
+import { CameraIcon } from "@/shared/icons";
+import type { CurrentUser } from "@/shared/auth";
+import { useAuthStore } from "@/shared/stores";
+import { toast } from "@/shared/ui";
+import styles from "./information.module.scss";
 
-const allowedImageTypes = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/bmp'])
+const allowedImageTypes = new Set([
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+  "image/bmp",
+]);
 
 const initials = (name: string) =>
-  name.trim().split(/\s+/).slice(0, 2).map((part) => Array.from(part)[0]).join('').toLocaleUpperCase()
+  name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => Array.from(part)[0])
+    .join("")
+    .toLocaleUpperCase();
 
 interface ProfileFormValues {
-  fullName: string
-  dateOfBirth: string
-  gender: string
-  address: string
-  provinceId: string
-  wardId: string
-  occupationId: string
+  fullName: string;
+  dateOfBirth: string;
+  gender: string;
+  address: string;
+  provinceId: string;
+  wardId: string;
+  occupationId: string;
 }
 
 const getFormValues = (user: CurrentUser | null): ProfileFormValues => ({
-  fullName: user?.fullName ?? '',
-  dateOfBirth: user?.dateOfBirth?.slice(0, 10) ?? '',
-  gender: user?.gender == null ? '' : String(user.gender),
-  address: user?.address ?? '',
-  provinceId: user?.provinceId == null ? '' : String(user.province?.parentId ?? user.provinceId),
-  wardId: user?.province?.parentId == null ? '' : String(user.provinceId),
-  occupationId: user?.occupationId == null ? '' : String(user.occupationId),
-})
+  fullName: user?.fullName ?? "",
+  dateOfBirth: user?.dateOfBirth?.slice(0, 10) ?? "",
+  gender: user?.gender == null ? "" : String(user.gender),
+  address: user?.address ?? "",
+  provinceId:
+    user?.provinceId == null
+      ? ""
+      : String(user.province?.parentId ?? user.provinceId),
+  wardId: user?.province?.parentId == null ? "" : String(user.provinceId),
+  occupationId: user?.occupationId == null ? "" : String(user.occupationId),
+});
 
 const isValidDate = (value: string) => {
-  if (!value) return true
-  const date = new Date(`${value}T00:00:00.000Z`)
-  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value
-}
+  if (!value) return true;
+  const date = new Date(`${value}T00:00:00.000Z`);
+  return (
+    !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value
+  );
+};
 
 const ProfileInformationPage = () => {
-  const { t } = useTranslationCustom({ keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.profileInformation })
-  const currentUser = useAuthStore((state) => state.currentUser)
-  const queryClient = useQueryClient()
-  const inputRef = useRef<HTMLInputElement>(null)
-  const [avatarQueued, setAvatarQueued] = useState(false)
-  const [saved, setSaved] = useState(false)
-  const avatarMutation = useMutation(profileMutationOptions.uploadAvatar(queryClient))
-  const updateMutation = useMutation(profileMutationOptions.update(queryClient))
-  const provinceQuery = useQuery(catProvinceQueryOptions.getActive())
-  const occupationQuery = useQuery(catOccupationQueryOptions.getActive())
-  const displayName = currentUser?.fullName.trim() || currentUser?.userName || currentUser?.email || ''
+  const { t } = useTranslationCustom({
+    keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.profileInformation,
+  });
+  const currentUser = useAuthStore((state) => state.currentUser);
+  const queryClient = useQueryClient();
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [avatarQueued, setAvatarQueued] = useState(false);
+  const avatarMutation = useMutation(
+    profileMutationOptions.uploadAvatar(queryClient),
+  );
+  const updateMutation = useMutation(
+    profileMutationOptions.update(queryClient),
+  );
+  const provinceQuery = useQuery(catProvinceQueryOptions.getActive());
+  const occupationQuery = useQuery(catOccupationQueryOptions.getActive());
+  const displayName =
+    currentUser?.fullName.trim() ||
+    currentUser?.userName ||
+    currentUser?.email ||
+    "";
   const schema = z.object({
-    fullName: z.string().trim().min(1, t('validation.fullNameRequired')).max(150, t('validation.fullNameTooLong')),
-    dateOfBirth: z.string().refine(isValidDate, t('validation.invalidDate')),
-    gender: z.string().refine((value) => value === '' || ['0', '1', '2'].includes(value)),
+    fullName: z
+      .string()
+      .trim()
+      .min(1, t("validation.fullNameRequired"))
+      .max(150, t("validation.fullNameTooLong")),
+    dateOfBirth: z.string().refine(isValidDate, t("validation.invalidDate")),
+    gender: z
+      .string()
+      .refine((value) => value === "" || ["0", "1", "2"].includes(value)),
     address: z.string(),
     provinceId: z.string(),
     wardId: z.string(),
     occupationId: z.string(),
-  })
-  const { register, control, handleSubmit, reset, setValue, formState: { errors, isDirty } } = useForm<ProfileFormValues>({
+  });
+  const {
+    register,
+    control,
+    handleSubmit,
+    setValue,
+    formState: { errors, isDirty },
+  } = useForm<ProfileFormValues>({
     resolver: zodResolver(schema),
     values: getFormValues(currentUser),
-  })
-  const selectedProvinceId = useWatch({ control, name: 'provinceId' })
-  const provinceOptions = provinceQuery.data?.filter((province) => province.parentId === null) ?? []
-  const wardOptions = provinceOptions.find((province) => province.id === Number(selectedProvinceId))?.children ?? []
-  const occupationOptions = occupationQuery.data?.filter((occupation) => occupation.parentId === null)
-    .flatMap((occupation) => [occupation, ...(occupation.children ?? [])]) ?? []
+  });
+  const selectedProvinceId = useWatch({ control, name: "provinceId" });
+  const provinceOptions =
+    provinceQuery.data?.filter((province) => province.parentId === null) ?? [];
+  const wardOptions =
+    provinceOptions.find(
+      (province) => province.id === Number(selectedProvinceId),
+    )?.children ?? [];
+  const occupationOptions =
+    occupationQuery.data
+      ?.filter((occupation) => occupation.parentId === null)
+      .flatMap((occupation) => [occupation, ...(occupation.children ?? [])]) ??
+    [];
 
   const save = handleSubmit(async (values) => {
-    if (!currentUser) return
+    if (!currentUser) return;
     const payload = {
       fullName: values.fullName.trim(),
-      dateOfBirth: values.dateOfBirth ? `${values.dateOfBirth}T00:00:00.000Z` : null,
-      gender: values.gender === '' ? null : Number(values.gender) as GenderValue,
+      dateOfBirth: values.dateOfBirth
+        ? `${values.dateOfBirth}T00:00:00.000Z`
+        : null,
+      gender:
+        values.gender === "" ? null : (Number(values.gender) as GenderValue),
       address: values.address.trim() || null,
-      provinceId: values.wardId ? Number(values.wardId) : values.provinceId ? Number(values.provinceId) : null,
+      provinceId: values.wardId
+        ? Number(values.wardId)
+        : values.provinceId
+          ? Number(values.provinceId)
+          : null,
       occupationId: values.occupationId ? Number(values.occupationId) : null,
       levelId: currentUser.levelId,
-    }
+    };
 
     try {
-      const response = await updateMutation.mutateAsync(payload)
+      const response = await updateMutation.mutateAsync(payload);
       const nextUser: CurrentUser = {
         ...currentUser,
         ...response,
-        province: response.provinceId === currentUser.provinceId ? currentUser.province : null,
-        occupation: response.occupationId === currentUser.occupationId ? currentUser.occupation : null,
+        province:
+          response.provinceId === currentUser.provinceId
+            ? currentUser.province
+            : null,
+        occupation:
+          response.occupationId === currentUser.occupationId
+            ? currentUser.occupation
+            : null,
         level: currentUser.level,
-      }
-      useAuthStore.getState().completeAuthentication(nextUser)
-      queryClient.setQueryData(authQueryKeys.currentUser(), nextUser)
-      setSaved(true)
+      };
+      useAuthStore.getState().completeAuthentication(nextUser);
+      queryClient.setQueryData(authQueryKeys.currentUser(), nextUser);
+      toast.success(t("saved"));
       try {
-        const refreshedUser = await profileApi.getCurrent()
-        useAuthStore.getState().completeAuthentication(refreshedUser)
-        queryClient.setQueryData(authQueryKeys.currentUser(), refreshedUser)
+        const refreshedUser = await profileApi.getCurrent();
+        useAuthStore.getState().completeAuthentication(refreshedUser);
+        queryClient.setQueryData(authQueryKeys.currentUser(), refreshedUser);
       } catch {
         // Keep the confirmed update response if refreshing the catalog objects fails.
       }
     } catch (error) {
-      toast.error(getApiError(error).message)
+      toast.error(getApiError(error).message);
     }
-  })
+  });
 
   const uploadAvatar = (file: File | undefined) => {
-    if (!file) return
+    if (!file) return;
     if (!allowedImageTypes.has(file.type) || file.size === 0) {
-      toast.error(t('avatarInvalid'))
-      return
+      toast.error(t("avatarInvalid"));
+      return;
     }
-    setAvatarQueued(false)
-    avatarMutation.mutate({ file }, {
-      onSuccess: () => setAvatarQueued(true),
-      onError: (error) => toast.error(getApiError(error).message),
-    })
-  }
+    setAvatarQueued(false);
+    avatarMutation.mutate(
+      { file },
+      {
+        onSuccess: () => setAvatarQueued(true),
+        onError: (error) => toast.error(getApiError(error).message),
+      },
+    );
+  };
 
   return (
     <div className={styles.page}>
       <div className={styles.layout}>
         <ProfileSidebar />
-        <section aria-labelledby="profile-information-title" className={styles.main}>
+        <section
+          aria-labelledby="profile-information-title"
+          className={styles.main}
+        >
           <div className={styles.heading}>
-            <h1 id="profile-information-title">{t('title')}</h1>
-            <p>{t('description')}</p>
+            <h1 id="profile-information-title">{t("title")}</h1>
+            <p>{t("description")}</p>
           </div>
 
           <div className={styles.card}>
             <div className={styles.avatarBlock}>
               <input
                 accept="image/jpeg,image/png,image/webp,image/bmp"
-                aria-label={t('avatarChoose')}
+                aria-label={t("avatarChoose")}
                 className={styles.fileInput}
                 disabled={avatarMutation.isPending}
                 onChange={(event) => {
-                  uploadAvatar(event.target.files?.[0])
-                  event.target.value = ''
+                  uploadAvatar(event.target.files?.[0]);
+                  event.target.value = "";
                 }}
                 ref={inputRef}
                 type="file"
               />
               <button
-                aria-label={t('avatarChoose')}
+                aria-label={t("avatarChoose")}
                 className={styles.avatarButton}
                 disabled={avatarMutation.isPending}
                 onClick={() => inputRef.current?.click()}
                 type="button"
               >
-                <Avatar className={styles.avatar} size={92} src={currentUser?.avatarUrl || undefined}>
+                <Avatar
+                  className={styles.avatar}
+                  size={92}
+                  src={currentUser?.avatarUrl || undefined}
+                >
                   {initials(displayName)}
                 </Avatar>
-                <span className={styles.avatarEdit}><CameraIcon aria-hidden focusable={false} /></span>
+                <span className={styles.avatarEdit}>
+                  <CameraIcon aria-hidden focusable={false} />
+                </span>
               </button>
               <div className={styles.avatarInfo}>
-                <h2>{t('avatarTitle')}</h2>
-                <p>{avatarMutation.isPending ? t('avatarUploading') : t('avatarHint')}</p>
+                <h2>{t("avatarTitle")}</h2>
+                <p>
+                  {avatarMutation.isPending
+                    ? t("avatarUploading")
+                    : t("avatarHint")}
+                </p>
               </div>
             </div>
-            {avatarQueued && <Alert className={styles.notice} message={t('avatarQueued')} showIcon type="info" />}
+            {avatarQueued && (
+              <Alert
+                className={styles.notice}
+                message={t("avatarQueued")}
+                showIcon
+                type="info"
+              />
+            )}
 
             <div className={styles.cardHeading}>
-              <h2>{t('formTitle')}</h2>
-              <p>{t('formDescription')}</p>
+              <h2>{t("formTitle")}</h2>
+              <p>{t("formDescription")}</p>
             </div>
-            {saved && !isDirty && <Alert className={styles.notice} message={t('saved')} showIcon type="success" />}
             <form onSubmit={save}>
               <div className={styles.formGrid}>
                 <label className={styles.fullWidth}>
-                  <span>{t('fullName')} *</span>
-                  <input aria-invalid={Boolean(errors.fullName)} {...register('fullName')} autoComplete="name" />
-                  {errors.fullName && <small className={styles.fieldError} role="alert">{errors.fullName.message}</small>}
+                  <span>{t("fullName")} *</span>
+                  <input
+                    aria-invalid={Boolean(errors.fullName)}
+                    {...register("fullName")}
+                    autoComplete="name"
+                  />
+                  {errors.fullName && (
+                    <small className={styles.fieldError} role="alert">
+                      {errors.fullName.message}
+                    </small>
+                  )}
                 </label>
                 <label>
-                  <span>{t('dateOfBirth')}</span>
-                  <input aria-invalid={Boolean(errors.dateOfBirth)} {...register('dateOfBirth')} type="date" />
-                  {errors.dateOfBirth && <small className={styles.fieldError} role="alert">{errors.dateOfBirth.message}</small>}
+                  <span>{t("dateOfBirth")}</span>
+                  <input
+                    aria-invalid={Boolean(errors.dateOfBirth)}
+                    {...register("dateOfBirth")}
+                    type="date"
+                  />
+                  {errors.dateOfBirth && (
+                    <small className={styles.fieldError} role="alert">
+                      {errors.dateOfBirth.message}
+                    </small>
+                  )}
                 </label>
                 <label>
-                  <span>{t('gender')}</span>
-                  <select {...register('gender')}>
-                    <option value="">{t('genderPlaceholder')}</option>
-                    <option value={Gender.Male}>{t('genderMale')}</option>
-                    <option value={Gender.Female}>{t('genderFemale')}</option>
-                    <option value={Gender.Other}>{t('genderOther')}</option>
+                  <span>{t("gender")}</span>
+                  <select {...register("gender")}>
+                    <option value="">{t("genderPlaceholder")}</option>
+                    <option value={Gender.Male}>{t("genderMale")}</option>
+                    <option value={Gender.Female}>{t("genderFemale")}</option>
+                    <option value={Gender.Other}>{t("genderOther")}</option>
                   </select>
                 </label>
                 <label className={styles.fullWidth}>
-                  <span>{t('address')}</span>
-                  <input {...register('address')} autoComplete="street-address" />
+                  <span>{t("address")}</span>
+                  <input
+                    {...register("address")}
+                    autoComplete="street-address"
+                  />
                 </label>
                 <label>
-                  <span>{t('province')}</span>
+                  <span>{t("province")}</span>
                   <select
-                    {...register('provinceId', { onChange: () => setValue('wardId', '', { shouldDirty: true }) })}
+                    {...register("provinceId", {
+                      onChange: () =>
+                        setValue("wardId", "", { shouldDirty: true }),
+                    })}
                     disabled={provinceQuery.isPending || provinceQuery.isError}
                   >
-                    <option value="">{t('provincePlaceholder')}</option>
-                    {currentUser?.provinceId != null && currentUser.province?.parentId == null &&
-                      !provinceOptions.some((item) => item.id === currentUser.provinceId) && (
-                        <option value={currentUser.provinceId}>{currentUser.province?.name || `#${currentUser.provinceId}`}</option>
+                    <option value="">{t("provincePlaceholder")}</option>
+                    {currentUser?.provinceId != null &&
+                      currentUser.province?.parentId == null &&
+                      !provinceOptions.some(
+                        (item) => item.id === currentUser.provinceId,
+                      ) && (
+                        <option value={currentUser.provinceId}>
+                          {currentUser.province?.name ||
+                            `#${currentUser.provinceId}`}
+                        </option>
                       )}
-                    {provinceOptions.map((item) => <option key={item.id} value={item.id}>{item.name || `#${item.id}`}</option>)}
+                    {provinceOptions.map((item) => (
+                      <option key={item.id} value={item.id}>
+                        {item.name || `#${item.id}`}
+                      </option>
+                    ))}
                   </select>
                 </label>
                 <label>
-                  <span>{t('ward')}</span>
-                  <select {...register('wardId')} disabled={!selectedProvinceId || provinceQuery.isPending || provinceQuery.isError}>
-                    <option value="">{t('wardPlaceholder')}</option>
+                  <span>{t("ward")}</span>
+                  <select
+                    {...register("wardId")}
+                    disabled={
+                      !selectedProvinceId ||
+                      provinceQuery.isPending ||
+                      provinceQuery.isError
+                    }
+                  >
+                    <option value="">{t("wardPlaceholder")}</option>
                     {currentUser?.province?.parentId != null &&
-                      !wardOptions.some((item) => item.id === currentUser.provinceId) && (
-                        <option value={currentUser.province.id}>{currentUser.province.name || `#${currentUser.province.id}`}</option>
+                      !wardOptions.some(
+                        (item) => item.id === currentUser.provinceId,
+                      ) && (
+                        <option value={currentUser.province.id}>
+                          {currentUser.province.name ||
+                            `#${currentUser.province.id}`}
+                        </option>
                       )}
-                    {wardOptions.map((item) => <option key={item.id} value={item.id}>{item.name || `#${item.id}`}</option>)}
+                    {wardOptions.map((item) => (
+                      <option key={item.id} value={item.id}>
+                        {item.name || `#${item.id}`}
+                      </option>
+                    ))}
                   </select>
                 </label>
                 <label>
-                  <span>{t('occupation')}</span>
-                  <select {...register('occupationId')} disabled={occupationQuery.isPending || occupationQuery.isError}>
-                    <option value="">{t('occupationPlaceholder')}</option>
+                  <span>{t("occupation")}</span>
+                  <select
+                    {...register("occupationId")}
+                    disabled={
+                      occupationQuery.isPending || occupationQuery.isError
+                    }
+                  >
+                    <option value="">{t("occupationPlaceholder")}</option>
                     {currentUser?.occupationId != null &&
-                      !occupationOptions.some((item) => item.id === currentUser.occupationId) && (
-                        <option value={currentUser.occupationId}>{currentUser.occupation?.name || `#${currentUser.occupationId}`}</option>
+                      !occupationOptions.some(
+                        (item) => item.id === currentUser.occupationId,
+                      ) && (
+                        <option value={currentUser.occupationId}>
+                          {currentUser.occupation?.name ||
+                            `#${currentUser.occupationId}`}
+                        </option>
                       )}
-                    {occupationOptions.map((item) => <option key={item.id} value={item.id}>{item.name || `#${item.id}`}</option>)}
+                    {occupationOptions.map((item) => (
+                      <option key={item.id} value={item.id}>
+                        {item.name || `#${item.id}`}
+                      </option>
+                    ))}
                   </select>
                 </label>
                 <label>
-                  <span>{t('level')}</span>
-                  <input disabled value={currentUser?.level?.name || t('notProvided')} />
+                  <span>{t("level")}</span>
+                  <input
+                    disabled
+                    value={currentUser?.level?.name || t("notProvided")}
+                  />
                 </label>
               </div>
               {(provinceQuery.isError || occupationQuery.isError) && (
-                <p className={styles.catalogNote}>{t('catalogUnavailable')}</p>
+                <p className={styles.catalogNote}>{t("catalogUnavailable")}</p>
               )}
               <div className={styles.actions}>
-                <Button appearance="primary" disabled={!currentUser || !isDirty} htmlType="submit" loading={updateMutation.isPending}>
-                  {updateMutation.isPending ? t('saving') : t('save')}
-                </Button>
-                <Button disabled={!isDirty || updateMutation.isPending} htmlType="button" onClick={() => reset(getFormValues(useAuthStore.getState().currentUser))}>
-                  {t('cancel')}
+                <Button
+                  appearance="primary"
+                  disabled={!currentUser || !isDirty}
+                  htmlType="submit"
+                  loading={updateMutation.isPending}
+                >
+                  {updateMutation.isPending ? t("saving") : t("save")}
                 </Button>
               </div>
             </form>
           </div>
 
           <div className={`${styles.card} ${styles.accountCard}`}>
-            <h2>{t('accountTitle')}</h2>
-            <p>{t('accountDescription')}</p>
+            <h2>{t("accountTitle")}</h2>
+            <p>{t("accountDescription")}</p>
             <div className={styles.accountGrid}>
-              <div><span>{t('email')}</span><strong>{currentUser?.email || t('notProvided')}</strong></div>
-              <div><span>{t('phone')}</span><strong>{currentUser?.phoneNumber || t('notProvided')}</strong></div>
+              <div>
+                <span>{t("email")}</span>
+                <strong>{currentUser?.email || t("notProvided")}</strong>
+              </div>
+              <div>
+                <span>{t("phone")}</span>
+                <strong>{currentUser?.phoneNumber || t("notProvided")}</strong>
+              </div>
             </div>
           </div>
         </section>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default ProfileInformationPage
+export default ProfileInformationPage;
