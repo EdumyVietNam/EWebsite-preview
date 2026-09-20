@@ -166,6 +166,20 @@ export const InstructorLayout = () => {
         open={!isDesktop && drawerOpen}
         placement="left"
         rootClassName={styles.mobileDrawer}
+        styles={{
+          mask: { backgroundColor: "var(--instructor-drawer-mask)" },
+          wrapper: { backgroundColor: "var(--instructor-sidebar-bg)" },
+          section: {
+            backgroundColor: "var(--instructor-sidebar-bg)",
+            color: "var(--instructor-sidebar-text)",
+          },
+          body: {
+            padding: 0,
+            overflow: "hidden",
+            backgroundColor: "var(--instructor-sidebar-bg)",
+            color: "var(--instructor-sidebar-text)",
+          },
+        }}
         width="min(280px, 88vw)"
         onClose={() => setDrawerOpen(false)}
       >

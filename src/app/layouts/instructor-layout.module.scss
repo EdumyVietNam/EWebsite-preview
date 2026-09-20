@@ -26,6 +26,17 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   color: $color-neutral-300;
+  scrollbar-color: $color-neutral-600 $color-neutral-900;
+  scrollbar-width: thin;
+
+  &::-webkit-scrollbar-track {
+    background: $color-neutral-900;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border-color: $color-neutral-900;
+    background: $color-neutral-600;
+  }
 }
 
 .brandRow {
@@ -102,14 +113,14 @@
 
 .navLink {
   display: flex;
-  min-height: 43px;
+  min-height: 30px;
   align-items: center;
   gap: 12px;
   margin: 2px 0;
-  padding: 10px 12px;
+  padding: 8px 8px;
   border-radius: 10px;
   color: $color-neutral-300;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   text-decoration: none;
   transition:
@@ -133,18 +144,31 @@
       color: $color-neutral-0;
     }
   }
+
+  &:not(.navLinkDisabled):focus-visible {
+    background: rgba($color-neutral-0, 0.1);
+    color: $color-neutral-0;
+
+    svg {
+      color: $color-neutral-0;
+    }
+  }
 }
 
 .navLinkActive,
 .navLinkActive:not(.navLinkDisabled):hover {
   transform: none;
-  background: $color-primary-500;
+  background: rgba($color-primary-500, 0.5);
   color: $color-neutral-0;
-  box-shadow: 0 6px 16px rgba($color-primary-500, 0.2);
+  box-shadow: 0 6px 16px rgba($color-primary-500, 0.1);
 
   svg {
     color: $color-neutral-0;
   }
+}
+
+.navLinkActive:not(.navLinkDisabled):focus-visible {
+  background: rgba($color-primary-500, 0.5);
 }
 
 .navLinkDisabled {
@@ -284,6 +308,10 @@
   &:hover {
     background: $color-neutral-100;
   }
+
+  &:focus-visible {
+    background: rgba($color-primary-500, 0.1);
+  }
 }
 
 .closeButton {
@@ -294,16 +322,18 @@
     background: $color-neutral-800;
     color: $color-neutral-0;
   }
+
+  &:focus-visible {
+    background: rgba($color-neutral-0, 0.1);
+    color: $color-neutral-0;
+  }
 }
 
 .mobileDrawer.mobileDrawer {
-  :global(.ant-drawer-content) {
-    background: $color-neutral-900;
-  }
-  :global(.ant-drawer-body) {
-    overflow: hidden;
-    padding: 0;
-  }
+  --instructor-sidebar-bg: #{$color-neutral-900};
+  --instructor-sidebar-text: #{$color-neutral-300};
+  --instructor-drawer-mask: #{rgba($color-neutral-900, 0.56)};
+
   .sidebarInner {
     height: 100%;
   }
