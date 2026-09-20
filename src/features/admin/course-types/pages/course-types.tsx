@@ -20,7 +20,11 @@ import {
 } from "@/shared/icons";
 import { formatNumber } from "@/shared/lib/i18n";
 import { toast } from "@/shared/ui";
-import { CourseTypeDeleteDialog, CourseTypeEditorDialog, type CourseTypeEditorState } from "../_components/dialog";
+import {
+  CourseTypeDeleteDialog,
+  CourseTypeEditorDialog,
+  type CourseTypeEditorState,
+} from "../_components/dialog";
 import { CourseTypeDetailDrawer } from "../_components/drawer";
 import { CourseTypeStatusBadge } from "../_components/status";
 import styles from "./course-types.module.scss";
@@ -39,7 +43,9 @@ const AdminCourseTypesPage = () => {
   const [keyword, setKeyword] = useState("");
   const [viewId, setViewId] = useState<number | null>(null);
   const [editor, setEditor] = useState<CourseTypeEditorState | null>(null);
-  const [deleteTarget, setDeleteTarget] = useState<CourseTypeResponse | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<CourseTypeResponse | null>(
+    null,
+  );
   useEffect(() => {
     const timeout = window.setTimeout(() => {
       setPage(1);
@@ -49,19 +55,28 @@ const AdminCourseTypesPage = () => {
     return () => window.clearTimeout(timeout);
   }, [searchInput]);
 
-  const listQuery = useQuery(catCourseTypeQueryOptions.pagination({
-    pageNumber: page,
-    pageSize: PAGE_SIZE,
-    keyword: keyword || null,
-  }));
-  const createMutation = useMutation(catCourseTypeMutationOptions.create(queryClient));
-  const updateMutation = useMutation(catCourseTypeMutationOptions.update(queryClient));
-  const deleteMutation = useMutation(catCourseTypeMutationOptions.delete(queryClient));
+  const listQuery = useQuery(
+    catCourseTypeQueryOptions.pagination({
+      pageNumber: page,
+      pageSize: PAGE_SIZE,
+      keyword: keyword || null,
+    }),
+  );
+  const createMutation = useMutation(
+    catCourseTypeMutationOptions.create(queryClient),
+  );
+  const updateMutation = useMutation(
+    catCourseTypeMutationOptions.update(queryClient),
+  );
+  const deleteMutation = useMutation(
+    catCourseTypeMutationOptions.delete(queryClient),
+  );
   const records = listQuery.data?.records ?? [];
   const total = listQuery.data?.totalRecords ?? 0;
   const saving = createMutation.isPending || updateMutation.isPending;
 
-  const displayValue = (value: string | null | undefined) => value?.trim() || "-";
+  const displayValue = (value: string | null | undefined) =>
+    value?.trim() || "-";
   const save = async (payload: CreateCourseTypeRequest): Promise<boolean> => {
     try {
       if (editor?.mode === "edit") {
@@ -92,20 +107,81 @@ const AdminCourseTypesPage = () => {
   };
 
   const columns: TableProps<CourseTypeResponse>["columns"] = [
-    { title: t("columns.ordinal"), key: "ordinal", width: 56, align: "center", render: (_, __, index) => (page - 1) * PAGE_SIZE + index + 1 },
-    { title: t("columns.code"), dataIndex: "code", key: "code", width: 105, render: (value: string) => <span className={styles.code}>{displayValue(value)}</span> },
-    { title: t("columns.name"), dataIndex: "name", key: "name", width: "18%", render: (value: string) => <strong className={styles.recordName} title={value}>{displayValue(value)}</strong> },
-    { title: t("columns.description"), dataIndex: "description", key: "description", responsive: ["md"], render: (value: string | null) => <span className={styles.descriptionCell} title={value ?? undefined}>{displayValue(value)}</span> },
-    { title: t("columns.status"), dataIndex: "status", key: "status", width: 145, responsive: ["sm"], render: (value: CourseTypeResponse["status"]) => <CourseTypeStatusBadge status={value} /> },
     {
-      title: t("columns.actions"), key: "actions", width: 66, align: "center",
+      title: t("columns.ordinal"),
+      key: "ordinal",
+      width: 56,
+      align: "center",
+      render: (_, __, index) => (page - 1) * PAGE_SIZE + index + 1,
+    },
+    {
+      title: t("columns.code"),
+      dataIndex: "code",
+      key: "code",
+      align: "center",
+      width: 80,
+      render: (value: string) => (
+        <span className={styles.code}>{displayValue(value)}</span>
+      ),
+    },
+    {
+      title: t("columns.name"),
+      dataIndex: "name",
+      key: "name",
+      width: 180,
+      render: (value: string) => (
+        <strong className={styles.recordName} title={value}>
+          {displayValue(value)}
+        </strong>
+      ),
+    },
+    {
+      title: t("columns.description"),
+      dataIndex: "description",
+      key: "description",
+      responsive: ["md"],
+      align: "center",
+      render: (value: string | null) => (
+        <span className={styles.descriptionCell} title={value ?? undefined}>
+          {displayValue(value)}
+        </span>
+      ),
+    },
+    {
+      title: t("columns.status"),
+      dataIndex: "status",
+      key: "status",
+      width: 145,
+      responsive: ["sm"],
+      render: (value: CourseTypeResponse["status"]) => (
+        <CourseTypeStatusBadge status={value} />
+      ),
+    },
+    {
+      title: "",
+      key: "actions",
+      width: 66,
+      align: "center",
       render: (_, record) => (
         <Dropdown
           menu={{
             items: [
-              { key: "view", label: t("actions.view"), icon: <FileSearchIcon aria-hidden focusable={false} /> },
-              { key: "edit", label: t("actions.edit"), icon: <EditPencil01Icon aria-hidden focusable={false} /> },
-              { key: "delete", label: t("actions.delete"), danger: true, icon: <TrashEmptyIcon aria-hidden focusable={false} /> },
+              {
+                key: "view",
+                label: t("actions.view"),
+                icon: <FileSearchIcon aria-hidden focusable={false} />,
+              },
+              {
+                key: "edit",
+                label: t("actions.edit"),
+                icon: <EditPencil01Icon aria-hidden focusable={false} />,
+              },
+              {
+                key: "delete",
+                label: t("actions.delete"),
+                danger: true,
+                icon: <TrashEmptyIcon aria-hidden focusable={false} />,
+              },
             ],
             onClick: ({ key }) => {
               if (key === "view") setViewId(record.id);
@@ -116,7 +192,11 @@ const AdminCourseTypesPage = () => {
           placement="bottomRight"
           trigger={["click"]}
         >
-          <Button appearance="icon" aria-label={t("actions.menu", { name: displayValue(record.name) })} className={styles.menuButton}>
+          <Button
+            appearance="icon"
+            aria-label={t("actions.menu", { name: displayValue(record.name) })}
+            className={styles.menuButton}
+          >
             <MoreVerticalIcon aria-hidden focusable={false} />
           </Button>
         </Dropdown>
@@ -132,31 +212,40 @@ const AdminCourseTypesPage = () => {
       </header>
 
       <section aria-label={t("title")} className={styles.panel}>
-        <div className={styles.toolbar}>
-          <div className={styles.searchGroup}>
-            <div className={styles.searchField}>
-              <SearchMagnifyingGlassIcon aria-hidden focusable={false} />
-              <input
-                aria-label={t("searchPlaceholder")}
-                onChange={(event) => setSearchInput(event.target.value)}
-                placeholder={t("searchPlaceholder")}
-                type="search"
-                value={searchInput}
-              />
-            </div>
+        <div className="flex flex-row justify-between">
+          <div className={styles.tableMeta}>
+            <strong>
+              {t("total", { total: formatNumber(total, language) })}
+            </strong>
           </div>
-          <Button appearance="primary" className={styles.addButton} onClick={() => setEditor({ mode: "create" })}>
-            {t("add")}
-          </Button>
-        </div>
-
-        <div className={styles.tableMeta}>
-          <strong>{t("total", { total: formatNumber(total, language) })}</strong>
+          <div className={styles.toolbar}>
+            <div className={styles.searchGroup}>
+              <div className={styles.searchField}>
+                <SearchMagnifyingGlassIcon aria-hidden focusable={false} />
+                <input
+                  aria-label={t("searchPlaceholder")}
+                  onChange={(event) => setSearchInput(event.target.value)}
+                  placeholder={t("searchPlaceholder")}
+                  type="search"
+                  value={searchInput}
+                />
+              </div>
+            </div>
+            <Button
+              appearance="primary"
+              className={styles.addButton}
+              onClick={() => setEditor({ mode: "create" })}
+            >
+              {t("add")}
+            </Button>
+          </div>
         </div>
         {listQuery.isError && (
           <div className={styles.errorState}>
             <Alert message={t("loadError")} showIcon type="error" />
-            <Button onClick={() => void listQuery.refetch()}>{t("retry")}</Button>
+            <Button onClick={() => void listQuery.refetch()}>
+              {t("retry")}
+            </Button>
           </div>
         )}
         <div className={styles.tableFrame}>
@@ -177,7 +266,9 @@ const AdminCourseTypesPage = () => {
             hideOnSinglePage={false}
             onChange={(nextPage) => setPage(nextPage)}
             pageSize={PAGE_SIZE}
-            showTotal={(count) => t("total", { total: formatNumber(count, language) })}
+            showTotal={(count) =>
+              t("total", { total: formatNumber(count, language) })
+            }
             total={total}
           />
         </div>
@@ -185,7 +276,10 @@ const AdminCourseTypesPage = () => {
 
       <CourseTypeDetailDrawer
         onClose={() => setViewId(null)}
-        onEdit={(record) => { setEditor({ mode: "edit", record }); setViewId(null); }}
+        onEdit={(record) => {
+          setEditor({ mode: "edit", record });
+          setViewId(null);
+        }}
         viewId={viewId}
       />
 
