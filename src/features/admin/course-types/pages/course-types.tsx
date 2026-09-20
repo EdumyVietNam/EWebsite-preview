@@ -20,8 +20,8 @@ import {
 } from "@/shared/icons";
 import { formatNumber } from "@/shared/lib/i18n";
 import { toast } from "@/shared/ui";
+import { CatalogDeleteDialog } from "@/features/admin/catalog/_components/dialog";
 import {
-  CourseTypeDeleteDialog,
   CourseTypeEditorDialog,
   type CourseTypeEditorState,
 } from "../_components/dialog";
@@ -292,11 +292,11 @@ const AdminCourseTypesPage = () => {
         />
       )}
 
-      <CourseTypeDeleteDialog
+      <CatalogDeleteDialog
         busy={deleteMutation.isPending}
         onCancel={() => setDeleteTarget(null)}
         onConfirm={() => void remove()}
-        record={deleteTarget}
+        open={deleteTarget !== null}
       />
     </main>
   );

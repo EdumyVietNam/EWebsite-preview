@@ -384,6 +384,12 @@
     }
   },
   "pages": {
+    "adminCatalog": {
+      "confirmTitle": "Confirm",
+      "confirmDescription": "Are you sure you want to delete?",
+      "cancel": "Cancel",
+      "delete": "Delete"
+    },
     "adminCourseTypes": {
       "title": "Course formats",
       "description": "Manage the formats used to classify courses. Only active entries should be used when creating new content.",
