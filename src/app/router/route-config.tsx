@@ -1,3 +1,4 @@
+import { AuthorizationPolicy } from "@/shared/auth/types";
 import {
   ActiveAccountPage,
   CheckEmailPage,
