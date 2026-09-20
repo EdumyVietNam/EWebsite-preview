@@ -206,6 +206,7 @@ const ProfileInformationPage = () => {
             return;
           useAuthStore.getState().completeAuthentication(refreshedUser);
           queryClient.setQueryData(authQueryKeys.currentUser(), refreshedUser);
+          window.location.reload();
         } catch (error) {
           if (useAuthStore.getState().currentUser?.id === uploadedUserId) {
             toast.error(getApiError(error).message);
