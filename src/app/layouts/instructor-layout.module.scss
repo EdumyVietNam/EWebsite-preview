@@ -269,11 +269,10 @@
 
 .content {
   box-sizing: border-box;
-  width: min(100%, 1320px);
+  width: 100%;
   min-width: 0;
   flex: 1;
-  margin: 0 auto;
-  padding: 34px var(--instructor-inline-gutter) 56px;
+  padding: 24px clamp(1rem, 3vw, 2rem) 40px;
 }
 
 .content.noPadding {
@@ -518,7 +517,7 @@
     display: none;
   }
   .content {
-    padding-block: 24px 44px;
+    padding-block: 16px 28px;
   }
   .footerInner {
     padding: 28px 16px 18px;
