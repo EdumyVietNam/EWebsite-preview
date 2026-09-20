@@ -8,8 +8,8 @@
 .avatar { border: 3px solid $color-primary-100; background: $color-primary-600; color: $color-neutral-0; font-size: 1.5rem; font-weight: 800; }
 .name { max-width: 100%; overflow: hidden; margin-top: 0.75rem; color: $color-text-primary; font-size: 1rem; text-overflow: ellipsis; white-space: nowrap; }
 .email { max-width: 100%; overflow: hidden; margin-top: 0.25rem; color: $color-text-tertiary; font-size: 0.8125rem; text-overflow: ellipsis; white-space: nowrap; }
-.sideNav { display: grid; gap: 0.25rem; }
-.navItem, .activeNavItem, .disabledNavItem { display: flex; min-height: 2.65rem; align-items: center; gap: 0.75rem; padding: 0.65rem 0.875rem; border-radius: 0.7rem; font-size: 0.875rem; font-weight: 600; line-height: 1.35; text-decoration: none; }
+.sideNav { display: grid; gap: 0.125rem; }
+.navItem, .activeNavItem, .disabledNavItem { display: flex; min-height: 2.25rem; align-items: center; gap: 0.75rem; padding: 0.4rem 0.875rem; border-radius: 0.7rem; font-size: 14px; font-weight: 600; line-height: 1.35; text-decoration: none; }
 .navItem { color: $color-text-secondary; transition: background 0.2s, color 0.2s, transform 0.2s; &:hover { background: $color-surface-hover; color: $color-primary-600; transform: translateY(-1px); } &:focus-visible { outline: 2px solid $color-border-focus; outline-offset: 2px; } }
 .activeNavItem { background: $color-surface-active; color: $color-primary-600; }
 .disabledNavItem { color: $color-neutral-400; cursor: not-allowed; }
@@ -28,5 +28,13 @@
 .empty { margin: 0; padding: 1.5rem 0; color: $color-text-tertiary; font-size: 0.875rem; text-align: center; }
 
 @media (max-width: 1024px) { .recentGrid { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 900px) { .layout { grid-template-columns: minmax(0, 1fr); } .sidebar { position: static; } }
-@media (max-width: 640px) { .page { padding-block: 1.5rem 3rem; } .sidebar { padding: 1.25rem 0.875rem; } .sideNav { grid-template-columns: repeat(2, minmax(0, 1fr)); } .navItem, .activeNavItem, .disabledNavItem { min-width: 0; padding: 0.65rem; font-size: 0.8125rem; } }
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .sidebar { position: static; display: flex; min-width: 0; align-items: center; gap: 0.75rem; padding: 0.75rem; }
+  .identity { display: block; flex: none; padding: 0; border: 0; margin: 0; }
+  .name, .email { display: none; }
+  .sideNav { display: flex; min-width: 0; flex: 1; gap: 0.25rem; overflow-x: auto; scrollbar-width: thin; }
+  .navItem, .activeNavItem, .disabledNavItem { width: 2.5rem; height: 2.5rem; min-height: 0; flex: none; justify-content: center; padding: 0; }
+  .navText { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (max-width: 640px) { .page { padding-block: 1.5rem 3rem; } }

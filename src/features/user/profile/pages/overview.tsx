@@ -100,8 +100,9 @@ const ProfileOverviewPage = () => {
         <aside className={styles.sidebar}>
           <div className={styles.identity}>
             <Avatar
+              aria-label={displayName}
               className={styles.avatar}
-              size={72}
+              size={{ xs: 40, sm: 40, md: 40, lg: 72 }}
               src={currentUser?.avatarUrl || undefined}
             >
               {initials(displayName)}
@@ -113,24 +114,29 @@ const ProfileOverviewPage = () => {
             <Link
               aria-current="page"
               className={styles.activeNavItem}
+              title={t("sidebar.overview")}
               to={buildPath("/profile")}
             >
               <MoreGridBigIcon aria-hidden focusable={false} />
-              {t("sidebar.overview")}
+              <span className={styles.navText}>{t("sidebar.overview")}</span>
             </Link>
             {unavailableItems.map(({ key, icon }) => (
               <span
                 className={styles.disabledNavItem}
                 key={key}
-                title={t("comingSoon")}
+                title={`${t(`sidebar.${key}`)} — ${t("comingSoon")}`}
               >
                 {icon}
-                {t(`sidebar.${key}`)}
+                <span className={styles.navText}>{t(`sidebar.${key}`)}</span>
               </span>
             ))}
-            <Link className={styles.navItem} to={buildPath("/instructors")}>
+            <Link
+              className={styles.navItem}
+              title={t("sidebar.becomeInstructor")}
+              to={buildPath("/instructors")}
+            >
               <UsersGroupIcon aria-hidden focusable={false} />
-              {t("sidebar.becomeInstructor")}
+              <span className={styles.navText}>{t("sidebar.becomeInstructor")}</span>
             </Link>
           </nav>
         </aside>
