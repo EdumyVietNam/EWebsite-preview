@@ -1,4 +1,4 @@
-import { Avatar } from "antd";
+import { Avatar, Tooltip } from "antd";
 import { Link, NavLink } from "react-router-dom";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter, useTranslationCustom } from "@/shared/hooks";
@@ -57,41 +57,47 @@ export const ProfileSidebar = () => {
         <span className={styles.email}>{currentUser?.email}</span>
       </div>
       <nav aria-label={t("sidebar.label")} className={styles.sideNav}>
-        <NavLink
-          className={({ isActive }) => isActive ? styles.activeNavItem : styles.navItem}
-          end
-          title={t("sidebar.overview")}
-          to={buildPath("/profile")}
-        >
-          <MoreGridBigIcon aria-hidden focusable={false} />
-          <span className={styles.navText}>{t("sidebar.overview")}</span>
-        </NavLink>
-        <NavLink
-          className={({ isActive }) => isActive ? styles.activeNavItem : styles.navItem}
-          title={t("sidebar.information")}
-          to={buildPath("/profile/information")}
-        >
-          <UserCircleIcon aria-hidden focusable={false} />
-          <span className={styles.navText}>{t("sidebar.information")}</span>
-        </NavLink>
+        <Tooltip title={t("sidebar.overview")} placement="top" mouseEnterDelay={0.1}>
+          <NavLink
+            className={({ isActive }) => isActive ? styles.activeNavItem : styles.navItem}
+            end
+            to={buildPath("/profile")}
+          >
+            <MoreGridBigIcon aria-hidden focusable={false} />
+            <span className={styles.navText}>{t("sidebar.overview")}</span>
+          </NavLink>
+        </Tooltip>
+        <Tooltip title={t("sidebar.information")} placement="top" mouseEnterDelay={0.1}>
+          <NavLink
+            className={({ isActive }) => isActive ? styles.activeNavItem : styles.navItem}
+            to={buildPath("/profile/information")}
+          >
+            <UserCircleIcon aria-hidden focusable={false} />
+            <span className={styles.navText}>{t("sidebar.information")}</span>
+          </NavLink>
+        </Tooltip>
         {unavailableItems.map(({ key, icon }) => (
-          <span
-            className={styles.disabledNavItem}
+          <Tooltip
             key={key}
             title={`${t(`sidebar.${key}`)} — ${t("comingSoon")}`}
+            placement="top"
+            mouseEnterDelay={0.1}
           >
-            {icon}
-            <span className={styles.navText}>{t(`sidebar.${key}`)}</span>
-          </span>
+            <span className={styles.disabledNavItem}>
+              {icon}
+              <span className={styles.navText}>{t(`sidebar.${key}`)}</span>
+            </span>
+          </Tooltip>
         ))}
-        <Link
-          className={styles.navItem}
-          title={t("sidebar.becomeInstructor")}
-          to={buildPath("/instructors")}
-        >
-          <UsersGroupIcon aria-hidden focusable={false} />
-          <span className={styles.navText}>{t("sidebar.becomeInstructor")}</span>
-        </Link>
+        <Tooltip title={t("sidebar.becomeInstructor")} placement="top" mouseEnterDelay={0.1}>
+          <Link
+            className={styles.navItem}
+            to={buildPath("/instructors")}
+          >
+            <UsersGroupIcon aria-hidden focusable={false} />
+            <span className={styles.navText}>{t("sidebar.becomeInstructor")}</span>
+          </Link>
+        </Tooltip>
       </nav>
     </aside>
   );
