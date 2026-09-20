@@ -12,6 +12,9 @@ export const InstructorsPage = lazy(
 export const ProfileOverviewPage = lazy(
   () => import('@/features/user/overview/pages/overview'),
 )
+export const ProfileInformationPage = lazy(
+  () => import('@/features/user/information/pages/information'),
+)
 export const LoginPage = lazy(
   () => import('@/features/auth/login/pages/login'),
 )

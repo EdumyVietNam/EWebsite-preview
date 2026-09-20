@@ -24,7 +24,6 @@ const initials = (name: string) =>
     .toLocaleUpperCase();
 
 const unavailableItems = [
-  { key: "information", icon: <UserCircleIcon aria-hidden focusable={false} /> },
   { key: "courses", icon: <BookOpenIcon aria-hidden focusable={false} /> },
   { key: "exams", icon: <FileDocumentIcon aria-hidden focusable={false} /> },
   { key: "payments", icon: <CreditCard01Icon aria-hidden focusable={false} /> },
@@ -66,6 +65,14 @@ export const ProfileSidebar = () => {
         >
           <MoreGridBigIcon aria-hidden focusable={false} />
           <span className={styles.navText}>{t("sidebar.overview")}</span>
+        </NavLink>
+        <NavLink
+          className={({ isActive }) => isActive ? styles.activeNavItem : styles.navItem}
+          title={t("sidebar.information")}
+          to={buildPath("/profile/information")}
+        >
+          <UserCircleIcon aria-hidden focusable={false} />
+          <span className={styles.navText}>{t("sidebar.information")}</span>
         </NavLink>
         {unavailableItems.map(({ key, icon }) => (
           <span
