@@ -1,0 +1,61 @@
+@use '@/app/styles/variables' as *;
+
+.empty {
+  display: grid;
+  min-height: 13rem;
+  align-content: center;
+  justify-items: center;
+  gap: .9rem;
+  padding: 1.5rem;
+  border: 1px solid $color-border-default;
+  border-radius: 1rem;
+  background: $color-surface-card;
+  box-shadow: 0 2px 10px rgb(15 23 42 / 4%);
+  text-align: center;
+
+  p { max-width: 24rem; margin: 0; color: $color-text-secondary; font-size: .875rem; line-height: 1.5; }
+}
+
+.iconBadge {
+  position: relative;
+  display: grid;
+  width: 4.5rem;
+  height: 4.5rem;
+  place-items: center;
+  border: 1px solid $color-primary-100;
+  border-radius: 50%;
+  background: linear-gradient(145deg, $color-primary-50, $color-neutral-0);
+  color: $color-primary-600;
+
+  svg { width: 2.35rem; height: 2.35rem; }
+  svg path { stroke: currentColor; }
+}
+
+.noDataMark {
+  position: absolute;
+  right: .65rem;
+  bottom: .6rem;
+  display: grid;
+  width: 1rem;
+  height: 1rem;
+  place-items: center;
+  border: 2px solid $color-neutral-0;
+  border-radius: 50%;
+  background: $color-primary-100;
+
+  &::after { width: .42rem; height: 2px; border-radius: 2px; background: $color-primary-700; content: ''; }
+}
+
+.compact {
+  min-height: 8.5rem;
+  gap: .65rem;
+  padding: 1rem;
+  border: 0;
+  border-radius: .75rem;
+  background: $color-neutral-50;
+  box-shadow: none;
+
+  .iconBadge { width: 3.25rem; height: 3.25rem; svg { width: 1.7rem; height: 1.7rem; } }
+  .noDataMark { right: .4rem; bottom: .35rem; }
+  p { font-size: .8125rem; }
+}

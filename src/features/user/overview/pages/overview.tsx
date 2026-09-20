@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Alert, Skeleton } from "antd";
 import { ProfileSidebar } from "@/features/user/_components/profile-sidebar";
+import { ProfileEmptyState } from "@/features/user/_components/profile-empty-state";
 import { profileQueryOptions } from "@/entities";
 import { Button, MetricCard, type MetricCardItem } from "@/shared/components";
 import { SP_CONSTANT } from "@/shared/constants/localize";
@@ -112,7 +113,7 @@ const ProfileOverviewPage = () => {
                 >
                   <h2 id="recent-courses-title">{t("recentCourses")}</h2>
                   {data.recentCourses.length === 0 ? (
-                    <p className={styles.empty}>{t("emptyCourses")}</p>
+                    <ProfileEmptyState compact kind="courses" message={t("emptyCourses")} />
                   ) : (
                     <ul className={styles.recentList}>
                       {data.recentCourses.map((course) => (
@@ -166,7 +167,7 @@ const ProfileOverviewPage = () => {
                 >
                   <h2 id="recent-exams-title">{t("recentExams")}</h2>
                   {data.recentExams.length === 0 ? (
-                    <p className={styles.empty}>{t("emptyExams")}</p>
+                    <ProfileEmptyState compact kind="exams" message={t("emptyExams")} />
                   ) : (
                     <ul className={styles.recentList}>
                       {data.recentExams.map((exam) => (

@@ -9,6 +9,7 @@ import { FileDocumentIcon } from "@/shared/icons";
 import { formatDate, formatNumber } from "@/shared/lib/i18n";
 import { ProfileCollectionLayout } from "@/features/user/_components/profile-collection-layout";
 import { ProfileCollectionPagination } from "@/features/user/_components/profile-collection-pagination";
+import { ProfileEmptyState } from "@/features/user/_components/profile-empty-state";
 import styles from "./exams.module.scss";
 
 const pageSize = 6;
@@ -60,10 +61,11 @@ const ProfileExamsPage = () => {
           <Button onClick={() => void refetch()}>{t("retry")}</Button>
         </div>
       ) : exams.length === 0 ? (
-        <div className={styles.state}>
-          <FileDocumentIcon aria-hidden focusable={false} />
-          <h2>{keyword ? t("emptySearch") : t("empty")}</h2>
-        </div>
+        <ProfileEmptyState
+          kind="exams"
+          message={keyword ? t("emptySearch") : t("empty")}
+          search={Boolean(keyword)}
+        />
       ) : (
         <>
           <div className={styles.list}>
