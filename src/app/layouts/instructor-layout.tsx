@@ -214,7 +214,51 @@ export const InstructorLayout = () => {
           <Outlet />
         </main>
         <footer className={styles.footer}>
-          © {new Date().getFullYear()} EDUMY · {t("instructor.portalLabel")}
+          <div className={styles.footerInner}>
+            <div className={styles.footerGrid}>
+              <div className={styles.footerBrand}>
+                <Link className={styles.footerLogo} to={buildPath("/")}>
+                  <img alt="" aria-hidden src="/favicon.png" />
+                  <span>EDUMY</span>
+                </Link>
+                <p>{t("instructor.footer.description")}</p>
+              </div>
+
+              <nav
+                aria-label={t("instructor.footer.navigationTitle")}
+                className={styles.footerColumn}
+              >
+                <h2>{t("instructor.footer.navigationTitle")}</h2>
+                <Link to={overviewPath}>{t("instructor.overview")}</Link>
+                <Link to={buildPath("/")}>{t("public.home")}</Link>
+                <Link to={buildPath("/instructors")}>
+                  {t("public.instructors")}
+                </Link>
+                <Link to={buildPath("/help-center")}>
+                  {t("public.helpCenter")}
+                </Link>
+              </nav>
+
+              <div className={styles.footerColumn}>
+                <h2>{t("instructor.footer.supportTitle")}</h2>
+                <p>{t("instructor.footer.supportDescription")}</p>
+                <a
+                  className={styles.supportLink}
+                  href="mailto:quangnhathung2005@gmail.com"
+                >
+                  {t("instructor.footer.emailAction")}
+                  <span>quangnhathung2005@gmail.com</span>
+                </a>
+              </div>
+            </div>
+
+            <div className={styles.footerBottom}>
+              <span>
+                {t("public.copyright", { year: new Date().getFullYear() })}
+              </span>
+              <span>{t("instructor.portalLabel")}</span>
+            </div>
+          </div>
         </footer>
       </div>
     </div>

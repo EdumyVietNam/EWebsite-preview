@@ -283,7 +283,14 @@
       "account": "Account",
       "profile": "My profile",
       "role": "Instructor",
-      "backToLearning": "Back to learning"
+      "backToLearning": "Back to learning",
+      "footer": {
+        "description": "A space for instructors to organize teaching content and support learners on Edumy.",
+        "navigationTitle": "Useful links",
+        "supportTitle": "Instructor support",
+        "supportDescription": "Need help with your account or teaching activities? The Edumy team is here to listen.",
+        "emailAction": "Email support"
+      }
     },
     "copyright": "Edumy online learning platform",
     "public": {

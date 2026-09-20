@@ -283,7 +283,14 @@
       "account": "Tài khoản",
       "profile": "Hồ sơ cá nhân",
       "role": "Giảng viên",
-      "backToLearning": "Về trang học viên"
+      "backToLearning": "Về trang học viên",
+      "footer": {
+        "description": "Không gian dành cho giảng viên tổ chức nội dung giảng dạy và đồng hành cùng học viên trên Edumy.",
+        "navigationTitle": "Liên kết hữu ích",
+        "supportTitle": "Hỗ trợ giảng viên",
+        "supportDescription": "Cần hỗ trợ về tài khoản hoặc hoạt động giảng dạy? Đội ngũ Edumy luôn sẵn sàng lắng nghe.",
+        "emailAction": "Gửi email hỗ trợ"
+      }
     },
     "copyright": "Nền tảng học trực tuyến Edumy",
     "public": {
