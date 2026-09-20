@@ -45,7 +45,15 @@ export const ProfileSidebar = () => {
         <Avatar
           aria-label={displayName}
           className={styles.avatar}
-          size={{ xs: 40, sm: 40, md: 40, lg: 72 }}
+          size={{
+            xs: 35,
+            sm: 37,
+            md: 50,
+            lg: 115,
+            xl: 116,
+            xxl: 118,
+            xxxl: 120,
+          }}
           src={currentUser?.avatarUrl || undefined}
         >
           {initials(displayName)}
@@ -54,9 +62,15 @@ export const ProfileSidebar = () => {
         <span className={styles.email}>{currentUser?.email}</span>
       </div>
       <nav aria-label={t("sidebar.label")} className={styles.sideNav}>
-        <Tooltip title={t("sidebar.overview")} placement="top" mouseEnterDelay={0.1}>
+        <Tooltip
+          title={t("sidebar.overview")}
+          placement="top"
+          mouseEnterDelay={0.1}
+        >
           <NavLink
-            className={({ isActive }) => isActive ? styles.activeNavItem : styles.navItem}
+            className={({ isActive }) =>
+              isActive ? styles.activeNavItem : styles.navItem
+            }
             end
             to={buildPath("/profile")}
           >
@@ -64,27 +78,45 @@ export const ProfileSidebar = () => {
             <span className={styles.navText}>{t("sidebar.overview")}</span>
           </NavLink>
         </Tooltip>
-        <Tooltip title={t("sidebar.information")} placement="top" mouseEnterDelay={0.1}>
+        <Tooltip
+          title={t("sidebar.information")}
+          placement="top"
+          mouseEnterDelay={0.1}
+        >
           <NavLink
-            className={({ isActive }) => isActive ? styles.activeNavItem : styles.navItem}
+            className={({ isActive }) =>
+              isActive ? styles.activeNavItem : styles.navItem
+            }
             to={buildPath("/profile/information")}
           >
             <UserCircleIcon aria-hidden focusable={false} />
             <span className={styles.navText}>{t("sidebar.information")}</span>
           </NavLink>
         </Tooltip>
-        <Tooltip title={t("sidebar.courses")} placement="top" mouseEnterDelay={0.1}>
+        <Tooltip
+          title={t("sidebar.courses")}
+          placement="top"
+          mouseEnterDelay={0.1}
+        >
           <NavLink
-            className={({ isActive }) => isActive ? styles.activeNavItem : styles.navItem}
+            className={({ isActive }) =>
+              isActive ? styles.activeNavItem : styles.navItem
+            }
             to={buildPath("/profile/courses")}
           >
             <BookOpenIcon aria-hidden focusable={false} />
             <span className={styles.navText}>{t("sidebar.courses")}</span>
           </NavLink>
         </Tooltip>
-        <Tooltip title={t("sidebar.exams")} placement="top" mouseEnterDelay={0.1}>
+        <Tooltip
+          title={t("sidebar.exams")}
+          placement="top"
+          mouseEnterDelay={0.1}
+        >
           <NavLink
-            className={({ isActive }) => isActive ? styles.activeNavItem : styles.navItem}
+            className={({ isActive }) =>
+              isActive ? styles.activeNavItem : styles.navItem
+            }
             to={buildPath("/profile/exams")}
           >
             <FileDocumentIcon aria-hidden focusable={false} />
@@ -104,22 +136,36 @@ export const ProfileSidebar = () => {
             </span>
           </Tooltip>
         ))}
-        <Tooltip title={t("sidebar.documents")} placement="top" mouseEnterDelay={0.1}>
+        <Tooltip
+          title={t("sidebar.documents")}
+          placement="top"
+          mouseEnterDelay={0.1}
+        >
           <NavLink
-            className={({ isActive }) => isActive ? styles.activeNavItem : styles.navItem}
+            className={({ isActive }) =>
+              isActive ? styles.activeNavItem : styles.navItem
+            }
             to={buildPath("/profile/documents")}
           >
             <FileCheckIcon aria-hidden focusable={false} />
             <span className={styles.navText}>{t("sidebar.documents")}</span>
           </NavLink>
         </Tooltip>
-        <Tooltip title={t("sidebar.becomeInstructor")} placement="top" mouseEnterDelay={0.1}>
+        <Tooltip
+          title={t("sidebar.becomeInstructor")}
+          placement="top"
+          mouseEnterDelay={0.1}
+        >
           <NavLink
-            className={({ isActive }) => isActive ? styles.activeNavItem : styles.navItem}
+            className={({ isActive }) =>
+              isActive ? styles.activeNavItem : styles.navItem
+            }
             to={buildPath("/profile/instructor-application")}
           >
             <UsersGroupIcon aria-hidden focusable={false} />
-            <span className={styles.navText}>{t("sidebar.becomeInstructor")}</span>
+            <span className={styles.navText}>
+              {t("sidebar.becomeInstructor")}
+            </span>
           </NavLink>
         </Tooltip>
       </nav>
