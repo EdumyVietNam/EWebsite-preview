@@ -387,7 +387,7 @@
     "adminCourseTypes": {
       "title": "Hình thức khóa học",
       "description": "Quản lý các hình thức dùng để phân loại khóa học. Chỉ mục đang hoạt động mới nên được sử dụng khi tạo nội dung mới.",
-      "add": "Thêm hình thức",
+      "add": "Thêm mới",
       "searchPlaceholder": "Tìm theo tên hình thức",
       "search": "Tìm kiếm",
       "clearSearch": "Xóa tìm kiếm",

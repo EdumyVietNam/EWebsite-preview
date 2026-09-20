@@ -1,0 +1,63 @@
+import { useQuery } from "@tanstack/react-query";
+import { Alert, Skeleton } from "antd";
+import { catCourseTypeQueryOptions } from "@/entities";
+import type { CourseTypeResponse } from "@/entities/viewmodels";
+import { Button, Drawer } from "@/shared/components";
+import { SP_CONSTANT } from "@/shared/constants/localize";
+import { useLocaleRouter, useTranslationCustom } from "@/shared/hooks";
+import { EditPencil01Icon } from "@/shared/icons";
+import { formatDate } from "@/shared/lib/i18n";
+import { CourseTypeStatusBadge } from "./course-type-status-badge";
+import styles from "./course-type-overlays.module.scss";
+
+interface CourseTypeDetailDrawerProps {
+  viewId: number | null;
+  onClose: () => void;
+  onEdit: (record: CourseTypeResponse) => void;
+}
+
+const displayValue = (value: string | null | undefined) => value?.trim() || "-";
+
+export const CourseTypeDetailDrawer = ({
+  viewId,
+  onClose,
+  onEdit,
+}: CourseTypeDetailDrawerProps) => {
+  const { t } = useTranslationCustom({
+    keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.adminCourseTypes,
+  });
+  const { language } = useLocaleRouter();
+  const detailQuery = useQuery(catCourseTypeQueryOptions.getById(viewId ?? 0));
+  const detail = detailQuery.data;
+  const displayDate = (value: string | null | undefined) =>
+    value && !Number.isNaN(Date.parse(value)) ? formatDate(value, language) : "-";
+
+  return (
+    <Drawer onClose={onClose} open={viewId !== null} title={t("detailTitle")}>
+      {detailQuery.isPending ? (
+        <Skeleton active paragraph={{ rows: 5 }} />
+      ) : detailQuery.isError ? (
+        <div className={styles.errorState}>
+          <Alert message={t("detailError")} showIcon type="error" />
+          <Button onClick={() => void detailQuery.refetch()}>{t("retry")}</Button>
+        </div>
+      ) : detail ? (
+        <div className={styles.detail}>
+          <p>{t("detailDescription")}</p>
+          <dl>
+            <div><dt>{t("columns.id")}</dt><dd>{detail.id}</dd></div>
+            <div><dt>{t("columns.code")}</dt><dd>{displayValue(detail.code)}</dd></div>
+            <div><dt>{t("columns.name")}</dt><dd>{displayValue(detail.name)}</dd></div>
+            <div><dt>{t("columns.description")}</dt><dd>{displayValue(detail.description)}</dd></div>
+            <div><dt>{t("columns.status")}</dt><dd><CourseTypeStatusBadge status={detail.status} /></dd></div>
+            <div><dt>{t("columns.createdAt")}</dt><dd>{displayDate(detail.createdAt)}</dd></div>
+          </dl>
+          <Button appearance="outline" onClick={() => onEdit(detail)}>
+            <EditPencil01Icon aria-hidden focusable={false} />
+            {t("actions.edit")}
+          </Button>
+        </div>
+      ) : null}
+    </Drawer>
+  );
+};
