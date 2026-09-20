@@ -22,7 +22,8 @@
     },
     "components": {
       "table": { "empty": "Không có dữ liệu" },
-      "dialog": { "confirm": "Xác nhận", "cancel": "Hủy" }
+      "dialog": { "confirm": "Xác nhận", "cancel": "Hủy" },
+      "metricCard": { "scrollLeft": "Cuộn thẻ sang trái", "scrollRight": "Cuộn thẻ sang phải" }
     }
   },
   "auth": {
@@ -245,6 +246,7 @@
     "home": "Trang chủ",
     "helpCenter": "Trung tâm trợ giúp",
     "instructors": "Giảng viên",
+    "profile": "Hồ sơ cá nhân",
     "login": "Đăng nhập",
     "register": "Đăng ký",
     "checkEmail": "Kiểm tra email",
@@ -263,6 +265,7 @@
     "closeMenu": "Đóng menu",
     "login": "Đăng nhập",
     "accountMenu": "Mở menu tài khoản của {{name}}",
+    "profile": "Hồ sơ cá nhân",
     "logout": "Đăng xuất",
     "loggingOut": "Đang đăng xuất...",
     "adminPortal": "Khu vực quản trị",
@@ -375,6 +378,38 @@
     }
   },
   "pages": {
+    "profileOverview": {
+      "greeting": "Xin chào, {{name}}!",
+      "description": "Cùng nhìn lại hành trình học tập của bạn trên EDUMY nhé.",
+      "loading": "Đang tải tổng quan hồ sơ",
+      "errorTitle": "Không thể tải tổng quan hồ sơ",
+      "errorDescription": "Vui lòng kiểm tra kết nối rồi thử lại.",
+      "retry": "Thử lại",
+      "comingSoon": "Tính năng sắp ra mắt",
+      "sidebar": {
+        "label": "Điều hướng hồ sơ",
+        "overview": "Tổng quan",
+        "information": "Thông tin cá nhân",
+        "courses": "Khóa học của tôi",
+        "exams": "Đề thi của tôi",
+        "payments": "Lịch sử thanh toán",
+        "documents": "Hồ sơ minh chứng",
+        "becomeInstructor": "Trở thành giảng viên"
+      },
+      "metrics": {
+        "registeredCourses": "Khóa học đã đăng ký",
+        "registeredExams": "Đề thi đã đăng ký",
+        "cartCourses": "Khóa học trong giỏ hàng",
+        "cartExams": "Đề thi trong giỏ hàng"
+      },
+      "recentCourses": "Khóa học gần đây",
+      "recentExams": "Đề thi gần đây",
+      "emptyCourses": "Bạn chưa đăng ký khóa học nào.",
+      "emptyExams": "Bạn chưa đăng ký đề thi nào.",
+      "enrolledOn": "Đăng ký ngày {{date}}",
+      "progress": "Tiến độ {{value}}%",
+      "examMeta": "{{date}} · {{minutes}} phút"
+    },
     "home": {
       "title": "Ứng dụng đã được khởi tạo"
     },

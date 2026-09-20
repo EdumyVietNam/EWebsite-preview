@@ -10,6 +10,7 @@ import {
   LoginPage,
   ManagementDashboardPage,
   NotFoundPage,
+  ProfileOverviewPage,
   RegisterPage,
   ResetEmailPage,
   ResetPasswordPage,
@@ -58,6 +59,15 @@ export const appRoutes: AppRouteConfig[] = [
     path: "help-center",
     titleKey: RouteTitleKey.HelpCenter,
     element: <HelpCenterPage />,
+    showInBreadcrumb: false,
+  },
+  {
+    id: "profile",
+    path: "profile",
+    titleKey: RouteTitleKey.Profile,
+    element: <ProfileOverviewPage />,
+    layout: AppLayout.User,
+    requireAuth: true,
     showInBreadcrumb: false,
   },
   {

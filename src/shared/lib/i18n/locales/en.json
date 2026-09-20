@@ -22,7 +22,8 @@
     },
     "components": {
       "table": { "empty": "No data" },
-      "dialog": { "confirm": "Confirm", "cancel": "Cancel" }
+      "dialog": { "confirm": "Confirm", "cancel": "Cancel" },
+      "metricCard": { "scrollLeft": "Scroll cards left", "scrollRight": "Scroll cards right" }
     }
   },
   "auth": {
@@ -245,6 +246,7 @@
     "home": "Home",
     "helpCenter": "Help Center",
     "instructors": "Instructors",
+    "profile": "My profile",
     "login": "Sign in",
     "register": "Sign up",
     "checkEmail": "Check email",
@@ -263,6 +265,7 @@
     "closeMenu": "Close menu",
     "login": "Sign in",
     "accountMenu": "Open {{name}}'s account menu",
+    "profile": "My profile",
     "logout": "Sign out",
     "loggingOut": "Signing out...",
     "adminPortal": "Administration portal",
@@ -375,6 +378,38 @@
     }
   },
   "pages": {
+    "profileOverview": {
+      "greeting": "Hello, {{name}}!",
+      "description": "Take a look at your learning journey on EDUMY.",
+      "loading": "Loading profile overview",
+      "errorTitle": "Could not load your profile overview",
+      "errorDescription": "Please check your connection and try again.",
+      "retry": "Try again",
+      "comingSoon": "Coming soon",
+      "sidebar": {
+        "label": "Profile navigation",
+        "overview": "Overview",
+        "information": "Personal information",
+        "courses": "My courses",
+        "exams": "My exams",
+        "payments": "Payment history",
+        "documents": "Instructor documents",
+        "becomeInstructor": "Become an instructor"
+      },
+      "metrics": {
+        "registeredCourses": "Registered courses",
+        "registeredExams": "Registered exams",
+        "cartCourses": "Courses in cart",
+        "cartExams": "Exams in cart"
+      },
+      "recentCourses": "Recent courses",
+      "recentExams": "Recent exams",
+      "emptyCourses": "You haven't registered for any courses yet.",
+      "emptyExams": "You haven't registered for any exams yet.",
+      "enrolledOn": "Enrolled on {{date}}",
+      "progress": "{{value}}% progress",
+      "examMeta": "{{date}} · {{minutes}} min"
+    },
     "home": {
       "title": "Application initialized"
     },
