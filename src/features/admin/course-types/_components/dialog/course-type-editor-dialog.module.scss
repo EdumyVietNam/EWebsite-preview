@@ -1,14 +1,7 @@
 @use '@/app/styles/variables' as *;
 
-.activeBadge, .inactiveBadge { display: inline-flex; align-items: center; min-height: 1.5rem; padding: .2rem .6rem; border-radius: 99px; font-size: .75rem; font-weight: 700; white-space: nowrap; }
-.activeBadge { background: $color-success-50; color: $color-success-700; }
-.inactiveBadge { background: $color-neutral-100; color: $color-neutral-600; }
-.errorState { display: grid; justify-items: start; gap: .8rem; padding: 1rem 0; }
-.detail { > p { margin: 0 0 1.25rem; color: $color-text-secondary; font-size: .85rem; line-height: 1.55; } dl { margin: 0 0 1.5rem; border-top: 1px solid $color-border-light; } dl > div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: .8rem; padding: .85rem 0; border-bottom: 1px solid $color-border-light; font-size: .85rem; } dt { color: $color-text-tertiary; } dd { min-width: 0; margin: 0; overflow-wrap: anywhere; color: $color-text-primary; font-weight: 600; } button svg { width: 1rem; height: 1rem; } }
 .dialogIntro { margin: 0 0 1.2rem; color: $color-text-secondary; font-size: .85rem; line-height: 1.5; }
 .form { display: grid; gap: 1rem; }
 .field { display: grid; gap: .4rem; label { color: $color-text-primary; font-size: .85rem; font-weight: 700; span { color: $color-error-600; } } input, textarea { width: 100%; min-width: 0; padding: .65rem .8rem; border: 1px solid $color-border-default; border-radius: .6rem; outline: 0; background: $color-neutral-0; color: $color-text-primary; font: inherit; font-size: .85rem; transition: border-color .2s, box-shadow .2s; &:focus { border-color: $color-border-focus; box-shadow: 0 0 0 3px $color-primary-100; } &[aria-invalid='true'] { border-color: $color-error-600; } } textarea { resize: vertical; } small { color: $color-error-600; font-size: .75rem; } }
 .statusControl { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .75rem; border: 1px solid $color-border-light; border-radius: .65rem; background: $color-neutral-50; }
 .dialogActions { display: flex; justify-content: flex-end; gap: .65rem; padding-top: .5rem; }
-
-@media (max-width: 420px) { .detail dl > div { grid-template-columns: 1fr; gap: .25rem; } }

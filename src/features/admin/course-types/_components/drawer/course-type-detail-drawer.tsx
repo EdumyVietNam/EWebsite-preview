@@ -7,8 +7,8 @@ import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter, useTranslationCustom } from "@/shared/hooks";
 import { EditPencil01Icon } from "@/shared/icons";
 import { formatDate } from "@/shared/lib/i18n";
-import { CourseTypeStatusBadge } from "./course-type-status-badge";
-import styles from "./course-type-overlays.module.scss";
+import { CourseTypeStatusBadge } from "../status";
+import styles from "./course-type-detail-drawer.module.scss";
 
 interface CourseTypeDetailDrawerProps {
   viewId: number | null;

@@ -12,7 +12,6 @@ import { Button, Table, type TableProps } from "@/shared/components";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter, useTranslationCustom } from "@/shared/hooks";
 import {
-  AddPlusIcon,
   EditPencil01Icon,
   FileSearchIcon,
   MoreVerticalIcon,
@@ -21,10 +20,9 @@ import {
 } from "@/shared/icons";
 import { formatNumber } from "@/shared/lib/i18n";
 import { toast } from "@/shared/ui";
-import { CourseTypeDeleteDialog } from "../_components/course-type-delete-dialog";
-import { CourseTypeDetailDrawer } from "../_components/course-type-detail-drawer";
-import { CourseTypeEditorDialog, type CourseTypeEditorState } from "../_components/course-type-editor-dialog";
-import { CourseTypeStatusBadge } from "../_components/course-type-status-badge";
+import { CourseTypeDeleteDialog, CourseTypeEditorDialog, type CourseTypeEditorState } from "../_components/dialog";
+import { CourseTypeDetailDrawer } from "../_components/drawer";
+import { CourseTypeStatusBadge } from "../_components/status";
 import styles from "./course-types.module.scss";
 
 const PAGE_SIZE = 10;
@@ -148,7 +146,6 @@ const AdminCourseTypesPage = () => {
             </div>
           </div>
           <Button appearance="primary" className={styles.addButton} onClick={() => setEditor({ mode: "create" })}>
-            <AddPlusIcon aria-hidden focusable={false} />
             {t("add")}
           </Button>
         </div>

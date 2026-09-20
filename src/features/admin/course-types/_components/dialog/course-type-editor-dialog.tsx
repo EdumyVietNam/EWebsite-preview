@@ -7,8 +7,8 @@ import { Button, Dialog } from "@/shared/components";
 import { GeneralStatus } from "@/shared/constants";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useTranslationCustom } from "@/shared/hooks";
-import { CourseTypeStatusBadge } from "./course-type-status-badge";
-import styles from "./course-type-overlays.module.scss";
+import { CourseTypeStatusBadge } from "../status";
+import styles from "./course-type-editor-dialog.module.scss";
 
 export type CourseTypeEditorState =
   | { mode: "create" }

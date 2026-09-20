@@ -1,0 +1,5 @@
+@use '@/app/styles/variables' as *;
+
+.activeBadge, .inactiveBadge { display: inline-flex; align-items: center; min-height: 1.5rem; padding: .2rem .6rem; border-radius: 99px; font-size: .75rem; font-weight: 700; white-space: nowrap; }
+.activeBadge { background: $color-success-50; color: $color-success-700; }
+.inactiveBadge { background: $color-neutral-100; color: $color-neutral-600; }

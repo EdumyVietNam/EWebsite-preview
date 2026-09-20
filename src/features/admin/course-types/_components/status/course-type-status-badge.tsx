@@ -1,7 +1,7 @@
 import { GeneralStatus, type GeneralStatus as GeneralStatusValue } from "@/shared/constants";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useTranslationCustom } from "@/shared/hooks";
-import styles from "./course-type-overlays.module.scss";
+import styles from "./course-type-status-badge.module.scss";
 
 interface CourseTypeStatusBadgeProps {
   status: GeneralStatusValue;
