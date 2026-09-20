@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, Outlet } from "react-router-dom";
+import { Link, Outlet, useMatches } from "react-router-dom";
 import { Avatar, Grid } from "antd";
 import { Drawer } from "@/shared/components/drawer";
 import { LanguageSwitcher } from "@/shared/components/language/change-language";
@@ -19,6 +19,7 @@ import {
 import { useAuthStore } from "@/shared/stores";
 import { INSTRUCTOR_NAVIGATION_ROUTE_IDS } from "@/app/router/route-config";
 import { useLayoutNavigation } from "@/app/router/config/route-navigation";
+import type { AppRouteHandle } from "@/app/router/config/route-types";
 import styles from "./instructor-layout.module.scss";
 
 const initialsOf = (name: string) =>
@@ -32,6 +33,11 @@ const initialsOf = (name: string) =>
 
 export const InstructorLayout = () => {
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const matches = useMatches();
+  const routeMetadata = matches
+    .map((match) => (match.handle as AppRouteHandle | undefined)?.routeMetadata)
+    .filter((metadata) => metadata !== undefined)
+    .at(-1);
   const isDesktop = Boolean(Grid.useBreakpoint().lg);
   const { buildPath } = useLocaleRouter();
   const { items, selectedKeys } = useLayoutNavigation(
@@ -210,7 +216,12 @@ export const InstructorLayout = () => {
           </div>
         </header>
 
-        <main className={styles.content} id="instructor-content">
+        <main
+          className={[styles.content, routeMetadata?.noPadding ? styles.noPadding : ""]
+            .filter(Boolean)
+            .join(" ")}
+          id="instructor-content"
+        >
           <Outlet />
         </main>
         <footer className={styles.footer}>

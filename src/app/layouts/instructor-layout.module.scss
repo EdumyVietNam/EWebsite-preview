@@ -1,6 +1,8 @@
 @use "@/app/styles/variables" as *;
 
 .layout {
+  --instructor-inline-gutter: clamp(1.25rem, 6vw, 5rem);
+
   min-height: 100vh;
   min-height: 100dvh;
   background: $color-neutral-50;
@@ -237,7 +239,7 @@
   flex: 0 0 auto;
   align-items: center;
   gap: 16px;
-  padding: 0 28px;
+  padding-inline: var(--instructor-inline-gutter);
   border-bottom: 1px solid $color-border-default;
   background: rgba($color-neutral-0, 0.96);
   backdrop-filter: blur(12px);
@@ -271,15 +273,32 @@
   min-width: 0;
   flex: 1;
   margin: 0 auto;
-  padding: 34px 28px 56px;
+  padding: 34px var(--instructor-inline-gutter) 56px;
+}
+
+.content.noPadding {
+  padding: 0;
 }
 
 .footer {
   border-top: 1px solid $color-primary-100;
   background:
-    radial-gradient(circle at 8% 0%, rgba($color-primary-200, 0.55), transparent 34%),
-    radial-gradient(circle at 94% 100%, rgba($color-info-100, 0.7), transparent 36%),
-    linear-gradient(120deg, $color-primary-50, $color-neutral-0 58%, $color-info-50);
+    radial-gradient(
+      circle at 8% 0%,
+      rgba($color-primary-200, 0.55),
+      transparent 34%
+    ),
+    radial-gradient(
+      circle at 94% 100%,
+      rgba($color-info-100, 0.7),
+      transparent 36%
+    ),
+    linear-gradient(
+      120deg,
+      $color-primary-50,
+      $color-neutral-0 58%,
+      $color-info-50
+    );
   box-shadow: 0 -10px 32px rgba($color-primary-900, 0.06);
   color: $color-neutral-700;
 }
@@ -360,7 +379,9 @@
     font-size: 13px;
     line-height: 1.4;
     text-decoration: none;
-    transition: color 180ms ease, transform 180ms ease;
+    transition:
+      color 180ms ease,
+      transform 180ms ease;
 
     &:hover {
       color: $color-primary-600;
@@ -492,13 +513,12 @@
 @media (max-width: $breakpoint-sm) {
   .topbar {
     height: 62px;
-    padding: 0 16px;
   }
   .breadcrumb > span {
     display: none;
   }
   .content {
-    padding: 24px 16px 44px;
+    padding-block: 24px 44px;
   }
   .footerInner {
     padding: 28px 16px 18px;
