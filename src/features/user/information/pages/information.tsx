@@ -1,7 +1,7 @@
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Alert, Avatar } from "antd";
+import { Avatar } from "antd";
 import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
 import {
@@ -29,6 +29,7 @@ const allowedImageTypes = new Set([
   "image/webp",
   "image/bmp",
 ]);
+const AVATAR_PROFILE_REFRESH_DELAY_MS = 2_000;
 
 const initials = (name: string) =>
   name
@@ -77,10 +78,7 @@ const ProfileInformationPage = () => {
   const currentUser = useAuthStore((state) => state.currentUser);
   const queryClient = useQueryClient();
   const inputRef = useRef<HTMLInputElement>(null);
-  const [avatarQueued, setAvatarQueued] = useState(false);
-  const avatarMutation = useMutation(
-    profileMutationOptions.uploadAvatar(queryClient),
-  );
+  const avatarMutation = useMutation(profileMutationOptions.uploadAvatar());
   const updateMutation = useMutation(
     profileMutationOptions.update(queryClient),
   );
@@ -178,20 +176,36 @@ const ProfileInformationPage = () => {
     }
   });
 
-  const uploadAvatar = (file: File | undefined) => {
+  const uploadAvatar = async (file: File | undefined) => {
     if (!file) return;
     if (!allowedImageTypes.has(file.type) || file.size === 0) {
       toast.error(t("avatarInvalid"));
       return;
     }
-    setAvatarQueued(false);
-    avatarMutation.mutate(
-      { file },
-      {
-        onSuccess: () => setAvatarQueued(true),
-        onError: (error) => toast.error(getApiError(error).message),
-      },
-    );
+    const uploadedUserId = useAuthStore.getState().currentUser?.id;
+    try {
+      await avatarMutation.mutateAsync({ file });
+      if (
+        !uploadedUserId ||
+        useAuthStore.getState().currentUser?.id !== uploadedUserId
+      ) return;
+      toast.success(t("avatarQueued"));
+      setTimeout(async () => {
+        if (useAuthStore.getState().currentUser?.id !== uploadedUserId) return;
+        try {
+          const refreshedUser = await profileApi.getCurrent();
+          if (useAuthStore.getState().currentUser?.id !== uploadedUserId) return;
+          useAuthStore.getState().completeAuthentication(refreshedUser);
+          queryClient.setQueryData(authQueryKeys.currentUser(), refreshedUser);
+        } catch (error) {
+          if (useAuthStore.getState().currentUser?.id === uploadedUserId) {
+            toast.error(getApiError(error).message);
+          }
+        }
+      }, AVATAR_PROFILE_REFRESH_DELAY_MS);
+    } catch (error) {
+      toast.error(getApiError(error).message);
+    }
   };
 
   return (
@@ -248,15 +262,6 @@ const ProfileInformationPage = () => {
                 </p>
               </div>
             </div>
-            {avatarQueued && (
-              <Alert
-                className={styles.notice}
-                message={t("avatarQueued")}
-                showIcon
-                type="info"
-              />
-            )}
-
             <div className={styles.cardHeading}>
               <h2>{t("formTitle")}</h2>
               <p>{t("formDescription")}</p>
