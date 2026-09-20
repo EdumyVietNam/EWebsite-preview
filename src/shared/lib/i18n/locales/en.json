@@ -508,7 +508,9 @@
       "documentsCount": "{{count}} documents",
       "documentsUnknown": "Unable to check",
       "checking": "Checking",
-      "checkNote": "These checks help you prepare; the system does not yet verify which documents are required. You can still submit a request for review.",
+      "checkNote": "Your documents are checked against the current requirement categories. You can still submit a request for review.",
+      "viewDocuments": "Manage documents",
+      "documentsProgress": "{{completed}}/{{total}} document types",
       "requestTitle": "Instructor application",
       "requestDescription": "Ask EDUMY to review and grant instructor access to your account.",
       "recordName": "Instructor application - {{name}}",
@@ -614,9 +616,9 @@
       "faqEyebrow": "GOOD TO KNOW",
       "faqTitle": "Frequently asked questions",
       "faq": {
-        "requirements": { "question": "What should I prepare before applying?", "answer": "You need a verified EDUMY account and should complete your profile and prepare evidence such as a CV, degree, or certificate. The system does not yet verify every required document." },
+        "requirements": { "question": "What should I prepare before applying?", "answer": "You need a verified EDUMY account, a complete profile, and supporting documents for the categories currently required by the system." },
         "approval": { "question": "How is an application reviewed?", "answer": "In the planned process, an administrator checks the documents and professional experience. The outcome may be approval, a request for more information, or rejection with a reason. EDUMY has not announced a fixed review time." },
-        "application": { "question": "Can I apply online now?", "answer": "Yes. After signing in, open Profile > Become an instructor to submit a request and track its status. A dedicated supporting-document upload screen is not available yet." }
+        "application": { "question": "Can I apply online now?", "answer": "Yes. After signing in, open Profile > Supporting documents to upload evidence, then Become an instructor to submit a request and track its status." }
       },
       "ctaEyebrow": "NEXT STEP",
       "ctaTitle": "Ready to share your expertise?",
@@ -742,7 +744,7 @@
         },
         "becomeInstructor": {
           "question": "How can I apply to become an instructor?",
-          "answer": "After signing in, open Profile > Become an instructor to review your details, submit a request, and track its status. The supporting-document management screen is still in development."
+          "answer": "After signing in, open Profile > Supporting documents to upload evidence for each required category, then Become an instructor to submit a request and track its status."
         },
         "instructorReview": {
           "question": "How is an instructor application reviewed?",

@@ -508,7 +508,9 @@
       "documentsCount": "{{count}} tài liệu",
       "documentsUnknown": "Chưa thể kiểm tra",
       "checking": "Đang kiểm tra",
-      "checkNote": "Các mục trên giúp bạn chuẩn bị hồ sơ; hệ thống chưa xác minh tài liệu nào là bắt buộc. Bạn vẫn có thể gửi yêu cầu để được xem xét.",
+      "checkNote": "Danh mục tài liệu được đối chiếu với hồ sơ minh chứng của bạn. Bạn vẫn có thể gửi yêu cầu để được xem xét.",
+      "viewDocuments": "Quản lý tài liệu",
+      "documentsProgress": "{{completed}}/{{total}} loại tài liệu",
       "requestTitle": "Yêu cầu trở thành giảng viên",
       "requestDescription": "Gửi yêu cầu để EDUMY xem xét cấp quyền giảng dạy cho tài khoản của bạn.",
       "recordName": "Đăng ký giảng viên - {{name}}",
@@ -614,9 +616,9 @@
       "faqEyebrow": "THÔNG TIN CẦN BIẾT",
       "faqTitle": "Câu hỏi thường gặp",
       "faq": {
-        "requirements": { "question": "Tôi cần chuẩn bị gì trước khi ứng tuyển?", "answer": "Bạn cần có tài khoản EDUMY đã xác thực và nên hoàn thiện hồ sơ cá nhân, chuẩn bị tài liệu năng lực phù hợp như CV, bằng cấp hoặc chứng chỉ. Hệ thống hiện chưa xác minh đầy đủ các tài liệu bắt buộc." },
+        "requirements": { "question": "Tôi cần chuẩn bị gì trước khi ứng tuyển?", "answer": "Bạn cần có tài khoản EDUMY đã xác thực, hoàn thiện hồ sơ cá nhân và tải tài liệu minh chứng theo các danh mục hệ thống đang yêu cầu." },
         "approval": { "question": "Hồ sơ được xét duyệt như thế nào?", "answer": "Theo quy trình dự kiến, quản trị viên kiểm tra tính hợp lệ của giấy tờ và năng lực chuyên môn. Kết quả có thể là được duyệt, cần bổ sung hoặc bị từ chối kèm lý do. EDUMY chưa công bố thời gian xử lý cố định." },
-        "application": { "question": "Tôi có thể nộp hồ sơ trực tuyến ngay không?", "answer": "Có. Sau khi đăng nhập, mở Hồ sơ cá nhân > Trở thành giảng viên để gửi yêu cầu và theo dõi trạng thái. Hồ sơ minh chứng hiện chưa có màn hình tải lên riêng." }
+        "application": { "question": "Tôi có thể nộp hồ sơ trực tuyến ngay không?", "answer": "Có. Sau khi đăng nhập, mở Hồ sơ cá nhân > Hồ sơ minh chứng để tải tài liệu, rồi vào Trở thành giảng viên để gửi yêu cầu và theo dõi trạng thái." }
       },
       "ctaEyebrow": "BƯỚC TIẾP THEO",
       "ctaTitle": "Sẵn sàng chia sẻ chuyên môn của bạn?",
@@ -742,7 +744,7 @@
         },
         "becomeInstructor": {
           "question": "Làm sao đăng ký trở thành giảng viên?",
-          "answer": "Sau khi đăng nhập, vào Hồ sơ cá nhân > Trở thành giảng viên để kiểm tra thông tin, gửi yêu cầu và theo dõi kết quả xét duyệt. Màn hình quản lý tài liệu minh chứng đang được phát triển."
+          "answer": "Sau khi đăng nhập, vào Hồ sơ cá nhân > Hồ sơ minh chứng để tải tài liệu theo danh mục yêu cầu; sau đó mở Trở thành giảng viên để gửi yêu cầu và theo dõi kết quả xét duyệt."
         },
         "instructorReview": {
           "question": "Hồ sơ giảng viên được xét duyệt như thế nào?",
