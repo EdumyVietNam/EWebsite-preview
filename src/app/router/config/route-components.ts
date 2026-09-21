@@ -60,6 +60,9 @@ export const ManagementDashboardPage = lazy(
 export const AdminUsersPage = lazy(
   () => import('@/features/admin/users/pages/users'),
 )
+export const AdminUserRolesPage = lazy(
+  () => import('@/features/admin/user-roles/pages/user-roles'),
+)
 export const AdminCourseTypesPage = lazy(
   () => import('@/features/admin/catalog/course-types/pages/course-types'),
 )

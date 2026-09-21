@@ -31,6 +31,7 @@ export const RouteTitleKey = {
   GoogleCallback: "googleCallback",
   Management: "management",
   AdminUsers: "adminUsers",
+  AdminUserRoles: "adminUserRoles",
   AdminCourseTypes: "adminCourseTypes",
   AdminDocumentTypes: "adminDocumentTypes",
   AdminExamCategories: "adminExamCategories",

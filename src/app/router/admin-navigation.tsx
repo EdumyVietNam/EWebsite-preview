@@ -36,7 +36,7 @@ export const ADMIN_NAVIGATION_GROUPS: readonly AdminNavigationGroup[] = [
     key: "permissions",
     items: [
       { key: "users", icon: <UsersIcon aria-hidden focusable={false} />, routeId: "admin-users" },
-      { key: "userRoles", icon: <ShieldIcon aria-hidden focusable={false} /> },
+      { key: "userRoles", icon: <ShieldIcon aria-hidden focusable={false} />, routeId: "admin-user-roles" },
       {
         key: "instructorRequests",
         icon: <UserCheckIcon aria-hidden focusable={false} />,
