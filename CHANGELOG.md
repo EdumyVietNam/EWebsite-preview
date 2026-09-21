@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.11.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.10.0...v1.11.0) (2026-09-21)
+
+
+### Features
+
+* refactor exam category ui ([85e9f2d](https://github.com/EdumyVietNam/EWebsite/commit/85e9f2dec4fa02383b2b804c2016533ffe954ce3))
+* refactor exam category ui ([aae46e2](https://github.com/EdumyVietNam/EWebsite/commit/aae46e24ed6c0600111e47ac4573433e3383abf2))
+
+
+### Bug Fixes
+
+* ghi log cho lỗi route ([410f3be](https://github.com/EdumyVietNam/EWebsite/commit/410f3bee0613ee6b226e3039f3af13ed63f05d3f))
+
 ## [1.10.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.9.0...v1.10.0) (2026-09-21)
 
 
