@@ -240,6 +240,7 @@
   },
   "routes": {
     "home": "Home",
+    "cart": "Cart",
     "helpCenter": "Help Center",
     "instructors": "Instructors",
     "profile": "My profile",
@@ -996,6 +997,99 @@
             "review": "Stable, scalable infrastructure is the foundation of a learning experience that remains seamless, secure, and ready to grow with its users.",
             "role": "Technology infrastructure partner",
             "action": "Learn about EDUMY"
+          }
+        }
+      }
+    },
+    "cart": {
+      "title": "Your cart",
+      "loading": "Loading your cart",
+      "loadError": "We couldn't load your cart. Please try again.",
+      "retry": "Try again",
+      "breadcrumb": {
+        "label": "Cart navigation",
+        "home": "Home"
+      },
+      "empty": {
+        "title": "Your cart is empty",
+        "description": "You haven't added any courses or exams yet. Explore the catalog and choose the right content for your learning goals.",
+        "action": "Explore courses"
+      },
+      "sections": {
+        "selectAll": "Select all",
+        "courses": "Courses",
+        "exams": "Exams"
+      },
+      "items": {
+        "selectCourse": "Select course {{title}}",
+        "selectExam": "Select exam {{title}}",
+        "course": "Course",
+        "exam": "Exam",
+        "courseMeta": "{{count}} exams · Added {{date}}",
+        "examMeta": "{{duration}} minutes · {{questions}} questions",
+        "removeCourse": "Remove course {{title}} from cart",
+        "removeExam": "Remove exam {{title}} from cart",
+        "removeUnavailable": "Remove from cart will be available soon"
+      },
+      "summary": {
+        "label": "Order summary",
+        "title": "Payment summary",
+        "courseSubtotal": "Courses ({{count}})",
+        "examSubtotal": "Exams ({{count}})",
+        "discount": "Discount",
+        "total": "Total",
+        "creatingOrder": "Creating order...",
+        "checkout": "Proceed to payment",
+        "note": "You'll receive access to your content as soon as the payment is confirmed."
+      },
+      "voucher": {
+        "label": "Voucher code",
+        "placeholder": "Enter voucher code",
+        "remove": "Remove",
+        "applying": "Checking...",
+        "apply": "Apply",
+        "required": "Enter a voucher code.",
+        "selectItems": "Select at least one item before applying a voucher.",
+        "invalid": "This voucher is invalid or cannot be applied to your selection.",
+        "applied": "Voucher applied.",
+        "previewError": "We couldn't recalculate your discount. Please try again.",
+        "recalculating": "Recalculating the offer for your selected items..."
+      },
+      "payment": {
+        "paidToast": "Your payment has been confirmed.",
+        "createdToast": "Payment order created.",
+        "reopen": "Reopen payment code",
+        "goToProfile": "View my content",
+        "hide": "Hide window",
+        "close": "Close",
+        "loadError": "We couldn't load the payment details.",
+        "expiresIn": "Payment code expires in {{time}}",
+        "qrAlt": "Order payment QR code",
+        "manualTransfer": "The QR code couldn't be displayed. Please transfer using the details below.",
+        "code": "Order code",
+        "bank": "Bank",
+        "account": "Account number",
+        "amount": "Amount",
+        "states": {
+          "pending": {
+            "title": "Scan to pay",
+            "description": "Open your banking app, scan the QR code, and keep the transfer description unchanged for automatic confirmation."
+          },
+          "paid": {
+            "title": "Payment successful",
+            "description": "Your order is confirmed. The content you purchased is now available in your profile."
+          },
+          "expired": {
+            "title": "Payment code expired",
+            "description": "This order can no longer receive payment. Close this window and create a new order."
+          },
+          "cancelled": {
+            "title": "Order cancelled",
+            "description": "This order was cancelled and can no longer be paid."
+          },
+          "failed": {
+            "title": "Payment unsuccessful",
+            "description": "The transaction couldn't be completed. Check the details or create a new payment order."
           }
         }
       }

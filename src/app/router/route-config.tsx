@@ -15,6 +15,7 @@ import {
   AdminSubjectCategoriesPage,
   AdminTagsPage,
   AdminVoucherTypesPage,
+  CartPage,
   CheckEmailPage,
   ForgotPasswordPage,
   GoogleCallbackPage,
@@ -46,6 +47,7 @@ import {
   House01Icon,
   SettingsIcon,
   ShieldIcon,
+  ShoppingCart01Icon,
   UserCheckIcon,
   UsersIcon,
 } from "@/shared/icons";
@@ -87,6 +89,16 @@ export const appRoutes: AppRouteConfig[] = [
     titleKey: RouteTitleKey.HelpCenter,
     element: <HelpCenterPage />,
     showInBreadcrumb: false,
+  },
+  {
+    id: "cart",
+    path: "cart",
+    titleKey: RouteTitleKey.Cart,
+    element: <CartPage />,
+    layout: AppLayout.User,
+    requireAuth: true,
+    showInBreadcrumb: false,
+    navigationIcon: <ShoppingCart01Icon aria-hidden focusable={false} />,
   },
   {
     id: "profile",

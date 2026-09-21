@@ -46,12 +46,20 @@ export const courseQueryKeys = {
     [...courseRootKey, 'jobs', jobId, 'progress'] as const,
 
   enrollments: () => [...courseRootKey, 'enrollments'] as const,
-  cart: (voucherCode?: string | null) =>
+  cart: (params: {
+    voucherCode?: string | null
+    courseIds?: readonly number[]
+    examIds?: readonly number[]
+  } = {}) =>
     [
       ...courseRootKey,
       'enrollments',
       'cart',
-      { voucherCode: voucherCode ?? null },
+      {
+        voucherCode: params.voucherCode ?? null,
+        courseIds: params.courseIds ?? null,
+        examIds: params.examIds ?? null,
+      },
     ] as const,
 
   certificates: () => [...courseRootKey, 'certificates'] as const,

@@ -240,6 +240,7 @@
   },
   "routes": {
     "home": "Trang chủ",
+    "cart": "Giỏ hàng",
     "helpCenter": "Trung tâm trợ giúp",
     "instructors": "Giảng viên",
     "profile": "Hồ sơ cá nhân",
@@ -996,6 +997,99 @@
             "review": "Một hạ tầng ổn định và có khả năng mở rộng là nền móng để trải nghiệm học tập luôn liền mạch, an toàn và sẵn sàng đồng hành cùng người dùng.",
             "role": "Đối tác hạ tầng công nghệ",
             "action": "Tìm hiểu về EDUMY"
+          }
+        }
+      }
+    },
+    "cart": {
+      "title": "Giỏ hàng của bạn",
+      "loading": "Đang tải giỏ hàng",
+      "loadError": "Không thể tải giỏ hàng. Vui lòng thử lại.",
+      "retry": "Thử lại",
+      "breadcrumb": {
+        "label": "Điều hướng giỏ hàng",
+        "home": "Trang chủ"
+      },
+      "empty": {
+        "title": "Giỏ hàng đang trống",
+        "description": "Bạn chưa thêm khóa học hoặc đề thi nào. Hãy khám phá nội dung phù hợp để bắt đầu hành trình học tập.",
+        "action": "Khám phá khóa học"
+      },
+      "sections": {
+        "selectAll": "Chọn tất cả",
+        "courses": "Khóa học",
+        "exams": "Đề thi"
+      },
+      "items": {
+        "selectCourse": "Chọn khóa học {{title}}",
+        "selectExam": "Chọn đề thi {{title}}",
+        "course": "Khóa học",
+        "exam": "Đề thi",
+        "courseMeta": "{{count}} đề thi · Thêm ngày {{date}}",
+        "examMeta": "{{duration}} phút · {{questions}} câu hỏi",
+        "removeCourse": "Xóa khóa học {{title}} khỏi giỏ hàng",
+        "removeExam": "Xóa đề thi {{title}} khỏi giỏ hàng",
+        "removeUnavailable": "Tính năng xóa khỏi giỏ hàng sẽ sớm được cập nhật"
+      },
+      "summary": {
+        "label": "Tóm tắt đơn hàng",
+        "title": "Tóm tắt thanh toán",
+        "courseSubtotal": "Khóa học ({{count}})",
+        "examSubtotal": "Đề thi ({{count}})",
+        "discount": "Giảm giá",
+        "total": "Tổng thanh toán",
+        "creatingOrder": "Đang tạo đơn...",
+        "checkout": "Tiến hành thanh toán",
+        "note": "Bạn sẽ được cấp quyền truy cập nội dung ngay sau khi hệ thống xác nhận thanh toán thành công."
+      },
+      "voucher": {
+        "label": "Mã giảm giá",
+        "placeholder": "Nhập mã giảm giá",
+        "remove": "Bỏ mã",
+        "applying": "Đang kiểm tra...",
+        "apply": "Áp dụng",
+        "required": "Vui lòng nhập mã giảm giá.",
+        "selectItems": "Hãy chọn ít nhất một sản phẩm trước khi áp dụng mã.",
+        "invalid": "Mã giảm giá không hợp lệ hoặc không áp dụng được cho lựa chọn này.",
+        "applied": "Đã áp dụng mã giảm giá.",
+        "previewError": "Không thể tính lại ưu đãi. Vui lòng thử lại.",
+        "recalculating": "Đang tính lại ưu đãi theo sản phẩm đã chọn..."
+      },
+      "payment": {
+        "paidToast": "Thanh toán đã được xác nhận.",
+        "createdToast": "Đơn thanh toán đã được tạo.",
+        "reopen": "Mở lại mã thanh toán",
+        "goToProfile": "Xem nội dung của tôi",
+        "hide": "Ẩn cửa sổ",
+        "close": "Đóng",
+        "loadError": "Không thể tải thông tin thanh toán.",
+        "expiresIn": "Mã thanh toán hết hạn sau {{time}}",
+        "qrAlt": "Mã QR thanh toán đơn hàng",
+        "manualTransfer": "Không thể hiển thị mã QR. Vui lòng chuyển khoản theo thông tin bên dưới.",
+        "code": "Mã đơn hàng",
+        "bank": "Ngân hàng",
+        "account": "Số tài khoản",
+        "amount": "Số tiền",
+        "states": {
+          "pending": {
+            "title": "Quét mã để thanh toán",
+            "description": "Mở ứng dụng ngân hàng, quét mã QR và giữ nguyên nội dung chuyển khoản để hệ thống xác nhận tự động."
+          },
+          "paid": {
+            "title": "Thanh toán thành công",
+            "description": "Đơn hàng đã được xác nhận. Nội dung vừa mua đã sẵn sàng trong hồ sơ của bạn."
+          },
+          "expired": {
+            "title": "Mã thanh toán đã hết hạn",
+            "description": "Đơn hàng này không còn nhận thanh toán. Hãy đóng cửa sổ và tạo đơn mới."
+          },
+          "cancelled": {
+            "title": "Đơn hàng đã bị hủy",
+            "description": "Đơn hàng này đã bị hủy và không thể tiếp tục thanh toán."
+          },
+          "failed": {
+            "title": "Thanh toán chưa thành công",
+            "description": "Giao dịch không thể hoàn tất. Hãy kiểm tra lại hoặc tạo một đơn thanh toán mới."
           }
         }
       }
