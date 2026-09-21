@@ -1,3 +1,4 @@
 export { authMutationOptions, authQueryOptions } from './auth.query'
 export { googleMutationOptions } from './google.query'
-export { userQueryOptions } from './user.query'
+export { permissionMutationOptions, permissionQueryOptions } from './permission.query'
+export { userMutationOptions, userQueryOptions } from './user.query'

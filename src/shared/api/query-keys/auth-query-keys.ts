@@ -12,4 +12,5 @@ export const authQueryKeys = {
   userLists: () => [...authRootKey, 'users', 'list'] as const,
   userList: (params: Readonly<PagingRequest>) =>
     [...authRootKey, 'users', 'list', params] as const,
+  roles: () => [...authRootKey, 'roles'] as const,
 } as const

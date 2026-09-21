@@ -29,6 +29,14 @@ export const authApi = {
       skipTokenRefresh: true,
       skipAuthFailureHandling: true,
     }),
+  /** Admin-only; creates an inactive account without sending an activation email. */
+  createAccount: (payload: RegisterRequest, options?: ApiCallOptions) =>
+    authRequest<AuthResponse>({
+      method: "POST",
+      url: `${authPath}/CreateAccount`,
+      data: payload,
+      signal: options?.signal,
+    }),
   login: (payload: LoginRequest, options?: ApiCallOptions) =>
     authRequest<AuthResponse>({
       method: "POST",
