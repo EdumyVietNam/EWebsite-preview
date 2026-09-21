@@ -20,7 +20,6 @@
 .errorState { display: grid; justify-items: start; gap: .8rem; padding: 1rem 0; }
 
 .dialogIntro { margin: 0 0 1rem; color: $color-text-secondary; font-size: .85rem; line-height: 1.55; }
-.notice { margin-bottom: 1rem; }
 .form { display: grid; width: 100%; min-width: 0; gap: .9rem; }
 .twoColumns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
 .field { display: grid; min-width: 0; gap: .4rem; label { color: $color-text-primary; font-size: .83rem; font-weight: 700; } input, select { box-sizing: border-box; width: 100%; min-width: 0; min-height: 2.55rem; padding: .6rem .75rem; border: 1px solid $color-border-default; border-radius: .6rem; outline: 0; background: $color-neutral-0; color: $color-text-primary; font: inherit; font-size: .85rem; transition: border-color .2s, box-shadow .2s; &:focus { border-color: $color-border-focus; box-shadow: 0 0 0 3px $color-primary-100; } &[aria-invalid='true'] { border-color: $color-error-600; } &:disabled { background: $color-background-secondary; color: $color-text-tertiary; } } small { color: $color-error-600; font-size: .75rem; } }
