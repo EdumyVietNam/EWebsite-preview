@@ -31,6 +31,7 @@ const allowedImageTypes = new Set([
   "image/bmp",
 ]);
 const AVATAR_PROFILE_REFRESH_DELAY_MS = 2_000;
+const AVATAR_UPLOAD_TIMEOUT_MS = 120_000;
 
 const initials = (name: string) =>
   name
@@ -191,7 +192,10 @@ const ProfileInformationPage = () => {
     }
     const uploadedUserId = useAuthStore.getState().currentUser?.id;
     try {
-      await avatarMutation.mutateAsync({ file });
+      await avatarMutation.mutateAsync({
+        file,
+        timeout: AVATAR_UPLOAD_TIMEOUT_MS,
+      });
       if (
         !uploadedUserId ||
         useAuthStore.getState().currentUser?.id !== uploadedUserId

@@ -900,7 +900,105 @@
       "historyDescription": "Các file thuộc danh mục không còn hoạt động hoặc được giữ lại từ trước; chúng không tính vào tiến độ hiện tại."
     },
     "home": {
-      "title": "Ứng dụng đã được khởi tạo"
+      "carousel": {
+        "label": "Nội dung nổi bật của EDUMY",
+        "slides": {
+          "first": "Không gian học tập trực tuyến của EDUMY",
+          "second": "Hành trình phát triển kỹ năng cùng EDUMY",
+          "third": "Cộng đồng học tập và giảng dạy EDUMY"
+        }
+      },
+      "hero": {
+        "eyebrow": "HỌC KHÔNG GIỚI HẠN",
+        "title": "Kiến thức hôm nay, cơ hội ngày mai",
+        "description": "Khám phá một không gian học tập hiện đại, nơi nội dung chất lượng, tiến độ rõ ràng và cộng đồng đồng hành giúp bạn tiến gần hơn đến mục tiêu.",
+        "primaryAction": "Bắt đầu học ngay",
+        "secondaryAction": "Trở thành giảng viên",
+        "trust": "Đăng ký miễn phí và chủ động học theo tốc độ của bạn"
+      },
+      "stats": {
+        "label": "EDUMY qua những con số",
+        "courses": { "value": "24/7", "label": "Chủ động thời gian học" },
+        "learners": { "value": "3 bước", "label": "Bắt đầu thật đơn giản" },
+        "instructors": { "value": "Mọi nơi", "label": "Học tập không giới hạn" },
+        "satisfaction": { "value": "Một nơi", "label": "Học và phát triển" }
+      },
+      "benefits": {
+        "eyebrow": "TRẢI NGHIỆM HỌC TẬP",
+        "title": "Mọi thứ bạn cần để học tốt hơn mỗi ngày",
+        "description": "EDUMY kết hợp nội dung có cấu trúc với các công cụ học tập trực quan, giúp mỗi hành trình luôn rõ ràng và có động lực.",
+        "items": {
+          "flexible": {
+            "title": "Linh hoạt theo lịch của bạn",
+            "description": "Học ở bất cứ đâu, vào bất cứ lúc nào và tiếp tục đúng nơi bạn đã dừng lại."
+          },
+          "practical": {
+            "title": "Nội dung gần với thực tế",
+            "description": "Bài giảng, tài liệu và ví dụ được tổ chức để bạn dễ hiểu và dễ áp dụng."
+          },
+          "progress": {
+            "title": "Theo dõi tiến độ rõ ràng",
+            "description": "Quan sát chặng đường đã hoàn thành và duy trì nhịp học tập phù hợp."
+          },
+          "community": {
+            "title": "Đồng hành cùng chuyên gia",
+            "description": "Kết nối với giảng viên và cộng đồng để nhận hỗ trợ trong suốt quá trình học."
+          }
+        }
+      },
+      "journey": {
+        "eyebrow": "HÀNH TRÌNH CỦA BẠN",
+        "title": "Bắt đầu đơn giản, tiến bộ bền vững",
+        "description": "Một lộ trình học rõ ràng giúp bạn tập trung vào điều quan trọng: hiểu kiến thức, thực hành đều đặn và nhìn thấy sự tiến bộ.",
+        "action": "Tạo tài khoản miễn phí",
+        "step": "Bước {{number}}",
+        "items": {
+          "discover": {
+            "title": "Khám phá nội dung phù hợp",
+            "description": "Chọn chủ đề và lộ trình phù hợp với mục tiêu phát triển của bạn."
+          },
+          "practice": {
+            "title": "Học, luyện tập và đánh giá",
+            "description": "Kết hợp bài giảng, tài liệu và bài kiểm tra để củng cố kiến thức."
+          },
+          "grow": {
+            "title": "Theo dõi và phát triển",
+            "description": "Nắm bắt tiến độ, cải thiện điểm còn thiếu và tiếp tục chinh phục mục tiêu mới."
+          }
+        }
+      },
+      "partners": {
+        "eyebrow": "ĐỒNG HÀNH CÙNG EDUMY",
+        "title": "Kết nối giáo dục với công nghệ",
+        "description": "Những đơn vị và nền tảng góp phần tạo nên hệ sinh thái học tập hiện đại, ổn định và dễ tiếp cận."
+      },
+      "testimonials": {
+        "eyebrow": "GÓC NHÌN TỪ ĐỐI TÁC",
+        "title": "Cùng những người đang thay đổi cuộc sống qua học tập",
+        "description": "Những chia sẻ về cách giáo dục và công nghệ có thể kết hợp để tạo nên trải nghiệm học tập chất lượng, linh hoạt và bền vững.",
+        "items": {
+          "huit": {
+            "review": "Một môi trường học tập số hiệu quả cần kết nối kiến thức học thuật với trải nghiệm thực hành rõ ràng. EDUMY đang xây dựng nền tảng cho hành trình đó.",
+            "role": "Đối tác học thuật",
+            "action": "Khám phá chương trình học"
+          },
+          "google": {
+            "review": "Công nghệ chỉ thực sự tạo ra giá trị khi giúp người học tiếp cận kiến thức dễ dàng hơn, duy trì động lực và từng bước làm chủ kỹ năng mới.",
+            "role": "Đối tác công nghệ học tập",
+            "action": "Khám phá lộ trình AI"
+          },
+          "youtube": {
+            "review": "Nội dung trực quan giúp những khái niệm phức tạp trở nên gần gũi. Video học tập được tổ chức tốt có thể biến mỗi phút xem thành một bước tiến thực chất.",
+            "role": "Đối tác nội dung số",
+            "action": "Xem nội dung học tập"
+          },
+          "supabase": {
+            "review": "Một hạ tầng ổn định và có khả năng mở rộng là nền móng để trải nghiệm học tập luôn liền mạch, an toàn và sẵn sàng đồng hành cùng người dùng.",
+            "role": "Đối tác hạ tầng công nghệ",
+            "action": "Tìm hiểu về EDUMY"
+          }
+        }
+      }
     },
     "instructors": {
       "loading": "Đang kiểm tra quyền truy cập...",

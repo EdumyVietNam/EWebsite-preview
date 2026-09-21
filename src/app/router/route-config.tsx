@@ -67,6 +67,11 @@ export const appRoutes: AppRouteConfig[] = [
     index: true,
     titleKey: RouteTitleKey.Home,
     element: <HomePage />,
+    layout: AppLayout.User,
+    requireAuth: false,
+    policy: AuthorizationPolicy.Public,
+    noPadding: true,
+    showInBreadcrumb: false,
     navigationIcon: <House01Icon aria-hidden focusable={false} />,
   },
   {
@@ -207,7 +212,7 @@ export const appRoutes: AppRouteConfig[] = [
     titleKey: RouteTitleKey.Management,
     element: <ManagementDashboardPage />,
     layout: AppLayout.Admin,
-    policy: AuthorizationPolicy.Public, // public to test.
+    // policy: AuthorizationPolicy.Public, // public to test.
     navigationIcon: <SettingsIcon aria-hidden focusable={false} />,
   },
   {
@@ -253,23 +258,103 @@ export const appRoutes: AppRouteConfig[] = [
     breadcrumbParentId: "management",
     navigationIcon: <UserCheckIcon aria-hidden focusable={false} />,
   },
-  { id: "admin-document-types", path: "system-admin/document-types", titleKey: RouteTitleKey.AdminDocumentTypes, element: <AdminDocumentTypesPage />, layout: AppLayout.Admin, requireAuth: true, breadcrumbParentId: "management" },
-  { id: "admin-exam-categories", path: "system-admin/exam-categories", titleKey: RouteTitleKey.AdminExamCategories, element: <AdminExamCategoriesPage />, layout: AppLayout.Admin, requireAuth: true, breadcrumbParentId: "management" },
-  { id: "admin-instructor-requirements", path: "system-admin/instructor-requirements", titleKey: RouteTitleKey.AdminInstructorRequirements, element: <AdminInstructorRequirementsPage />, layout: AppLayout.Admin, requireAuth: true, breadcrumbParentId: "management" },
-  { id: "admin-levels", path: "system-admin/levels", titleKey: RouteTitleKey.AdminLevels, element: <AdminLevelsPage />, layout: AppLayout.Admin, requireAuth: true, breadcrumbParentId: "management" },
-  { id: "admin-notification-types", path: "system-admin/notification-types", titleKey: RouteTitleKey.AdminNotificationTypes, element: <AdminNotificationTypesPage />, layout: AppLayout.Admin, requireAuth: true, breadcrumbParentId: "management" },
-  { id: "admin-occupations", path: "system-admin/occupations", titleKey: RouteTitleKey.AdminOccupations, element: <AdminOccupationsPage />, layout: AppLayout.Admin, requireAuth: true, breadcrumbParentId: "management" },
-  { id: "admin-provinces", path: "system-admin/provinces", titleKey: RouteTitleKey.AdminProvinces, element: <AdminProvincesPage />, layout: AppLayout.Admin, requireAuth: true, breadcrumbParentId: "management" },
-  { id: "admin-subject-categories", path: "system-admin/subject-categories", titleKey: RouteTitleKey.AdminSubjectCategories, element: <AdminSubjectCategoriesPage />, layout: AppLayout.Admin, requireAuth: true, breadcrumbParentId: "management" },
-  { id: "admin-tags", path: "system-admin/tags", titleKey: RouteTitleKey.AdminTags, element: <AdminTagsPage />, layout: AppLayout.Admin, requireAuth: true, breadcrumbParentId: "management" },
-  { id: "admin-voucher-types", path: "system-admin/voucher-types", titleKey: RouteTitleKey.AdminVoucherTypes, element: <AdminVoucherTypesPage />, layout: AppLayout.Admin, requireAuth: true, breadcrumbParentId: "management" },
+  {
+    id: "admin-document-types",
+    path: "system-admin/document-types",
+    titleKey: RouteTitleKey.AdminDocumentTypes,
+    element: <AdminDocumentTypesPage />,
+    layout: AppLayout.Admin,
+    requireAuth: true,
+    breadcrumbParentId: "management",
+  },
+  {
+    id: "admin-exam-categories",
+    path: "system-admin/exam-categories",
+    titleKey: RouteTitleKey.AdminExamCategories,
+    element: <AdminExamCategoriesPage />,
+    layout: AppLayout.Admin,
+    requireAuth: true,
+    breadcrumbParentId: "management",
+  },
+  {
+    id: "admin-instructor-requirements",
+    path: "system-admin/instructor-requirements",
+    titleKey: RouteTitleKey.AdminInstructorRequirements,
+    element: <AdminInstructorRequirementsPage />,
+    layout: AppLayout.Admin,
+    requireAuth: true,
+    breadcrumbParentId: "management",
+  },
+  {
+    id: "admin-levels",
+    path: "system-admin/levels",
+    titleKey: RouteTitleKey.AdminLevels,
+    element: <AdminLevelsPage />,
+    layout: AppLayout.Admin,
+    requireAuth: true,
+    breadcrumbParentId: "management",
+  },
+  {
+    id: "admin-notification-types",
+    path: "system-admin/notification-types",
+    titleKey: RouteTitleKey.AdminNotificationTypes,
+    element: <AdminNotificationTypesPage />,
+    layout: AppLayout.Admin,
+    requireAuth: true,
+    breadcrumbParentId: "management",
+  },
+  {
+    id: "admin-occupations",
+    path: "system-admin/occupations",
+    titleKey: RouteTitleKey.AdminOccupations,
+    element: <AdminOccupationsPage />,
+    layout: AppLayout.Admin,
+    requireAuth: true,
+    breadcrumbParentId: "management",
+  },
+  {
+    id: "admin-provinces",
+    path: "system-admin/provinces",
+    titleKey: RouteTitleKey.AdminProvinces,
+    element: <AdminProvincesPage />,
+    layout: AppLayout.Admin,
+    requireAuth: true,
+    breadcrumbParentId: "management",
+  },
+  {
+    id: "admin-subject-categories",
+    path: "system-admin/subject-categories",
+    titleKey: RouteTitleKey.AdminSubjectCategories,
+    element: <AdminSubjectCategoriesPage />,
+    layout: AppLayout.Admin,
+    requireAuth: true,
+    breadcrumbParentId: "management",
+  },
+  {
+    id: "admin-tags",
+    path: "system-admin/tags",
+    titleKey: RouteTitleKey.AdminTags,
+    element: <AdminTagsPage />,
+    layout: AppLayout.Admin,
+    requireAuth: true,
+    breadcrumbParentId: "management",
+  },
+  {
+    id: "admin-voucher-types",
+    path: "system-admin/voucher-types",
+    titleKey: RouteTitleKey.AdminVoucherTypes,
+    element: <AdminVoucherTypesPage />,
+    layout: AppLayout.Admin,
+    requireAuth: true,
+    breadcrumbParentId: "management",
+  },
   {
     id: "teaching",
     path: "instructor-panel",
     titleKey: RouteTitleKey.Teaching,
     element: <TeachingDashboardPage />,
     layout: AppLayout.Instructor,
-    policy: AuthorizationPolicy.Public, // public to test.
+    // policy: AuthorizationPolicy.Public, // public to test.
     navigationIcon: <BookOpenIcon aria-hidden focusable={false} />,
   },
   {
@@ -283,7 +368,11 @@ export const appRoutes: AppRouteConfig[] = [
 ];
 
 export const INSTRUCTOR_NAVIGATION_ROUTE_IDS = ["teaching"] as const;
-export const USER_NAVIGATION_ROUTE_IDS = ["home", "instructors", "help-center"] as const;
+export const USER_NAVIGATION_ROUTE_IDS = [
+  "home",
+  "instructors",
+  "help-center",
+] as const;
 
 export const getAppRouteById = (routeId: string) =>
   appRoutes.find((route) => route.id === routeId);

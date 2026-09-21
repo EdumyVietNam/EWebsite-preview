@@ -30,7 +30,7 @@ import {
   useRouteBreadcrumbs,
 } from "@/app/router/config/route-navigation";
 import type { AppRouteHandle } from "@/app/router/config/route-types";
-import styles from "./instructor-layout.module.scss";
+import styles from "../_components/portal-layout.module.scss";
 import adminStyles from "./admin-layout.module.scss";
 
 const initialsOf = (name: string) =>
