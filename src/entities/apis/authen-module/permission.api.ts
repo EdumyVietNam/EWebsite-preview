@@ -62,6 +62,15 @@ export const permissionApi = {
       data: payload,
       signal: options?.signal,
     }),
+  revokeRole: (userId: string, roleId: string, options?: ApiCallOptions) =>
+    permissionRequest<void>({
+      method: "DELETE",
+      url: buildEndpoint(`${path}/users/:userId/roles/:roleId`, {
+        userId,
+        roleId,
+      }),
+      signal: options?.signal,
+    }),
   confirmInstructor: (instructorRequestId: number, options?: ApiCallOptions) =>
     permissionRequest<void>({
       method: "POST",

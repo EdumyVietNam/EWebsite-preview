@@ -19,6 +19,7 @@ export const authMutationKeys = {
   deleteRole: () => [...root, 'roles', 'delete'] as const,
   grantRole: () => [...root, 'roles', 'grant-one'] as const,
   grantRoles: () => [...root, 'roles', 'grant-many'] as const,
+  revokeRole: () => [...root, 'roles', 'revoke-one'] as const,
   confirmInstructor: () => [...root, 'instructor-requests', 'confirm'] as const,
   rejectInstructor: () => [...root, 'instructor-requests', 'reject'] as const,
 } as const

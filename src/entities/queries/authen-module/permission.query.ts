@@ -25,6 +25,8 @@ const invalidateInstructorReview = (queryClient: QueryClient) =>
     systemQueryKeys.instructorRequests(),
   )
 
+type UserRoleParams = { userId: string; roleId: string }
+
 export const permissionMutationOptions = {
   createRole: (queryClient: QueryClient) => mutationOptions({
     mutationKey: authMutationKeys.createRole(),
@@ -48,7 +50,7 @@ export const permissionMutationOptions = {
   }),
   grantRole: (queryClient: QueryClient) => mutationOptions({
     mutationKey: authMutationKeys.grantRole(),
-    mutationFn: ({ userId, roleId }: { userId: string; roleId: string }) =>
+    mutationFn: ({ userId, roleId }: UserRoleParams) =>
       permissionApi.grantRole(userId, roleId),
     onSuccess: () => invalidateUserRoles(queryClient),
   }),
@@ -56,6 +58,12 @@ export const permissionMutationOptions = {
     mutationKey: authMutationKeys.grantRoles(),
     mutationFn: ({ userId, payload }: { userId: string; payload: GrantRolesRequest }) =>
       permissionApi.grantRoles(userId, payload),
+    onSuccess: () => invalidateUserRoles(queryClient),
+  }),
+  revokeRole: (queryClient: QueryClient) => mutationOptions({
+    mutationKey: authMutationKeys.revokeRole(),
+    mutationFn: ({ userId, roleId }: UserRoleParams) =>
+      permissionApi.revokeRole(userId, roleId),
     onSuccess: () => invalidateUserRoles(queryClient),
   }),
   confirmInstructor: (queryClient: QueryClient) => mutationOptions({
