@@ -16,6 +16,7 @@ import {
   AdminTagsPage,
   AdminVoucherTypesPage,
   CheckEmailPage,
+  ExamsPage,
   ForgotPasswordPage,
   GoogleCallbackPage,
   HelpCenterPage,
@@ -81,6 +82,13 @@ export const appRoutes: AppRouteConfig[] = [
     path: "help-center",
     titleKey: RouteTitleKey.HelpCenter,
     element: <HelpCenterPage />,
+    showInBreadcrumb: false,
+  },
+  {
+    id: "exams",
+    path: "exams",
+    titleKey: RouteTitleKey.Exams,
+    element: <ExamsPage />,
     showInBreadcrumb: false,
   },
   {

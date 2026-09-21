@@ -84,15 +84,21 @@ export const UserLayout = () => {
       >
         {t('public.home')}
       </NavLink>
-      {(['courses', 'exams'] as const).map((key) => (
-        <span
-          className={styles.navPlaceholder}
-          key={key}
-          title={t('public.comingSoon')}
-        >
-          {t(`public.${key}`)}
-        </span>
-      ))}
+      <span
+        className={styles.navPlaceholder}
+        title={t('public.comingSoon')}
+      >
+        {t('public.courses')}
+      </span>
+      <NavLink
+        className={({ isActive }) =>
+          `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`
+        }
+        onClick={() => setDrawerOpen(false)}
+        to={buildPath('/exams')}
+      >
+        {t('public.exams')}
+      </NavLink>
       <NavLink
         className={({ isActive }) =>
           `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`
