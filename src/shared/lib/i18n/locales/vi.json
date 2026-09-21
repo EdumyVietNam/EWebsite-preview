@@ -243,6 +243,7 @@
     "cart": "Giỏ hàng",
     "helpCenter": "Trung tâm trợ giúp",
     "instructors": "Giảng viên",
+    "exams": "Đề thi",
     "profile": "Hồ sơ cá nhân",
     "profileInformation": "Thông tin cá nhân",
     "profileCourses": "Khóa học của tôi",
@@ -1188,6 +1189,22 @@
       "ctaTitle": "Sẵn sàng chia sẻ chuyên môn của bạn?",
       "ctaDescription": "Tạo tài khoản để bắt đầu, hoặc mở hồ sơ cá nhân để gửi yêu cầu nếu bạn đã đăng nhập.",
       "helpAction": "Xem trung tâm trợ giúp"
+    },
+    "exams": {
+      "eyebrow": "BÀI THI & ĐÁNH GIÁ",
+      "title": "Khám phá đề thi trên EDUMY",
+      "description": "Danh sách khóa học và đề thi giúp bạn ôn luyện, đánh giá năng lực và theo dõi tiến bộ.",
+      "total": "{{count}} kết quả",
+      "search": "Tìm kiếm đề thi...",
+      "loading": "Đang tải danh sách",
+      "error": "Không thể tải danh sách. Vui lòng thử lại.",
+      "retry": "Thử lại",
+      "empty": "Hiện chưa có đề thi nào.",
+      "emptySearch": "Không tìm thấy đề thi phù hợp.",
+      "lessons": "{{count}} bài học",
+      "exams": "{{count}} đề thi",
+      "clearSearch": "Xóa tìm kiếm",
+      "pagination": "Phân trang đề thi"
     },
     "helpCenter": {
       "eyebrow": "HỖ TRỢ EDUMY",
