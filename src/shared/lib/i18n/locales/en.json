@@ -92,7 +92,6 @@
         "gender": "Gender",
         "province": "Province / City",
         "ward": "Ward / Commune",
-        "occupation": "Occupation",
         "address": "Address"
       },
       "placeholders": {
@@ -104,7 +103,6 @@
         "gender": "Select gender",
         "province": "Select a province or city (optional)",
         "ward": "Select a ward or commune (optional)",
-        "occupation": "Select an occupation (optional)",
         "address": "House number, street, neighborhood..."
       },
       "gender": {
@@ -130,11 +128,6 @@
       "province": {
         "loading": "Loading provinces...",
         "error": "Unable to load provinces.",
-        "retry": "Try again"
-      },
-      "occupation": {
-        "loading": "Loading occupations...",
-        "error": "Unable to load occupations.",
         "retry": "Try again"
       },
       "validation": {
@@ -776,7 +769,7 @@
       "articles": {
         "register": {
           "question": "How do I create an EDUMY account?",
-          "answer": "Open Register, enter your name, email, password, date of birth, and gender, then accept the terms. Province, ward, and occupation are optional. After submitting the form, check your email and activate your account before signing in."
+          "answer": "Open Register, enter your name, email, password, date of birth, and gender, then accept the terms. Province and ward are optional. After submitting the form, check your email and activate your account before signing in. You can add your occupation in your profile after signing in."
         },
         "activation": {
           "question": "How do I activate my account by email?",

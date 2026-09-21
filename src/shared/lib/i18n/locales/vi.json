@@ -92,7 +92,6 @@
         "gender": "Giới tính",
         "province": "Tỉnh / Thành phố",
         "ward": "Phường / Xã",
-        "occupation": "Ngành nghề",
         "address": "Địa chỉ"
       },
       "placeholders": {
@@ -104,7 +103,6 @@
         "gender": "Chọn giới tính",
         "province": "Chọn tỉnh / thành phố (không bắt buộc)",
         "ward": "Chọn phường / xã (không bắt buộc)",
-        "occupation": "Chọn ngành nghề (không bắt buộc)",
         "address": "Số nhà, tên đường, khu phố..."
       },
       "gender": {
@@ -130,11 +128,6 @@
       "province": {
         "loading": "Đang tải tỉnh thành...",
         "error": "Không thể tải danh sách tỉnh thành.",
-        "retry": "Thử lại"
-      },
-      "occupation": {
-        "loading": "Đang tải ngành nghề...",
-        "error": "Không thể tải danh sách ngành nghề.",
         "retry": "Thử lại"
       },
       "validation": {
@@ -776,7 +769,7 @@
       "articles": {
         "register": {
           "question": "Làm thế nào để tạo tài khoản EDUMY?",
-          "answer": "Mở trang Đăng ký, nhập họ tên, email, mật khẩu, ngày sinh và giới tính rồi chấp nhận điều khoản. Tỉnh/thành phố, phường/xã và ngành nghề có thể để trống. Sau khi gửi biểu mẫu, hãy kiểm tra email để kích hoạt tài khoản trước khi đăng nhập."
+          "answer": "Mở trang Đăng ký, nhập họ tên, email, mật khẩu, ngày sinh và giới tính rồi chấp nhận điều khoản. Tỉnh/thành phố và phường/xã có thể để trống. Sau khi gửi biểu mẫu, hãy kiểm tra email để kích hoạt tài khoản trước khi đăng nhập. Bạn có thể bổ sung ngành nghề trong hồ sơ cá nhân sau khi đăng nhập."
         },
         "activation": {
           "question": "Tôi kích hoạt tài khoản qua email như thế nào?",
