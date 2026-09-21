@@ -34,8 +34,11 @@ export type { ExamResultResponse } from './exam-result-response'
 export type { GradingRuleResponse } from './grading-rule-response'
 export type { InstructorApplicationRequirementResponse } from './instructor-application-requirement-response'
 export type {
+  InstructorRequestDocumentResponse,
   InstructorRequestGroupedResponse,
+  InstructorRequestPaginationResponse,
   InstructorRequestResponse,
+  InstructorRequestUserResponse,
 } from './instructor-request-response'
 export type { LessonResponse } from './lesson-response'
 export type { LevelResponse } from './level-response'

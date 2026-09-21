@@ -1,8 +1,8 @@
-import type {
-  UserPaginationResponse,
-} from "@/entities/viewmodels";
+import type { UpdateUserRequest } from "@/entities/dtos";
+import type { UserPaginationResponse } from "@/entities/viewmodels";
 import {
   authApiClient,
+  buildEndpoint,
   createApiRequester,
   type ApiCallOptions,
 } from "@/shared/api";
@@ -15,6 +15,14 @@ export const userApi = {
     userRequest<UserPaginationResponse>({
       method: "POST",
       url: "/api/v2/User/Pagingnation",
+      data: payload,
+      signal: options?.signal,
+    }),
+  /** Admin-only; backend responds with 204 NoContent. */
+  update: (userId: string, payload: UpdateUserRequest, options?: ApiCallOptions) =>
+    userRequest<void>({
+      method: "PUT",
+      url: buildEndpoint("/api/v2/User/:userId", { userId }),
       data: payload,
       signal: options?.signal,
     }),

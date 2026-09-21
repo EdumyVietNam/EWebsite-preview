@@ -1,0 +1,166 @@
+@use '@/app/styles/variables' as *;
+
+.detail {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.identity {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1rem;
+  border: 1px solid $color-border-light;
+  border-radius: 0.85rem;
+  background: $color-background-secondary;
+}
+
+.avatar {
+  background: $color-primary-100;
+  color: $color-primary-700;
+  font-weight: 800;
+}
+
+.identityCopy {
+  display: grid;
+  min-width: 0;
+  gap: 0.15rem;
+
+  strong,
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  strong {
+    color: $color-text-primary;
+    font-size: 1rem;
+  }
+
+  span {
+    color: $color-text-secondary;
+    font-size: 0.8rem;
+  }
+}
+
+.section {
+  h3 {
+    margin: 0 0 0.7rem;
+    color: $color-text-primary;
+    font-size: 0.92rem;
+  }
+}
+
+.sectionHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+
+  span {
+    color: $color-text-tertiary;
+    font-size: 0.75rem;
+  }
+}
+
+.dataGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  border-top: 1px solid $color-border-light;
+
+  > div {
+    display: grid;
+    min-width: 0;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: 0.65rem;
+    padding: 0.7rem 0.5rem;
+    border-bottom: 1px solid $color-border-light;
+    font-size: 0.8rem;
+  }
+
+  dt {
+    color: $color-text-tertiary;
+  }
+
+  dd {
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+    color: $color-text-primary;
+    font-weight: 600;
+  }
+}
+
+.fullRow {
+  grid-column: 1 / -1;
+}
+
+.documents {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.emptyDocuments {
+  margin: 0;
+  padding: 1.25rem;
+  border: 1px dashed $color-border-default;
+  border-radius: 0.75rem;
+  color: $color-text-tertiary;
+  text-align: center;
+}
+
+.footerActions {
+  display: grid;
+  width: min(22rem, 100%);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-left: auto;
+
+  :global(.ant-btn) {
+    width: 100%;
+    min-width: 0;
+    height: 2.625rem;
+    margin: 0;
+  }
+
+  button svg {
+    width: 1rem;
+    height: 1rem;
+  }
+}
+
+@media (max-width: 620px) {
+  .identity {
+    grid-template-columns: auto minmax(0, 1fr);
+
+    > :last-child {
+      grid-column: 1 / -1;
+      justify-self: start;
+    }
+  }
+
+  .dataGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .fullRow {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 420px) {
+  .dataGrid > div {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+
+  .footerActions {
+    width: 100%;
+  }
+}

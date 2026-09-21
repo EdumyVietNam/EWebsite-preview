@@ -2,6 +2,9 @@ import { AuthorizationPolicy } from "@/shared/auth";
 import {
   ActiveAccountPage,
   AdminCourseTypesPage,
+  AdminInstructorRequestsPage,
+  AdminUserRolesPage,
+  AdminUsersPage,
   AdminDocumentTypesPage,
   AdminExamCategoriesPage,
   AdminInstructorRequirementsPage,
@@ -42,6 +45,9 @@ import {
   BookOpenIcon,
   House01Icon,
   SettingsIcon,
+  ShieldIcon,
+  UserCheckIcon,
+  UsersIcon,
 } from "@/shared/icons";
 
 export const DEFAULT_ROUTE_FAVICON = "/favicon.png";
@@ -214,6 +220,39 @@ export const appRoutes: AppRouteConfig[] = [
     breadcrumbParentId: "management",
     navigationIcon: <BookOpenIcon aria-hidden focusable={false} />,
   },
+  {
+    id: "admin-users",
+    path: "system-admin/users",
+    titleKey: RouteTitleKey.AdminUsers,
+    element: <AdminUsersPage />,
+    layout: AppLayout.Admin,
+    requireAuth: true,
+    policy: AuthorizationPolicy.AdminOrMaintainer,
+    breadcrumbParentId: "management",
+    navigationIcon: <UsersIcon aria-hidden focusable={false} />,
+  },
+  {
+    id: "admin-user-roles",
+    path: "system-admin/user-roles",
+    titleKey: RouteTitleKey.AdminUserRoles,
+    element: <AdminUserRolesPage />,
+    layout: AppLayout.Admin,
+    requireAuth: true,
+    policy: AuthorizationPolicy.AdminOrMaintainer,
+    breadcrumbParentId: "management",
+    navigationIcon: <ShieldIcon aria-hidden focusable={false} />,
+  },
+  {
+    id: "admin-instructor-requests",
+    path: "system-admin/instructor-requests",
+    titleKey: RouteTitleKey.AdminInstructorRequests,
+    element: <AdminInstructorRequestsPage />,
+    layout: AppLayout.Admin,
+    requireAuth: true,
+    policy: AuthorizationPolicy.AdminOrMaintainer,
+    breadcrumbParentId: "management",
+    navigationIcon: <UserCheckIcon aria-hidden focusable={false} />,
+  },
   { id: "admin-document-types", path: "system-admin/document-types", titleKey: RouteTitleKey.AdminDocumentTypes, element: <AdminDocumentTypesPage />, layout: AppLayout.Admin, requireAuth: true, breadcrumbParentId: "management" },
   { id: "admin-exam-categories", path: "system-admin/exam-categories", titleKey: RouteTitleKey.AdminExamCategories, element: <AdminExamCategoriesPage />, layout: AppLayout.Admin, requireAuth: true, breadcrumbParentId: "management" },
   { id: "admin-instructor-requirements", path: "system-admin/instructor-requirements", titleKey: RouteTitleKey.AdminInstructorRequirements, element: <AdminInstructorRequirementsPage />, layout: AppLayout.Admin, requireAuth: true, breadcrumbParentId: "management" },
@@ -251,36 +290,3 @@ export const getAppRouteById = (routeId: string) =>
 
 export const getAppRoutePath = (route: AppRouteConfig) =>
   route.index ? "/" : `/${route.path ?? ""}`;
-
-
-/*
-khi đã tạo page quản lý người dùng, khai báo route /vi/system-admin/
-  users như sau.
-
-  Trong route-components.ts:
-
-  export const AdminUsersPage = lazy(
-    () => import("@/features/admin/users/pages/users"),
-  );
-
-  Thêm AdminUsers: "adminUsers" vào RouteTitleKey, rồi thêm routes.adminUsers
-  vào cả vi.json và en.json. Sau đó thêm vào appRoutes:
-
-  {
-    id: "admin-users",
-    path: "system-admin/users",
-    titleKey: RouteTitleKey.AdminUsers,
-    element: <AdminUsersPage />,
-    layout: AppLayout.Admin,
-    breadcrumbParentId: "management",
-  }
-
-  Cuối cùng, trong src/app/router/admin-navigation.tsx, gắn route vào mục users
-  đã có:
-
-  { key: "users", icon: <UsersIcon aria-hidden />, routeId: "admin-users" }
-
-  Mục này sẽ chuyển từ disabled thành liên kết. Route Admin mặc định chỉ cho
-  Admin hoặc Maintainer truy cập; không cần khai báo thêm policy nếu dùng quyền
-  mặc định đó.
-*/

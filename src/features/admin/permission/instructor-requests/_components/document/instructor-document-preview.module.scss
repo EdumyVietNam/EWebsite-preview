@@ -1,0 +1,96 @@
+@use '@/app/styles/variables' as *;
+
+.document {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid $color-border-light;
+  border-radius: 0.75rem;
+  background: $color-neutral-0;
+}
+
+.icon {
+  display: grid;
+  width: 2.35rem;
+  height: 2.35rem;
+  place-items: center;
+  border-radius: 0.65rem;
+  background: $color-primary-50;
+  color: $color-primary-700;
+
+  svg {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+}
+
+.copy {
+  display: grid;
+  min-width: 0;
+  gap: 0.05rem;
+
+  strong,
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  strong {
+    color: $color-text-primary;
+    font-size: 0.82rem;
+  }
+
+  span,
+  small {
+    color: $color-text-tertiary;
+    font-size: 0.72rem;
+  }
+}
+
+.extension {
+  padding: 0.2rem 0.4rem;
+  border-radius: 0.35rem;
+  background: $color-background-secondary;
+  color: $color-text-secondary;
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.previewLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: $color-primary-700;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-decoration: none;
+
+  svg {
+    width: 0.95rem;
+    height: 0.95rem;
+  }
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.unavailable {
+  color: $color-text-tertiary;
+  font-size: 0.72rem;
+}
+
+@media (max-width: 520px) {
+  .document {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .previewLink,
+  .unavailable {
+    grid-column: 2 / -1;
+    justify-self: start;
+  }
+}
