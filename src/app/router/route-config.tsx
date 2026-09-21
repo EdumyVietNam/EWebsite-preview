@@ -98,6 +98,7 @@ export const appRoutes: AppRouteConfig[] = [
     element: <ExamsPage />,
     showInBreadcrumb: false,
   },
+  {
     id: "cart",
     path: "cart",
     titleKey: RouteTitleKey.Cart,
