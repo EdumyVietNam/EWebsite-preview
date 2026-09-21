@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.7.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.6.0...v1.7.0) (2026-09-21)
+
+
+### Features
+
+* add admin instructor requests management page ([b197d13](https://github.com/EdumyVietNam/EWebsite/commit/b197d139da556bcc928728f358683068759a3672))
+* add admin user roles and permissions page ([4cc84d4](https://github.com/EdumyVietNam/EWebsite/commit/4cc84d4682fae4ab2c82602726e0d1b585f95509))
+* add admin users management page ([5498a10](https://github.com/EdumyVietNam/EWebsite/commit/5498a10222f82d24f417627f7a7fa80727ab4744))
+* add revokeRole API endpoint and mutation ([9db948a](https://github.com/EdumyVietNam/EWebsite/commit/9db948aae5a4e04594331cdba174b677f2b2c3a4))
+* add user management and permission entity layer ([3c5dc5a](https://github.com/EdumyVietNam/EWebsite/commit/3c5dc5acfec59a89a7a69eb4971bbc7d8bf7ea74))
+* expand instructor request viewmodels for pagination detail ([8c6e1ed](https://github.com/EdumyVietNam/EWebsite/commit/8c6e1ed29ffd086d66baf979ee3d8fb95712af5d))
+
 ## [1.6.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.5.0...v1.6.0) (2026-09-20)
 
 
