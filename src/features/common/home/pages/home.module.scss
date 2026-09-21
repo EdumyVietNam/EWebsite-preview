@@ -1,0 +1,772 @@
+@use "@/app/styles/variables" as *;
+
+.page {
+  overflow: hidden;
+  background: $color-neutral-0;
+  color: $color-text-primary;
+}
+
+.content {
+  background: $color-neutral-0;
+}
+
+.carousel {
+  position: relative;
+  min-height: clamp(31rem, 47vw, 43rem);
+  overflow: hidden;
+  background: $color-neutral-900;
+}
+
+.slides,
+.slide,
+.carouselShade {
+  position: absolute;
+  inset: 0;
+}
+
+.slide {
+  opacity: 0;
+  transform: scale(1.035);
+  transition:
+    opacity 0.7s ease,
+    transform 4s ease;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.slideActive {
+  z-index: 1;
+  opacity: 1;
+  transform: scale(1);
+}
+
+.carouselShade {
+  z-index: 2;
+  background:
+    linear-gradient(
+      90deg,
+      rgb(2 6 23 / 82%) 0%,
+      rgb(2 6 23 / 55%) 38%,
+      rgb(2 6 23 / 10%) 72%
+    ),
+    linear-gradient(0deg, rgb(2 6 23 / 42%) 0%, transparent 45%);
+}
+
+.heroInner {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 80rem;
+  min-height: clamp(31rem, 47vw, 43rem);
+  padding: clamp(3.5rem, 7vw, 6.5rem) 1.5rem 6.5rem;
+  align-items: center;
+  margin: 0 auto;
+}
+
+.heroCopy {
+  max-width: 42rem;
+  color: $color-neutral-0;
+
+  h1 {
+    max-width: 40rem;
+    margin: 0.9rem 0 1.2rem;
+    font-size: clamp(2.5rem, 5vw, 4.8rem);
+    line-height: 1.03;
+    letter-spacing: -0.048em;
+    text-wrap: balance;
+  }
+
+  > p {
+    max-width: 37rem;
+    margin: 0;
+    color: rgb(255 255 255 / 82%);
+    font-size: clamp(1rem, 1.4vw, 1.125rem);
+    line-height: 1.7;
+  }
+}
+
+.eyebrow,
+.sectionEyebrow,
+.sectionHeading > span {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  display: inline-flex;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid rgb(255 255 255 / 28%);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 12%);
+  backdrop-filter: blur(0.5rem);
+  color: $color-neutral-0;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.heroActions {
+  margin-top: 2rem;
+}
+
+.heroActions a,
+.journeyIntro > a {
+  display: inline-flex;
+  box-sizing: border-box;
+  min-height: 3rem;
+  padding: 0.75rem 1.15rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border-radius: 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 750;
+  text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-neutral-0;
+    outline-offset: 3px;
+  }
+
+  svg {
+    width: 1rem;
+    height: 1rem;
+  }
+}
+
+.primaryAction {
+  background: $color-primary-500;
+  box-shadow: 0 0.75rem 1.8rem rgb(37 88 229 / 34%);
+  color: $color-neutral-0;
+
+  &:hover {
+    background: $color-primary-400;
+    color: $color-neutral-0;
+  }
+}
+
+.secondaryAction {
+  border: 1px solid rgb(255 255 255 / 34%);
+  background: rgb(255 255 255 / 12%);
+  backdrop-filter: blur(0.55rem);
+  color: $color-neutral-0;
+
+  &:hover {
+    background: rgb(255 255 255 / 22%);
+    color: $color-neutral-0;
+  }
+}
+
+.heroTrust {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  color: rgb(255 255 255 / 72%);
+  font-size: 0.8125rem;
+
+  svg {
+    width: 1rem;
+    height: 1rem;
+    color: $color-primary-200;
+  }
+}
+
+.sectionInner {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 80rem;
+  padding-inline: 1.5rem;
+  margin: 0 auto;
+}
+
+.stats {
+  position: relative;
+  padding-top: 1.5rem;
+}
+
+.statsGrid {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid $color-border-default;
+  border-radius: 1.15rem;
+  background: $color-neutral-0;
+  box-shadow: 0 1.1rem 2.8rem rgb(15 23 42 / 10%);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.statItem {
+  display: grid;
+  min-width: 0;
+  padding: 1.5rem;
+  place-items: center;
+  border-right: 1px solid $color-border-default;
+  text-align: center;
+
+  &:last-child {
+    border-right: 0;
+  }
+
+  strong {
+    color: $color-primary-600;
+    font-size: clamp(1.6rem, 2.5vw, 2.25rem);
+    line-height: 1.1;
+  }
+
+  span {
+    margin-top: 0.4rem;
+    color: $color-text-secondary;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+}
+
+.section {
+  padding-block: clamp(4rem, 8vw, 7rem);
+}
+
+.sectionHeading {
+  max-width: 43rem;
+  margin-bottom: 2rem;
+
+  > span {
+    color: $color-primary-600;
+  }
+
+  h2 {
+    margin: 0.55rem 0 0.75rem;
+    font-size: clamp(1.9rem, 3.5vw, 3rem);
+    line-height: 1.14;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  p {
+    margin: 0;
+    color: $color-text-secondary;
+    line-height: 1.7;
+  }
+}
+
+.benefitGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.benefitCard {
+  padding: 1.5rem;
+  border: 1px solid $color-border-default;
+  border-radius: 1rem;
+  background: $color-neutral-0;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+
+  &:hover {
+    border-color: $color-primary-200;
+    box-shadow: 0 1rem 2.5rem rgb(15 23 42 / 8%);
+    transform: translateY(-0.35rem);
+  }
+
+  h3 {
+    margin: 1.15rem 0 0.55rem;
+    font-size: 1.05rem;
+    line-height: 1.4;
+  }
+
+  p {
+    margin: 0;
+    color: $color-text-secondary;
+    font-size: 0.875rem;
+    line-height: 1.65;
+  }
+}
+
+.cardIcon,
+.stepIcon {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border-radius: 0.85rem;
+  background: $color-primary-50;
+  color: $color-primary-600;
+
+  svg {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+}
+
+.journey {
+  padding-block: clamp(4rem, 8vw, 7rem);
+  background:
+    radial-gradient(circle at 8% 0%, rgb(96 140 255 / 16%), transparent 30%),
+    $color-neutral-900;
+  color: $color-neutral-0;
+}
+
+.journeyLayout {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(2.5rem, 7vw, 6rem);
+}
+
+.journeyIntro {
+  h2 {
+    margin: 0.65rem 0 1rem;
+    font-size: clamp(2rem, 3.5vw, 3.25rem);
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+  }
+
+  p {
+    margin: 0;
+    color: $color-neutral-400;
+    line-height: 1.7;
+  }
+
+  > a {
+    margin-top: 1.8rem;
+    background: $color-primary-500;
+    color: $color-neutral-0;
+
+    &:hover {
+      background: $color-primary-400;
+      color: $color-neutral-0;
+    }
+  }
+}
+
+.sectionEyebrow,
+.journeyIntro .sectionEyebrow {
+  color: $color-primary-300;
+}
+
+.stepList {
+  display: grid;
+  padding: 0;
+  gap: 1rem;
+  margin: 0;
+  list-style: none;
+}
+
+.stepItem {
+  display: grid;
+  padding: 1.25rem;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 5%);
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1rem;
+
+  h3 {
+    margin: 0.25rem 0 0.35rem;
+    font-size: 1.0625rem;
+  }
+
+  p {
+    margin: 0;
+    color: $color-neutral-400;
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+}
+
+.stepIcon {
+  background: rgb(96 140 255 / 16%);
+  color: $color-primary-300;
+}
+
+.stepNumber {
+  color: $color-primary-300;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.partners {
+  padding-block: clamp(4rem, 8vw, 6.5rem);
+  background: $color-background-secondary;
+
+  .sectionHeading {
+    margin-inline: auto;
+    text-align: center;
+  }
+}
+
+.partnerGrid {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.partnerCard {
+  display: grid;
+  box-sizing: border-box;
+  min-height: 9rem;
+  padding: 1.25rem;
+  align-content: center;
+  justify-items: center;
+  grid-template-rows: 3.75rem auto;
+  gap: 0.5rem;
+  border: 1px solid $color-border-default;
+  border-radius: 1rem;
+  background: $color-neutral-0;
+  box-shadow: 0 0.4rem 1.2rem rgb(15 23 42 / 4%);
+}
+
+.partnerLogo {
+  display: flex;
+  width: 100%;
+  height: 3.75rem;
+  align-items: center;
+  justify-content: center;
+
+  svg {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 10rem;
+    max-height: 3.5rem;
+  }
+}
+
+.partnerCard[data-partner="huit"] .partnerLogo svg {
+  width: min(100%, 11rem);
+}
+
+.partnerCard[data-partner="google"] .partnerLogo svg {
+  width: 8rem;
+  max-height: 3.75rem;
+}
+
+.partnerCard[data-partner="youtube"] .partnerLogo svg {
+  width: min(100%, 10rem);
+}
+
+.partnerCard[data-partner="supabase"] .partnerLogo svg {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+
+.partnerName {
+  color: $color-text-secondary;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+@media (hover: hover) {
+  .partnerCard {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+
+    &:hover {
+      border-color: $color-primary-200;
+      box-shadow: 0 0.8rem 1.8rem rgb(15 23 42 / 8%);
+      transform: translateY(-0.2rem);
+    }
+  }
+}
+
+.testimonials {
+  padding-block: clamp(4.5rem, 8vw, 7rem);
+  background: $color-neutral-0;
+}
+
+.testimonialHeading {
+  max-width: 47rem;
+  margin: 0 auto 2.5rem;
+  text-align: center;
+
+  > span {
+    color: #6d28d9;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  h2 {
+    margin: 0.65rem 0 0.8rem;
+    color: $color-text-primary;
+    font-size: clamp(2rem, 3.6vw, 3.15rem);
+    line-height: 1.12;
+    letter-spacing: -0.038em;
+    text-wrap: balance;
+  }
+
+  p {
+    margin: 0;
+    color: $color-text-secondary;
+    line-height: 1.7;
+  }
+}
+
+.reviewGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.reviewCard {
+  display: flex;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 25rem;
+  padding: clamp(1.5rem, 2.2vw, 2rem);
+  border: 1px solid #dadce0;
+  border-radius: 0.75rem;
+  background: #fff;
+  flex-direction: column;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+
+  &:hover {
+    border-color: #c4b5fd;
+    box-shadow: 0 1rem 2.5rem rgb(76 29 149 / 9%);
+    transform: translateY(-0.25rem);
+  }
+}
+
+.quoteIcon {
+  width: 2.35rem;
+  height: 2.35rem;
+  flex: none;
+  margin-bottom: 1rem;
+  color: #202124;
+}
+
+.reviewText {
+  flex: 1;
+  margin: 0 0 1.75rem;
+  color: #3c4043;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.reviewAuthor {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  > div {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  strong {
+    color: #3c4043;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  > div > span {
+    color: #70757a;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+}
+
+.reviewAvatar {
+  display: flex;
+  width: 3.5rem;
+  height: 3.5rem;
+  overflow: hidden;
+  flex: 0 0 3.5rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid $color-border-default;
+  border-radius: 50%;
+  background: $color-neutral-50;
+
+  img,
+  svg {
+    display: block;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  svg {
+    width: auto;
+    height: auto;
+    max-width: 3rem;
+    max-height: 2.5rem;
+  }
+}
+
+.reviewCard[data-partner="google"] .reviewAvatar img {
+  box-sizing: border-box;
+  padding: 0.35rem;
+  background: $color-neutral-0;
+  object-fit: contain;
+}
+
+.reviewCard[data-partner="youtube"] .reviewAvatar svg {
+  width: 3rem;
+}
+
+.reviewCard[data-partner="supabase"] .reviewAvatar svg {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.reviewLink {
+  display: inline-flex;
+  align-self: flex-start;
+  margin-top: 1.75rem;
+  align-items: center;
+  gap: 0.35rem;
+  color: #6d28d9;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+
+  &:hover {
+    color: #4c1d95;
+    text-decoration: underline;
+    text-underline-offset: 0.2rem;
+  }
+
+  &:focus-visible {
+    border-radius: 0.25rem;
+    outline: 2px solid #7c3aed;
+    outline-offset: 3px;
+  }
+
+  svg {
+    width: 0.95rem;
+    height: 0.95rem;
+  }
+}
+
+@media (max-width: 1023px) {
+  .benefitGrid,
+  .partnerGrid,
+  .reviewGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .journeyLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .journeyIntro {
+    max-width: 44rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .carousel,
+  .heroInner {
+    min-height: 37rem;
+  }
+
+  .carouselShade {
+    background:
+      linear-gradient(90deg, rgb(2 6 23 / 78%), rgb(2 6 23 / 36%)),
+      linear-gradient(0deg, rgb(2 6 23 / 66%), transparent 70%);
+  }
+
+  .heroInner,
+  .sectionInner {
+    padding-inline: 1rem;
+  }
+
+  .heroCopy h1 {
+    font-size: clamp(2.35rem, 11vw, 3.4rem);
+  }
+
+  .statsGrid {
+    border-radius: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .statItem {
+    border-bottom: 1px solid $color-border-default;
+
+    &:nth-child(2) {
+      border-right: 0;
+    }
+
+    &:nth-last-child(-n + 2) {
+      border-bottom: 0;
+    }
+  }
+}
+
+@media (max-width: 520px) {
+  .heroActions {
+    align-items: stretch;
+    flex-direction: column;
+
+    a {
+      width: 100%;
+    }
+  }
+
+  .heroTrust {
+    align-items: flex-start;
+  }
+
+  .benefitGrid,
+  .partnerGrid,
+  .reviewGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .stepItem {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide,
+  .benefitCard,
+  .partnerCard,
+  .heroActions a,
+  .journeyIntro > a {
+    transition: none;
+  }
+
+  .reviewCard {
+    transition: none;
+  }
+}

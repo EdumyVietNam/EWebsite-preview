@@ -14,7 +14,7 @@ bằng utilities.
 
 ## Tailwind hiện tại
 
-`src/app/styles/index.css` import `theme` và `utilities`:
+`src/app/styles/index.css` import `theme` và `utilities`: 
 
 ```css
 @layer theme, base, components, utilities;

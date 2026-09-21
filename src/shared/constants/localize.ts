@@ -16,6 +16,7 @@ export const SP_CONSTANT = {
     googleCallback: "auth.googleCallback",
     apiErrors: "errors",
     home: "pages.home",
+    cart: "pages.cart",
     helpCenter: "pages.helpCenter",
     instructors: "pages.instructors",
     exams: "pages.exams",
