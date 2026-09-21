@@ -1,6 +1,7 @@
 import type { CreateInstructorRequestRequest } from '@/entities/dtos'
 import type {
   InstructorRequestGroupedResponse,
+  InstructorRequestPaginationResponse,
   InstructorRequestResponse,
 } from '@/entities/viewmodels'
 import {
@@ -22,7 +23,7 @@ export const instructorRequestApi = {
       signal: options?.signal,
     }),
   pagination: (payload: PagingRequest, options?: ApiCallOptions) =>
-    request<PagingResponse<InstructorRequestResponse>>({
+    request<PagingResponse<InstructorRequestPaginationResponse>>({
       method: 'POST',
       url: `${path}/Pagination`,
       data: payload,
