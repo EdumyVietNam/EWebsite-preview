@@ -7,7 +7,7 @@ export {
   type UploadCourseVideoInput,
 } from "./course.api";
 export { courseProgressApi } from "./course-progress.api";
-export { enrollmentApi } from "./enrollment.api";
+export { enrollmentApi, type CartPricingParams } from "./enrollment.api";
 export { examAttemptApi, type ExamAttemptFilters } from "./exam-attempt.api";
 export { examCommentApi } from "./exam-comment.api";
 export { examApi, type ImportWordQuestionsInput } from "./exam.api";

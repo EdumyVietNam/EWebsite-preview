@@ -1,11 +1,25 @@
 import { queryOptions } from '@tanstack/react-query'
-import { enrollmentApi } from '@/entities/apis/course-module/enrollment.api'
+import {
+  enrollmentApi,
+  type CartPricingParams,
+} from '@/entities/apis/course-module/enrollment.api'
 import { courseQueryKeys } from '@/shared/api'
 
 export const enrollmentQueryOptions = {
-  getCart: (voucherCode?: string | null) =>
-    queryOptions({
-      queryKey: courseQueryKeys.cart(voucherCode),
-      queryFn: ({ signal }) => enrollmentApi.getCart(voucherCode, { signal }),
-    }),
+  getCart: (params: CartPricingParams = {}) => {
+    const request = {
+      voucherCode: params.voucherCode?.trim() || null,
+      courseIds: params.courseIds
+        ? [...params.courseIds].sort((a, b) => a - b)
+        : undefined,
+      examIds: params.examIds
+        ? [...params.examIds].sort((a, b) => a - b)
+        : undefined,
+    }
+
+    return queryOptions({
+      queryKey: courseQueryKeys.cart(request),
+      queryFn: ({ signal }) => enrollmentApi.getCart(request, { signal }),
+    })
+  },
 } as const

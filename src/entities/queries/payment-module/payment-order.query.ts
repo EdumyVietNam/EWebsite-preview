@@ -33,6 +33,7 @@ export const paymentOrderMutationOptions = {
     mutationOptions({
       mutationKey: paymentMutationKeys.orders.create(),
       mutationFn: (payload: CreateOrderRequest) => paymentOrderApi.create(payload),
+      meta: { showErrorToast: true },
       onSuccess: async () =>
         invalidateKeys(
           queryClient,
