@@ -67,7 +67,9 @@ export const RedirectHomeByRole: FC = () => {
   if (decision !== 'allow') return <Outlet />
 
   const destination = resolveDefaultLandingPath(roles)
-  if (destination === '/') return <Outlet />
+  if (destination === '/' || destination === '/instructor-panel') {
+    return <Outlet />
+  }
 
   return <Navigate to={buildPath(destination)} replace />
 }

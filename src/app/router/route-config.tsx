@@ -96,6 +96,7 @@ export const appRoutes: AppRouteConfig[] = [
     path: "exams",
     titleKey: RouteTitleKey.Exams,
     element: <ExamsPage />,
+    noPadding: true,
     showInBreadcrumb: false,
   },
   {
