@@ -243,6 +243,7 @@
     "cart": "Cart",
     "helpCenter": "Help Center",
     "instructors": "Instructors",
+    "exams": "Exams",
     "profile": "My profile",
     "profileInformation": "Personal information",
     "profileCourses": "My courses",
@@ -1188,6 +1189,22 @@
       "ctaTitle": "Ready to share your expertise?",
       "ctaDescription": "Create an account to get started, or open your profile to apply if you are already signed in.",
       "helpAction": "Visit the help center"
+    },
+    "exams": {
+      "eyebrow": "EXAMS & ASSESSMENTS",
+      "title": "Explore exams on EDUMY",
+      "description": "Browse courses and exams to practice, assess your skills, and track your progress.",
+      "total": "{{count}} results",
+      "search": "Search exams...",
+      "loading": "Loading exam list",
+      "error": "Unable to load the list. Please try again.",
+      "retry": "Try again",
+      "empty": "No exams available yet.",
+      "emptySearch": "No matching exams found.",
+      "lessons": "{{count}} lessons",
+      "exams": "{{count}} exams",
+      "clearSearch": "Clear search",
+      "pagination": "Exam pagination"
     },
     "helpCenter": {
       "eyebrow": "EDUMY SUPPORT",
