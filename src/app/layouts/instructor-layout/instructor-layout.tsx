@@ -20,7 +20,7 @@ import { useAuthStore } from "@/shared/stores";
 import { INSTRUCTOR_NAVIGATION_ROUTE_IDS } from "@/app/router/route-config";
 import { useLayoutNavigation } from "@/app/router/config/route-navigation";
 import type { AppRouteHandle } from "@/app/router/config/route-types";
-import styles from "./instructor-layout.module.scss";
+import styles from "../_components/portal-layout.module.scss";
 
 const initialsOf = (name: string) =>
   name

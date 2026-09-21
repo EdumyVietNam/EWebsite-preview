@@ -443,7 +443,8 @@ trước khi navigate.
 | `src/app/router/config/route-navigation.ts`  | Menu selection và breadcrumb                              |
 | `src/app/router/config/route-head.tsx`       | Document title và favicon                                 |
 | `src/app/router/config/locale-routing.tsx`   | Locale boundary và canonical redirect                     |
-| `src/app/layouts/root-layout.tsx`            | Route head, Suspense và root outlet                       |
+| `src/app/layouts/<layout-name>/`             | Component, style và public export của từng loại layout    |
+| `src/app/layouts/_components/`               | Component và style dùng chung giữa nhiều layout           |
 | `src/shared/hooks/use-locale-router.ts`      | Tạo path theo locale và expose navigation helpers         |
 | `src/shared/auth/authorization.ts`           | Policy mapping và landing path theo role                  |
 | `src/shared/icons/index.ts`                  | Public API SVG icon được sinh tự động                     |
