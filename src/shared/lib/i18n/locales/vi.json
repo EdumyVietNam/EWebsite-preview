@@ -23,7 +23,10 @@
     "components": {
       "table": { "empty": "Không có dữ liệu" },
       "dialog": { "confirm": "Xác nhận", "cancel": "Hủy" },
-      "metricCard": { "scrollLeft": "Cuộn thẻ sang trái", "scrollRight": "Cuộn thẻ sang phải" }
+      "metricCard": {
+        "scrollLeft": "Cuộn thẻ sang trái",
+        "scrollRight": "Cuộn thẻ sang phải"
+      }
     }
   },
   "auth": {
@@ -399,9 +402,19 @@
       "empty": "Chưa có người dùng phù hợp.",
       "loadError": "Không thể tải danh sách người dùng.",
       "retry": "Thử lại",
-      "columns": { "ordinal": "STT", "user": "Người dùng", "email": "Email", "roles": "Vai trò", "status": "Trạng thái" },
+      "columns": {
+        "ordinal": "STT",
+        "user": "Người dùng",
+        "email": "Email",
+        "roles": "Vai trò",
+        "status": "Trạng thái"
+      },
       "status": { "active": "Đang hoạt động", "inactive": "Không hoạt động" },
-      "actions": { "menu": "Thao tác với {{name}}", "view": "Xem chi tiết", "edit": "Chỉnh sửa" },
+      "actions": {
+        "menu": "Thao tác với {{name}}",
+        "view": "Xem chi tiết",
+        "edit": "Chỉnh sửa"
+      },
       "detailTitle": "Chi tiết người dùng",
       "detailDescription": "Thông tin từ danh sách người dùng. Những trường không có trong API cập nhật chỉ để xem.",
       "createTitle": "Thêm người dùng",
@@ -409,9 +422,43 @@
       "createIntro": "Tạo tài khoản mới bằng email và mật khẩu. Tỉnh thành, phường xã và thông tin bổ sung có thể để trống.",
       "editIntro": "Chỉ cập nhật họ tên, ngày sinh, giới tính, mật khẩu và trạng thái. Để trống mật khẩu nếu không muốn thay đổi.",
       "passwordHint": "Đổi mật khẩu sẽ vô hiệu hóa các refresh token hiện tại của người dùng.",
-      "fields": { "id": "ID", "userName": "Tên đăng nhập", "fullName": "Họ và tên", "firstName": "Tên", "lastName": "Họ", "email": "Email", "password": "Mật khẩu", "newPassword": "Mật khẩu mới", "confirmPassword": "Xác nhận mật khẩu", "dateOfBirth": "Ngày sinh", "gender": "Giới tính", "province": "Tỉnh / Thành phố", "ward": "Phường / Xã", "address": "Địa chỉ", "roles": "Vai trò", "status": "Trạng thái", "provinceId": "Mã địa bàn", "occupationId": "Mã ngành nghề", "googleLinked": "Liên kết Google" },
-      "placeholders": { "fullName": "Nhập họ và tên", "firstName": "Nhập tên", "lastName": "Nhập họ", "email": "Nhập địa chỉ email", "address": "Nhập địa chỉ (không bắt buộc)", "password": "Nhập mật khẩu", "newPassword": "Nhập mật khẩu mới (không bắt buộc)", "confirmPassword": "Nhập lại mật khẩu" },
-      "gender": { "none": "Chưa chọn", "other": "Khác", "male": "Nam", "female": "Nữ" },
+      "fields": {
+        "id": "ID",
+        "userName": "Tên đăng nhập",
+        "fullName": "Họ và tên",
+        "firstName": "Tên",
+        "lastName": "Họ",
+        "email": "Email",
+        "password": "Mật khẩu",
+        "newPassword": "Mật khẩu mới",
+        "confirmPassword": "Xác nhận mật khẩu",
+        "dateOfBirth": "Ngày sinh",
+        "gender": "Giới tính",
+        "province": "Tỉnh / Thành phố",
+        "ward": "Phường / Xã",
+        "address": "Địa chỉ",
+        "roles": "Vai trò",
+        "status": "Trạng thái",
+        "provinceId": "Mã địa bàn",
+        "occupationId": "Mã ngành nghề",
+        "googleLinked": "Liên kết Google"
+      },
+      "placeholders": {
+        "fullName": "Nhập họ và tên",
+        "firstName": "Nhập tên",
+        "lastName": "Nhập họ",
+        "email": "Nhập địa chỉ email",
+        "address": "Nhập địa chỉ (không bắt buộc)",
+        "password": "Nhập mật khẩu",
+        "newPassword": "Nhập mật khẩu mới (không bắt buộc)",
+        "confirmPassword": "Nhập lại mật khẩu"
+      },
+      "gender": {
+        "none": "Chưa chọn",
+        "other": "Khác",
+        "male": "Nam",
+        "female": "Nữ"
+      },
       "provincePlaceholder": "Chọn tỉnh / thành phố (không bắt buộc)",
       "wardPlaceholder": "Chọn phường / xã (không bắt buộc)",
       "provinceError": "Không thể tải địa bàn. Bạn vẫn có thể tạo tài khoản mà không chọn địa bàn.",
@@ -422,7 +469,16 @@
       "save": "Lưu thay đổi",
       "created": "Đã tạo tài khoản. Tài khoản hiện chưa kích hoạt.",
       "updated": "Đã cập nhật người dùng.",
-      "validation": { "firstNameRequired": "Vui lòng nhập tên.", "lastNameRequired": "Vui lòng nhập họ.", "fullNameRequired": "Vui lòng nhập họ và tên.", "emailInvalid": "Email không hợp lệ.", "passwordShort": "Mật khẩu phải có ít nhất 8 ký tự.", "passwordMismatch": "Mật khẩu xác nhận không khớp.", "wardRequired": "Hãy chọn phường/xã để lưu địa bàn.", "futureDate": "Ngày sinh không thể ở tương lai." }
+      "validation": {
+        "firstNameRequired": "Vui lòng nhập tên.",
+        "lastNameRequired": "Vui lòng nhập họ.",
+        "fullNameRequired": "Vui lòng nhập họ và tên.",
+        "emailInvalid": "Email không hợp lệ.",
+        "passwordShort": "Mật khẩu phải có ít nhất 8 ký tự.",
+        "passwordMismatch": "Mật khẩu xác nhận không khớp.",
+        "wardRequired": "Hãy chọn phường/xã để lưu địa bàn.",
+        "futureDate": "Ngày sinh không thể ở tương lai."
+      }
     },
     "adminUserRoles": {
       "title": "Phân quyền người dùng",
@@ -437,9 +493,24 @@
       "columns": { "user": "Người dùng", "actions": "Thao tác" },
       "roleAssigned": "Đã có quyền {{role}}",
       "roleNotAssigned": "Chưa có quyền {{role}}",
-      "actions": { "menu": "Phân quyền cho {{name}}", "grant": "Phân quyền", "revoke": "Thu hồi quyền", "selfRevokeUnavailable": "Bạn không thể tự thu hồi quyền của chính mình." },
-      "grantDialog": { "title": "Phân quyền", "description": "Chọn một hoặc nhiều quyền cần cấp cho {{name}}.", "empty": "Người dùng đã có tất cả quyền hiện tại.", "confirm": "Cấp quyền" },
-      "revokeDialog": { "title": "Thu hồi quyền", "description": "Chọn quyền cần thu hồi khỏi {{name}}.", "empty": "Người dùng chưa có quyền để thu hồi.", "confirm": "Thu hồi" },
+      "actions": {
+        "menu": "Phân quyền cho {{name}}",
+        "grant": "Phân quyền",
+        "revoke": "Thu hồi quyền",
+        "selfRevokeUnavailable": "Bạn không thể tự thu hồi quyền của chính mình."
+      },
+      "grantDialog": {
+        "title": "Phân quyền",
+        "description": "Chọn một hoặc nhiều quyền cần cấp cho {{name}}.",
+        "empty": "Người dùng đã có tất cả quyền hiện tại.",
+        "confirm": "Cấp quyền"
+      },
+      "revokeDialog": {
+        "title": "Thu hồi quyền",
+        "description": "Chọn quyền cần thu hồi khỏi {{name}}.",
+        "empty": "Người dùng chưa có quyền để thu hồi.",
+        "confirm": "Thu hồi"
+      },
       "cancel": "Hủy",
       "grantSuccess": "Đã cấp quyền cho người dùng.",
       "revokeSuccess": "Đã thu hồi quyền của người dùng."
@@ -452,17 +523,76 @@
       "empty": "Chưa có yêu cầu giảng viên phù hợp.",
       "loadError": "Không thể tải danh sách yêu cầu giảng viên.",
       "retry": "Thử lại",
-      "columns": { "ordinal": "STT", "applicant": "Người đăng ký", "request": "Đơn đăng ký", "documents": "Tài liệu", "submittedAt": "Ngày gửi", "status": "Trạng thái" },
-      "status": { "pending": "Chờ duyệt", "approved": "Đã chấp nhận", "rejected": "Đã từ chối", "unknown": "Không xác định" },
-      "actions": { "menu": "Thao tác với yêu cầu của {{name}}", "view": "Xem chi tiết", "approve": "Chấp nhận", "reject": "Từ chối" },
-      "detail": { "title": "Chi tiết yêu cầu giảng viên", "application": "Thông tin đơn đăng ký", "profile": "Hồ sơ người đăng ký", "documents": "Tài liệu minh chứng" },
-      "fields": { "code": "Mã đơn", "name": "Tên đơn", "description": "Mô tả", "note": "Ghi chú", "createdAt": "Ngày gửi", "updatedAt": "Ngày cập nhật", "fullName": "Họ và tên", "email": "Email", "phone": "Số điện thoại", "dateOfBirth": "Ngày sinh", "gender": "Giới tính", "accountStatus": "Trạng thái tài khoản", "province": "Tỉnh / Thành phố", "occupation": "Ngành nghề", "level": "Trình độ", "lastLogin": "Đăng nhập gần nhất", "address": "Địa chỉ" },
+      "columns": {
+        "ordinal": "STT",
+        "applicant": "Người đăng ký",
+        "request": "Đơn đăng ký",
+        "documents": "Tài liệu",
+        "submittedAt": "Ngày gửi",
+        "status": "Trạng thái"
+      },
+      "status": {
+        "pending": "Chờ duyệt",
+        "approved": "Đã chấp nhận",
+        "rejected": "Đã từ chối",
+        "unknown": "Không xác định"
+      },
+      "actions": {
+        "menu": "Thao tác với yêu cầu của {{name}}",
+        "view": "Xem chi tiết",
+        "approve": "Chấp nhận",
+        "reject": "Từ chối"
+      },
+      "detail": {
+        "title": "Chi tiết yêu cầu giảng viên",
+        "application": "Thông tin đơn đăng ký",
+        "profile": "Hồ sơ người đăng ký",
+        "documents": "Tài liệu minh chứng"
+      },
+      "fields": {
+        "code": "Mã đơn",
+        "name": "Tên đơn",
+        "description": "Mô tả",
+        "note": "Ghi chú",
+        "createdAt": "Ngày gửi",
+        "updatedAt": "Ngày cập nhật",
+        "fullName": "Họ và tên",
+        "email": "Email",
+        "phone": "Số điện thoại",
+        "dateOfBirth": "Ngày sinh",
+        "gender": "Giới tính",
+        "accountStatus": "Trạng thái tài khoản",
+        "province": "Tỉnh / Thành phố",
+        "occupation": "Ngành nghề",
+        "level": "Trình độ",
+        "lastLogin": "Đăng nhập gần nhất",
+        "address": "Địa chỉ"
+      },
       "gender": { "male": "Nam", "female": "Nữ", "other": "Khác" },
       "account": { "active": "Đang hoạt động", "inactive": "Không hoạt động" },
-      "documents": { "count": "{{count}} tài liệu", "unnamed": "Tài liệu không tên", "unknownType": "Chưa xác định loại tài liệu", "preview": "Xem", "unavailable": "Không thể xem trước", "empty": "Người đăng ký chưa có tài liệu minh chứng." },
+      "documents": {
+        "count": "{{count}} tài liệu",
+        "unnamed": "Tài liệu không tên",
+        "unknownType": "Chưa xác định loại tài liệu",
+        "preview": "Xem",
+        "unavailable": "Không thể xem trước",
+        "empty": "Người đăng ký chưa có tài liệu minh chứng."
+      },
       "decision": {
-        "approve": { "title": "Chấp nhận yêu cầu", "description": "Bạn có chắc chắn muốn chấp nhận yêu cầu của {{name}}?", "note": "Người dùng sẽ được cấp quyền Giảng viên và nhận email thông báo.", "confirm": "Chấp nhận", "success": "Đã chấp nhận yêu cầu giảng viên." },
-        "reject": { "title": "Từ chối yêu cầu", "description": "Bạn có chắc chắn muốn từ chối yêu cầu của {{name}}?", "note": "Yêu cầu sẽ chuyển sang trạng thái bị từ chối và người dùng nhận email thông báo.", "confirm": "Từ chối", "success": "Đã từ chối yêu cầu giảng viên." }
+        "approve": {
+          "title": "Chấp nhận yêu cầu",
+          "description": "Bạn có chắc chắn muốn chấp nhận yêu cầu của {{name}}?",
+          "note": "Người dùng sẽ được cấp quyền Giảng viên và nhận email thông báo.",
+          "confirm": "Chấp nhận",
+          "success": "Đã chấp nhận yêu cầu giảng viên."
+        },
+        "reject": {
+          "title": "Từ chối yêu cầu",
+          "description": "Bạn có chắc chắn muốn từ chối yêu cầu của {{name}}?",
+          "note": "Yêu cầu sẽ chuyển sang trạng thái bị từ chối và người dùng nhận email thông báo.",
+          "confirm": "Từ chối",
+          "success": "Đã từ chối yêu cầu giảng viên."
+        }
       },
       "cancel": "Hủy"
     },
@@ -491,9 +621,27 @@
       "detailError": "Không thể tải chi tiết danh mục.",
       "retry": "Thử lại",
       "empty": "Chưa có dữ liệu phù hợp.",
-      "columns": { "id": "ID", "ordinal": "STT", "code": "Mã", "name": "Tên", "description": "Mô tả", "status": "Trạng thái", "createdAt": "Ngày tạo", "sortOrder": "Thứ tự", "isDefault": "Mặc định", "parentId": "Danh mục cha", "icon": "Biểu tượng", "color": "Màu sắc" },
+      "columns": {
+        "id": "ID",
+        "ordinal": "STT",
+        "code": "Mã",
+        "name": "Tên",
+        "description": "Mô tả",
+        "status": "Trạng thái",
+        "createdAt": "Ngày tạo",
+        "sortOrder": "Thứ tự",
+        "isDefault": "Mặc định",
+        "parentId": "Danh mục cha",
+        "icon": "Biểu tượng",
+        "color": "Màu sắc"
+      },
       "status": { "active": "Đang hoạt động", "inactive": "Ngừng hoạt động" },
-      "actions": { "menu": "Thao tác với {{name}}", "view": "Xem chi tiết", "edit": "Chỉnh sửa", "delete": "Xóa" },
+      "actions": {
+        "menu": "Thao tác với {{name}}",
+        "view": "Xem chi tiết",
+        "edit": "Chỉnh sửa",
+        "delete": "Xóa"
+      },
       "detailTitle": "Chi tiết {{name}}",
       "detailDescription": "Thông tin đang lưu trong danh mục hệ thống.",
       "createTitle": "Thêm {{name}}",
@@ -506,7 +654,13 @@
       "created": "Đã tạo {{name}}.",
       "updated": "Đã cập nhật {{name}}.",
       "deleted": "Đã xóa {{name}}.",
-      "validation": { "codeRequired": "Vui lòng nhập mã.", "codeTooLong": "Mã không được quá 50 ký tự.", "nameRequired": "Vui lòng nhập tên.", "nameTooLong": "Tên không được quá 255 ký tự.", "sortOrder": "Thứ tự phải là số nguyên không âm." }
+      "validation": {
+        "codeRequired": "Vui lòng nhập mã.",
+        "codeTooLong": "Mã không được quá 50 ký tự.",
+        "nameRequired": "Vui lòng nhập tên.",
+        "nameTooLong": "Tên không được quá 255 ký tự.",
+        "sortOrder": "Thứ tự phải là số nguyên không âm."
+      }
     },
     "adminCourseTypes": {
       "title": "Hình thức khóa học",
@@ -520,9 +674,23 @@
       "detailError": "Không thể tải chi tiết hình thức khóa học.",
       "retry": "Thử lại",
       "empty": "Chưa có hình thức khóa học phù hợp.",
-      "columns": { "id": "ID", "ordinal": "STT", "code": "Mã", "name": "Tên hình thức", "description": "Mô tả", "status": "Trạng thái", "createdAt": "Ngày tạo", "actions": "Thao tác" },
+      "columns": {
+        "id": "ID",
+        "ordinal": "STT",
+        "code": "Mã",
+        "name": "Tên hình thức",
+        "description": "Mô tả",
+        "status": "Trạng thái",
+        "createdAt": "Ngày tạo",
+        "actions": "Thao tác"
+      },
       "status": { "active": "Đang hoạt động", "inactive": "Ngừng hoạt động" },
-      "actions": { "menu": "Thao tác với {{name}}", "view": "Xem chi tiết", "edit": "Chỉnh sửa", "delete": "Xóa" },
+      "actions": {
+        "menu": "Thao tác với {{name}}",
+        "view": "Xem chi tiết",
+        "edit": "Chỉnh sửa",
+        "delete": "Xóa"
+      },
       "detailTitle": "Chi tiết hình thức khóa học",
       "detailDescription": "Thông tin đang lưu trong danh mục hệ thống.",
       "createTitle": "Thêm hình thức khóa học",
@@ -537,7 +705,12 @@
       "created": "Đã tạo hình thức khóa học.",
       "updated": "Đã cập nhật hình thức khóa học.",
       "deleted": "Đã xóa hình thức khóa học.",
-      "validation": { "codeRequired": "Vui lòng nhập mã hình thức.", "codeTooLong": "Mã không được quá 50 ký tự.", "nameRequired": "Vui lòng nhập tên hình thức.", "nameTooLong": "Tên không được quá 255 ký tự." }
+      "validation": {
+        "codeRequired": "Vui lòng nhập mã hình thức.",
+        "codeTooLong": "Mã không được quá 50 ký tự.",
+        "nameRequired": "Vui lòng nhập tên hình thức.",
+        "nameTooLong": "Tên không được quá 255 ký tự."
+      }
     },
     "profileInformation": {
       "title": "Thông tin cá nhân",
@@ -746,19 +919,43 @@
       "benefitsTitle": "Một nơi để tập trung vào việc giảng dạy",
       "benefitsDescription": "Các công cụ được thiết kế để giúp giảng viên tổ chức nội dung rõ ràng và theo dõi kết quả học tập hiệu quả.",
       "benefits": {
-        "course": { "title": "Xây dựng học liệu có cấu trúc", "description": "Sắp xếp khóa học theo chương, bài học; kết hợp video, tài liệu và nội dung đọc." },
-        "assessment": { "title": "Đánh giá linh hoạt", "description": "Thiết kế câu hỏi, bài kiểm tra với thời gian, điểm đạt và phản hồi phù hợp." },
-        "progress": { "title": "Theo dõi hành trình học", "description": "Quan sát tiến độ và kết quả để điều chỉnh cách hỗ trợ học viên." },
-        "community": { "title": "Kết nối với học viên", "description": "Tạo không gian trao đổi, giải đáp và nhận phản hồi về nội dung giảng dạy." }
+        "course": {
+          "title": "Xây dựng học liệu có cấu trúc",
+          "description": "Sắp xếp khóa học theo chương, bài học; kết hợp video, tài liệu và nội dung đọc."
+        },
+        "assessment": {
+          "title": "Đánh giá linh hoạt",
+          "description": "Thiết kế câu hỏi, bài kiểm tra với thời gian, điểm đạt và phản hồi phù hợp."
+        },
+        "progress": {
+          "title": "Theo dõi hành trình học",
+          "description": "Quan sát tiến độ và kết quả để điều chỉnh cách hỗ trợ học viên."
+        },
+        "community": {
+          "title": "Kết nối với học viên",
+          "description": "Tạo không gian trao đổi, giải đáp và nhận phản hồi về nội dung giảng dạy."
+        }
       },
       "processEyebrow": "LỘ TRÌNH THAM GIA",
       "processTitle": "Các bước để trở thành giảng viên",
       "processDescription": "Quy trình dự kiến giúp hồ sơ được xem xét rõ ràng trước khi cấp quyền giảng dạy.",
       "steps": {
-        "account": { "title": "Tạo và xác thực tài khoản", "description": "Đăng ký bằng email, kích hoạt tài khoản và hoàn thiện thông tin cơ bản." },
-        "profile": { "title": "Chuẩn bị hồ sơ năng lực", "description": "Bổ sung giới thiệu chuyên môn, kinh nghiệm, chứng chỉ và tài liệu chứng minh phù hợp." },
-        "review": { "title": "Gửi yêu cầu và chờ xét duyệt", "description": "Quản trị viên kiểm tra hồ sơ, có thể yêu cầu bổ sung, phê duyệt hoặc từ chối kèm lý do." },
-        "teach": { "title": "Bắt đầu giảng dạy", "description": "Sau khi được duyệt, tài khoản nhận role Giảng viên và có quyền vào khu vực giảng dạy." }
+        "account": {
+          "title": "Tạo và xác thực tài khoản",
+          "description": "Đăng ký bằng email, kích hoạt tài khoản và hoàn thiện thông tin cơ bản."
+        },
+        "profile": {
+          "title": "Chuẩn bị hồ sơ năng lực",
+          "description": "Bổ sung giới thiệu chuyên môn, kinh nghiệm, chứng chỉ và tài liệu chứng minh phù hợp."
+        },
+        "review": {
+          "title": "Gửi yêu cầu và chờ xét duyệt",
+          "description": "Quản trị viên kiểm tra hồ sơ, có thể yêu cầu bổ sung, phê duyệt hoặc từ chối kèm lý do."
+        },
+        "teach": {
+          "title": "Bắt đầu giảng dạy",
+          "description": "Sau khi được duyệt, tài khoản nhận role Giảng viên và có quyền vào khu vực giảng dạy."
+        }
       },
       "processNote": "Bạn có thể hoàn thiện hồ sơ minh chứng và gửi yêu cầu trở thành giảng viên trong hồ sơ cá nhân.",
       "workspaceEyebrow": "KHÔNG GIAN GIẢNG DẠY",
@@ -766,16 +963,34 @@
       "workspaceDescription": "Theo định hướng hệ thống, giảng viên sẽ quản lý vòng đời khóa học và bài thi trong một khu vực làm việc thống nhất.",
       "plannedBadge": "Các chức năng chi tiết đang phát triển",
       "capabilities": {
-        "curriculum": { "title": "Quản lý khóa học và học liệu", "description": "Tạo khóa học, sắp xếp chương/bài, quản lý trạng thái nháp, chờ duyệt và xuất bản." },
-        "questionBank": { "title": "Ngân hàng câu hỏi và bài thi", "description": "Soạn câu hỏi, cấu hình bài kiểm tra và quản lý lượt làm bài theo khóa học." },
-        "feedback": { "title": "Chấm điểm và phản hồi", "description": "Theo dõi kết quả, chấm bài tự luận và gửi nhận xét để học viên cải thiện." }
+        "curriculum": {
+          "title": "Quản lý khóa học và học liệu",
+          "description": "Tạo khóa học, sắp xếp chương/bài, quản lý trạng thái nháp, chờ duyệt và xuất bản."
+        },
+        "questionBank": {
+          "title": "Ngân hàng câu hỏi và bài thi",
+          "description": "Soạn câu hỏi, cấu hình bài kiểm tra và quản lý lượt làm bài theo khóa học."
+        },
+        "feedback": {
+          "title": "Chấm điểm và phản hồi",
+          "description": "Theo dõi kết quả, chấm bài tự luận và gửi nhận xét để học viên cải thiện."
+        }
       },
       "faqEyebrow": "THÔNG TIN CẦN BIẾT",
       "faqTitle": "Câu hỏi thường gặp",
       "faq": {
-        "requirements": { "question": "Tôi cần chuẩn bị gì trước khi ứng tuyển?", "answer": "Bạn cần có tài khoản EDUMY đã xác thực, hoàn thiện hồ sơ cá nhân và tải tài liệu minh chứng theo các danh mục hệ thống đang yêu cầu." },
-        "approval": { "question": "Hồ sơ được xét duyệt như thế nào?", "answer": "Theo quy trình dự kiến, quản trị viên kiểm tra tính hợp lệ của giấy tờ và năng lực chuyên môn. Kết quả có thể là được duyệt, cần bổ sung hoặc bị từ chối kèm lý do. EDUMY chưa công bố thời gian xử lý cố định." },
-        "application": { "question": "Tôi có thể nộp hồ sơ trực tuyến ngay không?", "answer": "Có. Sau khi đăng nhập, mở Hồ sơ cá nhân > Hồ sơ minh chứng để tải tài liệu, rồi vào Trở thành giảng viên để gửi yêu cầu và theo dõi trạng thái." }
+        "requirements": {
+          "question": "Tôi cần chuẩn bị gì trước khi ứng tuyển?",
+          "answer": "Bạn cần có tài khoản EDUMY đã xác thực, hoàn thiện hồ sơ cá nhân và tải tài liệu minh chứng theo các danh mục hệ thống đang yêu cầu."
+        },
+        "approval": {
+          "question": "Hồ sơ được xét duyệt như thế nào?",
+          "answer": "Theo quy trình dự kiến, quản trị viên kiểm tra tính hợp lệ của giấy tờ và năng lực chuyên môn. Kết quả có thể là được duyệt, cần bổ sung hoặc bị từ chối kèm lý do. EDUMY chưa công bố thời gian xử lý cố định."
+        },
+        "application": {
+          "question": "Tôi có thể nộp hồ sơ trực tuyến ngay không?",
+          "answer": "Có. Sau khi đăng nhập, mở Hồ sơ cá nhân > Hồ sơ minh chứng để tải tài liệu, rồi vào Trở thành giảng viên để gửi yêu cầu và theo dõi trạng thái."
+        }
       },
       "ctaEyebrow": "BƯỚC TIẾP THEO",
       "ctaTitle": "Sẵn sàng chia sẻ chuyên môn của bạn?",

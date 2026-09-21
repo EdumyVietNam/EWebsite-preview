@@ -23,7 +23,10 @@
     "components": {
       "table": { "empty": "No data" },
       "dialog": { "confirm": "Confirm", "cancel": "Cancel" },
-      "metricCard": { "scrollLeft": "Scroll cards left", "scrollRight": "Scroll cards right" }
+      "metricCard": {
+        "scrollLeft": "Scroll cards left",
+        "scrollRight": "Scroll cards right"
+      }
     }
   },
   "auth": {
@@ -399,9 +402,19 @@
       "empty": "No matching users yet.",
       "loadError": "Unable to load users.",
       "retry": "Retry",
-      "columns": { "ordinal": "No.", "user": "User", "email": "Email", "roles": "Roles", "status": "Status" },
+      "columns": {
+        "ordinal": "No.",
+        "user": "User",
+        "email": "Email",
+        "roles": "Roles",
+        "status": "Status"
+      },
       "status": { "active": "Active", "inactive": "Inactive" },
-      "actions": { "menu": "Actions for {{name}}", "view": "View details", "edit": "Edit" },
+      "actions": {
+        "menu": "Actions for {{name}}",
+        "view": "View details",
+        "edit": "Edit"
+      },
       "detailTitle": "User details",
       "detailDescription": "Details from the user list. Fields not supported by the update API are read-only.",
       "createTitle": "Add user",
@@ -409,9 +422,43 @@
       "createIntro": "Create an account with an email and password. Location and other details are optional.",
       "editIntro": "Update only name, date of birth, gender, password, and status. Leave password blank to keep it unchanged.",
       "passwordHint": "Changing the password invalidates the user's active refresh tokens.",
-      "fields": { "id": "ID", "userName": "Username", "fullName": "Full name", "firstName": "First name", "lastName": "Last name", "email": "Email", "password": "Password", "newPassword": "New password", "confirmPassword": "Confirm password", "dateOfBirth": "Date of birth", "gender": "Gender", "province": "Province / City", "ward": "Ward / Commune", "address": "Address", "roles": "Roles", "status": "Status", "provinceId": "Location ID", "occupationId": "Occupation ID", "googleLinked": "Google linked" },
-      "placeholders": { "fullName": "Enter full name", "firstName": "Enter first name", "lastName": "Enter last name", "email": "Enter email address", "address": "Enter address (optional)", "password": "Enter password", "newPassword": "Enter new password (optional)", "confirmPassword": "Re-enter password" },
-      "gender": { "none": "Not set", "other": "Other", "male": "Male", "female": "Female" },
+      "fields": {
+        "id": "ID",
+        "userName": "Username",
+        "fullName": "Full name",
+        "firstName": "First name",
+        "lastName": "Last name",
+        "email": "Email",
+        "password": "Password",
+        "newPassword": "New password",
+        "confirmPassword": "Confirm password",
+        "dateOfBirth": "Date of birth",
+        "gender": "Gender",
+        "province": "Province / City",
+        "ward": "Ward / Commune",
+        "address": "Address",
+        "roles": "Roles",
+        "status": "Status",
+        "provinceId": "Location ID",
+        "occupationId": "Occupation ID",
+        "googleLinked": "Google linked"
+      },
+      "placeholders": {
+        "fullName": "Enter full name",
+        "firstName": "Enter first name",
+        "lastName": "Enter last name",
+        "email": "Enter email address",
+        "address": "Enter address (optional)",
+        "password": "Enter password",
+        "newPassword": "Enter new password (optional)",
+        "confirmPassword": "Re-enter password"
+      },
+      "gender": {
+        "none": "Not set",
+        "other": "Other",
+        "male": "Male",
+        "female": "Female"
+      },
       "provincePlaceholder": "Select a province or city (optional)",
       "wardPlaceholder": "Select a ward or commune (optional)",
       "provinceError": "Unable to load locations. You can still create an account without a location.",
@@ -422,7 +469,16 @@
       "save": "Save changes",
       "created": "Account created. It is currently inactive.",
       "updated": "User updated.",
-      "validation": { "firstNameRequired": "Please enter a first name.", "lastNameRequired": "Please enter a last name.", "fullNameRequired": "Please enter a full name.", "emailInvalid": "Please enter a valid email.", "passwordShort": "Password must be at least 8 characters.", "passwordMismatch": "Passwords do not match.", "wardRequired": "Select a ward to save the location.", "futureDate": "Date of birth cannot be in the future." }
+      "validation": {
+        "firstNameRequired": "Please enter a first name.",
+        "lastNameRequired": "Please enter a last name.",
+        "fullNameRequired": "Please enter a full name.",
+        "emailInvalid": "Please enter a valid email.",
+        "passwordShort": "Password must be at least 8 characters.",
+        "passwordMismatch": "Passwords do not match.",
+        "wardRequired": "Select a ward to save the location.",
+        "futureDate": "Date of birth cannot be in the future."
+      }
     },
     "adminUserRoles": {
       "title": "User roles and permissions",
@@ -437,9 +493,24 @@
       "columns": { "user": "User", "actions": "Actions" },
       "roleAssigned": "Has the {{role}} role",
       "roleNotAssigned": "Does not have the {{role}} role",
-      "actions": { "menu": "Manage roles for {{name}}", "grant": "Grant roles", "revoke": "Revoke role", "selfRevokeUnavailable": "You cannot revoke a role from your own account." },
-      "grantDialog": { "title": "Grant roles", "description": "Select one or more roles to grant to {{name}}.", "empty": "This user already has every available role.", "confirm": "Grant roles" },
-      "revokeDialog": { "title": "Revoke role", "description": "Select the role to revoke from {{name}}.", "empty": "This user has no role to revoke.", "confirm": "Revoke" },
+      "actions": {
+        "menu": "Manage roles for {{name}}",
+        "grant": "Grant roles",
+        "revoke": "Revoke role",
+        "selfRevokeUnavailable": "You cannot revoke a role from your own account."
+      },
+      "grantDialog": {
+        "title": "Grant roles",
+        "description": "Select one or more roles to grant to {{name}}.",
+        "empty": "This user already has every available role.",
+        "confirm": "Grant roles"
+      },
+      "revokeDialog": {
+        "title": "Revoke role",
+        "description": "Select the role to revoke from {{name}}.",
+        "empty": "This user has no role to revoke.",
+        "confirm": "Revoke"
+      },
       "cancel": "Cancel",
       "grantSuccess": "Roles granted successfully.",
       "revokeSuccess": "Role revoked successfully."
@@ -452,17 +523,76 @@
       "empty": "No matching instructor requests yet.",
       "loadError": "Unable to load instructor requests.",
       "retry": "Retry",
-      "columns": { "ordinal": "No.", "applicant": "Applicant", "request": "Request", "documents": "Documents", "submittedAt": "Submitted", "status": "Status" },
-      "status": { "pending": "Pending", "approved": "Approved", "rejected": "Rejected", "unknown": "Unknown" },
-      "actions": { "menu": "Actions for {{name}}'s request", "view": "View details", "approve": "Approve", "reject": "Reject" },
-      "detail": { "title": "Instructor request details", "application": "Request information", "profile": "Applicant profile", "documents": "Supporting documents" },
-      "fields": { "code": "Request code", "name": "Request name", "description": "Description", "note": "Note", "createdAt": "Submitted", "updatedAt": "Updated", "fullName": "Full name", "email": "Email", "phone": "Phone number", "dateOfBirth": "Date of birth", "gender": "Gender", "accountStatus": "Account status", "province": "Province / City", "occupation": "Occupation", "level": "Education level", "lastLogin": "Last login", "address": "Address" },
+      "columns": {
+        "ordinal": "No.",
+        "applicant": "Applicant",
+        "request": "Request",
+        "documents": "Documents",
+        "submittedAt": "Submitted",
+        "status": "Status"
+      },
+      "status": {
+        "pending": "Pending",
+        "approved": "Approved",
+        "rejected": "Rejected",
+        "unknown": "Unknown"
+      },
+      "actions": {
+        "menu": "Actions for {{name}}'s request",
+        "view": "View details",
+        "approve": "Approve",
+        "reject": "Reject"
+      },
+      "detail": {
+        "title": "Instructor request details",
+        "application": "Request information",
+        "profile": "Applicant profile",
+        "documents": "Supporting documents"
+      },
+      "fields": {
+        "code": "Request code",
+        "name": "Request name",
+        "description": "Description",
+        "note": "Note",
+        "createdAt": "Submitted",
+        "updatedAt": "Updated",
+        "fullName": "Full name",
+        "email": "Email",
+        "phone": "Phone number",
+        "dateOfBirth": "Date of birth",
+        "gender": "Gender",
+        "accountStatus": "Account status",
+        "province": "Province / City",
+        "occupation": "Occupation",
+        "level": "Education level",
+        "lastLogin": "Last login",
+        "address": "Address"
+      },
       "gender": { "male": "Male", "female": "Female", "other": "Other" },
       "account": { "active": "Active", "inactive": "Inactive" },
-      "documents": { "count": "{{count}} documents", "unnamed": "Unnamed document", "unknownType": "Unknown document type", "preview": "Preview", "unavailable": "Preview unavailable", "empty": "The applicant has not uploaded supporting documents." },
+      "documents": {
+        "count": "{{count}} documents",
+        "unnamed": "Unnamed document",
+        "unknownType": "Unknown document type",
+        "preview": "Preview",
+        "unavailable": "Preview unavailable",
+        "empty": "The applicant has not uploaded supporting documents."
+      },
       "decision": {
-        "approve": { "title": "Approve request", "description": "Are you sure you want to approve {{name}}'s request?", "note": "The user will receive the Instructor role and an email notification.", "confirm": "Approve", "success": "Instructor request approved." },
-        "reject": { "title": "Reject request", "description": "Are you sure you want to reject {{name}}'s request?", "note": "The request will be marked as rejected and the user will receive an email notification.", "confirm": "Reject", "success": "Instructor request rejected." }
+        "approve": {
+          "title": "Approve request",
+          "description": "Are you sure you want to approve {{name}}'s request?",
+          "note": "The user will receive the Instructor role and an email notification.",
+          "confirm": "Approve",
+          "success": "Instructor request approved."
+        },
+        "reject": {
+          "title": "Reject request",
+          "description": "Are you sure you want to reject {{name}}'s request?",
+          "note": "The request will be marked as rejected and the user will receive an email notification.",
+          "confirm": "Reject",
+          "success": "Instructor request rejected."
+        }
       },
       "cancel": "Cancel"
     },
@@ -491,9 +621,27 @@
       "detailError": "Unable to load catalog details.",
       "retry": "Retry",
       "empty": "No matching entries yet.",
-      "columns": { "id": "ID", "ordinal": "No.", "code": "Code", "name": "Name", "description": "Description", "status": "Status", "createdAt": "Created", "sortOrder": "Sort order", "isDefault": "Default", "parentId": "Parent", "icon": "Icon", "color": "Color" },
+      "columns": {
+        "id": "ID",
+        "ordinal": "No.",
+        "code": "Code",
+        "name": "Name",
+        "description": "Description",
+        "status": "Status",
+        "createdAt": "Created",
+        "sortOrder": "Sort order",
+        "isDefault": "Default",
+        "parentId": "Parent",
+        "icon": "Icon",
+        "color": "Color"
+      },
       "status": { "active": "Active", "inactive": "Inactive" },
-      "actions": { "menu": "Actions for {{name}}", "view": "View details", "edit": "Edit", "delete": "Delete" },
+      "actions": {
+        "menu": "Actions for {{name}}",
+        "view": "View details",
+        "edit": "Edit",
+        "delete": "Delete"
+      },
       "detailTitle": "{{name}} details",
       "detailDescription": "Information stored in the system catalog.",
       "createTitle": "Add {{name}}",
@@ -506,7 +654,13 @@
       "created": "Created {{name}}.",
       "updated": "Updated {{name}}.",
       "deleted": "Deleted {{name}}.",
-      "validation": { "codeRequired": "Please enter a code.", "codeTooLong": "Code must not exceed 50 characters.", "nameRequired": "Please enter a name.", "nameTooLong": "Name must not exceed 255 characters.", "sortOrder": "Sort order must be a non-negative integer." }
+      "validation": {
+        "codeRequired": "Please enter a code.",
+        "codeTooLong": "Code must not exceed 50 characters.",
+        "nameRequired": "Please enter a name.",
+        "nameTooLong": "Name must not exceed 255 characters.",
+        "sortOrder": "Sort order must be a non-negative integer."
+      }
     },
     "adminCourseTypes": {
       "title": "Course formats",
@@ -520,9 +674,23 @@
       "detailError": "Could not load the course format details.",
       "retry": "Retry",
       "empty": "No matching course formats.",
-      "columns": { "id": "ID", "ordinal": "No.", "code": "Code", "name": "Format name", "description": "Description", "status": "Status", "createdAt": "Created on", "actions": "Actions" },
+      "columns": {
+        "id": "ID",
+        "ordinal": "No.",
+        "code": "Code",
+        "name": "Format name",
+        "description": "Description",
+        "status": "Status",
+        "createdAt": "Created on",
+        "actions": "Actions"
+      },
       "status": { "active": "Active", "inactive": "Inactive" },
-      "actions": { "menu": "Actions for {{name}}", "view": "View details", "edit": "Edit", "delete": "Delete" },
+      "actions": {
+        "menu": "Actions for {{name}}",
+        "view": "View details",
+        "edit": "Edit",
+        "delete": "Delete"
+      },
       "detailTitle": "Course format details",
       "detailDescription": "Information saved in the system catalog.",
       "createTitle": "Add course format",
@@ -537,7 +705,12 @@
       "created": "Course format created.",
       "updated": "Course format updated.",
       "deleted": "Course format deleted.",
-      "validation": { "codeRequired": "Enter a format code.", "codeTooLong": "The code must be 50 characters or fewer.", "nameRequired": "Enter a format name.", "nameTooLong": "The name must be 255 characters or fewer." }
+      "validation": {
+        "codeRequired": "Enter a format code.",
+        "codeTooLong": "The code must be 50 characters or fewer.",
+        "nameRequired": "Enter a format name.",
+        "nameTooLong": "The name must be 255 characters or fewer."
+      }
     },
     "profileInformation": {
       "title": "Personal information",
@@ -746,19 +919,43 @@
       "benefitsTitle": "One place to focus on teaching",
       "benefitsDescription": "Tools are designed to help instructors organize content clearly and understand learner outcomes.",
       "benefits": {
-        "course": { "title": "Structured learning content", "description": "Organize courses into sections and lessons with video, resources, and reading material." },
-        "assessment": { "title": "Flexible assessment", "description": "Design questions and exams with time limits, passing scores, and useful feedback." },
-        "progress": { "title": "See learning progress", "description": "Use progress and results to adjust how you support learners." },
-        "community": { "title": "Connect with learners", "description": "Create space for discussion, answers, and feedback on your teaching content." }
+        "course": {
+          "title": "Structured learning content",
+          "description": "Organize courses into sections and lessons with video, resources, and reading material."
+        },
+        "assessment": {
+          "title": "Flexible assessment",
+          "description": "Design questions and exams with time limits, passing scores, and useful feedback."
+        },
+        "progress": {
+          "title": "See learning progress",
+          "description": "Use progress and results to adjust how you support learners."
+        },
+        "community": {
+          "title": "Connect with learners",
+          "description": "Create space for discussion, answers, and feedback on your teaching content."
+        }
       },
       "processEyebrow": "YOUR PATH",
       "processTitle": "How to become an instructor",
       "processDescription": "The planned process provides a clear review before teaching access is granted.",
       "steps": {
-        "account": { "title": "Create and verify an account", "description": "Register with email, activate your account, and complete your basic profile." },
-        "profile": { "title": "Prepare your experience", "description": "Add your specialty, teaching experience, and relevant evidence such as a CV or certificates." },
-        "review": { "title": "Submit and await review", "description": "An administrator reviews the file and may request more information, approve it, or reject it with a reason." },
-        "teach": { "title": "Start teaching", "description": "After approval, your account receives the Instructor role and access to the teaching area." }
+        "account": {
+          "title": "Create and verify an account",
+          "description": "Register with email, activate your account, and complete your basic profile."
+        },
+        "profile": {
+          "title": "Prepare your experience",
+          "description": "Add your specialty, teaching experience, and relevant evidence such as a CV or certificates."
+        },
+        "review": {
+          "title": "Submit and await review",
+          "description": "An administrator reviews the file and may request more information, approve it, or reject it with a reason."
+        },
+        "teach": {
+          "title": "Start teaching",
+          "description": "After approval, your account receives the Instructor role and access to the teaching area."
+        }
       },
       "processNote": "You can complete your supporting documents and submit an instructor request from your profile.",
       "workspaceEyebrow": "INSTRUCTOR WORKSPACE",
@@ -766,16 +963,34 @@
       "workspaceDescription": "The planned system lets instructors manage the course and assessment lifecycle in one workspace.",
       "plannedBadge": "Detailed tools are in development",
       "capabilities": {
-        "curriculum": { "title": "Courses and learning materials", "description": "Create courses, arrange sections and lessons, and manage draft, review, and published states." },
-        "questionBank": { "title": "Question bank and exams", "description": "Write questions, configure exams, and manage attempts linked to courses." },
-        "feedback": { "title": "Grading and feedback", "description": "Review results, grade essays, and give comments to help learners improve." }
+        "curriculum": {
+          "title": "Courses and learning materials",
+          "description": "Create courses, arrange sections and lessons, and manage draft, review, and published states."
+        },
+        "questionBank": {
+          "title": "Question bank and exams",
+          "description": "Write questions, configure exams, and manage attempts linked to courses."
+        },
+        "feedback": {
+          "title": "Grading and feedback",
+          "description": "Review results, grade essays, and give comments to help learners improve."
+        }
       },
       "faqEyebrow": "GOOD TO KNOW",
       "faqTitle": "Frequently asked questions",
       "faq": {
-        "requirements": { "question": "What should I prepare before applying?", "answer": "You need a verified EDUMY account, a complete profile, and supporting documents for the categories currently required by the system." },
-        "approval": { "question": "How is an application reviewed?", "answer": "In the planned process, an administrator checks the documents and professional experience. The outcome may be approval, a request for more information, or rejection with a reason. EDUMY has not announced a fixed review time." },
-        "application": { "question": "Can I apply online now?", "answer": "Yes. After signing in, open Profile > Supporting documents to upload evidence, then Become an instructor to submit a request and track its status." }
+        "requirements": {
+          "question": "What should I prepare before applying?",
+          "answer": "You need a verified EDUMY account, a complete profile, and supporting documents for the categories currently required by the system."
+        },
+        "approval": {
+          "question": "How is an application reviewed?",
+          "answer": "In the planned process, an administrator checks the documents and professional experience. The outcome may be approval, a request for more information, or rejection with a reason. EDUMY has not announced a fixed review time."
+        },
+        "application": {
+          "question": "Can I apply online now?",
+          "answer": "Yes. After signing in, open Profile > Supporting documents to upload evidence, then Become an instructor to submit a request and track its status."
+        }
       },
       "ctaEyebrow": "NEXT STEP",
       "ctaTitle": "Ready to share your expertise?",
