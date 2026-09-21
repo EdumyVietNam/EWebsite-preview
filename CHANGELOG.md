@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.8.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.7.0...v1.8.0) (2026-09-21)
+
+
+### Features
+
+* add timeout option to upload API calls ([a8fa502](https://github.com/EdumyVietNam/EWebsite/commit/a8fa502a78a9cd3d9e7295f597d88355fb29d8dc))
+* bổ sung bộ icon cho thương hiệu hợp tác ([7e66b04](https://github.com/EdumyVietNam/EWebsite/commit/7e66b04488a1f9f7235f74a78eeac22f86f21950))
+* redirect logged-in users from home to role landing page ([6da7432](https://github.com/EdumyVietNam/EWebsite/commit/6da7432487a962fa63ea261b92bd2a9f7adb480b))
+* rewrite home page with full landing sections ([5ad7682](https://github.com/EdumyVietNam/EWebsite/commit/5ad7682f23170f4a34e60d3f03451c4cf6bebaf3))
+
+
+### Bug Fixes
+
+* hard code height ([ce4da4e](https://github.com/EdumyVietNam/EWebsite/commit/ce4da4e0b714f634a1439b890260beedba2b83f3))
+
 ## [1.7.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.6.0...v1.7.0) (2026-09-21)
 
 
