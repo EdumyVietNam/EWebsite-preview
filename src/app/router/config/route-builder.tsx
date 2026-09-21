@@ -1,6 +1,10 @@
 import type { RouteObject } from "react-router-dom";
 import { AuthorizationPolicy } from "@/shared/auth";
-import { RequireAuth, RequirePolicy } from "./route-guards";
+import {
+  RedirectHomeByRole,
+  RequireAuth,
+  RequirePolicy,
+} from "./route-guards";
 import { DEFAULT_ROUTE_FAVICON } from "../route-config";
 import {
   AppLayout,
@@ -98,18 +102,23 @@ export const buildConfiguredRoutes = (
 
   if (userRoutes.length > 0) {
     configuredRoutes.push({
-      element: <UserLayout />,
+      element: <RedirectHomeByRole />,
       children: [
-        ...publicUserRoutes.map(createLeafRoute),
-        ...(protectedUserRoutes.length > 0
-          ? [
-              {
-                element: <RequireAuth />,
-                children: protectedUserRoutes.map(createLeafRoute),
-              },
-            ]
-          : []),
-        ...policyUserRoutes.map((route) => applyRoutePolicy(route)),
+        {
+          element: <UserLayout />,
+          children: [
+            ...publicUserRoutes.map(createLeafRoute),
+            ...(protectedUserRoutes.length > 0
+              ? [
+                  {
+                    element: <RequireAuth />,
+                    children: protectedUserRoutes.map(createLeafRoute),
+                  },
+                ]
+              : []),
+            ...policyUserRoutes.map((route) => applyRoutePolicy(route)),
+          ],
+        },
       ],
     });
   }
