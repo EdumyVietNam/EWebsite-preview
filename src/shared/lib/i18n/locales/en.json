@@ -900,7 +900,105 @@
       "historyDescription": "Files from inactive categories or earlier uploads are preserved but do not count toward current progress."
     },
     "home": {
-      "title": "Application initialized"
+      "carousel": {
+        "label": "Featured EDUMY content",
+        "slides": {
+          "first": "EDUMY's online learning space",
+          "second": "Build your skills with EDUMY",
+          "third": "The EDUMY learning and teaching community"
+        }
+      },
+      "hero": {
+        "eyebrow": "LEARN WITHOUT LIMITS",
+        "title": "Knowledge today, opportunity tomorrow",
+        "description": "Discover a modern learning space where quality content, visible progress, and a supportive community move you closer to your goals.",
+        "primaryAction": "Start learning",
+        "secondaryAction": "Become an instructor",
+        "trust": "Join for free and learn at your own pace"
+      },
+      "stats": {
+        "label": "EDUMY in numbers",
+        "courses": { "value": "24/7", "label": "Learn on your schedule" },
+        "learners": { "value": "3 steps", "label": "A simple way to begin" },
+        "instructors": { "value": "Anywhere", "label": "Learning without limits" },
+        "satisfaction": { "value": "One place", "label": "Learn and keep growing" }
+      },
+      "benefits": {
+        "eyebrow": "THE LEARNING EXPERIENCE",
+        "title": "Everything you need to learn better every day",
+        "description": "EDUMY combines structured content with intuitive learning tools, keeping every journey focused, visible, and motivating.",
+        "items": {
+          "flexible": {
+            "title": "Flexible around your day",
+            "description": "Learn anywhere, at any time, and continue exactly where you left off."
+          },
+          "practical": {
+            "title": "Practical, relevant content",
+            "description": "Lessons, resources, and examples are organized to make knowledge easy to understand and apply."
+          },
+          "progress": {
+            "title": "Progress you can see",
+            "description": "See what you have completed and maintain a learning pace that works for you."
+          },
+          "community": {
+            "title": "Supported by experts",
+            "description": "Connect with instructors and the community for support throughout your learning journey."
+          }
+        }
+      },
+      "journey": {
+        "eyebrow": "YOUR JOURNEY",
+        "title": "Start simply. Make lasting progress.",
+        "description": "A clear learning path keeps you focused on what matters: understanding ideas, practicing consistently, and seeing yourself improve.",
+        "action": "Create a free account",
+        "step": "Step {{number}}",
+        "items": {
+          "discover": {
+            "title": "Discover the right content",
+            "description": "Choose topics and learning paths that match your personal growth goals."
+          },
+          "practice": {
+            "title": "Learn, practice, and assess",
+            "description": "Combine lessons, resources, and assessments to reinforce your knowledge."
+          },
+          "grow": {
+            "title": "Track and keep growing",
+            "description": "Understand your progress, strengthen gaps, and move on to your next goal."
+          }
+        }
+      },
+      "partners": {
+        "eyebrow": "WORKING WITH EDUMY",
+        "title": "Connecting education and technology",
+        "description": "Organizations and platforms that help shape a modern, reliable, and accessible learning ecosystem."
+      },
+      "testimonials": {
+        "eyebrow": "PARTNER PERSPECTIVES",
+        "title": "Join others transforming their lives through learning",
+        "description": "Perspectives on how education and technology can work together to create learning experiences that are effective, flexible, and built to last.",
+        "items": {
+          "huit": {
+            "review": "An effective digital learning environment connects academic knowledge with clear, practical experiences. EDUMY is building a foundation for that journey.",
+            "role": "Academic partner",
+            "action": "Explore learning programs"
+          },
+          "google": {
+            "review": "Technology creates meaningful value when it makes knowledge more accessible, helps learners stay motivated, and supports them in mastering new skills.",
+            "role": "Learning technology partner",
+            "action": "Explore AI learning paths"
+          },
+          "youtube": {
+            "review": "Visual content makes complex ideas feel approachable. Well-structured learning videos can turn every minute of watching into meaningful progress.",
+            "role": "Digital content partner",
+            "action": "View learning content"
+          },
+          "supabase": {
+            "review": "Stable, scalable infrastructure is the foundation of a learning experience that remains seamless, secure, and ready to grow with its users.",
+            "role": "Technology infrastructure partner",
+            "action": "Learn about EDUMY"
+          }
+        }
+      }
     },
     "instructors": {
       "loading": "Checking access...",

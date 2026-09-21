@@ -67,6 +67,11 @@ export const appRoutes: AppRouteConfig[] = [
     index: true,
     titleKey: RouteTitleKey.Home,
     element: <HomePage />,
+    layout: AppLayout.User,
+    requireAuth: false,
+    policy: AuthorizationPolicy.Public,
+    noPadding: true,
+    showInBreadcrumb: false,
     navigationIcon: <House01Icon aria-hidden focusable={false} />,
   },
   {
