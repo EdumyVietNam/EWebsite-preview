@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.10.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.9.0...v1.10.0) (2026-09-21)
+
+
+### Features
+
+* **exams:** add public exams listing page ([b7d300f](https://github.com/EdumyVietNam/EWebsite/commit/b7d300f2b317154f9ea54bad59dbcbbe404bc319))
+
 ## [1.9.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.8.0...v1.9.0) (2026-09-21)
 
 
