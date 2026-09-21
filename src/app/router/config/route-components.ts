@@ -57,6 +57,9 @@ export const GoogleCallbackPage = lazy(
 export const ManagementDashboardPage = lazy(
   () => import('@/features/admin/dashboard/pages/dashboard'),
 )
+export const AdminUsersPage = lazy(
+  () => import('@/features/admin/users/pages/users'),
+)
 export const AdminCourseTypesPage = lazy(
   () => import('@/features/admin/catalog/course-types/pages/course-types'),
 )
