@@ -58,13 +58,16 @@ export const ManagementDashboardPage = lazy(
   () => import('@/features/admin/dashboard/pages/dashboard'),
 )
 export const AdminUsersPage = lazy(
-  () => import('@/features/admin/users/pages/users'),
+  () => import('@/features/admin/permission/users/pages/users'),
 )
 export const AdminUserRolesPage = lazy(
-  () => import('@/features/admin/user-roles/pages/user-roles'),
+  () => import('@/features/admin/permission/user-roles/pages/user-roles'),
 )
 export const AdminInstructorRequestsPage = lazy(
-  () => import('@/features/admin/instructor-requests/pages/instructor-requests'),
+  () =>
+    import(
+      '@/features/admin/permission/instructor-requests/pages/instructor-requests'
+    ),
 )
 export const AdminCourseTypesPage = lazy(
   () => import('@/features/admin/catalog/course-types/pages/course-types'),

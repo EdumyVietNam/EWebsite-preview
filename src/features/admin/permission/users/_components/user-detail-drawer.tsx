@@ -6,6 +6,7 @@ import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter, useTranslationCustom } from "@/shared/hooks";
 import { EditPencil01Icon } from "@/shared/icons";
 import { formatDate } from "@/shared/lib/i18n";
+import { displayValue } from "./display-value";
 import styles from "./users.module.scss";
 
 interface UserDetailDrawerProps {
@@ -14,11 +15,6 @@ interface UserDetailDrawerProps {
   onEdit: (user: UserResponse) => void;
   canEdit: boolean;
 }
-
-export const displayValue = (value: string | number | null | undefined) =>
-  value === null || value === undefined || String(value).trim() === ""
-    ? "-"
-    : String(value);
 
 export const UserDetailDrawer = ({
   user,

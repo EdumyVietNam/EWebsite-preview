@@ -23,10 +23,8 @@ import {
 import { formatNumber } from "@/shared/lib/i18n";
 import { toast } from "@/shared/ui";
 import { useAuthStore } from "@/shared/stores";
-import {
-  displayValue,
-  UserDetailDrawer,
-} from "../_components/user-detail-drawer";
+import { displayValue } from "../_components/display-value";
+import { UserDetailDrawer } from "../_components/user-detail-drawer";
 import {
   UserEditorDialog,
   type UserEditorState,
