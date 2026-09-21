@@ -27,6 +27,7 @@ export const SP_CONSTANT = {
     adminCatalog: "pages.adminCatalog",
     adminUsers: "pages.adminUsers",
     adminUserRoles: "pages.adminUserRoles",
+    adminInstructorRequests: "pages.adminInstructorRequests",
     adminCourseTypes: "pages.adminCourseTypes",
     notFound: "pages.notFound",
     routes: "routes",

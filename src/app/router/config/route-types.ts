@@ -32,6 +32,7 @@ export const RouteTitleKey = {
   Management: "management",
   AdminUsers: "adminUsers",
   AdminUserRoles: "adminUserRoles",
+  AdminInstructorRequests: "adminInstructorRequests",
   AdminCourseTypes: "adminCourseTypes",
   AdminDocumentTypes: "adminDocumentTypes",
   AdminExamCategories: "adminExamCategories",

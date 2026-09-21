@@ -257,6 +257,7 @@
     "management": "Quản trị",
     "adminUsers": "Quản lý người dùng",
     "adminUserRoles": "Phân quyền người dùng",
+    "adminInstructorRequests": "Duyệt yêu cầu giảng viên",
     "adminCourseTypes": "Hình thức khóa học",
     "adminDocumentTypes": "Loại tài liệu",
     "adminExamCategories": "Danh mục đề thi",
@@ -442,6 +443,28 @@
       "cancel": "Hủy",
       "grantSuccess": "Đã cấp quyền cho người dùng.",
       "revokeSuccess": "Đã thu hồi quyền của người dùng."
+    },
+    "adminInstructorRequests": {
+      "title": "Duyệt yêu cầu giảng viên",
+      "description": "Kiểm tra hồ sơ, tài liệu minh chứng và đưa ra quyết định cho các yêu cầu trở thành giảng viên.",
+      "total": "{{total}} yêu cầu",
+      "searchPlaceholder": "Tìm theo mã, tên đơn, họ tên hoặc email",
+      "empty": "Chưa có yêu cầu giảng viên phù hợp.",
+      "loadError": "Không thể tải danh sách yêu cầu giảng viên.",
+      "retry": "Thử lại",
+      "columns": { "ordinal": "STT", "applicant": "Người đăng ký", "request": "Đơn đăng ký", "documents": "Tài liệu", "submittedAt": "Ngày gửi", "status": "Trạng thái" },
+      "status": { "pending": "Chờ duyệt", "approved": "Đã chấp nhận", "rejected": "Đã từ chối", "unknown": "Không xác định" },
+      "actions": { "menu": "Thao tác với yêu cầu của {{name}}", "view": "Xem chi tiết", "approve": "Chấp nhận", "reject": "Từ chối" },
+      "detail": { "title": "Chi tiết yêu cầu giảng viên", "application": "Thông tin đơn đăng ký", "profile": "Hồ sơ người đăng ký", "documents": "Tài liệu minh chứng" },
+      "fields": { "code": "Mã đơn", "name": "Tên đơn", "description": "Mô tả", "note": "Ghi chú", "createdAt": "Ngày gửi", "updatedAt": "Ngày cập nhật", "fullName": "Họ và tên", "email": "Email", "phone": "Số điện thoại", "dateOfBirth": "Ngày sinh", "gender": "Giới tính", "accountStatus": "Trạng thái tài khoản", "province": "Tỉnh / Thành phố", "occupation": "Ngành nghề", "level": "Trình độ", "lastLogin": "Đăng nhập gần nhất", "address": "Địa chỉ" },
+      "gender": { "male": "Nam", "female": "Nữ", "other": "Khác" },
+      "account": { "active": "Đang hoạt động", "inactive": "Không hoạt động" },
+      "documents": { "count": "{{count}} tài liệu", "unnamed": "Tài liệu không tên", "unknownType": "Chưa xác định loại tài liệu", "preview": "Xem", "unavailable": "Không thể xem trước", "empty": "Người đăng ký chưa có tài liệu minh chứng." },
+      "decision": {
+        "approve": { "title": "Chấp nhận yêu cầu", "description": "Bạn có chắc chắn muốn chấp nhận yêu cầu của {{name}}?", "note": "Người dùng sẽ được cấp quyền Giảng viên và nhận email thông báo.", "confirm": "Chấp nhận", "success": "Đã chấp nhận yêu cầu giảng viên." },
+        "reject": { "title": "Từ chối yêu cầu", "description": "Bạn có chắc chắn muốn từ chối yêu cầu của {{name}}?", "note": "Yêu cầu sẽ chuyển sang trạng thái bị từ chối và người dùng nhận email thông báo.", "confirm": "Từ chối", "success": "Đã từ chối yêu cầu giảng viên." }
+      },
+      "cancel": "Hủy"
     },
     "adminCatalog": {
       "confirmTitle": "Xác nhận",

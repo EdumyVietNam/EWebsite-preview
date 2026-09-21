@@ -63,6 +63,9 @@ export const AdminUsersPage = lazy(
 export const AdminUserRolesPage = lazy(
   () => import('@/features/admin/user-roles/pages/user-roles'),
 )
+export const AdminInstructorRequestsPage = lazy(
+  () => import('@/features/admin/instructor-requests/pages/instructor-requests'),
+)
 export const AdminCourseTypesPage = lazy(
   () => import('@/features/admin/catalog/course-types/pages/course-types'),
 )

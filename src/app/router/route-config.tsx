@@ -2,6 +2,7 @@ import { AuthorizationPolicy } from "@/shared/auth";
 import {
   ActiveAccountPage,
   AdminCourseTypesPage,
+  AdminInstructorRequestsPage,
   AdminUserRolesPage,
   AdminUsersPage,
   AdminDocumentTypesPage,
@@ -45,6 +46,7 @@ import {
   House01Icon,
   SettingsIcon,
   ShieldIcon,
+  UserCheckIcon,
   UsersIcon,
 } from "@/shared/icons";
 
@@ -239,6 +241,17 @@ export const appRoutes: AppRouteConfig[] = [
     policy: AuthorizationPolicy.AdminOrMaintainer,
     breadcrumbParentId: "management",
     navigationIcon: <ShieldIcon aria-hidden focusable={false} />,
+  },
+  {
+    id: "admin-instructor-requests",
+    path: "system-admin/instructor-requests",
+    titleKey: RouteTitleKey.AdminInstructorRequests,
+    element: <AdminInstructorRequestsPage />,
+    layout: AppLayout.Admin,
+    requireAuth: true,
+    policy: AuthorizationPolicy.AdminOrMaintainer,
+    breadcrumbParentId: "management",
+    navigationIcon: <UserCheckIcon aria-hidden focusable={false} />,
   },
   { id: "admin-document-types", path: "system-admin/document-types", titleKey: RouteTitleKey.AdminDocumentTypes, element: <AdminDocumentTypesPage />, layout: AppLayout.Admin, requireAuth: true, breadcrumbParentId: "management" },
   { id: "admin-exam-categories", path: "system-admin/exam-categories", titleKey: RouteTitleKey.AdminExamCategories, element: <AdminExamCategoriesPage />, layout: AppLayout.Admin, requireAuth: true, breadcrumbParentId: "management" },

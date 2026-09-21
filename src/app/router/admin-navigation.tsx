@@ -40,6 +40,7 @@ export const ADMIN_NAVIGATION_GROUPS: readonly AdminNavigationGroup[] = [
       {
         key: "instructorRequests",
         icon: <UserCheckIcon aria-hidden focusable={false} />,
+        routeId: "admin-instructor-requests",
       },
     ],
   },

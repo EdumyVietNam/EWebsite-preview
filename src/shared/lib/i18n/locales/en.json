@@ -257,6 +257,7 @@
     "management": "Management",
     "adminUsers": "User management",
     "adminUserRoles": "User roles and permissions",
+    "adminInstructorRequests": "Instructor request review",
     "adminCourseTypes": "Course formats",
     "adminDocumentTypes": "Document types",
     "adminExamCategories": "Exam categories",
@@ -442,6 +443,28 @@
       "cancel": "Cancel",
       "grantSuccess": "Roles granted successfully.",
       "revokeSuccess": "Role revoked successfully."
+    },
+    "adminInstructorRequests": {
+      "title": "Instructor request review",
+      "description": "Review applicant profiles and supporting documents, then decide on requests to become instructors.",
+      "total": "{{total}} requests",
+      "searchPlaceholder": "Search by code, request name, applicant or email",
+      "empty": "No matching instructor requests yet.",
+      "loadError": "Unable to load instructor requests.",
+      "retry": "Retry",
+      "columns": { "ordinal": "No.", "applicant": "Applicant", "request": "Request", "documents": "Documents", "submittedAt": "Submitted", "status": "Status" },
+      "status": { "pending": "Pending", "approved": "Approved", "rejected": "Rejected", "unknown": "Unknown" },
+      "actions": { "menu": "Actions for {{name}}'s request", "view": "View details", "approve": "Approve", "reject": "Reject" },
+      "detail": { "title": "Instructor request details", "application": "Request information", "profile": "Applicant profile", "documents": "Supporting documents" },
+      "fields": { "code": "Request code", "name": "Request name", "description": "Description", "note": "Note", "createdAt": "Submitted", "updatedAt": "Updated", "fullName": "Full name", "email": "Email", "phone": "Phone number", "dateOfBirth": "Date of birth", "gender": "Gender", "accountStatus": "Account status", "province": "Province / City", "occupation": "Occupation", "level": "Education level", "lastLogin": "Last login", "address": "Address" },
+      "gender": { "male": "Male", "female": "Female", "other": "Other" },
+      "account": { "active": "Active", "inactive": "Inactive" },
+      "documents": { "count": "{{count}} documents", "unnamed": "Unnamed document", "unknownType": "Unknown document type", "preview": "Preview", "unavailable": "Preview unavailable", "empty": "The applicant has not uploaded supporting documents." },
+      "decision": {
+        "approve": { "title": "Approve request", "description": "Are you sure you want to approve {{name}}'s request?", "note": "The user will receive the Instructor role and an email notification.", "confirm": "Approve", "success": "Instructor request approved." },
+        "reject": { "title": "Reject request", "description": "Are you sure you want to reject {{name}}'s request?", "note": "The request will be marked as rejected and the user will receive an email notification.", "confirm": "Reject", "success": "Instructor request rejected." }
+      },
+      "cancel": "Cancel"
     },
     "adminCatalog": {
       "confirmTitle": "Confirm",
