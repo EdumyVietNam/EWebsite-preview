@@ -6,4 +6,5 @@ export interface ApiCallOptions {
 
 export interface UploadApiCallOptions extends ApiCallOptions {
   onUploadProgress?: (event: AxiosProgressEvent) => void;
+  timeout?: number;
 }

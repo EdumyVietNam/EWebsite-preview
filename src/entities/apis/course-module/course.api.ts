@@ -136,6 +136,7 @@ export const courseApi = {
       params: { encoderPreset: input.encoderPreset },
       signal: options?.signal,
       onUploadProgress: options?.onUploadProgress,
+      timeout: options?.timeout,
     }),
   uploadThumbnail: (
     input: UploadCourseThumbnailInput,
@@ -149,6 +150,7 @@ export const courseApi = {
       data: fileForm(input.file),
       signal: options?.signal,
       onUploadProgress: options?.onUploadProgress,
+      timeout: options?.timeout,
     }),
   uploadDocument: (
     input: UploadCourseDocumentInput,
@@ -163,5 +165,6 @@ export const courseApi = {
       params: { documentTypeId: input.documentTypeId },
       signal: options?.signal,
       onUploadProgress: options?.onUploadProgress,
+      timeout: options?.timeout,
     }),
 } as const;

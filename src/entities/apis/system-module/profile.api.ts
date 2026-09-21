@@ -51,6 +51,7 @@ export const profileApi = {
       data,
       signal: options?.signal,
       onUploadProgress: options?.onUploadProgress,
+      timeout: options?.timeout,
     });
   },
   deleteUser: (userId: string, options?: ApiCallOptions) =>
@@ -78,6 +79,7 @@ export const profileApi = {
       data,
       signal: options?.signal,
       onUploadProgress: options?.onUploadProgress,
+      timeout: options?.timeout,
     });
   },
   getMyDocuments: (options?: ApiCallOptions) =>
