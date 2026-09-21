@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.9.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.8.0...v1.9.0) (2026-09-21)
+
+
+### Features
+
+* add shopping cart page with voucher and payment flow ([4f084d5](https://github.com/EdumyVietNam/EWebsite/commit/4f084d5509786f117a681fcb036fba0a57aecc6f))
+
 ## [1.8.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.7.0...v1.8.0) (2026-09-21)
 
 
