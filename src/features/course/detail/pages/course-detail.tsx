@@ -65,14 +65,6 @@ const CourseDetailPage = () => {
 
   return (
     <div className={styles.page}>
-      <nav aria-label={t("breadcrumb")} className={styles.breadcrumb}>
-        <Link to={buildPath("/")}>{t("breadcrumbHome")}</Link>
-        <span aria-hidden="true">/</span>
-        <Link to={buildPath("/courses")}>{t("breadcrumbCurrent")}</Link>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">{course.title}</span>
-      </nav>
-
       <section className={styles.hero}>
         <div className={styles.cover}>
           {course.thumbnailUrl ? (

@@ -17,7 +17,6 @@ import { useLocaleRouter, useTranslationCustom } from "@/shared/hooks";
 import {
   BookOpenIcon,
   CheckIcon,
-  ChevronRightMDIcon,
   CloseCircleIcon,
   CreditCard01Icon,
   FileDocumentIcon,
@@ -407,11 +406,6 @@ const CartPage = () => {
 
   return (
     <div className={styles.page}>
-      <nav aria-label={t("breadcrumb.label")} className={styles.breadcrumb}>
-        <Link to={buildPath("/")}>{t("breadcrumb.home")}</Link>
-        <ChevronRightMDIcon aria-hidden focusable={false} />
-        <span>{t("title")}</span>
-      </nav>
       <h1>{t("title")}</h1>
 
       {cartQuery.isPending ? (

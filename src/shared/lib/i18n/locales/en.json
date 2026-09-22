@@ -826,7 +826,6 @@
       "pagination": "Exam pages"
     },
     "profileInstructorApplication": {
-      "eyebrow": "Profile / Instructor",
       "title": "Apply to become an instructor",
       "description": "Review your profile and send an instructor access request to EDUMY.",
       "viewStatus": "View status",
@@ -870,7 +869,6 @@
       "denied": "Denied"
     },
     "profileDocuments": {
-      "eyebrow": "Profile / Instructor",
       "title": "Supporting documents",
       "description": "Prepare a document for each category to support your instructor application.",
       "loading": "Loading supporting documents",
@@ -1010,10 +1008,6 @@
       "loading": "Loading your cart",
       "loadError": "We couldn't load your cart. Please try again.",
       "retry": "Try again",
-      "breadcrumb": {
-        "label": "Cart navigation",
-        "home": "Home"
-      },
       "empty": {
         "title": "Your cart is empty",
         "description": "You haven't added any courses or exams yet. Explore the catalog and choose the right content for your learning goals.",
@@ -1405,9 +1399,6 @@
       }
     },
     "courses": {
-      "breadcrumb": "Course page breadcrumb",
-      "breadcrumbHome": "Home",
-      "breadcrumbCurrent": "Courses",
       "title": "Course catalog",
       "description": "Explore open courses and pick content that fits your learning goals.",
       "stats": {

@@ -1,5 +1,4 @@
 import { useEffect, useRef } from "react";
-import { Link } from "react-router-dom";
 import { Alert, Empty, Pagination, Skeleton } from "antd";
 import { Button } from "@/shared/components";
 import { SP_CONSTANT } from "@/shared/constants/localize";
@@ -82,12 +81,6 @@ const CoursesPage = () => {
 
   return (
     <div className={styles.page} ref={topRef}>
-      <nav aria-label={t("breadcrumb")} className={styles.breadcrumb}>
-        <Link to={buildPath("/")}>{t("breadcrumbHome")}</Link>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">{t("breadcrumbCurrent")}</span>
-      </nav>
-
       <header className={styles.header}>
         <div>
           <h1>{t("title")}</h1>

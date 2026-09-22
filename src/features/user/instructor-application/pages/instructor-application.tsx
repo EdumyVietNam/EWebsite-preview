@@ -78,7 +78,6 @@ const ProfileInstructorApplicationPage = () => {
 
   return (
     <ProfileCollectionLayout
-      eyebrow={t("eyebrow")}
       title={t("title")}
       description={t("description")}
       headingAction={

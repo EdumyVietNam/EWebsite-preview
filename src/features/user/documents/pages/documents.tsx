@@ -293,7 +293,6 @@ const ProfileDocumentsPage = () => {
 
   return (
     <ProfileCollectionLayout
-      eyebrow={t("eyebrow")}
       title={t("title")}
       description={t("description")}
     >

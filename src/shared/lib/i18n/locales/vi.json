@@ -826,7 +826,6 @@
       "pagination": "Phân trang đề thi"
     },
     "profileInstructorApplication": {
-      "eyebrow": "Hồ sơ cá nhân / Giảng viên",
       "title": "Gửi yêu cầu giảng viên",
       "description": "Kiểm tra thông tin hồ sơ và gửi yêu cầu cấp quyền giảng viên tới EDUMY.",
       "viewStatus": "Xem trạng thái",
@@ -870,7 +869,6 @@
       "denied": "Từ chối"
     },
     "profileDocuments": {
-      "eyebrow": "Hồ sơ cá nhân / Giảng viên",
       "title": "Hồ sơ minh chứng",
       "description": "Chuẩn bị tài liệu theo từng danh mục để hỗ trợ xét duyệt quyền giảng viên.",
       "loading": "Đang tải hồ sơ minh chứng",
@@ -1010,10 +1008,6 @@
       "loading": "Đang tải giỏ hàng",
       "loadError": "Không thể tải giỏ hàng. Vui lòng thử lại.",
       "retry": "Thử lại",
-      "breadcrumb": {
-        "label": "Điều hướng giỏ hàng",
-        "home": "Trang chủ"
-      },
       "empty": {
         "title": "Giỏ hàng đang trống",
         "description": "Bạn chưa thêm khóa học hoặc đề thi nào. Hãy khám phá nội dung phù hợp để bắt đầu hành trình học tập.",
@@ -1405,9 +1399,6 @@
       }
     },
     "courses": {
-      "breadcrumb": "Đường dẫn trang khóa học",
-      "breadcrumbHome": "Trang chủ",
-      "breadcrumbCurrent": "Khóa học",
       "title": "Danh sách khóa học",
       "description": "Khám phá các khóa học đang mở và chọn nội dung phù hợp với mục tiêu học tập của bạn.",
       "stats": {
