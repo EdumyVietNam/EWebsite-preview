@@ -1,0 +1,33 @@
+@use '@/app/styles/variables' as *;
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.pending {
+  background: $color-warning-50;
+  color: $color-warning-700;
+}
+
+.approved {
+  background: $color-success-50;
+  color: $color-success-700;
+}
+
+.rejected {
+  background: $color-error-50;
+  color: $color-error-700;
+}
+
+.unknown {
+  background: $color-background-secondary;
+  color: $color-text-tertiary;
+}

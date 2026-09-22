@@ -70,6 +70,7 @@ export const examApi = {
       data: fileForm(file),
       signal: options?.signal,
       onUploadProgress: options?.onUploadProgress,
+      timeout: options?.timeout,
     }),
   pagination: (payload: PagingRequest, options?: ApiCallOptions) =>
     courseRequest<PagingResponse<ExamResponse>>({
@@ -160,5 +161,6 @@ export const examApi = {
       data: fileForm(input.file),
       signal: options?.signal,
       onUploadProgress: options?.onUploadProgress,
+      timeout: options?.timeout,
     }),
 } as const;

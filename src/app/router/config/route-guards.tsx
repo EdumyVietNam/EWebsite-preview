@@ -3,14 +3,17 @@ import {
   Navigate,
   Outlet,
   useLocation,
+  useMatches,
 } from 'react-router-dom'
 import {
   getRouteAccessDecision,
+  resolveDefaultLandingPath,
   type AuthorizationPolicy,
 } from '@/shared/auth'
 import { SP_CONSTANT } from '@/shared/constants/localize'
 import { useLocaleRouter, useTranslationCustom } from '@/shared/hooks'
 import { useAuthStore } from '@/shared/stores'
+import type { AppRouteHandle } from './route-types'
 
 const NotFoundPage = lazy(
   () => import('@/features/common/not-found/pages/not-found'),
@@ -45,6 +48,30 @@ export const RequireAuth: FC = () => {
   if (decision === 'loading') return <LoadingSession />
   if (decision === 'login') return <LoginRedirect />
   return <Outlet />
+}
+
+export const RedirectHomeByRole: FC = () => {
+  const matches = useMatches()
+  const sessionStatus = useAuthStore((state) => state.sessionStatus)
+  const roles = useAuthStore((state) => state.roles)
+  const { buildPath } = useLocaleRouter()
+  const currentRouteId = matches
+    .map((match) => (match.handle as AppRouteHandle | undefined)?.routeMetadata)
+    .filter((metadata) => metadata !== undefined)
+    .at(-1)?.id
+
+  if (currentRouteId !== 'home') return <Outlet />
+
+  const decision = getRouteAccessDecision(sessionStatus, roles)
+  if (decision === 'loading') return <LoadingSession />
+  if (decision !== 'allow') return <Outlet />
+
+  const destination = resolveDefaultLandingPath(roles)
+  if (destination === '/' || destination === '/instructor-panel') {
+    return <Outlet />
+  }
+
+  return <Navigate to={buildPath(destination)} replace />
 }
 
 interface RequirePolicyProps {

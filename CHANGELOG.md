@@ -1,5 +1,59 @@
 # Changelog
 
+## [1.11.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.10.0...v1.11.0) (2026-09-21)
+
+
+### Features
+
+* refactor exam category ui ([85e9f2d](https://github.com/EdumyVietNam/EWebsite/commit/85e9f2dec4fa02383b2b804c2016533ffe954ce3))
+* refactor exam category ui ([aae46e2](https://github.com/EdumyVietNam/EWebsite/commit/aae46e24ed6c0600111e47ac4573433e3383abf2))
+
+
+### Bug Fixes
+
+* ghi log cho lỗi route ([410f3be](https://github.com/EdumyVietNam/EWebsite/commit/410f3bee0613ee6b226e3039f3af13ed63f05d3f))
+
+## [1.10.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.9.0...v1.10.0) (2026-09-21)
+
+
+### Features
+
+* **exams:** add public exams listing page ([b7d300f](https://github.com/EdumyVietNam/EWebsite/commit/b7d300f2b317154f9ea54bad59dbcbbe404bc319))
+
+## [1.9.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.8.0...v1.9.0) (2026-09-21)
+
+
+### Features
+
+* add shopping cart page with voucher and payment flow ([4f084d5](https://github.com/EdumyVietNam/EWebsite/commit/4f084d5509786f117a681fcb036fba0a57aecc6f))
+
+## [1.8.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.7.0...v1.8.0) (2026-09-21)
+
+
+### Features
+
+* add timeout option to upload API calls ([a8fa502](https://github.com/EdumyVietNam/EWebsite/commit/a8fa502a78a9cd3d9e7295f597d88355fb29d8dc))
+* bổ sung bộ icon cho thương hiệu hợp tác ([7e66b04](https://github.com/EdumyVietNam/EWebsite/commit/7e66b04488a1f9f7235f74a78eeac22f86f21950))
+* redirect logged-in users from home to role landing page ([6da7432](https://github.com/EdumyVietNam/EWebsite/commit/6da7432487a962fa63ea261b92bd2a9f7adb480b))
+* rewrite home page with full landing sections ([5ad7682](https://github.com/EdumyVietNam/EWebsite/commit/5ad7682f23170f4a34e60d3f03451c4cf6bebaf3))
+
+
+### Bug Fixes
+
+* hard code height ([ce4da4e](https://github.com/EdumyVietNam/EWebsite/commit/ce4da4e0b714f634a1439b890260beedba2b83f3))
+
+## [1.7.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.6.0...v1.7.0) (2026-09-21)
+
+
+### Features
+
+* add admin instructor requests management page ([b197d13](https://github.com/EdumyVietNam/EWebsite/commit/b197d139da556bcc928728f358683068759a3672))
+* add admin user roles and permissions page ([4cc84d4](https://github.com/EdumyVietNam/EWebsite/commit/4cc84d4682fae4ab2c82602726e0d1b585f95509))
+* add admin users management page ([5498a10](https://github.com/EdumyVietNam/EWebsite/commit/5498a10222f82d24f417627f7a7fa80727ab4744))
+* add revokeRole API endpoint and mutation ([9db948a](https://github.com/EdumyVietNam/EWebsite/commit/9db948aae5a4e04594331cdba174b677f2b2c3a4))
+* add user management and permission entity layer ([3c5dc5a](https://github.com/EdumyVietNam/EWebsite/commit/3c5dc5acfec59a89a7a69eb4971bbc7d8bf7ea74))
+* expand instructor request viewmodels for pagination detail ([8c6e1ed](https://github.com/EdumyVietNam/EWebsite/commit/8c6e1ed29ffd086d66baf979ee3d8fb95712af5d))
+
 ## [1.6.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.5.0...v1.6.0) (2026-09-20)
 
 

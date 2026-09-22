@@ -26,6 +26,12 @@ export const authMutationOptions = {
       mutationFn: (payload: RegisterRequest) => authApi.register(payload),
       meta: { showErrorToast: true },
     }),
+  createAccount: (queryClient: QueryClient) =>
+    mutationOptions({
+      mutationKey: authMutationKeys.createAccount(),
+      mutationFn: (payload: RegisterRequest) => authApi.createAccount(payload),
+      onSuccess: () => queryClient.invalidateQueries({ queryKey: authQueryKeys.users() }),
+    }),
   login: () =>
     mutationOptions({
       mutationKey: authMutationKeys.login(),

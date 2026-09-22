@@ -1,16 +1,21 @@
 import { useState } from "react";
 import { Link, Outlet, useLocation, useMatches } from "react-router-dom";
 import { Avatar, Grid } from "antd";
+import { authApi } from "@/entities";
 import { Drawer } from "@/shared/components/drawer";
 import { LanguageSwitcher } from "@/shared/components/language/change-language";
 import { SP_CONSTANT } from "@/shared/constants/localize";
-import { useLocaleRouter, useTranslationCustom } from "@/shared/hooks";
+import {
+  useLocaleRouter,
+  useLogout,
+  useTranslationCustom,
+} from "@/shared/hooks";
 import {
   ArrowUpRightSMIcon,
   ChevronDownIcon,
   CloseMDIcon,
   HeadphonesIcon,
-  House01Icon,
+  LogOutIcon,
   MailIcon,
   MenuAlt01Icon,
   ShieldCheckIcon,
@@ -25,7 +30,7 @@ import {
   useRouteBreadcrumbs,
 } from "@/app/router/config/route-navigation";
 import type { AppRouteHandle } from "@/app/router/config/route-types";
-import styles from "./instructor-layout.module.scss";
+import styles from "../_components/portal-layout.module.scss";
 import adminStyles from "./admin-layout.module.scss";
 
 const initialsOf = (name: string) =>
@@ -53,6 +58,7 @@ export const AdminLayout = () => {
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.layouts,
   });
   const currentUser = useAuthStore((state) => state.currentUser);
+  const { logout, isLoggingOut } = useLogout({ revokeSession: authApi.logout });
   const displayName = currentUser
     ? currentUser.fullName?.trim() || currentUser.userName || currentUser.email
     : t("admin.role");
@@ -205,14 +211,18 @@ export const AdminLayout = () => {
             <span>{t("admin.role")}</span>
           </div>
         </div>
-        <Link
-          className={styles.navLink}
-          onClick={() => setDrawerOpen(false)}
-          to={buildPath("/")}
+        <button
+          className={`${styles.navLink} ${adminStyles.logoutButton}`}
+          disabled={isLoggingOut}
+          onClick={() => {
+            setDrawerOpen(false);
+            logout();
+          }}
+          type="button"
         >
-          <House01Icon aria-hidden focusable={false} />
-          <span>{t("admin.backToLearning")}</span>
-        </Link>
+          <LogOutIcon aria-hidden focusable={false} />
+          <span>{isLoggingOut ? t("loggingOut") : t("logout")}</span>
+        </button>
       </div>
     </div>
   );

@@ -23,7 +23,10 @@
     "components": {
       "table": { "empty": "No data" },
       "dialog": { "confirm": "Confirm", "cancel": "Cancel" },
-      "metricCard": { "scrollLeft": "Scroll cards left", "scrollRight": "Scroll cards right" }
+      "metricCard": {
+        "scrollLeft": "Scroll cards left",
+        "scrollRight": "Scroll cards right"
+      }
     }
   },
   "auth": {
@@ -92,7 +95,6 @@
         "gender": "Gender",
         "province": "Province / City",
         "ward": "Ward / Commune",
-        "occupation": "Occupation",
         "address": "Address"
       },
       "placeholders": {
@@ -104,7 +106,6 @@
         "gender": "Select gender",
         "province": "Select a province or city (optional)",
         "ward": "Select a ward or commune (optional)",
-        "occupation": "Select an occupation (optional)",
         "address": "House number, street, neighborhood..."
       },
       "gender": {
@@ -130,11 +131,6 @@
       "province": {
         "loading": "Loading provinces...",
         "error": "Unable to load provinces.",
-        "retry": "Try again"
-      },
-      "occupation": {
-        "loading": "Loading occupations...",
-        "error": "Unable to load occupations.",
         "retry": "Try again"
       },
       "validation": {
@@ -244,9 +240,11 @@
   },
   "routes": {
     "home": "Home",
+    "cart": "Cart",
     "helpCenter": "Help Center",
     "instructors": "Instructors",
     "courses": "Courses",
+    "exams": "Exams",
     "profile": "My profile",
     "profileInformation": "Personal information",
     "profileCourses": "My courses",
@@ -263,6 +261,9 @@
     "resetSuccess": "Password reset successful",
     "googleCallback": "Google sign-in",
     "management": "Management",
+    "adminUsers": "User management",
+    "adminUserRoles": "User roles and permissions",
+    "adminInstructorRequests": "Instructor request review",
     "adminCourseTypes": "Course formats",
     "adminDocumentTypes": "Document types",
     "adminExamCategories": "Exam categories",
@@ -394,6 +395,210 @@
     }
   },
   "pages": {
+    "adminUsers": {
+      "title": "User management",
+      "description": "Review accounts and roles, and update user details or account status across the system.",
+      "readOnlyDescription": "You can view and search accounts. Only administrators can create or update users.",
+      "total": "{{total}} users",
+      "searchPlaceholder": "Search by username or email",
+      "add": "Add new",
+      "empty": "No matching users yet.",
+      "loadError": "Unable to load users.",
+      "retry": "Retry",
+      "columns": {
+        "ordinal": "No.",
+        "user": "User",
+        "email": "Email",
+        "roles": "Roles",
+        "status": "Status"
+      },
+      "status": { "active": "Active", "inactive": "Inactive" },
+      "actions": {
+        "menu": "Actions for {{name}}",
+        "view": "View details",
+        "edit": "Edit"
+      },
+      "detailTitle": "User details",
+      "detailDescription": "Details from the user list. Fields not supported by the update API are read-only.",
+      "createTitle": "Add user",
+      "editTitle": "Edit user",
+      "createIntro": "Create an account with an email and password. Location and other details are optional.",
+      "editIntro": "Update only name, date of birth, gender, password, and status. Leave password blank to keep it unchanged.",
+      "passwordHint": "Changing the password invalidates the user's active refresh tokens.",
+      "fields": {
+        "id": "ID",
+        "userName": "Username",
+        "fullName": "Full name",
+        "firstName": "First name",
+        "lastName": "Last name",
+        "email": "Email",
+        "password": "Password",
+        "newPassword": "New password",
+        "confirmPassword": "Confirm password",
+        "dateOfBirth": "Date of birth",
+        "gender": "Gender",
+        "province": "Province / City",
+        "ward": "Ward / Commune",
+        "address": "Address",
+        "roles": "Roles",
+        "status": "Status",
+        "provinceId": "Location ID",
+        "occupationId": "Occupation ID",
+        "googleLinked": "Google linked"
+      },
+      "placeholders": {
+        "fullName": "Enter full name",
+        "firstName": "Enter first name",
+        "lastName": "Enter last name",
+        "email": "Enter email address",
+        "address": "Enter address (optional)",
+        "password": "Enter password",
+        "newPassword": "Enter new password (optional)",
+        "confirmPassword": "Re-enter password"
+      },
+      "gender": {
+        "none": "Not set",
+        "other": "Other",
+        "male": "Male",
+        "female": "Female"
+      },
+      "provincePlaceholder": "Select a province or city (optional)",
+      "wardPlaceholder": "Select a ward or commune (optional)",
+      "provinceError": "Unable to load locations. You can still create an account without a location.",
+      "yes": "Yes",
+      "no": "No",
+      "cancel": "Cancel",
+      "create": "Create account",
+      "save": "Save changes",
+      "created": "Account created. It is currently inactive.",
+      "updated": "User updated.",
+      "validation": {
+        "firstNameRequired": "Please enter a first name.",
+        "lastNameRequired": "Please enter a last name.",
+        "fullNameRequired": "Please enter a full name.",
+        "emailInvalid": "Please enter a valid email.",
+        "passwordShort": "Password must be at least 8 characters.",
+        "passwordMismatch": "Passwords do not match.",
+        "wardRequired": "Select a ward to save the location.",
+        "futureDate": "Date of birth cannot be in the future."
+      }
+    },
+    "adminUserRoles": {
+      "title": "User roles and permissions",
+      "description": "Review and manage the access roles assigned to each account in the system.",
+      "readOnlyDescription": "You can review user permissions. Only administrators can grant or revoke roles.",
+      "total": "{{total}} users",
+      "searchPlaceholder": "Search by username or email",
+      "empty": "No matching users yet.",
+      "loadUsersError": "Unable to load users.",
+      "loadRolesError": "Unable to load system roles.",
+      "retry": "Retry",
+      "columns": { "user": "User", "actions": "Actions" },
+      "roleAssigned": "Has the {{role}} role",
+      "roleNotAssigned": "Does not have the {{role}} role",
+      "actions": {
+        "menu": "Manage roles for {{name}}",
+        "grant": "Grant roles",
+        "revoke": "Revoke role",
+        "selfRevokeUnavailable": "You cannot revoke a role from your own account."
+      },
+      "grantDialog": {
+        "title": "Grant roles",
+        "description": "Select one or more roles to grant to {{name}}.",
+        "empty": "This user already has every available role.",
+        "confirm": "Grant roles"
+      },
+      "revokeDialog": {
+        "title": "Revoke role",
+        "description": "Select the role to revoke from {{name}}.",
+        "empty": "This user has no role to revoke.",
+        "confirm": "Revoke"
+      },
+      "cancel": "Cancel",
+      "grantSuccess": "Roles granted successfully.",
+      "revokeSuccess": "Role revoked successfully."
+    },
+    "adminInstructorRequests": {
+      "title": "Instructor request review",
+      "description": "Review applicant profiles and supporting documents, then decide on requests to become instructors.",
+      "total": "{{total}} requests",
+      "searchPlaceholder": "Search by code, request name, applicant or email",
+      "empty": "No matching instructor requests yet.",
+      "loadError": "Unable to load instructor requests.",
+      "retry": "Retry",
+      "columns": {
+        "ordinal": "No.",
+        "applicant": "Applicant",
+        "request": "Request",
+        "documents": "Documents",
+        "submittedAt": "Submitted",
+        "status": "Status"
+      },
+      "status": {
+        "pending": "Pending",
+        "approved": "Approved",
+        "rejected": "Rejected",
+        "unknown": "Unknown"
+      },
+      "actions": {
+        "menu": "Actions for {{name}}'s request",
+        "view": "View details",
+        "approve": "Approve",
+        "reject": "Reject"
+      },
+      "detail": {
+        "title": "Instructor request details",
+        "application": "Request information",
+        "profile": "Applicant profile",
+        "documents": "Supporting documents"
+      },
+      "fields": {
+        "code": "Request code",
+        "name": "Request name",
+        "description": "Description",
+        "note": "Note",
+        "createdAt": "Submitted",
+        "updatedAt": "Updated",
+        "fullName": "Full name",
+        "email": "Email",
+        "phone": "Phone number",
+        "dateOfBirth": "Date of birth",
+        "gender": "Gender",
+        "accountStatus": "Account status",
+        "province": "Province / City",
+        "occupation": "Occupation",
+        "level": "Education level",
+        "lastLogin": "Last login",
+        "address": "Address"
+      },
+      "gender": { "male": "Male", "female": "Female", "other": "Other" },
+      "account": { "active": "Active", "inactive": "Inactive" },
+      "documents": {
+        "count": "{{count}} documents",
+        "unnamed": "Unnamed document",
+        "unknownType": "Unknown document type",
+        "preview": "Preview",
+        "unavailable": "Preview unavailable",
+        "empty": "The applicant has not uploaded supporting documents."
+      },
+      "decision": {
+        "approve": {
+          "title": "Approve request",
+          "description": "Are you sure you want to approve {{name}}'s request?",
+          "note": "The user will receive the Instructor role and an email notification.",
+          "confirm": "Approve",
+          "success": "Instructor request approved."
+        },
+        "reject": {
+          "title": "Reject request",
+          "description": "Are you sure you want to reject {{name}}'s request?",
+          "note": "The request will be marked as rejected and the user will receive an email notification.",
+          "confirm": "Reject",
+          "success": "Instructor request rejected."
+        }
+      },
+      "cancel": "Cancel"
+    },
     "adminCatalog": {
       "confirmTitle": "Confirm",
       "confirmDescription": "Are you sure you want to delete?",
@@ -419,9 +624,27 @@
       "detailError": "Unable to load catalog details.",
       "retry": "Retry",
       "empty": "No matching entries yet.",
-      "columns": { "id": "ID", "ordinal": "No.", "code": "Code", "name": "Name", "description": "Description", "status": "Status", "createdAt": "Created", "sortOrder": "Sort order", "isDefault": "Default", "parentId": "Parent", "icon": "Icon", "color": "Color" },
+      "columns": {
+        "id": "ID",
+        "ordinal": "No.",
+        "code": "Code",
+        "name": "Name",
+        "description": "Description",
+        "status": "Status",
+        "createdAt": "Created",
+        "sortOrder": "Sort order",
+        "isDefault": "Default",
+        "parentId": "Parent",
+        "icon": "Icon",
+        "color": "Color"
+      },
       "status": { "active": "Active", "inactive": "Inactive" },
-      "actions": { "menu": "Actions for {{name}}", "view": "View details", "edit": "Edit", "delete": "Delete" },
+      "actions": {
+        "menu": "Actions for {{name}}",
+        "view": "View details",
+        "edit": "Edit",
+        "delete": "Delete"
+      },
       "detailTitle": "{{name}} details",
       "detailDescription": "Information stored in the system catalog.",
       "createTitle": "Add {{name}}",
@@ -434,7 +657,13 @@
       "created": "Created {{name}}.",
       "updated": "Updated {{name}}.",
       "deleted": "Deleted {{name}}.",
-      "validation": { "codeRequired": "Please enter a code.", "codeTooLong": "Code must not exceed 50 characters.", "nameRequired": "Please enter a name.", "nameTooLong": "Name must not exceed 255 characters.", "sortOrder": "Sort order must be a non-negative integer." }
+      "validation": {
+        "codeRequired": "Please enter a code.",
+        "codeTooLong": "Code must not exceed 50 characters.",
+        "nameRequired": "Please enter a name.",
+        "nameTooLong": "Name must not exceed 255 characters.",
+        "sortOrder": "Sort order must be a non-negative integer."
+      }
     },
     "adminCourseTypes": {
       "title": "Course formats",
@@ -448,9 +677,23 @@
       "detailError": "Could not load the course format details.",
       "retry": "Retry",
       "empty": "No matching course formats.",
-      "columns": { "id": "ID", "ordinal": "No.", "code": "Code", "name": "Format name", "description": "Description", "status": "Status", "createdAt": "Created on", "actions": "Actions" },
+      "columns": {
+        "id": "ID",
+        "ordinal": "No.",
+        "code": "Code",
+        "name": "Format name",
+        "description": "Description",
+        "status": "Status",
+        "createdAt": "Created on",
+        "actions": "Actions"
+      },
       "status": { "active": "Active", "inactive": "Inactive" },
-      "actions": { "menu": "Actions for {{name}}", "view": "View details", "edit": "Edit", "delete": "Delete" },
+      "actions": {
+        "menu": "Actions for {{name}}",
+        "view": "View details",
+        "edit": "Edit",
+        "delete": "Delete"
+      },
       "detailTitle": "Course format details",
       "detailDescription": "Information saved in the system catalog.",
       "createTitle": "Add course format",
@@ -465,7 +708,12 @@
       "created": "Course format created.",
       "updated": "Course format updated.",
       "deleted": "Course format deleted.",
-      "validation": { "codeRequired": "Enter a format code.", "codeTooLong": "The code must be 50 characters or fewer.", "nameRequired": "Enter a format name.", "nameTooLong": "The name must be 255 characters or fewer." }
+      "validation": {
+        "codeRequired": "Enter a format code.",
+        "codeTooLong": "The code must be 50 characters or fewer.",
+        "nameRequired": "Enter a format name.",
+        "nameTooLong": "The name must be 255 characters or fewer."
+      }
     },
     "profileInformation": {
       "title": "Personal information",
@@ -655,7 +903,198 @@
       "historyDescription": "Files from inactive categories or earlier uploads are preserved but do not count toward current progress."
     },
     "home": {
-      "title": "Application initialized"
+      "carousel": {
+        "label": "Featured EDUMY content",
+        "slides": {
+          "first": "EDUMY's online learning space",
+          "second": "Build your skills with EDUMY",
+          "third": "The EDUMY learning and teaching community"
+        }
+      },
+      "hero": {
+        "eyebrow": "LEARN WITHOUT LIMITS",
+        "title": "Knowledge today, opportunity tomorrow",
+        "description": "Discover a modern learning space where quality content, visible progress, and a supportive community move you closer to your goals.",
+        "primaryAction": "Start learning",
+        "secondaryAction": "Become an instructor",
+        "trust": "Join for free and learn at your own pace"
+      },
+      "stats": {
+        "label": "EDUMY in numbers",
+        "courses": { "value": "24/7", "label": "Learn on your schedule" },
+        "learners": { "value": "3 steps", "label": "A simple way to begin" },
+        "instructors": { "value": "Anywhere", "label": "Learning without limits" },
+        "satisfaction": { "value": "One place", "label": "Learn and keep growing" }
+      },
+      "benefits": {
+        "eyebrow": "THE LEARNING EXPERIENCE",
+        "title": "Everything you need to learn better every day",
+        "description": "EDUMY combines structured content with intuitive learning tools, keeping every journey focused, visible, and motivating.",
+        "items": {
+          "flexible": {
+            "title": "Flexible around your day",
+            "description": "Learn anywhere, at any time, and continue exactly where you left off."
+          },
+          "practical": {
+            "title": "Practical, relevant content",
+            "description": "Lessons, resources, and examples are organized to make knowledge easy to understand and apply."
+          },
+          "progress": {
+            "title": "Progress you can see",
+            "description": "See what you have completed and maintain a learning pace that works for you."
+          },
+          "community": {
+            "title": "Supported by experts",
+            "description": "Connect with instructors and the community for support throughout your learning journey."
+          }
+        }
+      },
+      "journey": {
+        "eyebrow": "YOUR JOURNEY",
+        "title": "Start simply. Make lasting progress.",
+        "description": "A clear learning path keeps you focused on what matters: understanding ideas, practicing consistently, and seeing yourself improve.",
+        "action": "Create a free account",
+        "step": "Step {{number}}",
+        "items": {
+          "discover": {
+            "title": "Discover the right content",
+            "description": "Choose topics and learning paths that match your personal growth goals."
+          },
+          "practice": {
+            "title": "Learn, practice, and assess",
+            "description": "Combine lessons, resources, and assessments to reinforce your knowledge."
+          },
+          "grow": {
+            "title": "Track and keep growing",
+            "description": "Understand your progress, strengthen gaps, and move on to your next goal."
+          }
+        }
+      },
+      "partners": {
+        "eyebrow": "WORKING WITH EDUMY",
+        "title": "Connecting education and technology",
+        "description": "Organizations and platforms that help shape a modern, reliable, and accessible learning ecosystem."
+      },
+      "testimonials": {
+        "eyebrow": "PARTNER PERSPECTIVES",
+        "title": "Join others transforming their lives through learning",
+        "description": "Perspectives on how education and technology can work together to create learning experiences that are effective, flexible, and built to last.",
+        "items": {
+          "huit": {
+            "review": "An effective digital learning environment connects academic knowledge with clear, practical experiences. EDUMY is building a foundation for that journey.",
+            "role": "Academic partner",
+            "action": "Explore learning programs"
+          },
+          "google": {
+            "review": "Technology creates meaningful value when it makes knowledge more accessible, helps learners stay motivated, and supports them in mastering new skills.",
+            "role": "Learning technology partner",
+            "action": "Explore AI learning paths"
+          },
+          "youtube": {
+            "review": "Visual content makes complex ideas feel approachable. Well-structured learning videos can turn every minute of watching into meaningful progress.",
+            "role": "Digital content partner",
+            "action": "View learning content"
+          },
+          "supabase": {
+            "review": "Stable, scalable infrastructure is the foundation of a learning experience that remains seamless, secure, and ready to grow with its users.",
+            "role": "Technology infrastructure partner",
+            "action": "Learn about EDUMY"
+          }
+        }
+      }
+    },
+    "cart": {
+      "title": "Your cart",
+      "loading": "Loading your cart",
+      "loadError": "We couldn't load your cart. Please try again.",
+      "retry": "Try again",
+      "breadcrumb": {
+        "label": "Cart navigation",
+        "home": "Home"
+      },
+      "empty": {
+        "title": "Your cart is empty",
+        "description": "You haven't added any courses or exams yet. Explore the catalog and choose the right content for your learning goals.",
+        "action": "Explore courses"
+      },
+      "sections": {
+        "selectAll": "Select all",
+        "courses": "Courses",
+        "exams": "Exams"
+      },
+      "items": {
+        "selectCourse": "Select course {{title}}",
+        "selectExam": "Select exam {{title}}",
+        "course": "Course",
+        "exam": "Exam",
+        "courseMeta": "{{count}} exams · Added {{date}}",
+        "examMeta": "{{duration}} minutes · {{questions}} questions",
+        "removeCourse": "Remove course {{title}} from cart",
+        "removeExam": "Remove exam {{title}} from cart",
+        "removeUnavailable": "Remove from cart will be available soon"
+      },
+      "summary": {
+        "label": "Order summary",
+        "title": "Payment summary",
+        "courseSubtotal": "Courses ({{count}})",
+        "examSubtotal": "Exams ({{count}})",
+        "discount": "Discount",
+        "total": "Total",
+        "creatingOrder": "Creating order...",
+        "checkout": "Proceed to payment",
+        "note": "You'll receive access to your content as soon as the payment is confirmed."
+      },
+      "voucher": {
+        "label": "Voucher code",
+        "placeholder": "Enter voucher code",
+        "remove": "Remove",
+        "applying": "Checking...",
+        "apply": "Apply",
+        "required": "Enter a voucher code.",
+        "selectItems": "Select at least one item before applying a voucher.",
+        "invalid": "This voucher is invalid or cannot be applied to your selection.",
+        "applied": "Voucher applied.",
+        "previewError": "We couldn't recalculate your discount. Please try again.",
+        "recalculating": "Recalculating the offer for your selected items..."
+      },
+      "payment": {
+        "paidToast": "Your payment has been confirmed.",
+        "createdToast": "Payment order created.",
+        "reopen": "Reopen payment code",
+        "goToProfile": "View my content",
+        "hide": "Hide window",
+        "close": "Close",
+        "loadError": "We couldn't load the payment details.",
+        "expiresIn": "Payment code expires in {{time}}",
+        "qrAlt": "Order payment QR code",
+        "manualTransfer": "The QR code couldn't be displayed. Please transfer using the details below.",
+        "code": "Order code",
+        "bank": "Bank",
+        "account": "Account number",
+        "amount": "Amount",
+        "states": {
+          "pending": {
+            "title": "Scan to pay",
+            "description": "Open your banking app, scan the QR code, and keep the transfer description unchanged for automatic confirmation."
+          },
+          "paid": {
+            "title": "Payment successful",
+            "description": "Your order is confirmed. The content you purchased is now available in your profile."
+          },
+          "expired": {
+            "title": "Payment code expired",
+            "description": "This order can no longer receive payment. Close this window and create a new order."
+          },
+          "cancelled": {
+            "title": "Order cancelled",
+            "description": "This order was cancelled and can no longer be paid."
+          },
+          "failed": {
+            "title": "Payment unsuccessful",
+            "description": "The transaction couldn't be completed. Check the details or create a new payment order."
+          }
+        }
+      }
     },
     "instructors": {
       "loading": "Checking access...",
@@ -674,19 +1113,43 @@
       "benefitsTitle": "One place to focus on teaching",
       "benefitsDescription": "Tools are designed to help instructors organize content clearly and understand learner outcomes.",
       "benefits": {
-        "course": { "title": "Structured learning content", "description": "Organize courses into sections and lessons with video, resources, and reading material." },
-        "assessment": { "title": "Flexible assessment", "description": "Design questions and exams with time limits, passing scores, and useful feedback." },
-        "progress": { "title": "See learning progress", "description": "Use progress and results to adjust how you support learners." },
-        "community": { "title": "Connect with learners", "description": "Create space for discussion, answers, and feedback on your teaching content." }
+        "course": {
+          "title": "Structured learning content",
+          "description": "Organize courses into sections and lessons with video, resources, and reading material."
+        },
+        "assessment": {
+          "title": "Flexible assessment",
+          "description": "Design questions and exams with time limits, passing scores, and useful feedback."
+        },
+        "progress": {
+          "title": "See learning progress",
+          "description": "Use progress and results to adjust how you support learners."
+        },
+        "community": {
+          "title": "Connect with learners",
+          "description": "Create space for discussion, answers, and feedback on your teaching content."
+        }
       },
       "processEyebrow": "YOUR PATH",
       "processTitle": "How to become an instructor",
       "processDescription": "The planned process provides a clear review before teaching access is granted.",
       "steps": {
-        "account": { "title": "Create and verify an account", "description": "Register with email, activate your account, and complete your basic profile." },
-        "profile": { "title": "Prepare your experience", "description": "Add your specialty, teaching experience, and relevant evidence such as a CV or certificates." },
-        "review": { "title": "Submit and await review", "description": "An administrator reviews the file and may request more information, approve it, or reject it with a reason." },
-        "teach": { "title": "Start teaching", "description": "After approval, your account receives the Instructor role and access to the teaching area." }
+        "account": {
+          "title": "Create and verify an account",
+          "description": "Register with email, activate your account, and complete your basic profile."
+        },
+        "profile": {
+          "title": "Prepare your experience",
+          "description": "Add your specialty, teaching experience, and relevant evidence such as a CV or certificates."
+        },
+        "review": {
+          "title": "Submit and await review",
+          "description": "An administrator reviews the file and may request more information, approve it, or reject it with a reason."
+        },
+        "teach": {
+          "title": "Start teaching",
+          "description": "After approval, your account receives the Instructor role and access to the teaching area."
+        }
       },
       "processNote": "You can complete your supporting documents and submit an instructor request from your profile.",
       "workspaceEyebrow": "INSTRUCTOR WORKSPACE",
@@ -694,21 +1157,87 @@
       "workspaceDescription": "The planned system lets instructors manage the course and assessment lifecycle in one workspace.",
       "plannedBadge": "Detailed tools are in development",
       "capabilities": {
-        "curriculum": { "title": "Courses and learning materials", "description": "Create courses, arrange sections and lessons, and manage draft, review, and published states." },
-        "questionBank": { "title": "Question bank and exams", "description": "Write questions, configure exams, and manage attempts linked to courses." },
-        "feedback": { "title": "Grading and feedback", "description": "Review results, grade essays, and give comments to help learners improve." }
+        "curriculum": {
+          "title": "Courses and learning materials",
+          "description": "Create courses, arrange sections and lessons, and manage draft, review, and published states."
+        },
+        "questionBank": {
+          "title": "Question bank and exams",
+          "description": "Write questions, configure exams, and manage attempts linked to courses."
+        },
+        "feedback": {
+          "title": "Grading and feedback",
+          "description": "Review results, grade essays, and give comments to help learners improve."
+        }
       },
       "faqEyebrow": "GOOD TO KNOW",
       "faqTitle": "Frequently asked questions",
       "faq": {
-        "requirements": { "question": "What should I prepare before applying?", "answer": "You need a verified EDUMY account, a complete profile, and supporting documents for the categories currently required by the system." },
-        "approval": { "question": "How is an application reviewed?", "answer": "In the planned process, an administrator checks the documents and professional experience. The outcome may be approval, a request for more information, or rejection with a reason. EDUMY has not announced a fixed review time." },
-        "application": { "question": "Can I apply online now?", "answer": "Yes. After signing in, open Profile > Supporting documents to upload evidence, then Become an instructor to submit a request and track its status." }
+        "requirements": {
+          "question": "What should I prepare before applying?",
+          "answer": "You need a verified EDUMY account, a complete profile, and supporting documents for the categories currently required by the system."
+        },
+        "approval": {
+          "question": "How is an application reviewed?",
+          "answer": "In the planned process, an administrator checks the documents and professional experience. The outcome may be approval, a request for more information, or rejection with a reason. EDUMY has not announced a fixed review time."
+        },
+        "application": {
+          "question": "Can I apply online now?",
+          "answer": "Yes. After signing in, open Profile > Supporting documents to upload evidence, then Become an instructor to submit a request and track its status."
+        }
       },
       "ctaEyebrow": "NEXT STEP",
       "ctaTitle": "Ready to share your expertise?",
       "ctaDescription": "Create an account to get started, or open your profile to apply if you are already signed in.",
       "helpAction": "Visit the help center"
+    },
+    "exams": {
+      "eyebrow": "EXAMS & ASSESSMENTS",
+      "title": "Assess your skills, master your knowledge",
+      "description": "Explore clearly structured exams that help you practice with focus, understand your results, and improve with confidence.",
+      "highlights": {
+        "flexible": "Clear time limits",
+        "structured": "Thoughtful structure",
+        "transparent": "Transparent criteria"
+      },
+      "preview": {
+        "label": "Practice space",
+        "title": "A focused exam experience",
+        "duration": "Manage your time",
+        "questions": "Structured questions",
+        "scoring": "Track your results"
+      },
+      "catalogEyebrow": "EXAM LIBRARY",
+      "catalogTitle": "Choose the right challenge for you",
+      "catalogDescription": "Review the structure, duration, and passing criteria before selecting an exam.",
+      "total": "{{count}} results",
+      "totalForKeyword": "{{count}} results for “{{keyword}}”",
+      "searchLabel": "Search the exam library",
+      "search": "Search exams...",
+      "searchAction": "Search",
+      "loading": "Loading exam list",
+      "error": "Unable to load the list. Please try again.",
+      "retry": "Try again",
+      "empty": "No exams available yet.",
+      "emptySearch": "No matching exams found.",
+      "emptyDescription": "The exam library is being updated. Please check back later.",
+      "emptySearchDescription": "Try a shorter keyword or clear your search to see every exam.",
+      "thumbnailAlt": "Cover image for {{title}}",
+      "typeStandalone": "Standalone exam",
+      "typeCourse": "Course exam",
+      "categoryFallback": "Knowledge assessment",
+      "durationMinutes": "{{count}} min",
+      "questionCount": "{{count}} questions",
+      "pointCount": "{{count}} points",
+      "passingScore": "Passing score",
+      "passingScoreUnavailable": "Not set",
+      "priceLabel": "Exam price",
+      "accessLabel": "Access",
+      "includedWithCourse": "Included with course",
+      "free": "Free",
+      "promotion": "-{{value}}%",
+      "clearSearch": "Clear search",
+      "pagination": "Exam pagination"
     },
     "helpCenter": {
       "eyebrow": "EDUMY SUPPORT",
@@ -777,7 +1306,7 @@
       "articles": {
         "register": {
           "question": "How do I create an EDUMY account?",
-          "answer": "Open Register, enter your name, email, password, date of birth, and gender, then accept the terms. Province, ward, and occupation are optional. After submitting the form, check your email and activate your account before signing in."
+          "answer": "Open Register, enter your name, email, password, date of birth, and gender, then accept the terms. Province and ward are optional. After submitting the form, check your email and activate your account before signing in. You can add your occupation in your profile after signing in."
         },
         "activation": {
           "question": "How do I activate my account by email?",

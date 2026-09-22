@@ -3,6 +3,9 @@ import { lazy } from 'react'
 export const HomePage = lazy(
   () => import('@/features/common/home/pages/home'),
 )
+export const CartPage = lazy(
+  () => import('@/features/user/cart/pages/cart'),
+)
 export const HelpCenterPage = lazy(
   () => import('@/features/common/help-center/pages/help-center'),
 )
@@ -14,6 +17,9 @@ export const CoursesPage = lazy(
 )
 export const CourseDetailPage = lazy(
   () => import('@/features/course/detail/pages/course-detail'),
+)
+export const ExamsPage = lazy(
+  () => import('@/features/common/exams/pages/exams'),
 )
 export const ProfileOverviewPage = lazy(
   () => import('@/features/user/overview/pages/overview'),
@@ -62,6 +68,18 @@ export const GoogleCallbackPage = lazy(
 )
 export const ManagementDashboardPage = lazy(
   () => import('@/features/admin/dashboard/pages/dashboard'),
+)
+export const AdminUsersPage = lazy(
+  () => import('@/features/admin/permission/users/pages/users'),
+)
+export const AdminUserRolesPage = lazy(
+  () => import('@/features/admin/permission/user-roles/pages/user-roles'),
+)
+export const AdminInstructorRequestsPage = lazy(
+  () =>
+    import(
+      '@/features/admin/permission/instructor-requests/pages/instructor-requests'
+    ),
 )
 export const AdminCourseTypesPage = lazy(
   () => import('@/features/admin/catalog/course-types/pages/course-types'),

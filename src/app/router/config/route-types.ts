@@ -12,9 +12,11 @@ export type AppLayout = (typeof AppLayout)[keyof typeof AppLayout];
 
 export const RouteTitleKey = {
   Home: "home",
+  Cart: "cart",
   HelpCenter: "helpCenter",
   Instructors: "instructors",
   Courses: "courses",
+  Exams: "exams",
   Profile: "profile",
   ProfileInformation: "profileInformation",
   ProfileCourses: "profileCourses",
@@ -31,6 +33,9 @@ export const RouteTitleKey = {
   ResetSuccess: "resetSuccess",
   GoogleCallback: "googleCallback",
   Management: "management",
+  AdminUsers: "adminUsers",
+  AdminUserRoles: "adminUserRoles",
+  AdminInstructorRequests: "adminInstructorRequests",
   AdminCourseTypes: "adminCourseTypes",
   AdminDocumentTypes: "adminDocumentTypes",
   AdminExamCategories: "adminExamCategories",

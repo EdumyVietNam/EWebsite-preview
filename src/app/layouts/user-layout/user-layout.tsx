@@ -1,7 +1,8 @@
 import { useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
 import { Link, NavLink, Outlet, useMatches } from 'react-router-dom'
 import { Avatar, Dropdown, Grid, type MenuProps } from 'antd'
-import { authApi } from '@/entities'
+import { authApi, enrollmentQueryOptions } from '@/entities'
 import { Button } from '@/shared/components/button'
 import { Drawer } from '@/shared/components/drawer'
 import { LanguageSwitcher } from '@/shared/components/language/change-language'
@@ -50,6 +51,10 @@ export const UserLayout = () => {
   const { logout, isLoggingOut } = useLogout({ revokeSession: authApi.logout })
   const isAuthenticated =
     sessionStatus === 'authenticated' && currentUser !== null
+  const cartQuery = useQuery({
+    ...enrollmentQueryOptions.getCart(),
+    enabled: isAuthenticated,
+  })
   const displayName = currentUser
     ? currentUser.fullName?.trim() || currentUser.userName || currentUser.email
     : ''
@@ -93,12 +98,15 @@ export const UserLayout = () => {
       >
         {t('public.courses')}
       </NavLink>
-      <span
-        className={styles.navPlaceholder}
-        title={t('public.comingSoon')}
+      <NavLink
+        className={({ isActive }) =>
+          `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`
+        }
+        onClick={() => setDrawerOpen(false)}
+        to={buildPath('/exams')}
       >
         {t('public.exams')}
-      </span>
+      </NavLink>
       <NavLink
         className={({ isActive }) =>
           `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`
@@ -146,9 +154,9 @@ export const UserLayout = () => {
               <Button
                 appearance="icon"
                 aria-label={t('public.cart')}
-                disabled
+                badgeCount={isAuthenticated ? cartQuery.data?.totalItems : undefined}
+                href={buildPath('/cart')}
                 icon={<ShoppingCart01Icon aria-hidden focusable={false} />}
-                title={t('public.comingSoon')}
               />
               <Button
                 appearance="icon"
