@@ -1,4 +1,30 @@
-# Table, Tabs, Dialog, Drawer và ToggleSwitch
+# Component giao diện dùng chung
+
+## Breadcrumb
+
+`AppBreadcrumb` nằm trong `src/shared/components/breadcrumb` và được export từ
+`@/shared/components`. Truyền `ariaLabel` và danh sách `items` gồm `label`,
+`to?`; phần tử cuối được đánh dấu là trang hiện tại và không render thành link.
+`variant="compact"` bỏ margin dưới, phù hợp khi đặt trong layout.
+
+```tsx
+import { AppBreadcrumb } from '@/shared/components/breadcrumb'
+import { useLocaleRouter } from '@/shared/hooks'
+
+const { buildPath } = useLocaleRouter() // Bên trong component React
+
+<AppBreadcrumb
+  ariaLabel="Vị trí trang"
+  items={[{ label: 'Trang chủ', to: buildPath('/') }, { label: 'Khóa học' }]}
+  variant="compact"
+/>
+```
+
+Các layout đã lấy dữ liệu breadcrumb từ route metadata. Với page thuộc router,
+không render thêm component này trong page; bật bằng `showInBreadcrumb: true`
+trong `src/app/router/route-config.tsx` (xem [hướng dẫn route](./layouts-and-route-config.md#bật-breadcrumb-cho-một-route)).
+
+## Table, Tabs, Dialog, Drawer và ToggleSwitch
 
 `Table`, `Tabs`, `Dialog` và `Drawer` kế thừa Ant Design 6. `ToggleSwitch` là
 công tắc ON/OFF dùng chung; tất cả dùng màu và typography EDUMY. Import từ

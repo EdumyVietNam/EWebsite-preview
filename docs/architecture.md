@@ -107,7 +107,8 @@ User layout được dùng mặc định.
 
 Admin layout tự áp dụng policy `AdminOrMaintainer`; Instructor layout tự áp dụng
 `InstructorOnly`. Route riêng có thể khai báo policy chặt hơn. Menu và breadcrumb
-đọc lại chính metadata này để tránh duplicate path/title.
+đọc lại chính metadata này để tránh duplicate path/title. Breadcrumb mặc định
+ẩn và chỉ hiển thị khi route khai báo `showInBreadcrumb: true`.
 
 Chi tiết: [Layout và route config](./layouts-and-route-config.md).
 

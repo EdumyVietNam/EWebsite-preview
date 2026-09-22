@@ -61,7 +61,7 @@ src/
 ├── widgets/                # Reusable page sections
 │   ├── header/             # Thanh header
 │   ├── sidebar/            # Sidebar navigation
-│   └── page-header/        # Tiêu đề trang + breadcrumb
+│   └── page-header/        # Tiêu đề trang (nếu có)
 │
 ├── features/               # Business actions (use cases)
 │   ├── auth/               # Đăng nhập, đăng xuất
@@ -130,7 +130,7 @@ CSS được chia làm 3 tầng rõ ràng:
 ## Routing
 
 Route nghiệp vụ được khai báo tập trung trong
-`src/app/router/config/route-config.tsx`; route builder trong cùng thư mục tự
+`src/app/router/route-config.tsx`; route builder trong `config/` tự
 nhóm route theo layout và policy. Ngoài thư mục `config`, router chỉ giữ
 `index.tsx` làm entry point. Không thêm page trực tiếp vào
 `createBrowserRouter`.
@@ -148,7 +148,8 @@ nhóm route theo layout và policy. Ngoài thư mục `config`, router chỉ gi�
 - Tất cả page được lazy load qua `config/route-components.ts`.
 - Hỗ trợ User, Admin/Maintainer, Instructor và Standalone layout.
 - Nếu không truyền `layout`, route dùng User layout.
-- Title, favicon, menu và breadcrumb dùng chung metadata route.
+- Title, favicon và menu dùng chung metadata route; breadcrumb mặc định ẩn,
+  bật theo từng route bằng `showInBreadcrumb: true`.
 - URL canonical có prefix ngôn ngữ, ví dụ `/vi/system-admin`.
 
 Hướng dẫn đầy đủ: [Layout và route config](./docs/layouts-and-route-config.md).
