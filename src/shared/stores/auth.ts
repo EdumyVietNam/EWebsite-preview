@@ -1,12 +1,7 @@
 import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
-import {
-  decodeAccessToken,
-  type AuthRole,
-  type CurrentUser,
-  type JwtClaims,
-  type SessionStatus,
-} from '@/shared/auth'
+import { decodeAccessToken } from '@/shared/auth/jwt'
+import { type AuthRole, type CurrentUser, type JwtClaims, type SessionStatus } from '@/shared/auth/types'
 
 export interface AuthTokens {
   accessToken: string

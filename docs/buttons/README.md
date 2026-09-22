@@ -5,17 +5,17 @@ Design 6. Thiết kế được audit từ `Design/shared/buttons`: primary, sec
 outline và icon. Màu, font và trạng thái lấy từ design tokens hiện có.
 
 ```tsx
-import { Button } from '@/shared/components'
+import { Button } from "@/shared/components/button/button";
 ```
 
 ## Chọn biến thể
 
-| `appearance` | Vai trò | Default | Hover | Active | Disabled |
-| --- | --- | --- | --- | --- | --- |
-| `primary` | CTA chính | Primary 500 | Primary 400 | Primary 600 | Neutral 100/400 |
-| `secondary` | Hành động phụ cần nhấn mạnh | Secondary 500 | Secondary 400 | Secondary 600 | Neutral 100/400 |
-| `outline` | Hành động phụ nhẹ | Viền Primary 200, chữ Primary 600 | Nền Primary 50, viền Primary 400 | Nền Primary 100, viền Primary 500 | Viền Neutral 200, chữ Neutral 300 |
-| `icon` | Hành động compact 44 × 44 px | Nền trắng, viền Neutral 200 | Nền Primary 50 | Nền Primary 100 | Neutral 100/300 |
+| `appearance` | Vai trò                      | Default                           | Hover                            | Active                            | Disabled                          |
+| ------------ | ---------------------------- | --------------------------------- | -------------------------------- | --------------------------------- | --------------------------------- |
+| `primary`    | CTA chính                    | Primary 500                       | Primary 400                      | Primary 600                       | Neutral 100/400                   |
+| `secondary`  | Hành động phụ cần nhấn mạnh  | Secondary 500                     | Secondary 400                    | Secondary 600                     | Neutral 100/400                   |
+| `outline`    | Hành động phụ nhẹ            | Viền Primary 200, chữ Primary 600 | Nền Primary 50, viền Primary 400 | Nền Primary 100, viền Primary 500 | Viền Neutral 200, chữ Neutral 300 |
+| `icon`       | Hành động compact 44 × 44 px | Nền trắng, viền Neutral 200       | Nền Primary 50                   | Nền Primary 100                   | Neutral 100/300                   |
 
 Không truyền `appearance` thì component dùng giao diện Ant Design nguyên bản.
 Điều này hữu ích cho các `type="text"`, `type="link"`, `danger`, `ghost` hoặc
@@ -94,12 +94,12 @@ thái của variant.
 
 ## API bổ sung
 
-| Prop | Kiểu | Mặc định | Ghi chú |
-| --- | --- | --- | --- |
-| `appearance` | `'primary' \| 'secondary' \| 'outline' \| 'icon'` | Không có | Chọn style EDUMY; bỏ qua để dùng style AntD |
-| `badgeCount` | `number` | Không có | Chỉ hiện ở `icon`; số âm/không hợp lệ bị ẩn |
-| `badgeTone` | `'error' \| 'accent'` | `'error'` | Màu badge |
-| `badgeShowZero` | `boolean` | `false` | Hiện badge khi count bằng 0 |
+| Prop            | Kiểu                                              | Mặc định  | Ghi chú                                     |
+| --------------- | ------------------------------------------------- | --------- | ------------------------------------------- |
+| `appearance`    | `'primary' \| 'secondary' \| 'outline' \| 'icon'` | Không có  | Chọn style EDUMY; bỏ qua để dùng style AntD |
+| `badgeCount`    | `number`                                          | Không có  | Chỉ hiện ở `icon`; số âm/không hợp lệ bị ẩn |
+| `badgeTone`     | `'error' \| 'accent'`                             | `'error'` | Màu badge                                   |
+| `badgeShowZero` | `boolean`                                         | `false`   | Hiện badge khi count bằng 0                 |
 
 Các trạng thái hover/active đến từ CSS thực, không cần đặt class thủ công như
 trong file HTML preview. Để thử sau khi sửa component, chạy `npm run lint` và

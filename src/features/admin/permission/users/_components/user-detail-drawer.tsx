@@ -1,11 +1,13 @@
 import { Avatar } from "antd";
-import type { UserResponse } from "@/entities/viewmodels";
-import { Button, Drawer } from "@/shared/components";
+import type { UserResponse } from "@/entities/viewmodels/user-response";
+import { Button } from "@/shared/components/button/button";
+import { Drawer } from "@/shared/components/drawer/drawer";
 import { Gender, GeneralStatus } from "@/shared/constants";
 import { SP_CONSTANT } from "@/shared/constants/localize";
-import { useLocaleRouter, useTranslationCustom } from "@/shared/hooks";
+import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
+import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import { EditPencil01Icon } from "@/shared/icons";
-import { formatDate } from "@/shared/lib/i18n";
+import { formatDate } from "@/shared/lib/i18n/formatters";
 import { displayValue } from "./display-value";
 import styles from "./users.module.scss";
 

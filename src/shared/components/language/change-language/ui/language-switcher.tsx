@@ -1,13 +1,9 @@
 import type { ChangeEvent, FC } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { SP_CONSTANT } from '@/shared/constants/localize'
-import { useTranslationCustom } from '@/shared/hooks'
-import {
-  buildLocalizedPath,
-  getUrlLanguage,
-  SupportedLanguage,
-  type SupportedLanguage as Language,
-} from '@/shared/lib/i18n'
+import { useTranslationCustom } from '@/shared/hooks/use-translation-custom'
+import { buildLocalizedPath, getUrlLanguage } from '@/shared/lib/i18n/locale-path'
+import { SupportedLanguage, type SupportedLanguage as Language } from '@/shared/lib/i18n/languages'
 
 export const LanguageSwitcher: FC = () => {
   const { t } = useTranslationCustom({

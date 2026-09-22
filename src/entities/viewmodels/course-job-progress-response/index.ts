@@ -2,7 +2,7 @@ import type {
   CourseJobType,
   JobProgressStatusName,
 } from '@/shared/constants'
-import type { ISODateString } from '@/shared/types'
+import type { ISODateString } from '@/shared/types/iso-date-string'
 
 /** Anonymous response from Course JobController.TrackingProgress. */
 export interface CourseJobProgressResponse {

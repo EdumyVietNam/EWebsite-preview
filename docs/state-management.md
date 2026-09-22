@@ -2,13 +2,13 @@
 
 ## Chọn công cụ
 
-| Loại state | Công cụ | Ví dụ |
-| --- | --- | --- |
-| Server state | TanStack React Query | course, profile, payment status |
-| Global client state | Zustand | access/refresh token, decoded roles |
-| Form state | React Hook Form | login, course editor |
-| UI state cục bộ | `useState`/`useReducer` | modal mở, tab đang chọn |
-| URL state | React Router search params | filter/shareable pagination |
+| Loại state          | Công cụ                    | Ví dụ                               |
+| ------------------- | -------------------------- | ----------------------------------- |
+| Server state        | TanStack React Query       | course, profile, payment status     |
+| Global client state | Zustand                    | access/refresh token, decoded roles |
+| Form state          | React Hook Form            | login, course editor                |
+| UI state cục bộ     | `useState`/`useReducer`    | modal mở, tab đang chọn             |
+| URL state           | React Router search params | filter/shareable pagination         |
 
 Không copy response của React Query sang Zustand. Hai nguồn dữ liệu gây stale
 state, đồng bộ phức tạp và làm invalidation mất tác dụng.
@@ -29,17 +29,17 @@ roles và status được dựng lại từ token sau hydration.
 Trong component, selector càng hẹp càng tốt:
 
 ```tsx
-const sessionStatus = useAuthStore((state) => state.sessionStatus)
-const setTokens = useAuthStore((state) => state.setTokens)
+const sessionStatus = useAuthStore((state) => state.sessionStatus);
+const setTokens = useAuthStore((state) => state.setTokens);
 ```
 
 Ngoài React, dùng helper hoặc `getState()`:
 
 ```ts
-import { getAccessToken, setAuthTokens } from '@/shared/stores'
+import { getAccessToken, setAuthTokens } from "@/shared/stores/auth";
 
-const token = getAccessToken()
-setAuthTokens({ accessToken, refreshToken })
+const token = getAccessToken();
+setAuthTokens({ accessToken, refreshToken });
 ```
 
 ## Khi tạo Zustand store mới
@@ -54,17 +54,17 @@ Chỉ tạo khi state:
 Ví dụ skeleton:
 
 ```ts
-import { create } from 'zustand'
+import { create } from "zustand";
 
 interface SidebarState {
-  isCollapsed: boolean
-  toggle: () => void
+  isCollapsed: boolean;
+  toggle: () => void;
 }
 
 export const useSidebarStore = create<SidebarState>((set) => ({
   isCollapsed: false,
   toggle: () => set((state) => ({ isCollapsed: !state.isCollapsed })),
-}))
+}));
 ```
 
 Nếu persist, chỉ persist trường cần thiết bằng `partialize`; version/migrate phải
@@ -92,18 +92,18 @@ Khi triển khai nút logout, luôn xóa token client trong `finally` để ngư
 thoát được ngay cả khi backend logout lỗi:
 
 ```tsx
-const queryClient = useQueryClient()
-const logout = useMutation(authMutationOptions.logout(queryClient))
-const clearTokens = useAuthStore((state) => state.clearTokens)
+const queryClient = useQueryClient();
+const logout = useMutation(authMutationOptions.logout(queryClient));
+const clearTokens = useAuthStore((state) => state.clearTokens);
 
 const handleLogout = async (userId: string) => {
   try {
-    await logout.mutateAsync(userId)
+    await logout.mutateAsync(userId);
   } finally {
-    clearTokens()
-    queryClient.clear()
+    clearTokens();
+    queryClient.clear();
   }
-}
+};
 ```
 
 ## Các lỗi thiết kế cần tránh
@@ -114,4 +114,3 @@ const handleLogout = async (userId: string) => {
 - Đặt navigation/toast vào API object.
 - Mutate cache bằng object có thể bị sửa tiếp bên ngoài.
 - Dùng Zustand để thay thế query key/invalidation.
-

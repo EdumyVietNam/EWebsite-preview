@@ -1,14 +1,10 @@
-import type { CreateOrderRequest } from "@/entities/dtos";
-import type {
-  PaymentOrderResponse,
-  PaymentStatusResponse,
-} from "@/entities/viewmodels";
-import {
-  buildEndpoint,
-  createApiRequester,
-  paymentApiClient,
-  type ApiCallOptions,
-} from "@/shared/api";
+import type { CreateOrderRequest } from "@/entities/dtos/create-order-request";
+import type { PaymentOrderResponse } from "@/entities/viewmodels/payment-order-response";
+import type { PaymentStatusResponse } from "@/entities/viewmodels/payment-status-response";
+import { buildEndpoint } from "@/shared/api/endpoints";
+import { createApiRequester } from "@/shared/api/request";
+import { paymentApiClient } from "@/shared/api/axios";
+import { type ApiCallOptions } from "@/shared/api/options";
 
 const paymentOrderRequest = createApiRequester(paymentApiClient);
 const paymentOrderPath = "/api/v2/PaymentOrder";

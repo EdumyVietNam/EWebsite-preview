@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useMatches } from "react-router-dom";
 import { SP_CONSTANT } from "@/shared/constants/localize";
-import { useTranslationCustom } from "@/shared/hooks";
+import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import { DEFAULT_ROUTE_FAVICON } from "../route-config";
 import type { AppRouteHandle, AppRouteMetadata } from "./route-types";
 

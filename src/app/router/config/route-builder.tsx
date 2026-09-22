@@ -1,5 +1,5 @@
 import type { RouteObject } from "react-router-dom";
-import { AuthorizationPolicy } from "@/shared/auth";
+import { AuthorizationPolicy } from "@/shared/auth/types";
 import {
   RedirectHomeByRole,
   RequireAuth,
@@ -23,7 +23,7 @@ const createRouteHandle = (route: AppRouteConfig): AppRouteHandle => ({
     favicon: route.favicon ?? DEFAULT_ROUTE_FAVICON,
     navigationIcon: route.navigationIcon,
     breadcrumbParentId: route.breadcrumbParentId,
-    showInBreadcrumb: route.showInBreadcrumb ?? true,
+    showInBreadcrumb: route.showInBreadcrumb === true,
     leftSide: route.leftSide ?? false,
     rightSide: route.rightSide ?? false,
     leftSideContent: route.leftSideContent,

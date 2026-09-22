@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { authMutationKeys } from '@/shared/api'
-import { clearAuthTokens, useAuthStore } from '@/shared/stores'
+import { authMutationKeys } from '@/shared/api/query-keys/auth-mutation-keys'
+import { clearAuthTokens, useAuthStore } from '@/shared/stores/auth'
 import { useLocaleRouter } from './use-locale-router'
 
 export type RevokeSession = (userId: string) => Promise<unknown>

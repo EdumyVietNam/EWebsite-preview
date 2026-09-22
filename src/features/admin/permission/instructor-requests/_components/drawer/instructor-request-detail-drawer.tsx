@@ -1,17 +1,19 @@
 import { Avatar } from "antd";
-import type { InstructorRequestPaginationResponse } from "@/entities/viewmodels";
-import { Button, Drawer } from "@/shared/components";
+import type { InstructorRequestPaginationResponse } from "@/entities/viewmodels/instructor-request-response";
+import { Button } from "@/shared/components/button/button";
+import { Drawer } from "@/shared/components/drawer/drawer";
 import { Gender, GeneralStatus } from "@/shared/constants";
 import { SP_CONSTANT } from "@/shared/constants/localize";
-import { useLocaleRouter, useTranslationCustom } from "@/shared/hooks";
+import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
+import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import { CheckIcon, CloseCircleIcon } from "@/shared/icons";
-import { formatDate } from "@/shared/lib/i18n";
-import { InstructorDocumentPreview } from "../document";
+import { formatDate } from "@/shared/lib/i18n/formatters";
+import { InstructorDocumentPreview } from "../document/instructor-document-preview";
 import {
   InstructorRequestStatus,
   type InstructorRequestDecision,
 } from "../request-status";
-import { InstructorRequestStatusBadge } from "../status";
+import { InstructorRequestStatusBadge } from "../status/instructor-request-status-badge";
 import styles from "./instructor-request-detail-drawer.module.scss";
 
 interface InstructorRequestDetailDrawerProps {

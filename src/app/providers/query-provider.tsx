@@ -2,20 +2,20 @@ import {
   MutationCache,
   QueryClient,
   QueryClientProvider,
-} from '@tanstack/react-query'
-import { useEffect, useState, type FC, type ReactNode } from 'react'
-import { AUTH_UNAUTHORIZED_EVENT } from '@/shared/api'
-import { notifyFormMutationError } from './mutation-error-toast'
+} from "@tanstack/react-query";
+import { useEffect, useState, type FC, type ReactNode } from "react";
+import { AUTH_UNAUTHORIZED_EVENT } from "@/shared/api/interceptors";
+import { notifyFormMutationError } from "./mutation-error-toast";
 
 interface QueryProviderProps {
-  children: ReactNode
+  children: ReactNode;
 }
 
 const createQueryClient = () =>
   new QueryClient({
     mutationCache: new MutationCache({
       onError: (error, _variables, _context, mutation) => {
-        notifyFormMutationError(error, mutation.meta)
+        notifyFormMutationError(error, mutation.meta);
       },
     }),
     defaultOptions: {
@@ -25,23 +25,23 @@ const createQueryClient = () =>
         staleTime: 5 * 60 * 1000,
       },
     },
-  })
+  });
 
 export const QueryProvider: FC<QueryProviderProps> = ({ children }) => {
-  const [queryClient] = useState(createQueryClient)
+  const [queryClient] = useState(createQueryClient);
 
   useEffect(() => {
-    const clearAuthenticatedCache = () => queryClient.clear()
+    const clearAuthenticatedCache = () => queryClient.clear();
 
-    window.addEventListener(AUTH_UNAUTHORIZED_EVENT, clearAuthenticatedCache)
+    window.addEventListener(AUTH_UNAUTHORIZED_EVENT, clearAuthenticatedCache);
     return () =>
       window.removeEventListener(
         AUTH_UNAUTHORIZED_EVENT,
         clearAuthenticatedCache,
-      )
-  }, [queryClient])
+      );
+  }, [queryClient]);
 
   return (
     <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
-  )
-}
+  );
+};

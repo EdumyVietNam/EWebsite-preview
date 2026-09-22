@@ -1,4 +1,4 @@
-import type { ISODateString } from '@/shared/types'
+import type { ISODateString } from '@/shared/types/iso-date-string'
 import type { ApplicationUser } from './applicationUser.type'
 import type { Notification } from './notification.type'
 

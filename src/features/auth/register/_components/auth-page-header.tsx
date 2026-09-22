@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
-import { LanguageSwitcher } from '@/shared/components/language/change-language'
-import { useLocaleRouter } from '@/shared/hooks'
+import { LanguageSwitcher } from '@/shared/components/language/change-language/ui/language-switcher'
+import { useLocaleRouter } from '@/shared/hooks/use-locale-router'
 import styles from '../pages/register.module.scss'
 
 export const AuthPageHeader = () => {

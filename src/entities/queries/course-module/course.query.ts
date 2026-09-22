@@ -1,12 +1,17 @@
 import { mutationOptions, queryOptions, type QueryClient } from '@tanstack/react-query'
-import type { ChangeStatusRequest, CoursePagingRequest, CreateCourseRequest, UpdateCourseRequest } from '@/entities/dtos'
+import type { ChangeStatusRequest } from '@/entities/dtos/change-status-request'
+import type { CoursePagingRequest } from '@/entities/dtos/course-paging-request'
+import type { CreateCourseRequest } from '@/entities/dtos/create-course-request'
+import type { UpdateCourseRequest } from '@/entities/dtos/update-course-request'
 import {
   courseApi,
   type UploadCourseDocumentInput,
   type UploadCourseThumbnailInput,
   type UploadCourseVideoInput,
 } from '@/entities/apis/course-module/course.api'
-import { courseMutationKeys, courseQueryKeys, systemQueryKeys } from '@/shared/api'
+import { courseMutationKeys } from '@/shared/api/query-keys/course-mutation-keys'
+import { courseQueryKeys } from '@/shared/api/query-keys/course-query-keys'
+import { systemQueryKeys } from '@/shared/api/query-keys/system-query-keys'
 import { invalidateKeys, type UploadMutationVariables } from '@/entities/queries/shared'
 
 export const courseQueryOptions = {

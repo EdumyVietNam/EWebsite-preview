@@ -1,7 +1,11 @@
 import { mutationOptions, queryOptions, type QueryClient } from '@tanstack/react-query'
-import type { ChangeStatusRequest, CreateSectionRequest, SectionPagingRequest, UpdateSectionRequest } from '@/entities/dtos'
+import type { ChangeStatusRequest } from '@/entities/dtos/change-status-request'
+import type { CreateSectionRequest } from '@/entities/dtos/create-section-request'
+import type { SectionPagingRequest } from '@/entities/dtos/section-paging-request'
+import type { UpdateSectionRequest } from '@/entities/dtos/update-section-request'
 import { sectionApi } from '@/entities/apis/course-module/section.api'
-import { courseMutationKeys, courseQueryKeys } from '@/shared/api'
+import { courseMutationKeys } from '@/shared/api/query-keys/course-mutation-keys'
+import { courseQueryKeys } from '@/shared/api/query-keys/course-query-keys'
 import { invalidateKeys, type IdPayload } from '@/entities/queries/shared'
 
 export const sectionQueryOptions = {

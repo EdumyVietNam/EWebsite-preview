@@ -1,18 +1,13 @@
-import type { UpdateProfileRequest } from "@/entities/dtos";
-import type { CurrentUser } from "@/shared/auth";
-import type {
-  ProfileDashboardResponse,
-  ProfileResponse,
-  UploadQueuedResponse,
-  UserDocumentResponse,
-} from "@/entities/viewmodels";
-import {
-  buildEndpoint,
-  createApiRequester,
-  systemApiClient,
-  type ApiCallOptions,
-  type UploadApiCallOptions,
-} from "@/shared/api";
+import type { UpdateProfileRequest } from "@/entities/dtos/update-profile-request";
+import type { CurrentUser } from "@/shared/auth/types";
+import type { ProfileDashboardResponse } from "@/entities/viewmodels/profile-dashboard-response";
+import type { ProfileResponse } from "@/entities/viewmodels/profile-response";
+import type { UploadQueuedResponse } from "@/entities/viewmodels/upload-queued-response";
+import type { UserDocumentResponse } from "@/entities/viewmodels/user-document-response";
+import { buildEndpoint } from "@/shared/api/endpoints";
+import { createApiRequester } from "@/shared/api/request";
+import { systemApiClient } from "@/shared/api/axios";
+import { type ApiCallOptions, type UploadApiCallOptions } from "@/shared/api/options";
 
 const request = createApiRequester(systemApiClient);
 const path = "/api/v2/Profile";

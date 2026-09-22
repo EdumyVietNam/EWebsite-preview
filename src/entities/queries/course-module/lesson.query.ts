@@ -1,7 +1,10 @@
 import { mutationOptions, queryOptions, type QueryClient } from '@tanstack/react-query'
-import type { ChangeStatusRequest, CreateLessonRequest, UpdateLessonRequest } from '@/entities/dtos'
+import type { ChangeStatusRequest } from '@/entities/dtos/change-status-request'
+import type { CreateLessonRequest } from '@/entities/dtos/create-lesson-request'
+import type { UpdateLessonRequest } from '@/entities/dtos/update-lesson-request'
 import { lessonApi } from '@/entities/apis/course-module/lesson.api'
-import { courseMutationKeys, courseQueryKeys } from '@/shared/api'
+import { courseMutationKeys } from '@/shared/api/query-keys/course-mutation-keys'
+import { courseQueryKeys } from '@/shared/api/query-keys/course-query-keys'
 import { invalidateKeys, type IdPayload } from '@/entities/queries/shared'
 
 export const lessonQueryOptions = {

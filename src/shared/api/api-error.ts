@@ -1,5 +1,5 @@
 import axios, { type AxiosError } from "axios";
-import { i18n } from "@/shared/lib/i18n";
+import { i18n } from "@/shared/lib/i18n/config";
 
 export type ApiErrorKind =
   | "validation"

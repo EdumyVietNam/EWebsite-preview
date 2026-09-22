@@ -1,7 +1,7 @@
 import type { ComponentProps } from 'react'
 import { Modal as AntModal, type ModalProps as AntModalProps } from 'antd'
 import { SP_CONSTANT } from '@/shared/constants/localize'
-import { useTranslationCustom } from '@/shared/hooks'
+import { useTranslationCustom } from '@/shared/hooks/use-translation-custom'
 import styles from './dialog.module.scss'
 
 export type DialogProps = AntModalProps

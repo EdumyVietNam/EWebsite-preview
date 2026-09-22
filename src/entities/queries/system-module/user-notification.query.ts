@@ -1,8 +1,9 @@
 import { mutationOptions, queryOptions, type QueryClient } from '@tanstack/react-query'
-import type { MarkNotificationsReadRequest } from '@/entities/dtos'
+import type { MarkNotificationsReadRequest } from '@/entities/dtos/mark-notifications-read-request'
 import { userNotificationApi } from '@/entities/apis/system-module/user-notification.api'
-import { systemMutationKeys, systemQueryKeys } from '@/shared/api'
-import type { PagingRequest } from '@/shared/types'
+import { systemMutationKeys } from '@/shared/api/query-keys/system-mutation-keys'
+import { systemQueryKeys } from '@/shared/api/query-keys/system-query-keys'
+import type { PagingRequest } from '@/shared/types/paging-request'
 import { invalidateKeys } from '@/entities/queries/shared'
 
 export const userNotificationQueryOptions = {

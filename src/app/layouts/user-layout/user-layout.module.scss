@@ -277,6 +277,12 @@
   flex: 1;
 }
 
+.mainBreadcrumb {
+  box-sizing: border-box;
+  min-height: 2.5rem;
+  padding: 0.875rem var(--public-inline-gutter) 0;
+}
+
 .contentGrid {
   display: grid;
   box-sizing: border-box;

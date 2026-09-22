@@ -1,6 +1,6 @@
 import type { AxiosInstance, AxiosRequestConfig } from "axios";
-import { i18n } from "@/shared/lib/i18n";
-import type { ApiResponse } from "@/shared/types";
+import { i18n } from "@/shared/lib/i18n/config";
+import type { ApiResponse } from "@/shared/types/api-response";
 import { ApiError, getApiError } from "./api-error";
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>

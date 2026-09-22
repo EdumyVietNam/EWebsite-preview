@@ -1,9 +1,10 @@
 import { useMemo } from "react";
 import { Navigate } from "react-router-dom";
 import { z } from "zod";
-import { LanguageSwitcher } from "@/shared/components/language/change-language";
+import { LanguageSwitcher } from "@/shared/components/language/change-language/ui/language-switcher";
 import { SP_CONSTANT } from "@/shared/constants/localize";
-import { useLocaleRouter, useTranslationCustom } from "@/shared/hooks";
+import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
+import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import { CheckIcon } from "@/shared/icons";
 import { LoginForm } from "../_components/login-form";
 import { useGoogleLogin } from "../../google/hooks/use-google-login";

@@ -1,12 +1,13 @@
-import type { InstructorRequestDocumentResponse } from "@/entities/viewmodels";
+import type { InstructorRequestDocumentResponse } from "@/entities/viewmodels/instructor-request-response";
 import { SP_CONSTANT } from "@/shared/constants/localize";
-import { useLocaleRouter, useTranslationCustom } from "@/shared/hooks";
+import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
+import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import {
   ExternalLinkIcon,
   FileDocumentIcon,
   Image01Icon,
 } from "@/shared/icons";
-import { formatDate } from "@/shared/lib/i18n";
+import { formatDate } from "@/shared/lib/i18n/formatters";
 import styles from "./instructor-document-preview.module.scss";
 
 const PREVIEWABLE_EXTENSIONS = new Set([

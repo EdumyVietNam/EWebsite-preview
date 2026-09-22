@@ -1,5 +1,5 @@
 import type { JobProgressStatusName } from '@/shared/constants'
-import type { ISODateString } from '@/shared/types'
+import type { ISODateString } from '@/shared/types/iso-date-string'
 
 /** Response from System JobController.TrackingProgress. */
 export interface SystemJobProgressResponse {

@@ -3,7 +3,7 @@ import type {
   GeneralStatus,
   LessonType,
 } from '@/shared/constants'
-import type { ISODateString } from '@/shared/types'
+import type { ISODateString } from '@/shared/types/iso-date-string'
 import type { ResourceResponse } from '../resource-response'
 
 /** Backend: CourseManagement LessonVM. */

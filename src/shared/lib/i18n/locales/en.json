@@ -244,6 +244,7 @@
     "helpCenter": "Help Center",
     "instructors": "Instructors",
     "courses": "Courses",
+    "courseDetail": "Course details",
     "exams": "Exams",
     "profile": "My profile",
     "profileInformation": "Personal information",
@@ -361,6 +362,7 @@
     },
     "copyright": "Edumy online learning platform",
     "public": {
+      "breadcrumbLabel": "Page breadcrumb",
       "navigationLabel": "Main navigation",
       "home": "Home",
       "courses": "Courses",
@@ -824,7 +826,6 @@
       "pagination": "Exam pages"
     },
     "profileInstructorApplication": {
-      "eyebrow": "Profile / Instructor",
       "title": "Apply to become an instructor",
       "description": "Review your profile and send an instructor access request to EDUMY.",
       "viewStatus": "View status",
@@ -868,7 +869,6 @@
       "denied": "Denied"
     },
     "profileDocuments": {
-      "eyebrow": "Profile / Instructor",
       "title": "Supporting documents",
       "description": "Prepare a document for each category to support your instructor application.",
       "loading": "Loading supporting documents",
@@ -970,10 +970,30 @@
           }
         }
       },
+      "mentor": {
+        "eyebrow": "PERSONAL SUPPORT",
+        "title": "You do not have to figure it out alone",
+        "description": "When something is unclear, you can talk one-on-one with an instructor, work through the question, gain expert perspective, and keep learning with confidence.",
+        "highlights": {
+          "conversation": "Talk directly with an instructor",
+          "guidance": "Get unstuck when it matters",
+          "confidence": "Progress at your own pace"
+        },
+        "action": "Explore courses",
+        "prompt": "A small question can open up a new understanding.",
+        "imageAlt": "Instructor holding a notebook, ready to support learners"
+      },
       "partners": {
         "eyebrow": "WORKING WITH EDUMY",
         "title": "Connecting education and technology",
         "description": "Organizations and platforms that help shape a modern, reliable, and accessible learning ecosystem."
+      },
+      "studentStory": {
+        "eyebrow": "LEARNER VOICES",
+        "title": "Every step forward is worth celebrating",
+        "quote": "I like knowing where I am in my learning path. The lessons are clear, I can revisit them when I need to, and talking with an instructor gives me the confidence to keep going.",
+        "credit": "Kattie Hung",
+        "imageAlt": "Happy learner holding notebooks and a pencil"
       },
       "testimonials": {
         "eyebrow": "PARTNER PERSPECTIVES",
@@ -1008,10 +1028,6 @@
       "loading": "Loading your cart",
       "loadError": "We couldn't load your cart. Please try again.",
       "retry": "Try again",
-      "breadcrumb": {
-        "label": "Cart navigation",
-        "home": "Home"
-      },
       "empty": {
         "title": "Your cart is empty",
         "description": "You haven't added any courses or exams yet. Explore the catalog and choose the right content for your learning goals.",
@@ -1403,9 +1419,6 @@
       }
     },
     "courses": {
-      "breadcrumb": "Course page breadcrumb",
-      "breadcrumbHome": "Home",
-      "breadcrumbCurrent": "Courses",
       "title": "Course catalog",
       "description": "Explore open courses and pick content that fits your learning goals.",
       "stats": {

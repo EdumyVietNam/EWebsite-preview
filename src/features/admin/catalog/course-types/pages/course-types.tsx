@@ -1,16 +1,16 @@
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Alert, Dropdown, Pagination } from "antd";
-import {
-  catCourseTypeMutationOptions,
-  catCourseTypeQueryOptions,
-} from "@/entities";
-import type { CreateCourseTypeRequest } from "@/entities/dtos";
-import type { CourseTypeResponse } from "@/entities/viewmodels";
-import { getApiError } from "@/shared/api";
-import { Button, Table, type TableProps } from "@/shared/components";
+import { catCourseTypeMutationOptions, catCourseTypeQueryOptions } from "@/entities/queries/system-module/cat-course-type.query";
+import type { CreateCourseTypeRequest } from "@/entities/dtos/create-course-type-request";
+import type { CourseTypeResponse } from "@/entities/viewmodels/course-type-response";
+import { getApiError } from "@/shared/api/api-error";
+import { Button } from "@/shared/components/button/button";
+import { Table } from "@/shared/components/table";
+import { type TableProps } from "@/shared/components/table/table";
 import { SP_CONSTANT } from "@/shared/constants/localize";
-import { useLocaleRouter, useTranslationCustom } from "@/shared/hooks";
+import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
+import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import {
   EditPencil01Icon,
   FileSearchIcon,
@@ -18,15 +18,12 @@ import {
   SearchMagnifyingGlassIcon,
   TrashEmptyIcon,
 } from "@/shared/icons";
-import { formatNumber } from "@/shared/lib/i18n";
-import { toast } from "@/shared/ui";
-import { CatalogDeleteDialog } from "@/features/admin/catalog/_components/dialog";
-import {
-  CourseTypeEditorDialog,
-  type CourseTypeEditorState,
-} from "../_components/dialog";
-import { CourseTypeDetailDrawer } from "../_components/drawer";
-import { CourseTypeStatusBadge } from "../_components/status";
+import { formatNumber } from "@/shared/lib/i18n/formatters";
+import { toast } from "@/shared/ui/toast/toast-store";
+import { CatalogDeleteDialog } from "@/features/admin/catalog/_components/dialog/catalog-delete-dialog";
+import { CourseTypeEditorDialog, type CourseTypeEditorState } from "../_components/dialog/course-type-editor-dialog";
+import { CourseTypeDetailDrawer } from "../_components/drawer/course-type-detail-drawer";
+import { CourseTypeStatusBadge } from "../_components/status/course-type-status-badge";
 import styles from "./course-types.module.scss";
 
 const PAGE_SIZE = 10;

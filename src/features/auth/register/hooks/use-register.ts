@@ -3,14 +3,12 @@ import { useMutation, useQuery } from '@tanstack/react-query'
 import { useEffect, useRef } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
 import type { ZodType } from 'zod'
-import {
-  authMutationOptions,
-  catProvinceQueryOptions,
-} from '@/entities'
-import type { RegisterRequest } from '@/entities/dtos'
+import { authMutationOptions } from '@/entities/queries/authen-module/auth.query'
+import { catProvinceQueryOptions } from '@/entities/queries/system-module/cat-province.query'
+import type { RegisterRequest } from '@/entities/dtos/register-request'
 import { type Gender } from '@/shared/constants'
-import { useLocaleRouter } from '@/shared/hooks'
-import { useAuthStore } from '@/shared/stores'
+import { useLocaleRouter } from '@/shared/hooks/use-locale-router'
+import { useAuthStore } from '@/shared/stores/auth'
 
 export interface RegisterFormValues {
   firstName: string

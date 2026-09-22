@@ -1,12 +1,7 @@
 import { useCallback } from 'react'
-import {
-  canAccessPolicy,
-  hasAnyRole,
-  hasRole,
-  type AuthRole,
-  type AuthorizationPolicy,
-} from '@/shared/auth'
-import { useAuthStore } from '@/shared/stores'
+import { canAccessPolicy, hasAnyRole, hasRole } from '@/shared/auth/authorization'
+import { type AuthRole, type AuthorizationPolicy } from '@/shared/auth/types'
+import { useAuthStore } from '@/shared/stores/auth'
 
 export const useAuthorization = () => {
   const roles = useAuthStore((state) => state.roles)

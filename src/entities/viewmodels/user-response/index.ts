@@ -1,5 +1,5 @@
 import type { Gender, GeneralStatus } from '@/shared/constants'
-import type { ISODateString } from '@/shared/types'
+import type { ISODateString } from '@/shared/types/iso-date-string'
 import type { RoleResponse } from '../role-response'
 
 /** Backend: Authentication UserVM. */

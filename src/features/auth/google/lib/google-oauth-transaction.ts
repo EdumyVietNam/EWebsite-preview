@@ -1,8 +1,5 @@
 import { appConfig } from '@/shared/config'
-import {
-  isSupportedLanguage,
-  type SupportedLanguage,
-} from '@/shared/lib/i18n'
+import { isSupportedLanguage, type SupportedLanguage } from '@/shared/lib/i18n/languages'
 
 const GOOGLE_OAUTH_TRANSACTION_KEY = 'edumy-google-oauth'
 const GOOGLE_OAUTH_TRANSACTION_TTL_MS = 10 * 60 * 1000

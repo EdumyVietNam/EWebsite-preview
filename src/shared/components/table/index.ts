@@ -12,5 +12,3 @@ export const Table = Object.assign(TableBase, {
   SELECTION_INVERT: AntTable.SELECTION_INVERT,
   SELECTION_NONE: AntTable.SELECTION_NONE,
 })
-
-export type { TableProps } from './table'

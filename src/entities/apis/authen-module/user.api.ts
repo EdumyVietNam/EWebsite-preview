@@ -1,12 +1,10 @@
-import type { UpdateUserRequest } from "@/entities/dtos";
-import type { UserPaginationResponse } from "@/entities/viewmodels";
-import {
-  authApiClient,
-  buildEndpoint,
-  createApiRequester,
-  type ApiCallOptions,
-} from "@/shared/api";
-import type { PagingRequest } from "@/shared/types";
+import type { UpdateUserRequest } from "@/entities/dtos/update-user-request";
+import type { UserPaginationResponse } from "@/entities/viewmodels/user-pagination-response";
+import { authApiClient } from "@/shared/api/axios";
+import { buildEndpoint } from "@/shared/api/endpoints";
+import { createApiRequester } from "@/shared/api/request";
+import { type ApiCallOptions } from "@/shared/api/options";
+import type { PagingRequest } from "@/shared/types/paging-request";
 
 const userRequest = createApiRequester(authApiClient);
 

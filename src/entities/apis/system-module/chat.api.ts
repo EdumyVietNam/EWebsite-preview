@@ -1,22 +1,16 @@
-import type {
-  CreateChatConversationRequest,
-  CreateChatMessageRequest,
-  UpdateChatReadRequest,
-} from "@/entities/dtos";
-import type {
-  ChatConversationPagingResponse,
-  ChatConversationResponse,
-  ChatMessageCursorResponse,
-  ChatMessageResponse,
-  ChatReadReceiptResponse,
-} from "@/entities/viewmodels";
-import {
-  buildEndpoint,
-  createApiRequester,
-  systemApiClient,
-  type ApiCallOptions,
-} from "@/shared/api";
-import type { PagingRequest } from "@/shared/types";
+import type { CreateChatConversationRequest } from "@/entities/dtos/create-chat-conversation-request";
+import type { CreateChatMessageRequest } from "@/entities/dtos/create-chat-message-request";
+import type { UpdateChatReadRequest } from "@/entities/dtos/update-chat-read-request";
+import type { ChatConversationPagingResponse } from "@/entities/viewmodels/chat-conversation-paging-response";
+import type { ChatConversationResponse } from "@/entities/viewmodels/chat-conversation-response";
+import type { ChatMessageCursorResponse } from "@/entities/viewmodels/chat-message-cursor-response";
+import type { ChatMessageResponse } from "@/entities/viewmodels/chat-message-response";
+import type { ChatReadReceiptResponse } from "@/entities/viewmodels/chat-read-receipt-response";
+import { buildEndpoint } from "@/shared/api/endpoints";
+import { createApiRequester } from "@/shared/api/request";
+import { systemApiClient } from "@/shared/api/axios";
+import { type ApiCallOptions } from "@/shared/api/options";
+import type { PagingRequest } from "@/shared/types/paging-request";
 
 const request = createApiRequester(systemApiClient);
 const path = "/api/v2/Chat";

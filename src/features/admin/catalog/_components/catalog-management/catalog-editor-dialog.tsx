@@ -1,9 +1,11 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
-import { Button, Dialog, DialogActions, ToggleSwitch } from "@/shared/components";
+import { Button } from "@/shared/components/button/button";
+import { Dialog, DialogActions } from "@/shared/components/dialog/dialog";
+import { ToggleSwitch } from "@/shared/components/toggle-switch/toggle-switch";
 import { GeneralStatus } from "@/shared/constants";
-import { useTranslationCustom } from "@/shared/hooks";
+import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import type { CatalogEntry, CatalogExtraField, CatalogPayload } from "./types";
 import styles from "./catalog-management.module.scss";
 

@@ -1,7 +1,8 @@
 import { mutationOptions, queryOptions, type QueryClient } from '@tanstack/react-query'
 import { examAttemptApi, type ExamAttemptFilters } from '@/entities/apis/course-module/exam-attempt.api'
-import { courseMutationKeys, courseQueryKeys } from '@/shared/api'
-import type { PagingRequest } from '@/shared/types'
+import { courseMutationKeys } from '@/shared/api/query-keys/course-mutation-keys'
+import { courseQueryKeys } from '@/shared/api/query-keys/course-query-keys'
+import type { PagingRequest } from '@/shared/types/paging-request'
 import { invalidateKeys } from '@/entities/queries/shared'
 
 export interface ExamAttemptPaginationParams {

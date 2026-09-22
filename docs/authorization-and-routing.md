@@ -28,17 +28,17 @@ Mỗi role claim có thể là string hoặc array. Chỉ bốn role đã biết
 ## Role và policy hiện tại
 
 ```ts
-AuthRole.Admin
-AuthRole.Maintainer
-AuthRole.Instructor
-AuthRole.User
+AuthRole.Admin;
+AuthRole.Maintainer;
+AuthRole.Instructor;
+AuthRole.User;
 ```
 
-| Policy | Role được phép |
-| --- | --- |
-| `AdminOnly` | Admin |
+| Policy              | Role được phép    |
+| ------------------- | ----------------- |
+| `AdminOnly`         | Admin             |
 | `AdminOrMaintainer` | Admin, Maintainer |
-| `InstructorOnly` | Instructor |
+| `InstructorOnly`    | Instructor        |
 | `AdminOrInstructor` | Admin, Instructor |
 
 Policy map nằm ở `AUTHORIZATION_POLICY_ROLES`. Không duplicate danh sách role
@@ -49,12 +49,12 @@ ngược lại.
 
 `getRouteAccessDecision(status, roles, policy?)` trả:
 
-| Điều kiện | Kết quả |
-| --- | --- |
-| `hydrating` hoặc `refreshing` | `loading` |
-| `anonymous` | `login` |
+| Điều kiện                      | Kết quả     |
+| ------------------------------ | ----------- |
+| `hydrating` hoặc `refreshing`  | `loading`   |
+| `anonymous`                    | `login`     |
 | authenticated nhưng sai policy | `not-found` |
-| hợp lệ | `allow` |
+| hợp lệ                         | `allow`     |
 
 Sai quyền trả 404 thay vì 403 page để không làm lộ sự tồn tại của route quản
 trị. Nếu sản phẩm muốn trang “không có quyền”, thay đổi phải được thống nhất và
@@ -99,23 +99,19 @@ const router = createBrowserRouter([
     element: <RootLayout />,
     children: [
       { index: true, element: <HomePage /> },
-      { path: 'login', element: <LoginPage /> },
+      { path: "login", element: <LoginPage /> },
       {
         element: <RequireAuth />,
-        children: [
-          { path: 'account', element: <AccountPage /> },
-        ],
+        children: [{ path: "account", element: <AccountPage /> }],
       },
       {
         element: <RequirePolicy policy={AuthorizationPolicy.AdminOnly} />,
-        children: [
-          { path: 'admin/users', element: <UserAdminPage /> },
-        ],
+        children: [{ path: "admin/users", element: <UserAdminPage /> }],
       },
-      { path: '*', element: <NotFoundPage /> },
+      { path: "*", element: <NotFoundPage /> },
     ],
   },
-])
+]);
 ```
 
 Mọi page nên lazy import để giữ code splitting.
@@ -134,11 +130,11 @@ Sau login, `getSafeReturnUrl()` chỉ cho internal path hợp lệ. Không tự 
 ## Kiểm tra quyền trong component
 
 ```tsx
-import { AuthorizationPolicy, AuthRole } from '@/shared/auth'
-import { useAuthorization } from '@/shared/hooks'
+import { AuthorizationPolicy, AuthRole } from "@/shared/auth/types";
+import { useAuthorization } from "@/shared/hooks/use-authorization";
 
 const Actions = () => {
-  const { isAuthenticated, hasRole, canAccessPolicy } = useAuthorization()
+  const { isAuthenticated, hasRole, canAccessPolicy } = useAuthorization();
 
   return (
     <>
@@ -148,8 +144,8 @@ const Actions = () => {
         <CatalogAdminButton />
       )}
     </>
-  )
-}
+  );
+};
 ```
 
 Ẩn button không thay thế guard và backend check. Mutation vẫn có thể bị gọi từ
@@ -173,8 +169,8 @@ Không tự map enum số `SystemRole` sang claim nếu backend chưa bảo đ�
 ```ts
 export const AuthorizationPolicy = {
   // existing policies
-  CourseOperations: 'CourseOperations',
-} as const
+  CourseOperations: "CourseOperations",
+} as const;
 
 export const AUTHORIZATION_POLICY_ROLES = {
   // existing mappings
@@ -183,7 +179,7 @@ export const AUTHORIZATION_POLICY_ROLES = {
     AuthRole.Maintainer,
     AuthRole.Instructor,
   ],
-}
+};
 ```
 
 Ưu tiên tên policy theo capability/business rule. Nếu logic không thể biểu diễn
@@ -192,13 +188,13 @@ thay vì chèn condition riêng vào component.
 
 ## Route hiện tại
 
-| Path | Page | Guard |
-| --- | --- | --- |
-| `/:language/` | Home trong User layout | Public |
-| `/:language/login` | Login standalone | Public; ưu tiên safe return URL |
-| `/:language/system-admin` | Admin dashboard | `AdminOrMaintainer` |
-| `/:language/instructor-panel` | Instructor dashboard | `InstructorOnly` |
-| `*` | Not Found | Public fallback |
+| Path                          | Page                   | Guard                           |
+| ----------------------------- | ---------------------- | ------------------------------- |
+| `/:language/`                 | Home trong User layout | Public                          |
+| `/:language/login`            | Login standalone       | Public; ưu tiên safe return URL |
+| `/:language/system-admin`     | Admin dashboard        | `AdminOrMaintainer`             |
+| `/:language/instructor-panel` | Instructor dashboard   | `InstructorOnly`                |
+| `*`                           | Not Found              | Public fallback                 |
 
 Route nghiệp vụ được khai báo trong `appRoutes` và được builder tự nhóm theo
 layout/policy. Không thêm trực tiếp vào `createBrowserRouter`. Xem
@@ -206,13 +202,13 @@ layout/policy. Không thêm trực tiếp vào `createBrowserRouter`. Xem
 
 ## Ma trận kiểm tra protected route
 
-| Session | Role | Expected |
-| --- | --- | --- |
-| hydrating/refreshing | bất kỳ | loading |
-| anonymous | không có | redirect login với returnUrl |
-| authenticated | allowed | render outlet |
-| authenticated | denied | render not-found |
-| authenticated | role lạ | denied |
+| Session              | Role     | Expected                     |
+| -------------------- | -------- | ---------------------------- |
+| hydrating/refreshing | bất kỳ   | loading                      |
+| anonymous            | không có | redirect login với returnUrl |
+| authenticated        | allowed  | render outlet                |
+| authenticated        | denied   | render not-found             |
+| authenticated        | role lạ  | denied                       |
 
 Kiểm tra cả query string/hash trong return URL và malicious values `//host`,
 `https://host`, `/login`.

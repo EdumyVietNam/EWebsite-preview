@@ -5,7 +5,7 @@ import {
   useRouteError,
 } from 'react-router-dom'
 import { SP_CONSTANT } from '@/shared/constants/localize'
-import { useTranslationCustom } from '@/shared/hooks'
+import { useTranslationCustom } from '@/shared/hooks/use-translation-custom'
 import styles from './route-error-page.module.scss'
 
 const CHUNK_ERROR_PATTERN =

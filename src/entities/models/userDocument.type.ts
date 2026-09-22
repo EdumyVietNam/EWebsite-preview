@@ -1,4 +1,5 @@
-import type { BaseEntity, ISODateString } from '@/shared/types'
+import type { BaseEntity } from '@/shared/types/base-entity'
+import type { ISODateString } from '@/shared/types/iso-date-string'
 import type { ApplicationUser } from './applicationUser.type'
 import type { InstructorApplicationRequirement } from './instructorApplicationRequirement.type'
 

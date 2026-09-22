@@ -1,16 +1,13 @@
-import type {
-  CourseCommentPagingRequest,
-  CreateCourseCommentRequest,
-  UpdateCourseCommentRequest,
-} from "@/entities/dtos";
-import type { CourseCommentResponse } from "@/entities/viewmodels";
-import {
-  buildEndpoint,
-  courseApiClient,
-  createApiRequester,
-  type ApiCallOptions,
-} from "@/shared/api";
-import type { PagingRequest, PagingResponse } from "@/shared/types";
+import type { CourseCommentPagingRequest } from "@/entities/dtos/course-comment-paging-request";
+import type { CreateCourseCommentRequest } from "@/entities/dtos/create-course-comment-request";
+import type { UpdateCourseCommentRequest } from "@/entities/dtos/update-course-comment-request";
+import type { CourseCommentResponse } from "@/entities/viewmodels/course-comment-response";
+import { buildEndpoint } from "@/shared/api/endpoints";
+import { courseApiClient } from "@/shared/api/axios";
+import { createApiRequester } from "@/shared/api/request";
+import { type ApiCallOptions } from "@/shared/api/options";
+import type { PagingRequest } from "@/shared/types/paging-request";
+import type { PagingResponse } from "@/shared/types/paging-response";
 
 const courseRequest = createApiRequester(courseApiClient);
 const path = "/api/v2/CourseComment";

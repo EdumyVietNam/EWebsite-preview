@@ -1,6 +1,6 @@
 import { Card, Typography } from 'antd'
 import { SP_CONSTANT } from '@/shared/constants/localize'
-import { useTranslationCustom } from '@/shared/hooks'
+import { useTranslationCustom } from '@/shared/hooks/use-translation-custom'
 
 const ManagementDashboardPage = () => {
   const { t } = useTranslationCustom({

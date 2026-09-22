@@ -1,5 +1,5 @@
 import type { BusinessStatus } from '@/shared/constants'
-import type { BaseEntity } from '@/shared/types'
+import type { BaseEntity } from '@/shared/types/base-entity'
 import type { ApplicationUser } from './applicationUser.type'
 import type { Certificate } from './certificate.type'
 import type { Course } from './course.type'

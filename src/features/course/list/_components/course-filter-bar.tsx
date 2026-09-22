@@ -1,12 +1,10 @@
 import { useState, type FC } from "react";
 import { Input, Select } from "antd";
-import type {
-  CourseTypeResponse,
-  SubjectCategoryResponse,
-  TagResponse,
-} from "@/entities";
+import type { CourseTypeResponse } from "@/entities/viewmodels/course-type-response";
+import type { SubjectCategoryResponse } from "@/entities/viewmodels/subject-category-response";
+import type { TagResponse } from "@/entities/viewmodels/tag-response";
 import { SP_CONSTANT } from "@/shared/constants/localize";
-import { useTranslationCustom } from "@/shared/hooks";
+import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import { CheckIcon, CloseSMIcon, ArrowReload02Icon, FilterIcon, SearchMagnifyingGlassIcon, AddPlusIcon, RemoveMinusIcon } from "@/shared/icons";
 import type { CoursePricePreset, CourseSortKey } from "../hooks/use-courses";
 import styles from "./course-filter-bar.module.scss";

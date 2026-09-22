@@ -5,14 +5,12 @@ import {
   useLocation,
   useMatches,
 } from 'react-router-dom'
-import {
-  getRouteAccessDecision,
-  resolveDefaultLandingPath,
-  type AuthorizationPolicy,
-} from '@/shared/auth'
+import { getRouteAccessDecision, resolveDefaultLandingPath } from '@/shared/auth/authorization'
+import { type AuthorizationPolicy } from '@/shared/auth/types'
 import { SP_CONSTANT } from '@/shared/constants/localize'
-import { useLocaleRouter, useTranslationCustom } from '@/shared/hooks'
-import { useAuthStore } from '@/shared/stores'
+import { useLocaleRouter } from '@/shared/hooks/use-locale-router'
+import { useTranslationCustom } from '@/shared/hooks/use-translation-custom'
+import { useAuthStore } from '@/shared/stores/auth'
 import type { AppRouteHandle } from './route-types'
 
 const NotFoundPage = lazy(

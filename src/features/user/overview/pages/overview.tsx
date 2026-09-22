@@ -1,19 +1,21 @@
 import { useQuery } from "@tanstack/react-query";
 import { Alert, Skeleton } from "antd";
-import { ProfileSidebar } from "@/features/user/_components/navigation";
-import { ProfileEmptyState } from "@/features/user/_components/feedback";
-import { profileQueryOptions } from "@/entities";
-import { Button, MetricCard, type MetricCardItem } from "@/shared/components";
+import { ProfileSidebar } from "@/features/user/_components/navigation/profile-sidebar";
+import { ProfileEmptyState } from "@/features/user/_components/feedback/profile-empty-state";
+import { profileQueryOptions } from "@/entities/queries/system-module/profile.query";
+import { Button } from "@/shared/components/button/button";
+import { MetricCard, type MetricCardItem } from "@/shared/components/metric-card/metric-card";
 import { SP_CONSTANT } from "@/shared/constants/localize";
-import { useLocaleRouter, useTranslationCustom } from "@/shared/hooks";
+import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
+import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import {
   BookOpenIcon,
   FileCheckIcon,
   FileDocumentIcon,
   ShoppingCart01Icon,
 } from "@/shared/icons";
-import { formatDate, formatNumber } from "@/shared/lib/i18n";
-import { useAuthStore } from "@/shared/stores";
+import { formatDate, formatNumber } from "@/shared/lib/i18n/formatters";
+import { useAuthStore } from "@/shared/stores/auth";
 import styles from "./overview.module.scss";
 
 const ProfileOverviewPage = () => {

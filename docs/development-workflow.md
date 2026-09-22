@@ -9,22 +9,22 @@
 - Database entity nằm trong file `src/entities/models/<name>.type.ts`.
 - Mỗi controller có đúng một file API và một file query tương ứng.
 - Component không tự tạo query key và không gọi Axios client trực tiếp.
-- Chỉ đưa phần cần dùng ra barrel `index.ts`.
+- Import trực tiếp từ file khai báo; chỉ dùng barrel generate của `src/shared/icons`.
 
 Lưu ý: convention hiện tại dùng factory camelCase như `courseQueryKeys`, không
 dùng constant `QUERY_KEYS.COURSES` viết tay.
 
 ## Chọn đúng layer
 
-| Nhu cầu | Vị trí |
-| --- | --- |
-| Route/màn hình mới | `src/features/<scope>/<group>/<screen>/pages` và `src/app/router` |
-| Khối UI gồm nhiều feature | `src/widgets/<widget>` |
-| Use case như login/create course | `src/features/<domain>/<action>` |
-| Backend DTO/VM/model | `src/entities` |
-| API/query options | `src/entities/apis`, `src/entities/queries` |
-| HTTP, auth primitives, generic type | `src/shared` |
-| Provider/bootstrap | `src/app/providers` |
+| Nhu cầu                             | Vị trí                                                            |
+| ----------------------------------- | ----------------------------------------------------------------- |
+| Route/màn hình mới                  | `src/features/<scope>/<group>/<screen>/pages` và `src/app/router` |
+| Khối UI gồm nhiều feature           | `src/widgets/<widget>`                                            |
+| Use case như login/create course    | `src/features/<domain>/<action>`                                  |
+| Backend DTO/VM/model                | `src/entities`                                                    |
+| API/query options                   | `src/entities/apis`, `src/entities/queries`                       |
+| HTTP, auth primitives, generic type | `src/shared`                                                      |
+| Provider/bootstrap                  | `src/app/providers`                                               |
 
 ## Quy trình thêm endpoint mới
 
@@ -40,12 +40,12 @@ response thật sau `ReturnResponseAttribute`, nullability và enum serializatio
 ```ts
 // src/entities/viewmodels/course-summary-response/index.ts
 export interface CourseSummaryResponse {
-  courseId: number
-  lessonCount: number
+  courseId: number;
+  lessonCount: number;
 }
 ```
 
-Export type từ `src/entities/viewmodels/index.ts`.
+Consumer import type trực tiếp từ `@/entities/viewmodels/course-summary-response`.
 
 ### 3. Thêm API method
 
@@ -81,7 +81,7 @@ Tên method trong API và options factory phải giống nhau để dễ audit t
 ### 6. Dùng trong UI
 
 ```tsx
-const summaryQuery = useQuery(courseQueryOptions.summary(courseId))
+const summaryQuery = useQuery(courseQueryOptions.summary(courseId));
 ```
 
 ### 7. Kiểm tra và tài liệu
@@ -141,24 +141,23 @@ Feature ngắn như authentication có thể dùng `src/features/auth/login/`. S
 của màn hình được khai báo trực tiếp trong page; utility dùng lại đặt tại
 `shared/utils`. Router lazy import trực tiếp file trong `pages/`.
 
-Không bắt buộc tạo `index.ts` cho từng màn hình hoặc thư mục con. Chỉ thêm barrel
-khi feature có nhiều public export hoặc được nhiều consumer sử dụng.
+Không tạo `index.ts` chỉ để re-export cho màn hình hoặc thư mục con.
 
-Khi một màn hình compose feature khác, chỉ import qua public `index.ts` của
-feature đó. Đưa logic dùng chung xuống `entities`/`shared` nếu thật sự
+Khi một màn hình compose feature khác, import trực tiếp file cần dùng.
+Đưa logic dùng chung xuống `entities`/`shared` nếu thật sự
 domain-agnostic.
 
 ## Naming
 
-| Thành phần | Quy tắc | Ví dụ |
-| --- | --- | --- |
-| Component/type/interface | PascalCase | `CourseEditor`, `CourseResponse` |
-| Function/variable/hook | camelCase | `formatPrice`, `useAuthorization` |
-| Boolean | `is/has/can/should` | `isPending`, `hasRole` |
-| Request/response folder | kebab-case | `create-course-request` |
-| Model file | camelCase + `.type.ts` | `courseComment.type.ts` |
-| API/query file | kebab-case suffix | `course-comment.api.ts` |
-| Constant object | PascalCase hoặc UPPER_CASE theo ngữ nghĩa | `OrderStatus`, `AUTH_UNAUTHORIZED_EVENT` |
+| Thành phần               | Quy tắc                                   | Ví dụ                                    |
+| ------------------------ | ----------------------------------------- | ---------------------------------------- |
+| Component/type/interface | PascalCase                                | `CourseEditor`, `CourseResponse`         |
+| Function/variable/hook   | camelCase                                 | `formatPrice`, `useAuthorization`        |
+| Boolean                  | `is/has/can/should`                       | `isPending`, `hasRole`                   |
+| Request/response folder  | kebab-case                                | `create-course-request`                  |
+| Model file               | camelCase + `.type.ts`                    | `courseComment.type.ts`                  |
+| API/query file           | kebab-case suffix                         | `course-comment.api.ts`                  |
+| Constant object          | PascalCase hoặc UPPER_CASE theo ngữ nghĩa | `OrderStatus`, `AUTH_UNAUTHORIZED_EVENT` |
 
 ## Import type
 
@@ -166,8 +165,8 @@ Do `verbatimModuleSyntax` bật, dùng `import type` cho symbol chỉ tồn tạ
 time:
 
 ```ts
-import type { CourseResponse } from '@/entities'
-import { courseQueryOptions } from '@/entities'
+import type { CourseResponse } from "@/entities/viewmodels/course-response";
+import { courseQueryOptions } from "@/entities/queries/course-module/course.query";
 ```
 
 ## Pull request checklist

@@ -1,7 +1,7 @@
 import { mutationOptions } from '@tanstack/react-query'
-import type { GoogleLoginRequest } from '@/entities/dtos'
+import type { GoogleLoginRequest } from '@/entities/dtos/google-login-request'
 import { googleApi } from '@/entities/apis/authen-module/google.api'
-import { authMutationKeys } from '@/shared/api'
+import { authMutationKeys } from '@/shared/api/query-keys/auth-mutation-keys'
 
 export const googleMutationOptions = {
   getAuthUrl: () =>

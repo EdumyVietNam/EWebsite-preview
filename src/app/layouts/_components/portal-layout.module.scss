@@ -245,24 +245,6 @@
   backdrop-filter: blur(12px);
 }
 
-.breadcrumb {
-  display: flex;
-  min-width: 0;
-  align-items: center;
-  gap: 9px;
-  overflow: hidden;
-  color: $color-neutral-500;
-  font-size: 13px;
-  white-space: nowrap;
-
-  strong {
-    overflow: hidden;
-    color: $color-neutral-800;
-    font-weight: 700;
-    text-overflow: ellipsis;
-  }
-}
-
 .headerActions {
   margin-left: auto;
 }
@@ -272,11 +254,25 @@
   width: 100%;
   min-width: 0;
   flex: 1;
-  padding: 24px clamp(1rem, 3vw, 2rem) 40px;
+  padding: 0 clamp(1rem, 3vw, 2rem) 40px;
+}
+
+.mainBreadcrumb {
+  display: flex;
+  min-height: 24px;
+  align-items: center;
+}
+
+.content.withoutBreadcrumb:not(.noPadding) {
+  padding-top: 24px;
 }
 
 .content.noPadding {
   padding: 0;
+
+  .mainBreadcrumb {
+    padding-inline: clamp(1rem, 3vw, 2rem);
+  }
 }
 
 .footer {
@@ -512,9 +508,6 @@
 @media (max-width: $breakpoint-sm) {
   .topbar {
     height: 62px;
-  }
-  .breadcrumb > span {
-    display: none;
   }
   .content {
     padding-block: 16px 28px;

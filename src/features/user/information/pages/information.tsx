@@ -4,24 +4,22 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Avatar } from "antd";
 import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
-import {
-  catOccupationQueryOptions,
-  catLevelQueryOptions,
-  catProvinceQueryOptions,
-  profileApi,
-  profileMutationOptions,
-} from "@/entities";
-import { ProfileSidebar } from "@/features/user/_components/navigation";
-import { Button } from "@/shared/components";
-import { getApiError } from "@/shared/api";
-import { authQueryKeys } from "@/shared/api";
+import { catOccupationQueryOptions } from "@/entities/queries/system-module/cat-occupation.query";
+import { catLevelQueryOptions } from "@/entities/queries/system-module/cat-level.query";
+import { catProvinceQueryOptions } from "@/entities/queries/system-module/cat-province.query";
+import { profileApi } from "@/entities/apis/system-module/profile.api";
+import { profileMutationOptions } from "@/entities/queries/system-module/profile.query";
+import { ProfileSidebar } from "@/features/user/_components/navigation/profile-sidebar";
+import { Button } from "@/shared/components/button/button";
+import { getApiError } from "@/shared/api/api-error";
+import { authQueryKeys } from "@/shared/api/query-keys/auth-query-keys";
 import { Gender, type Gender as GenderValue } from "@/shared/constants";
 import { SP_CONSTANT } from "@/shared/constants/localize";
-import { useTranslationCustom } from "@/shared/hooks";
+import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import { CameraIcon } from "@/shared/icons";
-import type { CurrentUser } from "@/shared/auth";
-import { useAuthStore } from "@/shared/stores";
-import { toast } from "@/shared/ui";
+import type { CurrentUser } from "@/shared/auth/types";
+import { useAuthStore } from "@/shared/stores/auth";
+import { toast } from "@/shared/ui/toast/toast-store";
 import styles from "./information.module.scss";
 
 const allowedImageTypes = new Set([

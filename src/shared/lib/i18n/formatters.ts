@@ -1,4 +1,4 @@
-import type { ISODateString } from '@/shared/types'
+import type { ISODateString } from '@/shared/types/iso-date-string'
 import { SupportedLanguage, type SupportedLanguage as Language } from './languages'
 
 const locales: Record<Language, string> = {

@@ -1,5 +1,5 @@
 import { SP_CONSTANT } from "@/shared/constants/localize";
-import { useTranslationCustom } from "@/shared/hooks";
+import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import { InstructorRequestStatus } from "../request-status";
 import styles from "./instructor-request-status-badge.module.scss";
 

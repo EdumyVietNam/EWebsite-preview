@@ -68,16 +68,16 @@
   gap: 0.75rem;
 }
 
-.breadcrumb {
-  min-width: 0;
-}
-
 .content {
   padding: 1rem;
 
   @media (min-width: $breakpoint-md) {
     padding: 1.5rem;
   }
+}
+
+.mainBreadcrumb {
+  margin-bottom: 1rem;
 }
 
 .drawer :global(.ant-drawer-body) {
