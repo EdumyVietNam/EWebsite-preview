@@ -3,7 +3,10 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Alert, Skeleton } from "antd";
 import { Link, Navigate } from "react-router-dom";
 import { catInstructorApplicationRequirementQueryOptions } from "@/entities/queries/system-module/cat-instructor-application-requirement.query";
-import { instructorRequestMutationOptions, instructorRequestQueryOptions } from "@/entities/queries/system-module/instructor-request.query";
+import {
+  instructorRequestMutationOptions,
+  instructorRequestQueryOptions,
+} from "@/entities/queries/system-module/instructor-request.query";
 import { profileQueryOptions } from "@/entities/queries/system-module/profile.query";
 import { ProfileCollectionLayout } from "@/features/user/_components/collection/profile-collection-layout";
 import { getApiError } from "@/shared/api/api-error";
@@ -15,7 +18,12 @@ import { GeneralStatus } from "@/shared/constants";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
 import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
-import { CheckIcon, ClockIcon, FileDocumentIcon, UserCircleIcon } from "@/shared/icons";
+import {
+  CheckIcon,
+  ClockIcon,
+  FileDocumentIcon,
+  UserCircleIcon,
+} from "@/shared/icons";
 import { formatDate, formatNumber } from "@/shared/lib/i18n/formatters";
 import { useAuthStore } from "@/shared/stores/auth";
 import { toast } from "@/shared/ui/toast/toast-store";
@@ -30,39 +38,65 @@ const ProfileInstructorApplicationPage = () => {
   const roles = useAuthStore((state) => state.roles);
   const queryClient = useQueryClient();
   const [confirmOpen, setConfirmOpen] = useState(false);
-  const requestsQuery = useQuery(instructorRequestQueryOptions.getMyGroupedByStatus());
-  const documentsQuery = useQuery(profileQueryOptions.getMyDocuments());
-  const requirementsQuery = useQuery(catInstructorApplicationRequirementQueryOptions.getActive());
-  const createMutation = useMutation(instructorRequestMutationOptions.create(queryClient));
-  const groups = requestsQuery.data;
-  const requests = [...(groups?.pending ?? []), ...(groups?.approved ?? []), ...(groups?.denied ?? [])]
-    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
-  const hasOpenRequest = Boolean(groups?.pending.length || groups?.approved.length);
-  const reachedLimit = requests.length >= 3;
-  const canSubmit = Boolean(currentUser && groups && !hasOpenRequest && !reachedLimit);
-  const profileReady = Boolean(
-    currentUser?.fullName.trim()
-    && currentUser.dateOfBirth
-    && currentUser.gender != null
-    && currentUser.address?.trim()
-    && currentUser.provinceId != null
-    && currentUser.occupationId != null
-    && currentUser.levelId != null,
+  const requestsQuery = useQuery(
+    instructorRequestQueryOptions.getMyGroupedByStatus(),
   );
-  const activeRequirements = requirementsQuery.data?.filter(
-    (requirement) => requirement.status === GeneralStatus.Active,
-  ) ?? [];
-  const requiredIds = new Set(activeRequirements.map((requirement) => requirement.id));
-  const documentCount = new Set(documentsQuery.data?.filter(
-    (document) => document.status === GeneralStatus.Active && requiredIds.has(document.applicationTypeId),
-  ).map((document) => document.applicationTypeId) ?? []).size;
+  const documentsQuery = useQuery(profileQueryOptions.getMyDocuments());
+  const requirementsQuery = useQuery(
+    catInstructorApplicationRequirementQueryOptions.getActive(),
+  );
+  const createMutation = useMutation(
+    instructorRequestMutationOptions.create(queryClient),
+  );
+  const groups = requestsQuery.data;
+  const requests = [
+    ...(groups?.pending ?? []),
+    ...(groups?.approved ?? []),
+    ...(groups?.denied ?? []),
+  ].sort(
+    (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+  );
+  const hasOpenRequest = Boolean(
+    groups?.pending.length || groups?.approved.length,
+  );
+  const reachedLimit = requests.length >= 3;
+  const canSubmit = Boolean(
+    currentUser && groups && !hasOpenRequest && !reachedLimit,
+  );
+  const profileReady = Boolean(
+    currentUser?.fullName.trim() &&
+    currentUser.dateOfBirth &&
+    currentUser.gender != null &&
+    currentUser.address?.trim() &&
+    currentUser.provinceId != null &&
+    currentUser.occupationId != null &&
+    currentUser.levelId != null,
+  );
+  const activeRequirements =
+    requirementsQuery.data?.filter(
+      (requirement) => requirement.status === GeneralStatus.Active,
+    ) ?? [];
+  const requiredIds = new Set(
+    activeRequirements.map((requirement) => requirement.id),
+  );
+  const documentCount = new Set(
+    documentsQuery.data
+      ?.filter(
+        (document) =>
+          document.status === GeneralStatus.Active &&
+          requiredIds.has(document.applicationTypeId),
+      )
+      .map((document) => document.applicationTypeId) ?? [],
+  ).size;
 
   const submitRequest = async () => {
     if (!canSubmit || !currentUser) return;
 
     try {
       await createMutation.mutateAsync({
-        name: t("recordName", { name: currentUser.fullName || currentUser.userName }).slice(0, 255),
+        name: t("recordName", {
+          name: currentUser.fullName || currentUser.userName,
+        }).slice(0, 255),
         description: t("recordDescription"),
       });
       setConfirmOpen(false);
@@ -86,26 +120,38 @@ const ProfileInstructorApplicationPage = () => {
         </a>
       }
     >
-      <section aria-labelledby="application-check-title" className={styles.card}>
+      <section
+        aria-labelledby="application-check-title"
+        className={styles.card}
+      >
         <h2 id="application-check-title">{t("checkTitle")}</h2>
         <p className={styles.lead}>{t("checkDescription")}</p>
 
         <div className={styles.checkRow}>
-          <span aria-hidden="true" className={styles.rowIcon}><UserCircleIcon focusable={false} /></span>
+          <span aria-hidden="true" className={styles.rowIcon}>
+            <UserCircleIcon focusable={false} />
+          </span>
           <div className={styles.rowContent}>
             <strong>{t("profileTitle")}</strong>
             <p>{t("profileDescription")}</p>
           </div>
-          <span className={profileReady ? styles.readyBadge : styles.needsBadge}>
+          <span
+            className={profileReady ? styles.readyBadge : styles.needsBadge}
+          >
             {profileReady ? t("profileReady") : t("profileNeedsWork")}
           </span>
-          <Link className={styles.rowLink} to={buildPath("/profile/information")}>
+          <Link
+            className={styles.rowLink}
+            to={buildPath("/profile/information")}
+          >
             {t("viewProfile")}
           </Link>
         </div>
 
         <div className={styles.checkRow}>
-          <span aria-hidden="true" className={styles.rowIcon}><FileDocumentIcon focusable={false} /></span>
+          <span aria-hidden="true" className={styles.rowIcon}>
+            <FileDocumentIcon focusable={false} />
+          </span>
           <div className={styles.rowContent}>
             <strong>{t("documentsTitle")}</strong>
             <p>{t("documentsDescription")}</p>
@@ -127,9 +173,14 @@ const ProfileInstructorApplicationPage = () => {
         <p className={styles.advisory}>{t("checkNote")}</p>
       </section>
 
-      <section aria-labelledby="application-submit-title" className={`${styles.card} ${styles.requestCard}`}>
+      <section
+        aria-labelledby="application-submit-title"
+        className={`${styles.card} ${styles.requestCard}`}
+      >
         <div className={styles.requestHeader}>
-          <span aria-hidden="true" className={styles.requestIcon}><CheckIcon focusable={false} /></span>
+          <span aria-hidden="true" className={styles.requestIcon}>
+            <CheckIcon focusable={false} />
+          </span>
           <div>
             <h2 id="application-submit-title">{t("requestTitle")}</h2>
             <p className={styles.lead}>{t("requestDescription")}</p>
@@ -141,14 +192,28 @@ const ProfileInstructorApplicationPage = () => {
         ) : requestsQuery.isError ? (
           <div className={styles.queryError}>
             <Alert message={t("statusError")} showIcon type="error" />
-            <Button onClick={() => void requestsQuery.refetch()}>{t("retry")}</Button>
+            <Button onClick={() => void requestsQuery.refetch()}>
+              {t("retry")}
+            </Button>
           </div>
         ) : (
           <>
-            {hasOpenRequest && <p className={styles.notice}>{t(groups?.approved.length ? "alreadyApproved" : "alreadyPending")}</p>}
-            {reachedLimit && !hasOpenRequest && <p className={styles.notice}>{t("limitReached")}</p>}
+            {hasOpenRequest && (
+              <p className={styles.notice}>
+                {t(
+                  groups?.approved.length
+                    ? "alreadyApproved"
+                    : "alreadyPending",
+                )}
+              </p>
+            )}
+            {reachedLimit && !hasOpenRequest && (
+              <p className={styles.notice}>{t("limitReached")}</p>
+            )}
             <div className={styles.actions}>
-              <Link className={styles.backLink} to={buildPath("/profile")}>{t("backToProfile")}</Link>
+              <Link className={styles.backLink} to={buildPath("/profile")}>
+                {t("backToProfile")}
+              </Link>
               <Button
                 appearance="primary"
                 disabled={!canSubmit}
@@ -162,7 +227,10 @@ const ProfileInstructorApplicationPage = () => {
         )}
       </section>
 
-      <section aria-labelledby="instructor-request-status" className={styles.card}>
+      <section
+        aria-labelledby="instructor-request-status"
+        className={styles.card}
+      >
         <h2 id="instructor-request-status">{t("statusTitle")}</h2>
         <p className={styles.lead}>{t("statusDescription")}</p>
         {requestsQuery.isPending ? (
@@ -175,16 +243,36 @@ const ProfileInstructorApplicationPage = () => {
           <ul className={styles.statusList}>
             {requests.map((request) => (
               <li className={styles.statusItem} key={request.id}>
-                <span aria-hidden="true" className={styles.statusIcon}><ClockIcon focusable={false} /></span>
+                <span aria-hidden="true" className={styles.statusIcon}>
+                  <ClockIcon focusable={false} />
+                </span>
                 <div className={styles.statusContent}>
                   <strong>{request.name || t("fallbackRequestName")}</strong>
-                  <span>{t("submittedOn", { date: formatDate(request.createdAt, language) })}</span>
+                  <span>
+                    {t("submittedOn", {
+                      date: formatDate(request.createdAt, language),
+                    })}
+                  </span>
                   {request.requestStatus === 2 && request.note && (
                     <p>{t("reviewNote", { note: request.note })}</p>
                   )}
                 </div>
-                <span className={request.requestStatus === 1 ? styles.readyBadge : request.requestStatus === 2 ? styles.deniedBadge : styles.pendingBadge}>
-                  {t(request.requestStatus === 1 ? "approved" : request.requestStatus === 2 ? "denied" : "pending")}
+                <span
+                  className={
+                    request.requestStatus === 1
+                      ? styles.readyBadge
+                      : request.requestStatus === 2
+                        ? styles.deniedBadge
+                        : styles.pendingBadge
+                  }
+                >
+                  {t(
+                    request.requestStatus === 1
+                      ? "approved"
+                      : request.requestStatus === 2
+                        ? "denied"
+                        : "pending",
+                  )}
                 </span>
               </li>
             ))}
