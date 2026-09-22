@@ -244,6 +244,7 @@
     "helpCenter": "Help Center",
     "instructors": "Instructors",
     "courses": "Courses",
+    "courseDetail": "Course details",
     "exams": "Exams",
     "profile": "My profile",
     "profileInformation": "Personal information",
@@ -361,6 +362,7 @@
     },
     "copyright": "Edumy online learning platform",
     "public": {
+      "breadcrumbLabel": "Page breadcrumb",
       "navigationLabel": "Main navigation",
       "home": "Home",
       "courses": "Courses",

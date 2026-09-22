@@ -65,7 +65,7 @@ export const useRouteBreadcrumbs = () => {
     .filter((item): item is AppRouteMetadata => Boolean(item))
     .at(-1);
 
-  if (!metadata?.showInBreadcrumb) return [];
+  if (metadata?.showInBreadcrumb !== true) return [];
 
   const chain: AppRouteMetadata[] = [];
   let current: AppRouteMetadata | undefined = metadata;
@@ -82,7 +82,7 @@ export const useRouteBreadcrumbs = () => {
           favicon: parentRoute.favicon ?? "/favicon.png",
           navigationIcon: parentRoute.navigationIcon,
           breadcrumbParentId: parentRoute.breadcrumbParentId,
-          showInBreadcrumb: parentRoute.showInBreadcrumb ?? true,
+          showInBreadcrumb: parentRoute.showInBreadcrumb === true,
           leftSide: parentRoute.leftSide ?? false,
           rightSide: parentRoute.rightSide ?? false,
           leftSideContent: parentRoute.leftSideContent,

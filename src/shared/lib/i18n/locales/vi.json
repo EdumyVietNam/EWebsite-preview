@@ -244,6 +244,7 @@
     "helpCenter": "Trung tâm trợ giúp",
     "instructors": "Giảng viên",
     "courses": "Khóa học",
+    "courseDetail": "Chi tiết khóa học",
     "exams": "Đề thi",
     "profile": "Hồ sơ cá nhân",
     "profileInformation": "Thông tin cá nhân",
@@ -361,6 +362,7 @@
     },
     "copyright": "Nền tảng học trực tuyến Edumy",
     "public": {
+      "breadcrumbLabel": "Vị trí trang",
       "navigationLabel": "Điều hướng chính",
       "home": "Trang chủ",
       "courses": "Khóa học",

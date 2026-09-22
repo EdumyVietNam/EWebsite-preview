@@ -63,7 +63,6 @@ export const googleCallbackRoute: AppRouteConfig = {
   titleKey: RouteTitleKey.GoogleCallback,
   element: <GoogleCallbackPage />,
   layout: AppLayout.Standalone,
-  showInBreadcrumb: false,
 };
 
 export const appRoutes: AppRouteConfig[] = [
@@ -76,7 +75,6 @@ export const appRoutes: AppRouteConfig[] = [
     requireAuth: false,
     policy: AuthorizationPolicy.Public,
     noPadding: true,
-    showInBreadcrumb: false,
     navigationIcon: <House01Icon aria-hidden focusable={false} />,
   },
   {
@@ -84,28 +82,24 @@ export const appRoutes: AppRouteConfig[] = [
     path: "instructors",
     titleKey: RouteTitleKey.Instructors,
     element: <InstructorsPage />,
-    showInBreadcrumb: false,
   },
   {
     id: "help-center",
     path: "help-center",
     titleKey: RouteTitleKey.HelpCenter,
     element: <HelpCenterPage />,
-    showInBreadcrumb: false,
   },
   {
     id: "courses",
     path: "courses",
     titleKey: RouteTitleKey.Courses,
     element: <CoursesPage />,
-    showInBreadcrumb: false,
   },
   {
     id: "course-detail",
     path: "courses/:id",
-    titleKey: RouteTitleKey.Courses,
+    titleKey: RouteTitleKey.CourseDetail,
     element: <CourseDetailPage />,
-    showInBreadcrumb: false,
   },
   {
     id: "exams",
@@ -113,7 +107,6 @@ export const appRoutes: AppRouteConfig[] = [
     titleKey: RouteTitleKey.Exams,
     element: <ExamsPage />,
     noPadding: true,
-    showInBreadcrumb: false,
   },
   {
     id: "cart",
@@ -122,7 +115,6 @@ export const appRoutes: AppRouteConfig[] = [
     element: <CartPage />,
     layout: AppLayout.User,
     requireAuth: true,
-    showInBreadcrumb: false,
     navigationIcon: <ShoppingCart01Icon aria-hidden focusable={false} />,
   },
   {
@@ -132,7 +124,6 @@ export const appRoutes: AppRouteConfig[] = [
     element: <ProfileOverviewPage />,
     layout: AppLayout.User,
     requireAuth: true,
-    showInBreadcrumb: false,
   },
   {
     id: "profile-information",
@@ -141,7 +132,6 @@ export const appRoutes: AppRouteConfig[] = [
     element: <ProfileInformationPage />,
     layout: AppLayout.User,
     requireAuth: true,
-    showInBreadcrumb: false,
   },
   {
     id: "profile-courses",
@@ -150,7 +140,6 @@ export const appRoutes: AppRouteConfig[] = [
     element: <ProfileCoursesPage />,
     layout: AppLayout.User,
     requireAuth: true,
-    showInBreadcrumb: false,
   },
   {
     id: "profile-exams",
@@ -159,7 +148,6 @@ export const appRoutes: AppRouteConfig[] = [
     element: <ProfileExamsPage />,
     layout: AppLayout.User,
     requireAuth: true,
-    showInBreadcrumb: false,
   },
   {
     id: "profile-instructor-application",
@@ -168,7 +156,6 @@ export const appRoutes: AppRouteConfig[] = [
     element: <ProfileInstructorApplicationPage />,
     layout: AppLayout.User,
     requireAuth: true,
-    showInBreadcrumb: false,
   },
   {
     id: "profile-documents",
@@ -177,7 +164,6 @@ export const appRoutes: AppRouteConfig[] = [
     element: <ProfileDocumentsPage />,
     layout: AppLayout.User,
     requireAuth: true,
-    showInBreadcrumb: false,
   },
   {
     id: "login",
@@ -185,7 +171,6 @@ export const appRoutes: AppRouteConfig[] = [
     titleKey: RouteTitleKey.Login,
     element: <LoginPage />,
     layout: AppLayout.Standalone,
-    showInBreadcrumb: false,
   },
   {
     id: "register",
@@ -193,7 +178,6 @@ export const appRoutes: AppRouteConfig[] = [
     titleKey: RouteTitleKey.Register,
     element: <RegisterPage />,
     layout: AppLayout.Standalone,
-    showInBreadcrumb: false,
   },
   {
     id: "check-email",
@@ -201,7 +185,6 @@ export const appRoutes: AppRouteConfig[] = [
     titleKey: RouteTitleKey.CheckEmail,
     element: <CheckEmailPage />,
     layout: AppLayout.Standalone,
-    showInBreadcrumb: false,
   },
   {
     id: "active-account",
@@ -209,7 +192,6 @@ export const appRoutes: AppRouteConfig[] = [
     titleKey: RouteTitleKey.ActiveAccount,
     element: <ActiveAccountPage />,
     layout: AppLayout.Standalone,
-    showInBreadcrumb: false,
   },
   {
     id: "forgot-password",
@@ -217,7 +199,6 @@ export const appRoutes: AppRouteConfig[] = [
     titleKey: RouteTitleKey.ForgotPassword,
     element: <ForgotPasswordPage />,
     layout: AppLayout.Standalone,
-    showInBreadcrumb: false,
   },
   {
     id: "reset-email",
@@ -225,7 +206,6 @@ export const appRoutes: AppRouteConfig[] = [
     titleKey: RouteTitleKey.ResetEmail,
     element: <ResetEmailPage />,
     layout: AppLayout.Standalone,
-    showInBreadcrumb: false,
   },
   {
     id: "reset-password",
@@ -233,7 +213,6 @@ export const appRoutes: AppRouteConfig[] = [
     titleKey: RouteTitleKey.ResetPassword,
     element: <ResetPasswordPage />,
     layout: AppLayout.Standalone,
-    showInBreadcrumb: false,
   },
   {
     id: "reset-success",
@@ -241,7 +220,6 @@ export const appRoutes: AppRouteConfig[] = [
     titleKey: RouteTitleKey.ResetSuccess,
     element: <ResetSuccessPage />,
     layout: AppLayout.Standalone,
-    showInBreadcrumb: false,
   },
   {
     id: "management",
@@ -259,7 +237,6 @@ export const appRoutes: AppRouteConfig[] = [
     element: <AdminCourseTypesPage />,
     layout: AppLayout.Admin,
     requireAuth: true,
-    breadcrumbParentId: "management",
     navigationIcon: <BookOpenIcon aria-hidden focusable={false} />,
   },
   {
@@ -270,7 +247,6 @@ export const appRoutes: AppRouteConfig[] = [
     layout: AppLayout.Admin,
     requireAuth: true,
     policy: AuthorizationPolicy.AdminOrMaintainer,
-    breadcrumbParentId: "management",
     navigationIcon: <UsersIcon aria-hidden focusable={false} />,
   },
   {
@@ -281,7 +257,6 @@ export const appRoutes: AppRouteConfig[] = [
     layout: AppLayout.Admin,
     requireAuth: true,
     policy: AuthorizationPolicy.AdminOrMaintainer,
-    breadcrumbParentId: "management",
     navigationIcon: <ShieldIcon aria-hidden focusable={false} />,
   },
   {
@@ -292,7 +267,6 @@ export const appRoutes: AppRouteConfig[] = [
     layout: AppLayout.Admin,
     requireAuth: true,
     policy: AuthorizationPolicy.AdminOrMaintainer,
-    breadcrumbParentId: "management",
     navigationIcon: <UserCheckIcon aria-hidden focusable={false} />,
   },
   {
@@ -302,7 +276,6 @@ export const appRoutes: AppRouteConfig[] = [
     element: <AdminDocumentTypesPage />,
     layout: AppLayout.Admin,
     requireAuth: true,
-    breadcrumbParentId: "management",
   },
   {
     id: "admin-exam-categories",
@@ -311,7 +284,6 @@ export const appRoutes: AppRouteConfig[] = [
     element: <AdminExamCategoriesPage />,
     layout: AppLayout.Admin,
     requireAuth: true,
-    breadcrumbParentId: "management",
   },
   {
     id: "admin-instructor-requirements",
@@ -320,7 +292,6 @@ export const appRoutes: AppRouteConfig[] = [
     element: <AdminInstructorRequirementsPage />,
     layout: AppLayout.Admin,
     requireAuth: true,
-    breadcrumbParentId: "management",
   },
   {
     id: "admin-levels",
@@ -329,7 +300,6 @@ export const appRoutes: AppRouteConfig[] = [
     element: <AdminLevelsPage />,
     layout: AppLayout.Admin,
     requireAuth: true,
-    breadcrumbParentId: "management",
   },
   {
     id: "admin-notification-types",
@@ -338,7 +308,6 @@ export const appRoutes: AppRouteConfig[] = [
     element: <AdminNotificationTypesPage />,
     layout: AppLayout.Admin,
     requireAuth: true,
-    breadcrumbParentId: "management",
   },
   {
     id: "admin-occupations",
@@ -347,7 +316,6 @@ export const appRoutes: AppRouteConfig[] = [
     element: <AdminOccupationsPage />,
     layout: AppLayout.Admin,
     requireAuth: true,
-    breadcrumbParentId: "management",
   },
   {
     id: "admin-provinces",
@@ -356,7 +324,6 @@ export const appRoutes: AppRouteConfig[] = [
     element: <AdminProvincesPage />,
     layout: AppLayout.Admin,
     requireAuth: true,
-    breadcrumbParentId: "management",
   },
   {
     id: "admin-subject-categories",
@@ -365,7 +332,6 @@ export const appRoutes: AppRouteConfig[] = [
     element: <AdminSubjectCategoriesPage />,
     layout: AppLayout.Admin,
     requireAuth: true,
-    breadcrumbParentId: "management",
   },
   {
     id: "admin-tags",
@@ -374,7 +340,6 @@ export const appRoutes: AppRouteConfig[] = [
     element: <AdminTagsPage />,
     layout: AppLayout.Admin,
     requireAuth: true,
-    breadcrumbParentId: "management",
   },
   {
     id: "admin-voucher-types",
@@ -383,7 +348,6 @@ export const appRoutes: AppRouteConfig[] = [
     element: <AdminVoucherTypesPage />,
     layout: AppLayout.Admin,
     requireAuth: true,
-    breadcrumbParentId: "management",
   },
   {
     id: "teaching",
@@ -400,7 +364,6 @@ export const appRoutes: AppRouteConfig[] = [
     titleKey: RouteTitleKey.NotFound,
     element: <NotFoundPage />,
     layout: AppLayout.Standalone,
-    showInBreadcrumb: false,
   },
 ];
 
