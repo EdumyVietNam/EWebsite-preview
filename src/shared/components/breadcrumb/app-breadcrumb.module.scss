@@ -1,0 +1,71 @@
+@use '@/app/styles/variables' as *;
+
+.breadcrumb {
+  min-width: 0;
+  margin-bottom: 1rem;
+  color: $color-text-secondary;
+  font-size: 0.8125rem;
+
+  ol {
+    display: flex;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+    flex-wrap: wrap;
+    column-gap: 0.5rem;
+    list-style: none;
+    row-gap: 0.25rem;
+  }
+
+  li {
+    display: inline-flex;
+    min-width: 0;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  a {
+    color: $color-text-secondary;
+    text-decoration: none;
+
+    &:hover { color: $color-primary-600; }
+    &:focus-visible { border-radius: 0.25rem; outline: 2px solid $color-border-focus; outline-offset: 2px; }
+  }
+
+  [aria-current='page'] {
+    color: $color-primary-700;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+}
+
+.separator {
+  width: 0.875rem;
+  height: 0.875rem;
+  flex: 0 0 auto;
+  color: $color-text-tertiary;
+}
+
+.compact {
+  margin-bottom: 0;
+  white-space: nowrap;
+
+  ol { flex-wrap: nowrap; }
+  li { overflow: hidden; }
+
+  a,
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  [aria-current='page'] { color: $color-text-primary; }
+}
+
+@media (width <= $breakpoint-sm) {
+  .compact li:not(:last-child) { display: none; }
+
+  .compact li:last-child .separator { display: none; }
+}

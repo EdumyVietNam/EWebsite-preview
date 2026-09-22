@@ -1,4 +1,6 @@
 export { Button } from './button'
+export { AppBreadcrumb } from './breadcrumb'
+export type { BreadcrumbItem } from './breadcrumb'
 export type {
   ButtonAppearance,
   ButtonBadgeTone,
