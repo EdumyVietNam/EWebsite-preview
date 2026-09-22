@@ -33,12 +33,12 @@ bundle vào JavaScript phía trình duyệt nên luôn được xem là public.
 
 ## Các lệnh chính
 
-| Lệnh | Mục đích | Khi chạy |
-| --- | --- | --- |
-| `npm run dev` | Dev server và HMR | Trong lúc phát triển |
-| `npm run lint` | ESLint toàn repository | Trước commit/PR |
-| `npm run build` | TypeScript project build và Vite production build | Bắt buộc trước merge |
-| `npm run preview` | Phục vụ thư mục build ở local | Kiểm tra artifact gần production |
+| Lệnh              | Mục đích                                          | Khi chạy                         |
+| ----------------- | ------------------------------------------------- | -------------------------------- |
+| `npm run dev`     | Dev server và HMR                                 | Trong lúc phát triển             |
+| `npm run lint`    | ESLint toàn repository                            | Trước commit/PR                  |
+| `npm run build`   | TypeScript project build và Vite production build | Bắt buộc trước merge             |
+| `npm run preview` | Phục vụ thư mục build ở local                     | Kiểm tra artifact gần production |
 
 Quy trình xác nhận tối thiểu:
 
@@ -116,8 +116,8 @@ frontend.
 Alias `@` trỏ đến `src` trong cả `vite.config.ts` và `tsconfig.app.json`:
 
 ```ts
-import { courseQueryOptions } from '@/entities'
-import { useAuthStore } from '@/shared/stores'
+import { courseQueryOptions } from "@/entities/queries/course-module/course.query";
+import { useAuthStore } from "@/shared/stores/auth";
 ```
 
 Không tạo deep relative import như `../../../shared/api`. Nếu editor chưa hiểu

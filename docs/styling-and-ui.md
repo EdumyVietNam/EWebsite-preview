@@ -2,11 +2,11 @@
 
 ## Ba lớp styling
 
-| Công cụ | Dùng cho |
-| --- | --- |
-| Tailwind CSS v4 | Layout, spacing, typography, responsive utilities |
-| Ant Design | Component phức tạp như Table, Modal, Select, DatePicker |
-| SCSS | Global/project-specific styles, variables và mixins |
+| Công cụ         | Dùng cho                                                |
+| --------------- | ------------------------------------------------------- |
+| Tailwind CSS v4 | Layout, spacing, typography, responsive utilities       |
+| Ant Design      | Component phức tạp như Table, Modal, Select, DatePicker |
+| SCSS            | Global/project-specific styles, variables và mixins     |
 
 Không chọn công cụ theo sở thích từng file. Dùng Tailwind cho composition, Ant
 Design cho behavior/accessibility phức tạp, SCSS cho rule không biểu diễn gọn
@@ -14,7 +14,7 @@ bằng utilities.
 
 ## Tailwind hiện tại
 
-`src/app/styles/index.css` import `theme` và `utilities`: 
+`src/app/styles/index.css` import `theme` và `utilities`:
 
 ```css
 @layer theme, base, components, utilities;
@@ -33,7 +33,7 @@ dùng đến chúng. Các nhóm chính gồm:
   --color-primary-500: #2558e5;
   --color-secondary-500: #ff6b4a;
   --color-text-primary: var(--color-neutral-900);
-  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --text-heading-1: 3.5rem;
   --text-heading-1--line-height: 1.1;
 }
@@ -51,7 +51,7 @@ Có thể dùng token trực tiếp qua Tailwind, ví dụ `bg-primary-500`,
 `text-neutral-600`, `border-border-default`, hoặc qua TypeScript:
 
 ```ts
-import { ColorTokens, TypographyTokens } from '@/shared/constants'
+import { ColorTokens, TypographyTokens } from "@/shared/constants";
 ```
 
 Font Inter được tải từ Google Fonts trong `index.html`, với weight 400 và 700.
@@ -107,9 +107,9 @@ file ở `public` bằng URL và không đưa chúng qua SVGR.
 bộ icon:
 
 ```tsx
-import { House01Icon, SettingsIcon } from '@/shared/icons'
+import { House01Icon, SettingsIcon } from "@/shared/icons";
 
-<House01Icon aria-hidden focusable={false} />
+<House01Icon aria-hidden focusable={false} />;
 ```
 
 Khi thêm, xóa hoặc đổi tên SVG:
@@ -143,7 +143,7 @@ Không import chúng với giả định đã có component. Khi triển khai m�
 2. Bao các state cần thiết: default, hover, focus, disabled, loading, error.
 3. Forward các HTML/Ant Design props phù hợp.
 4. Có accessibility semantics.
-5. Export tại slice `index.ts`, sau đó export ở `src/shared/ui/index.ts`.
+5. Export trực tiếp từ file component; không tạo barrel `index.ts` chỉ để re-export.
 6. Thêm usage example và kiểm tra các trạng thái.
 
 Không bọc Ant Design chỉ để đổi tên component; wrapper phải chuẩn hóa token,

@@ -25,8 +25,8 @@ src/app/router/
 ```
 
 `src/app/router/index.tsx` sở hữu `createBrowserRouter`, render
-`RouterProvider` qua `AppRouter`, đồng thời export `RequireAuth` và
-`RequirePolicy` cho các trường hợp cần dùng bên ngoài route builder.
+`RouterProvider` qua `AppRouter`. Nếu cần dùng guard ngoài route builder, import
+trực tiếp từ `src/app/router/config/route-guards.tsx`.
 
 ## Route tree và locale
 
@@ -73,14 +73,14 @@ Không tự nối `/${language}` trong page hoặc component.
 
 Các nhóm route được khai báo trong `src/app/router/route-config.tsx`:
 
-| Nhóm | Route tiêu biểu | Layout | Quyền truy cập |
-| --- | --- | --- | --- |
-| Public | `home`, `instructors`, `help-center`, `courses`, `course-detail`, `exams` | `User` | Không cần đăng nhập |
-| User | `cart`, `profile` và các route `profile-*` | `User` | `requireAuth: true` |
-| Xác thực | `login`, `register`, đặt lại mật khẩu và callback | `Standalone` | Không có guard mặc định |
-| Quản trị | `management`, `admin-*` | `Admin` | Admin hoặc Maintainer; một số route có policy chặt hơn |
-| Giảng viên | `teaching` | `Instructor` | Instructor |
-| Không tìm thấy | `not-found` | `Standalone` | Không có guard mặc định |
+| Nhóm           | Route tiêu biểu                                                           | Layout       | Quyền truy cập                                         |
+| -------------- | ------------------------------------------------------------------------- | ------------ | ------------------------------------------------------ |
+| Public         | `home`, `instructors`, `help-center`, `courses`, `course-detail`, `exams` | `User`       | Không cần đăng nhập                                    |
+| User           | `cart`, `profile` và các route `profile-*`                                | `User`       | `requireAuth: true`                                    |
+| Xác thực       | `login`, `register`, đặt lại mật khẩu và callback                         | `Standalone` | Không có guard mặc định                                |
+| Quản trị       | `management`, `admin-*`                                                   | `Admin`      | Admin hoặc Maintainer; một số route có policy chặt hơn |
+| Giảng viên     | `teaching`                                                                | `Instructor` | Instructor                                             |
+| Không tìm thấy | `not-found`                                                               | `Standalone` | Không có guard mặc định                                |
 
 Page được lazy import từ `config/route-components.ts`. Hiện tất cả route
 đều không khai báo `showInBreadcrumb` hoặc `breadcrumbParentId`, vì vậy không
@@ -163,7 +163,7 @@ những điều kiện này.
 | `favicon`            | `string`, tùy chọn              | Dùng URL asset mà browser truy cập được, thường từ `public`; mặc định `/favicon.png`      | Cho phép một route dùng favicon riêng                                      | `createRouteHandle()` ghi URL vào metadata; `RouteHead` lấy metadata của match sâu nhất và cập nhật thẻ `link[rel~="icon"]`                                                                                            |
 | `navigationIcon`     | `ReactNode`, tùy chọn           | Dùng icon React từ `@/shared/icons`, không dùng URL favicon                               | Hiển thị icon cạnh label trong navigation                                  | `useLayoutNavigation()` cung cấp icon cho layout. Field này không tự đưa route vào menu; vẫn phải thêm `id` vào danh sách navigation tương ứng                                                                         |
 | `breadcrumbParentId` | `string`, tùy chọn              | Phải trỏ tới một route `id` tồn tại và không được tạo chuỗi cha có vòng lặp               | Tạo quan hệ cha-con logic cho breadcrumb khi URL vẫn được khai báo phẳng   | `useRouteBreadcrumbs()` lần theo ID này trong `appRoutes`, đưa các route cha lên đầu chuỗi và tạo link có locale. Field này không tạo nested route, không đổi URL và không kế thừa guard                               |
-| `showInBreadcrumb`   | `boolean`, tùy chọn             | Mặc định `false`; chỉ `true` mới bật breadcrumb                                            | Bật hoặc tắt toàn bộ breadcrumb của route hiện tại                         | `useRouteBreadcrumbs()` trả mảng rỗng nếu metadata của match sâu nhất không phải `true`. Field này không ảnh hưởng title, navigation hoặc quyền truy cập                                                            |
+| `showInBreadcrumb`   | `boolean`, tùy chọn             | Mặc định `false`; chỉ `true` mới bật breadcrumb                                           | Bật hoặc tắt toàn bộ breadcrumb của route hiện tại                         | `useRouteBreadcrumbs()` trả mảng rỗng nếu metadata của match sâu nhất không phải `true`. Field này không ảnh hưởng title, navigation hoặc quyền truy cập                                                               |
 | `leftSide`           | `boolean`, tùy chọn             | Mặc định `false`; chỉ áp dụng cho `UserLayout`                                            | Bật cột bên trái của vùng nội dung public                                  | `UserLayout` đọc metadata của route hiện tại và render vùng `left` bên cạnh `main`; trên màn hình hẹp, vùng này xếp sau `main`                                                                                         |
 | `rightSide`          | `boolean`, tùy chọn             | Mặc định `false`; chỉ áp dụng cho `UserLayout`                                            | Bật cột bên phải của vùng nội dung public                                  | `UserLayout` đọc metadata của route hiện tại và render vùng `right` bên cạnh `main`; trên màn hình hẹp, vùng này xếp sau `main`                                                                                        |
 | `leftSideContent`    | `ReactNode`, tùy chọn           | Chỉ render khi `leftSide: true`                                                           | Nội dung của cột bên trái                                                  | Khai báo component hoặc JSX trong route config; nếu bỏ trống, cột trái vẫn được dành chỗ nhưng không có nội dung                                                                                                       |
@@ -466,25 +466,25 @@ trước khi navigate.
 
 ## File liên quan
 
-| File                                         | Trách nhiệm                                               |
-| -------------------------------------------- | --------------------------------------------------------- |
-| `src/app/router/index.tsx`                   | Browser router, locale route tree và public guard exports |
-| `src/app/router/route-config.tsx`            | Route config, favicon mặc định và danh sách navigation    |
-| `src/app/router/config/route-types.ts`       | Layout, title key và contract config/metadata             |
-| `src/app/router/config/route-components.ts`  | Lazy import page                                          |
-| `src/app/router/config/layout-components.ts` | Lazy import layout                                        |
-| `src/app/router/config/route-builder.tsx`    | Chuyển config thành route tree, layout và guard           |
-| `src/app/router/config/route-guards.tsx`     | Auth/policy guard và login redirect                       |
-| `src/app/router/config/route-navigation.ts`  | Menu selection và breadcrumb                              |
-| `src/app/router/config/route-head.tsx`       | Document title và favicon                                 |
-| `src/app/router/config/locale-routing.tsx`   | Locale boundary và canonical redirect                     |
-| `src/app/layouts/<layout-name>/`             | Component, style và public export của từng loại layout    |
-| `src/app/layouts/_components/`               | Component và style dùng chung giữa nhiều layout           |
-| `src/shared/hooks/use-locale-router.ts`      | Tạo path theo locale và expose navigation helpers         |
-| `src/shared/auth/authorization.ts`           | Policy mapping và landing path theo role                  |
-| `src/shared/icons/index.ts`                  | Public API SVG icon được sinh tự động                     |
-| `src/shared/utils/safe-return-url.ts`        | Kiểm tra an toàn cho `returnUrl`                          |
-| `scripts/generate-icon-exports.mjs`          | Sinh và kiểm tra named exports cho thư viện icon          |
+| File                                         | Trách nhiệm                                            |
+| -------------------------------------------- | ------------------------------------------------------ |
+| `src/app/router/index.tsx`                   | Browser router và locale route tree                    |
+| `src/app/router/route-config.tsx`            | Route config, favicon mặc định và danh sách navigation |
+| `src/app/router/config/route-types.ts`       | Layout, title key và contract config/metadata          |
+| `src/app/router/config/route-components.ts`  | Lazy import page                                       |
+| `src/app/router/config/layout-components.ts` | Lazy import layout                                     |
+| `src/app/router/config/route-builder.tsx`    | Chuyển config thành route tree, layout và guard        |
+| `src/app/router/config/route-guards.tsx`     | Auth/policy guard và login redirect                    |
+| `src/app/router/config/route-navigation.ts`  | Menu selection và breadcrumb                           |
+| `src/app/router/config/route-head.tsx`       | Document title và favicon                              |
+| `src/app/router/config/locale-routing.tsx`   | Locale boundary và canonical redirect                  |
+| `src/app/layouts/<layout-name>/`             | Component, style và public export của từng loại layout |
+| `src/app/layouts/_components/`               | Component và style dùng chung giữa nhiều layout        |
+| `src/shared/hooks/use-locale-router.ts`      | Tạo path theo locale và expose navigation helpers      |
+| `src/shared/auth/authorization.ts`           | Policy mapping và landing path theo role               |
+| `src/shared/icons/index.ts`                  | Public API SVG icon được sinh tự động                  |
+| `src/shared/utils/safe-return-url.ts`        | Kiểm tra an toàn cho `returnUrl`                       |
+| `scripts/generate-icon-exports.mjs`          | Sinh và kiểm tra named exports cho thư viện icon       |
 
 ## Checklist route mới
 

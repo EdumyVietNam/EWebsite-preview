@@ -13,24 +13,24 @@ Client validation cải thiện UX; backend validation vẫn là nguồn quyết
 ## Mẫu form cơ bản
 
 ```tsx
-import { zodResolver } from '@hookform/resolvers/zod'
-import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { useForm } from 'react-hook-form'
-import { z } from 'zod'
-import { courseMutationOptions } from '@/entities'
-import { getApiError } from '@/shared/api'
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+import { courseMutationOptions } from "@/entities/queries/course-module/course.query";
+import { getApiError } from "@/shared/api/api-error";
 
 const schema = z.object({
-  title: z.string().trim().min(1, 'Vui lòng nhập tiêu đề'),
-  price: z.coerce.number().min(0, 'Giá không được âm'),
-  courseTypeId: z.coerce.number().int().positive('Vui lòng chọn loại khóa học'),
-})
+  title: z.string().trim().min(1, "Vui lòng nhập tiêu đề"),
+  price: z.coerce.number().min(0, "Giá không được âm"),
+  courseTypeId: z.coerce.number().int().positive("Vui lòng chọn loại khóa học"),
+});
 
-type FormValues = z.infer<typeof schema>
+type FormValues = z.infer<typeof schema>;
 
 const CourseForm = () => {
-  const queryClient = useQueryClient()
-  const mutation = useMutation(courseMutationOptions.create(queryClient))
+  const queryClient = useQueryClient();
+  const mutation = useMutation(courseMutationOptions.create(queryClient));
   const {
     register,
     handleSubmit,
@@ -38,25 +38,25 @@ const CourseForm = () => {
     formState: { errors, isSubmitting },
   } = useForm<FormValues>({
     resolver: zodResolver(schema),
-    defaultValues: { title: '', price: 0, courseTypeId: 0 },
-  })
+    defaultValues: { title: "", price: 0, courseTypeId: 0 },
+  });
 
   const submit = handleSubmit(async (values) => {
     try {
-      await mutation.mutateAsync(values)
+      await mutation.mutateAsync(values);
     } catch (cause) {
-      const error = getApiError(cause)
+      const error = getApiError(cause);
       for (const [field, messages] of Object.entries(error.fieldErrors ?? {})) {
         if (field in values && messages[0]) {
-          setError(field as keyof FormValues, { message: messages[0] })
+          setError(field as keyof FormValues, { message: messages[0] });
         }
       }
-      if (!error.fieldErrors) setError('root', { message: error.message })
+      if (!error.fieldErrors) setError("root", { message: error.message });
     }
-  })
+  });
 
-  return <form onSubmit={submit}>{/* controls */}</form>
-}
+  return <form onSubmit={submit}>{/* controls */}</form>;
+};
 ```
 
 ## Form values và API DTO
@@ -68,10 +68,9 @@ input số, multi-select objects hoặc local `Date`. Chuyển đổi rõ trong 
 const payload: CreateCourseRequest = {
   title: values.title.trim(),
   price: Number(values.price),
-  promotionPrice: values.promotionPrice === ''
-    ? null
-    : Number(values.promotionPrice),
-}
+  promotionPrice:
+    values.promotionPrice === "" ? null : Number(values.promotionPrice),
+};
 ```
 
 Không ép schema form phải extends DTO nếu điều đó khiến UI state khó hiểu.
@@ -81,13 +80,13 @@ Không ép schema form phải extends DTO nếu điều đó khiến UI state kh
 Với edit form, đợi query rồi `reset`:
 
 ```tsx
-const form = useForm<FormValues>({ defaultValues: emptyValues })
+const form = useForm<FormValues>({ defaultValues: emptyValues });
 
 useEffect(() => {
   if (courseQuery.data) {
-    form.reset(toFormValues(courseQuery.data))
+    form.reset(toFormValues(courseQuery.data));
   }
-}, [courseQuery.data, form])
+}, [courseQuery.data, form]);
 ```
 
 Không gọi `reset` mỗi render. Tách `toFormValues` và `toRequest` thành pure
@@ -112,9 +111,9 @@ upload.mutate({
   courseId,
   file: values.thumbnail[0],
   onUploadProgress: (event) => {
-    if (event.total) setPercent((event.loaded / event.total) * 100)
+    if (event.total) setPercent((event.loaded / event.total) * 100);
   },
-})
+});
 ```
 
 Validate MIME/type/size ở client để phản hồi sớm nhưng backend vẫn phải validate
@@ -127,7 +126,7 @@ vào label button:
 
 ```tsx
 <button disabled={mutation.isPending || isSubmitting} type="submit">
-  {mutation.isPending ? 'Đang lưu...' : 'Lưu'}
+  {mutation.isPending ? "Đang lưu..." : "Lưu"}
 </button>
 ```
 

@@ -6,13 +6,13 @@ SCSS, TypeScript và Ant Design.
 
 ## Chọn cách sử dụng
 
-| Ngữ cảnh | Cách dùng |
-| --- | --- |
-| JSX/TSX thông thường | Class typography và Tailwind color utilities |
-| Responsive hoặc cần ghép style | Tailwind typography utilities |
-| CSS Module phức tạp | SCSS variables |
-| Cấu hình thư viện/inline style | `ColorTokens`, `TypographyTokens` |
-| Component Ant Design | Dùng bình thường; `ThemeProvider` đã ánh xạ token |
+| Ngữ cảnh                       | Cách dùng                                         |
+| ------------------------------ | ------------------------------------------------- |
+| JSX/TSX thông thường           | Class typography và Tailwind color utilities      |
+| Responsive hoặc cần ghép style | Tailwind typography utilities                     |
+| CSS Module phức tạp            | SCSS variables                                    |
+| Cấu hình thư viện/inline style | `ColorTokens`, `TypographyTokens`                 |
+| Component Ant Design           | Dùng bình thường; `ThemeProvider` đã ánh xạ token |
 
 Ưu tiên semantic color như `text.primary`, `surface.card` hoặc
 `border.default`. Chỉ dùng primitive palette như `primary[500]` khi cần một
@@ -24,32 +24,30 @@ Font mặc định là **Inter**, tải hai weight `400` và `700` từ Google F
 
 ### Thang heading
 
-| Token | Class dựng sẵn | Font size | Line height | Weight |
-| --- | --- | ---: | ---: | ---: |
-| Heading 1 | `typo-heading-1` | 56 px | 61.6 px | 700 |
-| Heading 2 | `typo-heading-2` | 48 px | 52.8 px | 700 |
-| Heading 3 | `typo-heading-3` | 40 px | 44 px | 700 |
-| Heading 4 | `typo-heading-4` | 32 px | 35.2 px | 700 |
-| Heading 5 | `typo-heading-5` | 24 px | 26.4 px | 700 |
-| Heading 6 | `typo-heading-6` | 20 px | 22 px | 700 |
+| Token     | Class dựng sẵn   | Font size | Line height | Weight |
+| --------- | ---------------- | --------: | ----------: | -----: |
+| Heading 1 | `typo-heading-1` |     56 px |     61.6 px |    700 |
+| Heading 2 | `typo-heading-2` |     48 px |     52.8 px |    700 |
+| Heading 3 | `typo-heading-3` |     40 px |       44 px |    700 |
+| Heading 4 | `typo-heading-4` |     32 px |     35.2 px |    700 |
+| Heading 5 | `typo-heading-5` |     24 px |     26.4 px |    700 |
+| Heading 6 | `typo-heading-6` |     20 px |       22 px |    700 |
 
 Class typography chỉ quyết định hình thức. Vẫn phải chọn thẻ HTML theo cấu
 trúc nội dung, không chọn `h1`–`h6` chỉ dựa trên kích thước:
 
 ```tsx
-<h1 className="typo-heading-2 text-text-primary">
-  Danh sách khóa học
-</h1>
+<h1 className="typo-heading-2 text-text-primary">Danh sách khóa học</h1>
 ```
 
 ### Thang body
 
-| Token | Class regular | Class bold | Font size | Line height |
-| --- | --- | --- | ---: | ---: |
-| Large | `typo-body-large-regular` | `typo-body-large-bold` | 20 px | 28 px |
-| Medium | `typo-body-medium-regular` | `typo-body-medium-bold` | 18 px | 25.2 px |
-| Normal | `typo-body-normal-regular` | `typo-body-normal-bold` | 16 px | 22.4 px |
-| Small | `typo-body-small-regular` | `typo-body-small-bold` | 14 px | 19.6 px |
+| Token  | Class regular              | Class bold              | Font size | Line height |
+| ------ | -------------------------- | ----------------------- | --------: | ----------: |
+| Large  | `typo-body-large-regular`  | `typo-body-large-bold`  |     20 px |       28 px |
+| Medium | `typo-body-medium-regular` | `typo-body-medium-bold` |     18 px |     25.2 px |
+| Normal | `typo-body-normal-regular` | `typo-body-normal-bold` |     16 px |     22.4 px |
+| Small  | `typo-body-small-regular`  | `typo-body-small-bold`  |     14 px |     19.6 px |
 
 ```tsx
 <p className="typo-body-normal-regular text-text-secondary">
@@ -84,12 +82,12 @@ Các utility khả dụng là `text-heading-1` đến `text-heading-6`,
 
 ### Primitive palettes
 
-| Palette | Shades |
-| --- | --- |
-| Primary | `50`, `100`, `200`, `300`, `400`, `500`, `600`, `700`, `800`, `900` |
-| Secondary | `50`, `100`, `200`, `300`, `400`, `500`, `600`, `700`, `800`, `900` |
-| Neutral | `0`, `50`, `100`, `200`, `300`, `400`, `500`, `600`, `700`, `800`, `900`, `950` |
-| Success, Warning, Error, Info | `50`, `100`, `500`, `600`, `700` |
+| Palette                       | Shades                                                                          |
+| ----------------------------- | ------------------------------------------------------------------------------- |
+| Primary                       | `50`, `100`, `200`, `300`, `400`, `500`, `600`, `700`, `800`, `900`             |
+| Secondary                     | `50`, `100`, `200`, `300`, `400`, `500`, `600`, `700`, `800`, `900`             |
+| Neutral                       | `0`, `50`, `100`, `200`, `300`, `400`, `500`, `600`, `700`, `800`, `900`, `950` |
+| Success, Warning, Error, Info | `50`, `100`, `500`, `600`, `700`                                                |
 
 Shade `500` là màu chính. `50`–`100` thường dùng làm nền, `600`–`700` dùng
 cho icon hoặc text cần độ tương phản cao.
@@ -106,12 +104,12 @@ cho icon hoặc text cần độ tương phản cao.
 
 ### Semantic colors
 
-| Nhóm | Token | Mục đích |
-| --- | --- | --- |
-| Background | `primary`, `secondary`, `tertiary`, `elevated`, `overlay` | Nền trang, canvas, panel, modal và overlay |
-| Surface | `default`, `raised`, `card`, `hover`, `active`, `disabled` | Bề mặt component và trạng thái |
-| Text | `primary`, `secondary`, `tertiary`, `placeholder`, `disabled`, `inverse` | Nội dung theo mức độ nhấn mạnh |
-| Border | `default`, `light`, `strong`, `focus`, `divider` | Viền, focus ring và divider |
+| Nhóm       | Token                                                                    | Mục đích                                   |
+| ---------- | ------------------------------------------------------------------------ | ------------------------------------------ |
+| Background | `primary`, `secondary`, `tertiary`, `elevated`, `overlay`                | Nền trang, canvas, panel, modal và overlay |
+| Surface    | `default`, `raised`, `card`, `hover`, `active`, `disabled`               | Bề mặt component và trạng thái             |
+| Text       | `primary`, `secondary`, `tertiary`, `placeholder`, `disabled`, `inverse` | Nội dung theo mức độ nhấn mạnh             |
+| Border     | `default`, `light`, `strong`, `focus`, `divider`                         | Viền, focus ring và divider                |
 
 Tên utility Tailwind được tạo trực tiếp từ token:
 
@@ -125,22 +123,26 @@ Tên utility Tailwind được tạo trực tiếp từ token:
 
 ## Sử dụng trong TypeScript
 
-Import từ public barrel của shared constants:
+Import từ file token tương ứng trong `src/shared/constants` (các token không
+dùng barrel export):
 
 ```tsx
-import { ColorTokens, TypographyTokens } from '@/shared/constants'
+import {
+  ColorTokens,
+  TypographyTokens,
+} from "@/shared/constants/design-tokens";
 
 const chartOptions = {
   color: [ColorTokens.primary[500], ColorTokens.secondary[500]],
-}
+};
 
-const body = TypographyTokens.body.normal.regular
+const body = TypographyTokens.body.normal.regular;
 const emptyStateStyle = {
   fontSize: body.fontSize,
   lineHeight: `${body.lineHeight}px`,
   fontWeight: body.fontWeight,
   color: ColorTokens.text.secondary,
-}
+};
 ```
 
 Các giá trị `fontSize` và `lineHeight` trong TypeScript là số pixel. Với inline
@@ -150,7 +152,7 @@ là hệ số line-height không đơn vị.
 ## Sử dụng trong SCSS
 
 ```scss
-@use '@/app/styles/variables' as *;
+@use "@/app/styles/variables" as *;
 
 .card {
   color: $color-text-primary;

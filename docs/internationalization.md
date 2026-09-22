@@ -9,11 +9,10 @@ các chuỗi hiện có ở login, loading, route guards, home, not-found và AP
 ## Cấu trúc hiện tại
 
 ```text
-src/shared/i18n/
+src/shared/lib/i18n/
 ├── config.ts
 ├── formatters.ts
 ├── i18next.d.ts
-├── index.ts
 ├── languages.ts
 ├── resources.ts
 └── locales/
@@ -28,15 +27,16 @@ feature/page để giữ dependency direction.
 
 ## Khởi tạo và public API
 
-`src/main.tsx` chờ `initializeI18n()` trước khi render. Consumer dùng public API:
+`src/main.tsx` chờ `initializeI18n()` trước khi render. Consumer import trực
+tiếp từ file khai báo:
 
 ```ts
 import {
   changeLanguage,
   getCurrentLanguage,
   initializeI18n,
-  SupportedLanguage,
-} from '@/shared/i18n'
+} from "@/shared/lib/i18n/config";
+import { SupportedLanguage } from "@/shared/lib/i18n/languages";
 ```
 
 React đã escape text nên `escapeValue: false` là cấu hình i18next phổ biến cho
@@ -70,16 +70,16 @@ Tiếng Việt là shape nguồn; test parity bảo đảm tiếng Anh có cùng
 ## Dùng trong component
 
 ```tsx
-import { SP_CONSTANT } from '@/shared/constants'
-import { useTranslationCustom } from '@/shared/hooks'
+import { SP_CONSTANT } from "@/shared/constants";
+import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 
 const LoginTitle = () => {
   const { t } = useTranslationCustom({
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.login,
-  })
+  });
 
-  return <h1>{t('title')}</h1>
-}
+  return <h1>{t("title")}</h1>;
+};
 ```
 
 `useTranslationCustom` luôn dùng namespace `translation` và yêu cầu
@@ -97,9 +97,9 @@ Ví dụ thêm màn hình `studyWithdrawalDecision`:
 ```ts
 export const SP_CONSTANT = {
   TRAN_KEYS_PREFIX: {
-    studyWithdrawalDecision: 'studyWithdrawalDecision',
+    studyWithdrawalDecision: "studyWithdrawalDecision",
   },
-} as const
+} as const;
 ```
 
 3. Dùng prefix ở component:
@@ -107,10 +107,10 @@ export const SP_CONSTANT = {
 ```tsx
 const { t } = useTranslationCustom({
   keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.studyWithdrawalDecision,
-})
+});
 
-t('title')
-t('tab.decision')
+t("title");
+t("tab.decision");
 ```
 
 Không khai báo prefix khi nhánh tương ứng chưa tồn tại trong JSON. Type của
@@ -126,8 +126,8 @@ Quy tắc key:
 ## Interpolation và plural
 
 ```ts
-t('lessonCount', { count: lessonCount })
-t('expiresAt', { date: formattedDate })
+t("lessonCount", { count: lessonCount });
+t("expiresAt", { date: formattedDate });
 ```
 
 Dùng plural rules của i18next thay vì nối chuỗi. Không đưa raw `Date`/number vào
@@ -136,9 +136,9 @@ locale-aware.
 
 ```ts
 new Intl.NumberFormat(language, {
-  style: 'currency',
-  currency: 'VND',
-}).format(amount)
+  style: "currency",
+  currency: "VND",
+}).format(amount);
 ```
 
 ## Language selection

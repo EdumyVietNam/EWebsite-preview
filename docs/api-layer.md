@@ -16,16 +16,16 @@ appConfig
 
 Các file trọng tâm:
 
-| File | Trách nhiệm |
-| --- | --- |
-| `src/shared/config/index.ts` | Base URLs và timeout |
-| `src/shared/api/axios.ts` | Tạo bốn Axios clients |
-| `src/shared/api/interceptors.ts` | Bearer token, 401, refresh, retry |
-| `src/shared/api/request.ts` | Gọi request, unwrap response, chuẩn hóa lỗi |
-| `src/shared/api/api-error.ts` | `ApiError` và error classification |
-| `src/shared/api/endpoints.ts` | Encode dynamic path parameters |
-| `src/shared/api/options.ts` | Cancellation/upload options |
-| `src/entities/apis/**` | API objects theo controller |
+| File                             | Trách nhiệm                                 |
+| -------------------------------- | ------------------------------------------- |
+| `src/shared/config/index.ts`     | Base URLs và timeout                        |
+| `src/shared/api/axios.ts`        | Tạo bốn Axios clients                       |
+| `src/shared/api/interceptors.ts` | Bearer token, 401, refresh, retry           |
+| `src/shared/api/request.ts`      | Gọi request, unwrap response, chuẩn hóa lỗi |
+| `src/shared/api/api-error.ts`    | `ApiError` và error classification          |
+| `src/shared/api/endpoints.ts`    | Encode dynamic path parameters              |
+| `src/shared/api/options.ts`      | Cancellation/upload options                 |
+| `src/entities/apis/**`           | API objects theo controller                 |
 
 ## Chọn đúng client
 
@@ -35,7 +35,7 @@ import {
   courseApiClient,
   paymentApiClient,
   systemApiClient,
-} from '@/shared/api'
+} from "@/shared/api/axios";
 ```
 
 API file phải nằm đúng module và dùng client tương ứng. Không hardcode hostname
@@ -46,39 +46,37 @@ trong API file.
 Template cho controller chuẩn:
 
 ```ts
-import type { CreateTagRequest } from '@/entities/dtos'
-import type { TagResponse } from '@/entities/viewmodels'
-import {
-  buildEndpoint,
-  createApiRequester,
-  systemApiClient,
-  type ApiCallOptions,
-} from '@/shared/api'
+import type { CreateTagRequest } from "@/entities/dtos/create-tag-request";
+import type { TagResponse } from "@/entities/viewmodels/tag-response";
+import { buildEndpoint } from "@/shared/api/endpoints";
+import { createApiRequester } from "@/shared/api/request";
+import { systemApiClient } from "@/shared/api/axios";
+import type { ApiCallOptions } from "@/shared/api/options";
 
-const request = createApiRequester(systemApiClient)
-const path = '/api/v2/CAT_Tag'
+const request = createApiRequester(systemApiClient);
+const path = "/api/v2/CAT_Tag";
 
 export const catTagApi = {
   getActive: (options?: ApiCallOptions) =>
     request<TagResponse[]>({
-      method: 'GET',
+      method: "GET",
       url: path,
       signal: options?.signal,
     }),
   getById: (id: number, options?: ApiCallOptions) =>
     request<TagResponse>({
-      method: 'GET',
+      method: "GET",
       url: buildEndpoint(`${path}/:id`, { id }),
       signal: options?.signal,
     }),
   create: (payload: CreateTagRequest, options?: ApiCallOptions) =>
     request<TagResponse>({
-      method: 'POST',
+      method: "POST",
       url: path,
       data: payload,
       signal: options?.signal,
     }),
-} as const
+} as const;
 ```
 
 Rules:
@@ -90,19 +88,21 @@ Rules:
 - Dynamic path dùng `buildEndpoint`, tự `encodeURIComponent` và fail sớm nếu
   thiếu param.
 - API method trả payload đã unwrap, không trả `AxiosResponse`.
-- Export API object qua module barrel và `src/entities/apis/index.ts`.
+- Export API object ngay trong file controller; consumer import trực tiếp file đó.
 
 ## Query, body và path parameters
 
 ```ts
 // Path
-url: buildEndpoint(`${path}/:id`, { id })
+url: buildEndpoint(`${path}/:id`, { id });
 
 // Query string
-params: { userId, voucherCode }
+params: {
+  (userId, voucherCode);
+}
 
 // JSON body
-data: payload
+data: payload;
 ```
 
 Không nối raw user input vào URL. `buildEndpoint` encode path; Axios encode query
@@ -113,19 +113,19 @@ rõ ràng khi cần.
 
 ```ts
 export interface UploadAvatarInput {
-  file: File
+  file: File;
 }
 
-const formData = new FormData()
-formData.append('file', input.file)
+const formData = new FormData();
+formData.append("file", input.file);
 
 return request<UploadQueuedResponse>({
-  method: 'PUT',
+  method: "PUT",
   url: `${path}/UploadAvatar`,
   data: formData,
   signal: options?.signal,
   onUploadProgress: options?.onUploadProgress,
-})
+});
 ```
 
 Không tự set header `Content-Type: multipart/form-data`; browser/Axios phải thêm
@@ -134,7 +134,7 @@ boundary. UI có thể tính phần trăm:
 ```ts
 const percent = event.total
   ? Math.round((event.loaded * 100) / event.total)
-  : undefined
+  : undefined;
 ```
 
 Upload mutation variables gộp input, `signal` và `onUploadProgress`; xem
@@ -144,23 +144,23 @@ Upload mutation variables gộp input, `signal` và `onUploadProgress`; xem
 
 ```ts
 request<Blob>({
-  method: 'GET',
+  method: "GET",
   url: `${path}/DownloadTemplate`,
-  responseType: 'blob',
+  responseType: "blob",
   signal: options?.signal,
-})
+});
 ```
 
 Tạo URL tạm và luôn revoke:
 
 ```ts
-const blob = await mutation.mutateAsync()
-const url = URL.createObjectURL(blob)
-const anchor = document.createElement('a')
-anchor.href = url
-anchor.download = 'template.xlsx'
-anchor.click()
-URL.revokeObjectURL(url)
+const blob = await mutation.mutateAsync();
+const url = URL.createObjectURL(blob);
+const anchor = document.createElement("a");
+anchor.href = url;
+anchor.download = "template.xlsx";
+anchor.click();
+URL.revokeObjectURL(url);
 ```
 
 Download là mutation trong dự án vì đây là user-triggered side effect và không
@@ -232,16 +232,16 @@ business API vì sẽ vô hiệu hóa session recovery.
 Trong query options:
 
 ```ts
-queryFn: ({ signal }) => courseApi.getById(id, { signal })
+queryFn: ({ signal }) => courseApi.getById(id, { signal });
 ```
 
 Khi gọi trực tiếp:
 
 ```ts
-const controller = new AbortController()
-const promise = courseApi.getById(id, { signal: controller.signal })
-controller.abort()
-await promise
+const controller = new AbortController();
+const promise = courseApi.getById(id, { signal: controller.signal });
+controller.abort();
+await promise;
 ```
 
 Cancellation được map thành `ApiError.kind === 'cancelled'`. Thông thường không
@@ -263,5 +263,5 @@ hiển thị toast lỗi cho cancellation do navigation hoặc query replacement
 - Dynamic path được encode.
 - Có `signal` và upload progress nếu phù hợp.
 - Auth lifecycle flags đúng và không bị lạm dụng.
-- API object/barrel/query option/query key đã cập nhật.
+- API object, query option và query key đã cập nhật tại file khai báo.
 - API reference đã cập nhật.
