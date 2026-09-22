@@ -1,5 +1,155 @@
 # Changelog
 
+## [1.11.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.10.0...v1.11.0) (2026-09-21)
+
+
+### Features
+
+* refactor exam category ui ([85e9f2d](https://github.com/EdumyVietNam/EWebsite/commit/85e9f2dec4fa02383b2b804c2016533ffe954ce3))
+* refactor exam category ui ([aae46e2](https://github.com/EdumyVietNam/EWebsite/commit/aae46e24ed6c0600111e47ac4573433e3383abf2))
+
+
+### Bug Fixes
+
+* ghi log cho lỗi route ([410f3be](https://github.com/EdumyVietNam/EWebsite/commit/410f3bee0613ee6b226e3039f3af13ed63f05d3f))
+
+## [1.10.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.9.0...v1.10.0) (2026-09-21)
+
+
+### Features
+
+* **exams:** add public exams listing page ([b7d300f](https://github.com/EdumyVietNam/EWebsite/commit/b7d300f2b317154f9ea54bad59dbcbbe404bc319))
+
+## [1.9.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.8.0...v1.9.0) (2026-09-21)
+
+
+### Features
+
+* add shopping cart page with voucher and payment flow ([4f084d5](https://github.com/EdumyVietNam/EWebsite/commit/4f084d5509786f117a681fcb036fba0a57aecc6f))
+
+## [1.8.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.7.0...v1.8.0) (2026-09-21)
+
+
+### Features
+
+* add timeout option to upload API calls ([a8fa502](https://github.com/EdumyVietNam/EWebsite/commit/a8fa502a78a9cd3d9e7295f597d88355fb29d8dc))
+* bổ sung bộ icon cho thương hiệu hợp tác ([7e66b04](https://github.com/EdumyVietNam/EWebsite/commit/7e66b04488a1f9f7235f74a78eeac22f86f21950))
+* redirect logged-in users from home to role landing page ([6da7432](https://github.com/EdumyVietNam/EWebsite/commit/6da7432487a962fa63ea261b92bd2a9f7adb480b))
+* rewrite home page with full landing sections ([5ad7682](https://github.com/EdumyVietNam/EWebsite/commit/5ad7682f23170f4a34e60d3f03451c4cf6bebaf3))
+
+
+### Bug Fixes
+
+* hard code height ([ce4da4e](https://github.com/EdumyVietNam/EWebsite/commit/ce4da4e0b714f634a1439b890260beedba2b83f3))
+
+## [1.7.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.6.0...v1.7.0) (2026-09-21)
+
+
+### Features
+
+* add admin instructor requests management page ([b197d13](https://github.com/EdumyVietNam/EWebsite/commit/b197d139da556bcc928728f358683068759a3672))
+* add admin user roles and permissions page ([4cc84d4](https://github.com/EdumyVietNam/EWebsite/commit/4cc84d4682fae4ab2c82602726e0d1b585f95509))
+* add admin users management page ([5498a10](https://github.com/EdumyVietNam/EWebsite/commit/5498a10222f82d24f417627f7a7fa80727ab4744))
+* add revokeRole API endpoint and mutation ([9db948a](https://github.com/EdumyVietNam/EWebsite/commit/9db948aae5a4e04594331cdba174b677f2b2c3a4))
+* add user management and permission entity layer ([3c5dc5a](https://github.com/EdumyVietNam/EWebsite/commit/3c5dc5acfec59a89a7a69eb4971bbc7d8bf7ea74))
+* expand instructor request viewmodels for pagination detail ([8c6e1ed](https://github.com/EdumyVietNam/EWebsite/commit/8c6e1ed29ffd086d66baf979ee3d8fb95712af5d))
+
+## [1.6.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.5.0...v1.6.0) (2026-09-20)
+
+
+### Features
+
+* add admin course types page ([e2c8e21](https://github.com/EdumyVietNam/EWebsite/commit/e2c8e21e46b4f862a0f47131dfd7f2c2041f8475))
+* add CatLevel catalog and enable level select in profile ([db376be](https://github.com/EdumyVietNam/EWebsite/commit/db376bedf84377308adb7b724d50f313ffdade68))
+* add fillHeight prop to Table and unify shared table styles ([681ebf6](https://github.com/EdumyVietNam/EWebsite/commit/681ebf6e2391fd437ea757b57c282234adef179c))
+* add generic catalog management system for all admin catalog pages ([f0545ce](https://github.com/EdumyVietNam/EWebsite/commit/f0545ce1e1bbf597a34e37ba99fe53216c38d010))
+* add Instructor Application page and reorganize profile components ([819bc1f](https://github.com/EdumyVietNam/EWebsite/commit/819bc1fc9661e2320b51a24b65c1a39cc0fd510f))
+* add InstructorRequest entity layer ([b7d9992](https://github.com/EdumyVietNam/EWebsite/commit/b7d99921d75d14a70b7cc43ca76b4e8a6ac887f5))
+* add own-courses/exam pagination, course disable, and profile dashboard ([a190ed6](https://github.com/EdumyVietNam/EWebsite/commit/a190ed6268602045aa43a9dea52a40a365411a28))
+* add Profile Courses and Exams pages ([f4fb0c7](https://github.com/EdumyVietNam/EWebsite/commit/f4fb0c7a40f146ca9ed6eeb5acbb0d41d1f657ec))
+* add profile documents page ([a685ba1](https://github.com/EdumyVietNam/EWebsite/commit/a685ba120012dd29f84d0b50b5f72f4389b127a4))
+* add Profile Information page ([71b819a](https://github.com/EdumyVietNam/EWebsite/commit/71b819aec7c7e7ecd4f8f117f66c5e0c7ea13832))
+* add Profile Overview page with MetricCard component ([8de6c58](https://github.com/EdumyVietNam/EWebsite/commit/8de6c5810155110dabcea236159927bbd617558e))
+* add rich footer to instructor layout ([9291be7](https://github.com/EdumyVietNam/EWebsite/commit/9291be756a805bffbccf77828c35b920b7f1b4e2))
+* add shared Table, Tabs, Dialog, and Drawer components ([73d5b43](https://github.com/EdumyVietNam/EWebsite/commit/73d5b43227d708326246290a0459f0976cd838e3))
+* add success type to toast system ([4ae2b68](https://github.com/EdumyVietNam/EWebsite/commit/4ae2b6800581591db11152ed6631a2de81e838f8))
+* config public rorute policy ([643a978](https://github.com/EdumyVietNam/EWebsite/commit/643a978797da5808f049c66164c08eaff0f51ad6))
+* enable profile information form with save and move getCurrent API ([9cf9ef7](https://github.com/EdumyVietNam/EWebsite/commit/9cf9ef76b5b53f1d87414d0f37a01e73712601e5))
+* extend noPadding support to InstructorLayout ([eed3713](https://github.com/EdumyVietNam/EWebsite/commit/eed3713cb2af161f6ec2eb1467dc15ef233b8f94))
+* extract DialogActions into shared Dialog component ([4dcf5f7](https://github.com/EdumyVietNam/EWebsite/commit/4dcf5f7a7d7e3f214ccc3b0f85af1c68bbaa45c7))
+* extract shared CatalogDeleteDialog for admin catalog pages ([b8c56e5](https://github.com/EdumyVietNam/EWebsite/commit/b8c56e5ed398c18f19242bdf41e4351de5b5b2e3))
+* extract shared ToggleSwitch component ([946170a](https://github.com/EdumyVietNam/EWebsite/commit/946170a3bc53e8fab42dc9c6f8d3d9669e0286f5))
+* rewrite AdminLayout with dedicated sidebar navigation ([cbd79f5](https://github.com/EdumyVietNam/EWebsite/commit/cbd79f5213cc33e94c28d32272e1ef3b16923694))
+* rewrite InstructorLayout with dedicated sidebar ([91ba499](https://github.com/EdumyVietNam/EWebsite/commit/91ba49993d8e13dfc14e0cc4b276164aedace40f))
+* track document uploads via job progress API ([53bbded](https://github.com/EdumyVietNam/EWebsite/commit/53bbded5a2b2a1cf1639aa8e8c63d45c9bcdb689))
+
+
+### Bug Fixes
+
+* - base button height ([db0196e](https://github.com/EdumyVietNam/EWebsite/commit/db0196e5a1eca810d312f74eb2fce825ae8473ff))
+* add box-sizing border-box to instructor layout content ([023d245](https://github.com/EdumyVietNam/EWebsite/commit/023d245474ae1470b46527903e704c742875274e))
+* ĐỔI HÀNH VI CỦA UPLOAD AVATAR(ĐANG DÙNG TRICK) QUAY LẠI THÌ XEM COMMIT NÀY ([725628d](https://github.com/EdumyVietNam/EWebsite/commit/725628d094809de6ad180bb5ad9a551905f9f1af))
+* make profile sidebar icon-only on narrow screens ([d21d23c](https://github.com/EdumyVietNam/EWebsite/commit/d21d23cc2b4ce862c04767f99e22eecaae7a604c))
+* polish instructor sidebar nav sizing and drawer styling ([5615389](https://github.com/EdumyVietNam/EWebsite/commit/561538983bd1a04078203b798d7432bc82da9ac6))
+* polish profile sidebar responsive nav with hover effects ([874c145](https://github.com/EdumyVietNam/EWebsite/commit/874c145bed62a9d543d945ba8b8ecda6d8570a73))
+* refine instructor document check with requirement categories ([5922a27](https://github.com/EdumyVietNam/EWebsite/commit/5922a2768e3028edd7cef6316b43872bf8f62893))
+* reload page after avatar refresh to sync profile state ([71f24a4](https://github.com/EdumyVietNam/EWebsite/commit/71f24a4d03495d4ee25bee31e58451ae2a49d2fd))
+* screen responsive variable ([21eb232](https://github.com/EdumyVietNam/EWebsite/commit/21eb232099bc0be7c46ab935f1cab1cd7fbebf81))
+* simplify admin footer styling and trim i18n copy ([e7d2cd4](https://github.com/EdumyVietNam/EWebsite/commit/e7d2cd4d6cfbc7e38a8beb631fbfd418f8abc06f))
+* tighten instructor content padding and remove max-width ([d2fcc48](https://github.com/EdumyVietNam/EWebsite/commit/d2fcc48ac5e72236475bd4e83888c2c166856bdc))
+* use toast.success for profile save confirmation ([02ed964](https://github.com/EdumyVietNam/EWebsite/commit/02ed964e5b3b773fc2254bf06066e508f8367482))
+
+## [1.5.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.4.0...v1.5.0) (2026-09-19)
+
+
+### Features
+
+* add button component ([4c5e848](https://github.com/EdumyVietNam/EWebsite/commit/4c5e848d7f42d7763a1761734a516acf43a725bf))
+* add forgot-password and reset-password flow ([2a5977b](https://github.com/EdumyVietNam/EWebsite/commit/2a5977bac0a335869ad5627db0a9e65773a0d8cc))
+* add Help Center page ([7145d64](https://github.com/EdumyVietNam/EWebsite/commit/7145d646ee739d76c7e8005325f9dd367618ea89))
+* add Instructors landing page ([d4a604f](https://github.com/EdumyVietNam/EWebsite/commit/d4a604fe278e37cdffddbe21d1880e348297d26c))
+* add left/right side columns to UserLayout ([bc46c56](https://github.com/EdumyVietNam/EWebsite/commit/bc46c56a4528eb1bb627aad28feaa4c11532437b))
+* add leftSide/rightSide properties to route config types ([41f196c](https://github.com/EdumyVietNam/EWebsite/commit/41f196c284ee993278170776cd1ab871bc573327))
+* add noPadding route config for full-bleed content ([17c38d6](https://github.com/EdumyVietNam/EWebsite/commit/17c38d6c6af013cd7a702aeeaaa03da591a05a2b))
+* add route error page for lazy-load failures ([2b54a81](https://github.com/EdumyVietNam/EWebsite/commit/2b54a816bfb8d01d7cb35871dedc1365ca3f8ca8))
+* rewrite Help Center with topics, articles, and FAQ ([91ce189](https://github.com/EdumyVietNam/EWebsite/commit/91ce1891198aa9b264cb481f55894e37b62b62ec))
+
+
+### Bug Fixes
+
+* polish help-center and instructors pages ([2e0f16a](https://github.com/EdumyVietNam/EWebsite/commit/2e0f16a78eb946e70dc719b0fed4368a8b68c90e))
+* refine header flex sizing for navigation and search ([8fa0a97](https://github.com/EdumyVietNam/EWebsite/commit/8fa0a977321c45b06dabc651ab9663ae20ad56e3))
+
+## [1.4.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.3.0...v1.4.0) (2026-09-18)
+
+
+### Features
+
+* add google auth mutations ([3730880](https://github.com/EdumyVietNam/EWebsite/commit/3730880c166d050ff68fc49fa4f9efb7ca4fc5b7))
+* add google oauth flow ([de1bf81](https://github.com/EdumyVietNam/EWebsite/commit/de1bf8111fee9577b96a262541321d31880c9cac))
+* wire google login into ui ([98bb51e](https://github.com/EdumyVietNam/EWebsite/commit/98bb51e69cfdcb17e308cfe1c44cb4a306ee4e88))
+
+## [1.3.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.2.1...v1.3.0) (2026-09-18)
+
+
+### Features
+
+* add occupation catalog api ([f95ce2f](https://github.com/EdumyVietNam/EWebsite/commit/f95ce2f4957531d91f1c1b5ad4ec4837ba946837))
+* add occupation to register ([4650d5c](https://github.com/EdumyVietNam/EWebsite/commit/4650d5c1260612e6f1622e1d510ea8b250d8bc92))
+* make province and ward optional ([b262f22](https://github.com/EdumyVietNam/EWebsite/commit/b262f227d4b0d4e40d2beda3ae1d3e47f7422855))
+
+
+### Bug Fixes
+
+* navigate home from login logo ([d52081d](https://github.com/EdumyVietNam/EWebsite/commit/d52081dd71ea5965346244adfd9e8e7519334555))
+
+## [1.2.1](https://github.com/EdumyVietNam/EWebsite/compare/v1.2.0...v1.2.1) (2026-09-17)
+
+
+### Bug Fixes
+
+* mising script in docker file ([cb75632](https://github.com/EdumyVietNam/EWebsite/commit/cb75632e50ddaefd1e36c139a41de38761f902d9))
+
 ## [1.2.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.1.1...v1.2.0) (2026-09-17)
 
 

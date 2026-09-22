@@ -89,12 +89,15 @@ export const UserLayout = () => {
       >
         {t('public.home')}
       </NavLink>
-      <span
-        className={styles.navPlaceholder}
-        title={t('public.comingSoon')}
+      <NavLink
+        className={({ isActive }) =>
+          `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`
+        }
+        onClick={() => setDrawerOpen(false)}
+        to={buildPath('/courses')}
       >
         {t('public.courses')}
-      </span>
+      </NavLink>
       <NavLink
         className={({ isActive }) =>
           `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`

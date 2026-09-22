@@ -12,6 +12,12 @@ export const HelpCenterPage = lazy(
 export const InstructorsPage = lazy(
   () => import('@/features/common/instructors/pages/instructors'),
 )
+export const CoursesPage = lazy(
+  () => import('@/features/course/list/pages/courses'),
+)
+export const CourseDetailPage = lazy(
+  () => import('@/features/course/detail/pages/course-detail'),
+)
 export const ExamsPage = lazy(
   () => import('@/features/common/exams/pages/exams'),
 )
