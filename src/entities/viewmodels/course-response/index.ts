@@ -18,5 +18,12 @@ export interface CourseResponse {
   createdAt: ISODateString
   updatedAt: ISODateString | null
   totalExams: number
+  averageRating: number | null
+  totalReviews: number
+  totalStudents: number
+  totalDurationMinutes: number | null
+  instructorName: string | null
+  instructorAvatarUrl: string | null
+  description: string | null
   sections: CourseSectionResponse[]
 }

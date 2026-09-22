@@ -1,0 +1,36 @@
+@use '@/app/styles/variables' as *;
+
+.filterBar { margin-bottom: 1.5rem; border: 1px solid $color-border-default; border-radius: 1rem; background: $color-surface-card; box-shadow: 0 2px 10px rgb(15 23 42 / 4%); }
+.topRow { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem; padding: 1.125rem 1.25rem; }
+.search { flex: 1 1 16rem; min-width: min(100%, 16rem);
+  :global(.ant-input-affix-wrapper) {
+    padding: .55rem .8rem; background: $color-neutral-50; border: 1.5px solid $color-border-default; border-radius: 10px; box-shadow: none; transition: background .2s ease, border-color .2s ease, box-shadow .2s ease;
+    &:hover { border-color: $color-neutral-300; }
+    &:focus-within { background: $color-neutral-0; border-color: $color-primary-500; box-shadow: 0 0 0 4px $color-primary-50; }
+    :global(.ant-input) { background: transparent; font-size: .88rem;
+      &::placeholder { color: $color-neutral-400; }
+    }
+    :global(.ant-input-prefix) { margin-inline-end: .5rem; color: $color-neutral-400; font-size: 1rem; }
+    :global(.ant-input-suffix) { color: $color-neutral-400; }
+  }
+}
+.sortLabel { display: flex; flex-direction: column; gap: .35rem; color: $color-text-secondary; font-size: .78rem; font-weight: 600; }
+.sort { min-width: 11rem; font-weight: 400;
+  :global(.ant-select-selection-item) { font-weight: 400; }
+}
+.sortPopup {
+  :global(.ant-select-item-option-content) { font-weight: 400; }
+}
+.bottomRow { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; padding: 1rem 1.25rem; }
+.contentDivider { margin: 0 1.25rem; border-top: 1px dashed $color-border-divider; }
+.categoryLabel { color: $color-text-secondary; font-size: .8rem; font-weight: 650; }
+.activeLabel { display: inline-flex; align-items: center; gap: .35rem; color: $color-text-secondary; font-size: .8rem; font-weight: 650; svg { width: .9rem; height: .9rem; } }
+.activeCount { display: inline-grid; min-width: 1.25rem; height: 1.25rem; flex-shrink: 0; place-items: center; padding: 0 .3rem; border-radius: 99px; background: $color-secondary-500; color: $color-neutral-0; font-size: .72rem; font-weight: 700; }
+.chips { display: flex; flex: 1; flex-wrap: wrap; gap: .5rem; }
+.chip { display: inline-flex; align-items: center; gap: .35rem; padding: .4rem .85rem; border: 1px solid $color-border-default; border-radius: 99px; background: $color-neutral-0; color: $color-text-secondary; font-size: .8rem; font-weight: 600; cursor: pointer; transition: border-color .15s ease, background .15s ease, color .15s ease; svg { width: .9rem; height: .9rem; } &:hover { border-color: $color-primary-300; color: $color-primary-600; } &:focus-visible { outline: 2px solid $color-primary-400; outline-offset: 2px; } }
+.chipActive { border-color: $color-primary-600; background: $color-primary-50; color: $color-primary-700; }
+.expandToggle { display: inline-grid; width: 1.5rem; height: 1.5rem; flex-shrink: 0; place-items: center; padding: 0; border: 1px solid $color-primary-200; border-radius: 50%; background: $color-neutral-0; color: $color-primary-600; cursor: pointer; transition: border-color .15s ease, background .15s ease, opacity .15s ease; svg { width: .9rem; height: .9rem; path { stroke: $color-primary-600; } } &:hover:not(:disabled) { border-color: $color-primary-400; background: $color-primary-50; } &:focus-visible { outline: 2px solid $color-primary-400; outline-offset: 2px; } &:disabled { opacity: .35; cursor: not-allowed; } }
+.reset { display: inline-flex; align-items: center; gap: .35rem; margin-left: auto; padding: .4rem .2rem; border: none; background: none; color: $color-primary-600; font-size: .8rem; font-weight: 700; cursor: pointer; svg { width: .9rem; height: .9rem; } &:hover { color: $color-error-500; } &:focus-visible { outline: 2px solid $color-primary-400; outline-offset: 2px; border-radius: .25rem; } }
+.activeFilters { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: 1rem 1.25rem; }
+.activeChip { display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .4rem .3rem .75rem; border: 1px solid $color-primary-200; border-radius: 99px; background: $color-primary-50; color: $color-primary-700; font-size: .78rem; font-weight: 650; button { display: grid; width: 1.125rem; height: 1.125rem; place-items: center; padding: 0; border: none; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; svg { width: .7rem; height: .7rem; } &:hover { background: $color-primary-100; } &:focus-visible { outline: 2px solid $color-primary-400; outline-offset: 1px; } } }
+@media (max-width: 640px) { .sortLabel, .sort { width: 100%; } }

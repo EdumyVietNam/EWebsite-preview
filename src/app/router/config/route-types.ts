@@ -15,6 +15,7 @@ export const RouteTitleKey = {
   Cart: "cart",
   HelpCenter: "helpCenter",
   Instructors: "instructors",
+  Courses: "courses",
   Exams: "exams",
   Profile: "profile",
   ProfileInformation: "profileInformation",

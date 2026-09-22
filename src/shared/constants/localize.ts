@@ -19,6 +19,7 @@ export const SP_CONSTANT = {
     cart: "pages.cart",
     helpCenter: "pages.helpCenter",
     instructors: "pages.instructors",
+    courses: "pages.courses",
     exams: "pages.exams",
     profileOverview: "pages.profileOverview",
     profileInformation: "pages.profileInformation",
