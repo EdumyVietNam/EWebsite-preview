@@ -6,7 +6,9 @@ import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import {
   ArrowRightMDIcon,
   BookOpenIcon,
+  ChatCircleDotsIcon,
   ChartLineIcon,
+  CheckIcon,
   ChevronRightMDIcon,
   ClockIcon,
   DoubleQuotesLIcon,
@@ -281,6 +283,51 @@ const HomePage = () => {
         </section>
 
         <section
+          className={styles.mentorSupport}
+          aria-labelledby="home-mentor-title"
+        >
+          <div className={styles.sectionInner}>
+            <div className={styles.mentorLayout}>
+              <div className={styles.mentorCopy} data-home-reveal>
+                <span className={styles.featureEyebrow}>{t("mentor.eyebrow")}</span>
+                <h2 id="home-mentor-title">{t("mentor.title")}</h2>
+                <p>{t("mentor.description")}</p>
+                <ul className={styles.mentorHighlights}>
+                  {(["conversation", "guidance", "confidence"] as const).map((id) => (
+                    <li key={id}>
+                      <CheckIcon aria-hidden focusable={false} />
+                      {t(`mentor.highlights.${id}`)}
+                    </li>
+                  ))}
+                </ul>
+                <Link className={styles.mentorAction} to={buildPath("/courses")}>
+                  {t("mentor.action")}
+                  <ArrowRightMDIcon aria-hidden focusable={false} />
+                </Link>
+              </div>
+              <div className={styles.mentorVisual} data-home-reveal data-reveal-order={1}>
+                <span className={styles.mentorVisualRing} aria-hidden="true" />
+                <img
+                  alt={t("mentor.imageAlt")}
+                  className={styles.mentorPortrait}
+                  decoding="async"
+                  height={600}
+                  loading="lazy"
+                  src="/chatInstructor.png"
+                  width={768}
+                />
+                <div className={styles.mentorPrompt}>
+                  <span className={styles.mentorPromptIcon}>
+                    <ChatCircleDotsIcon aria-hidden focusable={false} />
+                  </span>
+                  <span>{t("mentor.prompt")}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
           className={styles.partners}
           aria-labelledby="home-partners-title"
         >
@@ -305,6 +352,39 @@ const HomePage = () => {
                   <span className={styles.partnerName}>{name}</span>
                 </div>
               ))}
+            </div>
+          </div>
+        </section>
+
+        <section
+          className={styles.studentStory}
+          aria-labelledby="home-student-story-title"
+        >
+          <div className={styles.sectionInner}>
+            <div className={styles.studentStoryPanel}>
+              <div className={styles.studentVisual} data-home-reveal>
+                <span className={styles.studentVisualShape} aria-hidden="true" />
+                <img
+                  alt={t("studentStory.imageAlt")}
+                  className={styles.studentPortrait}
+                  decoding="async"
+                  height={728}
+                  loading="lazy"
+                  src="/studentReport.png"
+                  width={668}
+                />
+              </div>
+              <div className={styles.studentStoryCopy} data-home-reveal data-reveal-order={1}>
+                <span className={styles.featureEyebrow}>{t("studentStory.eyebrow")}</span>
+                <h2 id="home-student-story-title">{t("studentStory.title")}</h2>
+                <figure className={styles.studentQuote}>
+                  <DoubleQuotesLIcon aria-hidden focusable={false} />
+                  <blockquote>
+                    <p>{t("studentStory.quote")}</p>
+                  </blockquote>
+                  <figcaption>{t("studentStory.credit")}</figcaption>
+                </figure>
+              </div>
             </div>
           </div>
         </section>
