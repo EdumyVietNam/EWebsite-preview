@@ -1,40 +1,41 @@
-import type { RefreshTokenResponse } from '@/entities/dtos'
-import { authApi } from '@/entities/apis/authen-module/auth.api'
-import { profileApi } from '@/entities/apis/system-module/profile.api'
+import type { RefreshTokenResponse } from "@/entities/dtos/refresh-token-response";
+import { authApi } from "@/entities/apis/authen-module/auth.api";
+import { profileApi } from "@/entities/apis/system-module/profile.api";
+import { decodeAccessToken, isAccessTokenFresh } from "@/shared/auth/jwt";
+import { type CurrentUser } from "@/shared/auth/types";
 import {
-  decodeAccessToken,
-  isAccessTokenFresh,
-  type CurrentUser,
-} from '@/shared/auth'
-import { getAccessToken, useAuthStore, type AuthTokens } from '@/shared/stores'
+  getAccessToken,
+  useAuthStore,
+  type AuthTokens,
+} from "@/shared/stores/auth";
 
-type RefreshSession = (refreshToken: string) => Promise<RefreshTokenResponse>
-type LoadCurrentUser = () => Promise<CurrentUser>
+type RefreshSession = (refreshToken: string) => Promise<RefreshTokenResponse>;
+type LoadCurrentUser = () => Promise<CurrentUser>;
 
 const refreshSession: RefreshSession = (refreshToken) =>
-  authApi.refreshToken({ refreshToken })
+  authApi.refreshToken({ refreshToken });
 
-const loadCurrentUser: LoadCurrentUser = () => profileApi.getCurrent()
+const loadCurrentUser: LoadCurrentUser = () => profileApi.getCurrent();
 
 const establishSession = async (
   tokens: AuthTokens,
   loadUser: LoadCurrentUser,
 ) => {
-  useAuthStore.getState().stageTokens(tokens, 'refreshing')
-  if (!getAccessToken()) throw new Error('Access token is invalid')
+  useAuthStore.getState().stageTokens(tokens, "refreshing");
+  if (!getAccessToken()) throw new Error("Access token is invalid");
 
-  const currentUser = await loadUser()
-  useAuthStore.getState().completeAuthentication(currentUser)
-}
+  const currentUser = await loadUser();
+  useAuthStore.getState().completeAuthentication(currentUser);
+};
 
 export const initializeAuthSession = async (
   refresh: RefreshSession = refreshSession,
   loadUser: LoadCurrentUser = loadCurrentUser,
 ) => {
-  const state = useAuthStore.getState()
+  const state = useAuthStore.getState();
   const claims = state.accessToken
     ? decodeAccessToken(state.accessToken)
-    : null
+    : null;
 
   if (state.accessToken && claims && isAccessTokenFresh(claims)) {
     try {
@@ -44,23 +45,23 @@ export const initializeAuthSession = async (
           refreshToken: state.refreshToken,
         },
         loadUser,
-      )
+      );
     } catch {
-      useAuthStore.getState().clearTokens()
+      useAuthStore.getState().clearTokens();
     }
-    return
+    return;
   }
 
   if (!state.refreshToken) {
-    state.clearTokens()
-    return
+    state.clearTokens();
+    return;
   }
 
-  state.setSessionStatus('refreshing')
+  state.setSessionStatus("refreshing");
 
   try {
-    const response = await refresh(state.refreshToken)
-    if (!response.accessToken) throw new Error('Refresh response has no token')
+    const response = await refresh(state.refreshToken);
+    if (!response.accessToken) throw new Error("Refresh response has no token");
 
     await establishSession(
       {
@@ -68,13 +69,13 @@ export const initializeAuthSession = async (
         refreshToken: response.refreshToken,
       },
       loadUser,
-    )
+    );
   } catch {
-    useAuthStore.getState().clearTokens()
+    useAuthStore.getState().clearTokens();
   }
-}
+};
 
-let initializationPromise: Promise<void> | null = null
+let initializationPromise: Promise<void> | null = null;
 
 export const ensureAuthSession = (
   refresh?: RefreshSession,
@@ -83,10 +84,10 @@ export const ensureAuthSession = (
   if (!initializationPromise) {
     initializationPromise = initializeAuthSession(refresh, loadUser).finally(
       () => {
-        initializationPromise = null
+        initializationPromise = null;
       },
-    )
+    );
   }
 
-  return initializationPromise
-}
+  return initializationPromise;
+};

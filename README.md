@@ -49,7 +49,7 @@ open http://localhost:5173
 Project tổ chức code theo business feature thay vì tách riêng route-level page
 thành một layer kỹ thuật.
 
-``` structure
+```structure
 src/
 ├── app/                    # Application initialization
 │   ├── providers/          #  Provider composition (React Query, Ant Design)
@@ -61,7 +61,7 @@ src/
 ├── widgets/                # Reusable page sections
 │   ├── header/             # Thanh header
 │   ├── sidebar/            # Sidebar navigation
-│   └── page-header/        # Tiêu đề trang + breadcrumb
+│   └── page-header/        # Tiêu đề trang (nếu có)
 │
 ├── features/               # Business actions (use cases)
 │   ├── auth/               # Đăng nhập, đăng xuất
@@ -93,7 +93,7 @@ src/
 
 FSD enforce **strict one-way dependency** between layers:
 
-``` structure
+```structure
 app → features → widgets → entities → shared
 ```
 
@@ -130,7 +130,7 @@ CSS được chia làm 3 tầng rõ ràng:
 ## Routing
 
 Route nghiệp vụ được khai báo tập trung trong
-`src/app/router/config/route-config.tsx`; route builder trong cùng thư mục tự
+`src/app/router/route-config.tsx`; route builder trong `config/` tự
 nhóm route theo layout và policy. Ngoài thư mục `config`, router chỉ giữ
 `index.tsx` làm entry point. Không thêm page trực tiếp vào
 `createBrowserRouter`.
@@ -148,7 +148,8 @@ nhóm route theo layout và policy. Ngoài thư mục `config`, router chỉ gi�
 - Tất cả page được lazy load qua `config/route-components.ts`.
 - Hỗ trợ User, Admin/Maintainer, Instructor và Standalone layout.
 - Nếu không truyền `layout`, route dùng User layout.
-- Title, favicon, menu và breadcrumb dùng chung metadata route.
+- Title, favicon và menu dùng chung metadata route; breadcrumb mặc định ẩn,
+  bật theo từng route bằng `showInBreadcrumb: true`.
 - URL canonical có prefix ngôn ngữ, ví dụ `/vi/system-admin`.
 
 Hướng dẫn đầy đủ: [Layout và route config](./docs/layouts-and-route-config.md).
@@ -178,12 +179,12 @@ gắn policy mặc định; route User có thể dùng `requireAuth` hoặc `pol
 
 ## State Management
 
-| Type            | Tool                 | When to use                    |
-| --------------- | -------------------- | ------------------------------ |
-| Server state    | TanStack React Query | API data, caching, refetching  |
+| Type            | Tool                 | When to use                     |
+| --------------- | -------------------- | ------------------------------- |
+| Server state    | TanStack React Query | API data, caching, refetching   |
 | Global UI state | Zustand              | Auth, theme, shared preferences |
-| Local UI state  | React state          | Sidebar collapsed, drawer open |
-| Form state      | React Hook Form      | Form inputs, validation        |
+| Local UI state  | React state          | Sidebar collapsed, drawer open  |
+| Form state      | React Hook Form      | Form inputs, validation         |
 
 ### Nguyên tắc
 
@@ -197,8 +198,9 @@ Dự án có bốn Axios client độc lập trong `shared/api/axios.ts`. Mỗi 
 controller có một API object tương ứng trong `entities/apis`:
 
 ```ts
-import { authApi, courseApi } from "@/entities";
-import type { LoginRequest } from "@/entities";
+import { authApi } from "@/entities/apis/authen-module/auth.api";
+import { courseApi } from "@/entities/apis/course-module/course.api";
+import type { LoginRequest } from "@/entities/dtos/login-request";
 
 const login = (payload: LoginRequest) => authApi.login(payload);
 
@@ -210,12 +212,17 @@ Trong component/feature, ưu tiên dùng options factory để query key, API ca
 cache invalidation luôn đồng bộ:
 
 ```tsx
-import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
-  chatQueryOptions,
+  useInfiniteQuery,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
+import { chatQueryOptions } from "@/entities/queries/system-module/chat.query";
+import {
   courseMutationOptions,
   courseQueryOptions,
-} from "@/entities";
+} from "@/entities/queries/course-module/course.query";
 
 const courseQuery = useQuery(courseQueryOptions.getById(courseId));
 const messagesQuery = useInfiniteQuery(
@@ -255,13 +262,13 @@ const updateCourse = useMutation(courseMutationOptions.update(queryClient));
 - `buildEndpoint('/courses/:id', { id })` hỗ trợ dựng dynamic endpoint an toàn.
 - API upload nhận `UploadApiCallOptions` để theo dõi tiến độ; API download trả
   về `Blob`.
-- Request/response types được export từ `@/entities`; wire types dùng chung như
-  `ApiResponse` và `PagingResponse` được export từ `@/shared/types`.
+- Request/response và wire types dùng chung được import trực tiếp từ file khai
+  báo trong `@/entities/dtos`, `@/entities/viewmodels` hoặc `@/shared/types`.
 
 Token được lưu qua Zustand store:
 
 ```ts
-import { useAuthStore } from "@/shared/stores";
+import { useAuthStore } from "@/shared/stores/auth";
 
 useAuthStore.getState().setTokens({ accessToken, refreshToken });
 useAuthStore.getState().clearTokens();
@@ -284,11 +291,11 @@ Sử dụng `@` thay cho relative import:
 
 ```tsx
 // ✅ Đúng
-import { courseApiClient } from "@/shared/api";
-import { LoginForm } from "@/features/auth/login";
+import { courseApiClient } from "@/shared/api/axios";
+import { LoginForm } from "@/features/auth/login/_components/login-form";
 
 // ❌ Sai
-import { courseApiClient } from "../../../shared/api";
+import { courseApiClient } from "../../../shared/api/axios";
 ```
 
 Config trong `tsconfig.app.json` và `vite.config.ts`.
@@ -299,15 +306,15 @@ Config trong `tsconfig.app.json` và `vite.config.ts`.
 
 #### Files
 
-| Category            | Convention        | Example                           |
-| ------------------- | ----------------- | --------------------------------- |
-| React components    | `PascalCase.tsx`  | `LoginForm.tsx`, `UserAvatar.tsx` |
-| Hooks               | `camelCase.ts`    | `useAuth.ts`, `useDebounce.ts`    |
-| Utilities / helpers | `camelCase.ts`    | `formatDate.ts`, `cn.ts`          |
-| Constants / config  | `camelCase.ts`    | `endpoints.ts`, `env.ts`          |
-| Types               | `camelCase.ts`    | `api.ts`, `user.ts`               |
-| Barrel exports      | `index.ts`        | `index.ts` (mọi folder)           |
-| SCSS partials       | `_camelCase.scss` | `_variables.scss`, `_mixins.scss` |
+| Category              | Convention        | Example                           |
+| --------------------- | ----------------- | --------------------------------- |
+| React components      | `PascalCase.tsx`  | `LoginForm.tsx`, `UserAvatar.tsx` |
+| Hooks                 | `camelCase.ts`    | `useAuth.ts`, `useDebounce.ts`    |
+| Utilities / helpers   | `camelCase.ts`    | `formatDate.ts`, `cn.ts`          |
+| Constants / config    | `camelCase.ts`    | `endpoints.ts`, `env.ts`          |
+| Types                 | `camelCase.ts`    | `api.ts`, `user.ts`               |
+| Module entry có logic | `index.ts`        | `router/index.tsx`                |
+| SCSS partials         | `_camelCase.scss` | `_variables.scss`, `_mixins.scss` |
 
 #### Types & Interfaces
 
@@ -377,14 +384,14 @@ export default SubmitButton;
 ### Code style
 
 - TypeScript strict mode — không dùng `any`
-- Barrel exports (`index.ts`) cho mọi slice
+- Import trực tiếp từ file khai báo; chỉ `src/shared/icons/index.ts` dùng barrel được generate
 - Component là function + FC type, không dùng class components
 - Form validation bằng Zod schema
 - Import chỉ dùng path alias `@/`
 
 ### Folder conventions
 
-- Mỗi entity/feature/widget có `index.ts` re-export public API
+- Không tạo `index.ts` chỉ để re-export; giữ `index.ts` nếu file chứa logic hoặc type thật
 - UI files trong `ui/` subfolder
 - Types trong `types/` subfolder
 - API services trong `api/` subfolder

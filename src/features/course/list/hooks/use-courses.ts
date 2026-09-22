@@ -6,18 +6,16 @@ import {
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
-import {
-  catCourseTypeQueryOptions,
-  catSubjectCategoryQueryOptions,
-  catTagQueryOptions,
-  courseMutationOptions,
-  courseQueryOptions,
-} from "@/entities";
-import { getApiError } from "@/shared/api";
+import { catCourseTypeQueryOptions } from "@/entities/queries/system-module/cat-course-type.query";
+import { catSubjectCategoryQueryOptions } from "@/entities/queries/system-module/cat-subject-category.query";
+import { catTagQueryOptions } from "@/entities/queries/system-module/cat-tag.query";
+import { courseMutationOptions, courseQueryOptions } from "@/entities/queries/course-module/course.query";
+import { getApiError } from "@/shared/api/api-error";
 import { SP_CONSTANT } from "@/shared/constants/localize";
-import { useLocaleRouter, useTranslationCustom } from "@/shared/hooks";
-import { useAuthStore } from "@/shared/stores";
-import { toast } from "@/shared/ui";
+import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
+import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
+import { useAuthStore } from "@/shared/stores/auth";
+import { toast } from "@/shared/ui/toast/toast-store";
 
 export type CourseSortKey = "newest" | "oldest" | "priceAsc" | "priceDesc";
 

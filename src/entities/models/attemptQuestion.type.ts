@@ -1,4 +1,4 @@
-import type { BaseEntity } from '@/shared/types'
+import type { BaseEntity } from '@/shared/types/base-entity'
 import type { ExamAttempt } from './examAttempt.type'
 import type { Question } from './question.type'
 

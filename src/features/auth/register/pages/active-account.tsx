@@ -1,10 +1,11 @@
 import { useEffect, useRef } from 'react'
 import { useMutation } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
-import { authMutationOptions } from '@/entities'
-import { getApiError } from '@/shared/api'
+import { authMutationOptions } from '@/entities/queries/authen-module/auth.query'
+import { getApiError } from '@/shared/api/api-error'
 import { SP_CONSTANT } from '@/shared/constants/localize'
-import { useLocaleRouter, useTranslationCustom } from '@/shared/hooks'
+import { useLocaleRouter } from '@/shared/hooks/use-locale-router'
+import { useTranslationCustom } from '@/shared/hooks/use-translation-custom'
 import {
   CircleCheckIcon,
   OctagonWarningIcon,

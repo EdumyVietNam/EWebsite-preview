@@ -1,6 +1,7 @@
 import { mutationOptions, queryOptions, type QueryClient, type QueryKey } from '@tanstack/react-query'
-import type { ApiCallOptions } from '@/shared/api'
-import type { PagingRequest, PagingResponse } from '@/shared/types'
+import type { ApiCallOptions } from '@/shared/api/options'
+import type { PagingRequest } from '@/shared/types/paging-request'
+import type { PagingResponse } from '@/shared/types/paging-response'
 import { invalidateKeys, type IdPayload } from '@/entities/queries/shared'
 
 interface CatalogApi<TCreate, TUpdate, TResponse> {

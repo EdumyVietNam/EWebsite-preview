@@ -1,11 +1,11 @@
-import { useEffect, type FC, type ReactNode } from 'react'
-import { SP_CONSTANT } from '@/shared/constants/localize'
-import { useTranslationCustom } from '@/shared/hooks'
-import { useAuthStore } from '@/shared/stores'
-import { ensureAuthSession } from './auth-session'
+import { useEffect, type FC, type ReactNode } from "react";
+import { SP_CONSTANT } from "@/shared/constants/localize";
+import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
+import { useAuthStore } from "@/shared/stores/auth";
+import { ensureAuthSession } from "./auth-session";
 
 interface AuthSessionProviderProps {
-  children: ReactNode
+  children: ReactNode;
 }
 
 export const AuthSessionProvider: FC<AuthSessionProviderProps> = ({
@@ -13,27 +13,27 @@ export const AuthSessionProvider: FC<AuthSessionProviderProps> = ({
 }) => {
   const { t } = useTranslationCustom({
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.session,
-  })
-  const hasHydrated = useAuthStore((state) => state.hasHydrated)
-  const sessionStatus = useAuthStore((state) => state.sessionStatus)
+  });
+  const hasHydrated = useAuthStore((state) => state.hasHydrated);
+  const sessionStatus = useAuthStore((state) => state.sessionStatus);
 
   useEffect(() => {
-    if (hasHydrated && sessionStatus === 'hydrating') {
-      void ensureAuthSession()
+    if (hasHydrated && sessionStatus === "hydrating") {
+      void ensureAuthSession();
     }
-  }, [hasHydrated, sessionStatus])
+  }, [hasHydrated, sessionStatus]);
 
   if (
     !hasHydrated ||
-    sessionStatus === 'hydrating' ||
-    sessionStatus === 'refreshing'
+    sessionStatus === "hydrating" ||
+    sessionStatus === "refreshing"
   ) {
     return (
       <div className="flex min-h-screen items-center justify-center">
-        {t('restoring')}
+        {t("restoring")}
       </div>
-    )
+    );
   }
 
-  return children
-}
+  return children;
+};

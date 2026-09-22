@@ -1,20 +1,16 @@
-import type {
-  AuthResponse,
-  ChangePasswordRequest,
-  ForgotPasswordRequest,
-  LoginRequest,
-  RefreshTokenRequest,
-  RefreshTokenResponse,
-  RegisterRequest,
-  ResetPasswordRequest,
-} from "@/entities/dtos";
-import type { UserResponse } from "@/entities/viewmodels";
-import {
-  authApiClient,
-  buildEndpoint,
-  createApiRequester,
-  type ApiCallOptions,
-} from "@/shared/api";
+import type { AuthResponse } from "@/entities/dtos/auth-response";
+import type { ChangePasswordRequest } from "@/entities/dtos/change-password-request";
+import type { ForgotPasswordRequest } from "@/entities/dtos/forgot-password-request";
+import type { LoginRequest } from "@/entities/dtos/login-request";
+import type { RefreshTokenRequest } from "@/entities/dtos/refresh-token-request";
+import type { RefreshTokenResponse } from "@/entities/dtos/refresh-token-response";
+import type { RegisterRequest } from "@/entities/dtos/register-request";
+import type { ResetPasswordRequest } from "@/entities/dtos/reset-password-request";
+import type { UserResponse } from "@/entities/viewmodels/user-response";
+import { authApiClient } from "@/shared/api/axios";
+import { buildEndpoint } from "@/shared/api/endpoints";
+import { createApiRequester } from "@/shared/api/request";
+import { type ApiCallOptions } from "@/shared/api/options";
 
 const authRequest = createApiRequester(authApiClient);
 const authPath = "/api/v2/Auth";

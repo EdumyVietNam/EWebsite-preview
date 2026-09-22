@@ -1,6 +1,6 @@
-import { Dialog } from "@/shared/components";
+import { Dialog } from "@/shared/components/dialog/dialog";
 import { SP_CONSTANT } from "@/shared/constants/localize";
-import { useTranslationCustom } from "@/shared/hooks";
+import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import { CircleWarningIcon } from "@/shared/icons";
 import styles from "./catalog-delete-dialog.module.scss";
 

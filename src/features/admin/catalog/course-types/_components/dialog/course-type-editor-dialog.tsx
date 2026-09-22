@@ -1,12 +1,14 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
-import type { CreateCourseTypeRequest } from "@/entities/dtos";
-import type { CourseTypeResponse } from "@/entities/viewmodels";
-import { Button, Dialog, DialogActions, ToggleSwitch } from "@/shared/components";
+import type { CreateCourseTypeRequest } from "@/entities/dtos/create-course-type-request";
+import type { CourseTypeResponse } from "@/entities/viewmodels/course-type-response";
+import { Button } from "@/shared/components/button/button";
+import { Dialog, DialogActions } from "@/shared/components/dialog/dialog";
+import { ToggleSwitch } from "@/shared/components/toggle-switch/toggle-switch";
 import { GeneralStatus } from "@/shared/constants";
 import { SP_CONSTANT } from "@/shared/constants/localize";
-import { useTranslationCustom } from "@/shared/hooks";
+import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import styles from "./course-type-editor-dialog.module.scss";
 
 export type CourseTypeEditorState =

@@ -3,7 +3,7 @@ import type {
   ExamType,
   GeneralStatus,
 } from '@/shared/constants'
-import type { ISODateString } from '@/shared/types'
+import type { ISODateString } from '@/shared/types/iso-date-string'
 
 /** Backend: CourseManagement ExamVM. */
 export interface ExamResponse {

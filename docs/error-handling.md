@@ -6,13 +6,13 @@ Mọi HTTP failure đi qua `getApiError()` để UI không phụ thuộc shape A
 shape lỗi riêng của từng backend module.
 
 ```ts
-import { getApiError } from '@/shared/api'
+import { getApiError } from "@/shared/api/api-error";
 
 try {
-  await mutation.mutateAsync(payload)
+  await mutation.mutateAsync(payload);
 } catch (cause) {
-  const error = getApiError(cause)
-  showError(error.message)
+  const error = getApiError(cause);
+  showError(error.message);
 }
 ```
 
@@ -21,32 +21,32 @@ try {
 
 ## ApiError fields
 
-| Field | Ý nghĩa |
-| --- | --- |
-| `kind` | Nhóm lỗi ổn định để UI quyết định hành vi |
-| `message` | Backend message hoặc fallback tiếng Việt |
-| `status` | HTTP status nếu có response |
-| `code` | Backend/transport code nếu có |
-| `details` | Chi tiết raw đã normalize |
-| `fieldErrors` | `Record<string, string[]>` cho validation |
-| `requestId` | `x-request-id` hoặc `x-correlation-id` |
-| `cause` | Lỗi gốc để debug, không hiển thị trực tiếp |
+| Field         | Ý nghĩa                                    |
+| ------------- | ------------------------------------------ |
+| `kind`        | Nhóm lỗi ổn định để UI quyết định hành vi  |
+| `message`     | Backend message hoặc fallback tiếng Việt   |
+| `status`      | HTTP status nếu có response                |
+| `code`        | Backend/transport code nếu có              |
+| `details`     | Chi tiết raw đã normalize                  |
+| `fieldErrors` | `Record<string, string[]>` cho validation  |
+| `requestId`   | `x-request-id` hoặc `x-correlation-id`     |
+| `cause`       | Lỗi gốc để debug, không hiển thị trực tiếp |
 
 ## Kind mapping
 
-| Kind | Nguồn thường gặp | UI khuyến nghị |
-| --- | --- | --- |
-| `validation` | 400, 422 | Map field/root errors |
-| `unauthorized` | 401 | Để interceptor khôi phục/clear session |
-| `forbidden` | 403 | Thông báo không đủ quyền |
-| `not-found` | 404 | Empty/not-found page tùy context |
-| `conflict` | 409 | Báo dữ liệu đã thay đổi/trùng |
-| `rate-limit` | 429 | Báo thử lại sau, hạn chế spam |
-| `timeout` | ECONNABORTED/ETIMEDOUT | Cho retry có chủ đích |
-| `network` | Không có response | Kiểm tra kết nối/backend/CORS/TLS |
-| `cancelled` | Abort | Thường không thông báo |
-| `server` | 5xx | Generic error + request ID |
-| `unknown` | Shape/status khác | Generic fallback và logging |
+| Kind           | Nguồn thường gặp       | UI khuyến nghị                         |
+| -------------- | ---------------------- | -------------------------------------- |
+| `validation`   | 400, 422               | Map field/root errors                  |
+| `unauthorized` | 401                    | Để interceptor khôi phục/clear session |
+| `forbidden`    | 403                    | Thông báo không đủ quyền               |
+| `not-found`    | 404                    | Empty/not-found page tùy context       |
+| `conflict`     | 409                    | Báo dữ liệu đã thay đổi/trùng          |
+| `rate-limit`   | 429                    | Báo thử lại sau, hạn chế spam          |
+| `timeout`      | ECONNABORTED/ETIMEDOUT | Cho retry có chủ đích                  |
+| `network`      | Không có response      | Kiểm tra kết nối/backend/CORS/TLS      |
+| `cancelled`    | Abort                  | Thường không thông báo                 |
+| `server`       | 5xx                    | Generic error + request ID             |
+| `unknown`      | Shape/status khác      | Generic fallback và logging            |
 
 ## Message resolution
 
@@ -63,19 +63,19 @@ Backend field name có thể khác casing/form name; tạo mapping explicit nế
 ## Query error UI
 
 ```tsx
-const query = useQuery(courseQueryOptions.getById(id))
+const query = useQuery(courseQueryOptions.getById(id));
 
-if (query.isPending) return <Loading />
+if (query.isPending) return <Loading />;
 if (query.isError) {
-  const error = getApiError(query.error)
-  if (error.kind === 'not-found') return <NotFound />
+  const error = getApiError(query.error);
+  if (error.kind === "not-found") return <NotFound />;
   return (
     <ErrorState
       message={error.message}
       requestId={error.requestId}
       onRetry={() => query.refetch()}
     />
-  )
+  );
 }
 ```
 

@@ -1,4 +1,5 @@
-import type { ISODateString, UUID } from '@/shared/types'
+import type { ISODateString } from '@/shared/types/iso-date-string'
+import type { UUID } from '@/shared/types/uuid'
 import type { ApplicationUser } from './applicationUser.type'
 import type { Conversation } from './conversation.type'
 

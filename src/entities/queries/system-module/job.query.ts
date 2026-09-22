@@ -1,6 +1,6 @@
 import { queryOptions } from '@tanstack/react-query'
 import { systemJobApi } from '@/entities/apis/system-module/job.api'
-import { systemQueryKeys } from '@/shared/api'
+import { systemQueryKeys } from '@/shared/api/query-keys/system-query-keys'
 
 const POLL_INTERVAL_MS = 1_500
 

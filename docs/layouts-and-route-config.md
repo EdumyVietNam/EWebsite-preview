@@ -25,8 +25,8 @@ src/app/router/
 ```
 
 `src/app/router/index.tsx` sở hữu `createBrowserRouter`, render
-`RouterProvider` qua `AppRouter`, đồng thời export `RequireAuth` và
-`RequirePolicy` cho các trường hợp cần dùng bên ngoài route builder.
+`RouterProvider` qua `AppRouter`. Nếu cần dùng guard ngoài route builder, import
+trực tiếp từ `src/app/router/config/route-guards.tsx`.
 
 ## Route tree và locale
 
@@ -71,19 +71,21 @@ Không tự nối `/${language}` trong page hoặc component.
 
 ## Route hiện có
 
-| ID            | Path tương đối     | URL ví dụ              | Layout       | Quyền truy cập            | `showInBreadcrumb` |
-| ------------- | ------------------ | ---------------------- | ------------ | ------------------------- | ------------------ |
-| `home`        | index              | `/vi`                  | `User`       | Public                    | Có                 |
-| `instructors` | `instructors`      | `/vi/instructors`      | `User`       | Public                    | Không              |
-| `help-center` | `help-center`      | `/vi/help-center`      | `User`       | Public                    | Không              |
-| `login`       | `login`            | `/vi/login`            | `Standalone` | Public                    | Không              |
-| `management`  | `system-admin`     | `/vi/system-admin`     | `Admin`      | Admin hoặc Maintainer     | Có                 |
-| `teaching`    | `instructor-panel` | `/vi/instructor-panel` | `Instructor` | Public (`policy: Public`) | Có                 |
-| `not-found`   | `*`                | `/vi/<unknown>`        | `Standalone` | Public                    | Không              |
+Các nhóm route được khai báo trong `src/app/router/route-config.tsx`:
 
-Các route trên lấy page từ `config/route-components.ts` bằng `lazy()`.
-Hiện chỉ `management` có page trong khu vực Admin. 18 mục quản trị khác chỉ là
-menu disabled, chưa được đăng ký route.
+| Nhóm           | Route tiêu biểu                                                           | Layout       | Quyền truy cập                                         |
+| -------------- | ------------------------------------------------------------------------- | ------------ | ------------------------------------------------------ |
+| Public         | `home`, `instructors`, `help-center`, `courses`, `course-detail`, `exams` | `User`       | Không cần đăng nhập                                    |
+| User           | `cart`, `profile` và các route `profile-*`                                | `User`       | `requireAuth: true`                                    |
+| Xác thực       | `login`, `register`, đặt lại mật khẩu và callback                         | `Standalone` | Không có guard mặc định                                |
+| Quản trị       | `management`, `admin-*`                                                   | `Admin`      | Admin hoặc Maintainer; một số route có policy chặt hơn |
+| Giảng viên     | `teaching`                                                                | `Instructor` | Instructor                                             |
+| Không tìm thấy | `not-found`                                                               | `Standalone` | Không có guard mặc định                                |
+
+Page được lazy import từ `config/route-components.ts`. Hiện tất cả route
+đều không khai báo `showInBreadcrumb` hoặc `breadcrumbParentId`, vì vậy không
+layout nào hiển thị breadcrumb. Hai field này được giữ trong contract để bật
+theo từng route khi cần.
 
 ## Các layout
 
@@ -103,16 +105,15 @@ Nếu không truyền `layout`, route dùng `AppLayout.User`.
 - render nhánh route hiện tại qua `Outlet`.
 
 `UserLayout` có navbar responsive, content và footer lấy từ thiết kế
-`Design/Web/Home`. Navbar có Trang chủ, Giảng viên và Help Center là liên kết hoạt động;
-các mục Khóa học, Bài thi, tìm kiếm, giỏ hàng và thông báo hiện
-chưa có route/chức năng nên được hiển thị ở trạng thái chưa khả dụng. Menu
+`Design/Web/Home`. Navbar liên kết tới các route public và giỏ hàng; các tính
+năng chưa có route hoặc chưa hoàn thiện được hiển thị ở trạng thái chưa khả dụng. Menu
 mobile nằm trong drawer. Khu vực tài khoản lấy user từ auth store và dùng
 luồng logout hiện có. Header và vùng content dùng chung gutter ngang; khi
 route bật `leftSide`/`rightSide`, ba vùng nội dung vẫn nằm trong gutter này.
 Route `/instructors` giới thiệu chương trình giảng viên cho khách/học viên;
 người có role `Instructor` được chuyển tới `/instructor-panel`.
 `AdminLayout` và `InstructorLayout` dùng cùng kiểu shell: sidebar trên desktop,
-drawer trên mobile, breadcrumb, language switcher và footer. Admin sidebar có
+drawer trên mobile, vùng breadcrumb tùy chọn trong `main`, language switcher và footer. Admin sidebar có
 các nhóm quyền, 12 danh mục `CAT_` từ SystemManagementModule, khóa học, đề thi
 và doanh thu. Có thể nhấn tiêu đề nhóm để mở/đóng các nav item; mục chưa có
 màn hình nghiệp vụ được hiển thị disabled và không có route. Trạng thái drawer
@@ -162,7 +163,7 @@ những điều kiện này.
 | `favicon`            | `string`, tùy chọn              | Dùng URL asset mà browser truy cập được, thường từ `public`; mặc định `/favicon.png`      | Cho phép một route dùng favicon riêng                                      | `createRouteHandle()` ghi URL vào metadata; `RouteHead` lấy metadata của match sâu nhất và cập nhật thẻ `link[rel~="icon"]`                                                                                            |
 | `navigationIcon`     | `ReactNode`, tùy chọn           | Dùng icon React từ `@/shared/icons`, không dùng URL favicon                               | Hiển thị icon cạnh label trong navigation                                  | `useLayoutNavigation()` cung cấp icon cho layout. Field này không tự đưa route vào menu; vẫn phải thêm `id` vào danh sách navigation tương ứng                                                                         |
 | `breadcrumbParentId` | `string`, tùy chọn              | Phải trỏ tới một route `id` tồn tại và không được tạo chuỗi cha có vòng lặp               | Tạo quan hệ cha-con logic cho breadcrumb khi URL vẫn được khai báo phẳng   | `useRouteBreadcrumbs()` lần theo ID này trong `appRoutes`, đưa các route cha lên đầu chuỗi và tạo link có locale. Field này không tạo nested route, không đổi URL và không kế thừa guard                               |
-| `showInBreadcrumb`   | `boolean`, tùy chọn             | Mặc định `true`; đặt `false` cho route không muốn hiển thị breadcrumb                     | Bật hoặc tắt toàn bộ breadcrumb của route hiện tại                         | `useRouteBreadcrumbs()` trả mảng rỗng nếu metadata của match sâu nhất có giá trị `false`. Field này không ảnh hưởng title, navigation hoặc quyền truy cập                                                              |
+| `showInBreadcrumb`   | `boolean`, tùy chọn             | Mặc định `false`; chỉ `true` mới bật breadcrumb                                           | Bật hoặc tắt toàn bộ breadcrumb của route hiện tại                         | `useRouteBreadcrumbs()` trả mảng rỗng nếu metadata của match sâu nhất không phải `true`. Field này không ảnh hưởng title, navigation hoặc quyền truy cập                                                               |
 | `leftSide`           | `boolean`, tùy chọn             | Mặc định `false`; chỉ áp dụng cho `UserLayout`                                            | Bật cột bên trái của vùng nội dung public                                  | `UserLayout` đọc metadata của route hiện tại và render vùng `left` bên cạnh `main`; trên màn hình hẹp, vùng này xếp sau `main`                                                                                         |
 | `rightSide`          | `boolean`, tùy chọn             | Mặc định `false`; chỉ áp dụng cho `UserLayout`                                            | Bật cột bên phải của vùng nội dung public                                  | `UserLayout` đọc metadata của route hiện tại và render vùng `right` bên cạnh `main`; trên màn hình hẹp, vùng này xếp sau `main`                                                                                        |
 | `leftSideContent`    | `ReactNode`, tùy chọn           | Chỉ render khi `leftSide: true`                                                           | Nội dung của cột bên trái                                                  | Khai báo component hoặc JSX trong route config; nếu bỏ trống, cột trái vẫn được dành chỗ nhưng không có nội dung                                                                                                       |
@@ -199,15 +200,15 @@ còn navigation icon là React node.
 ### Luồng áp dụng một route config
 
 1. `appRoutes` cung cấp khai báo gốc cho `buildConfiguredRoutes()`.
-2. Route builder xác định `layout` mặc định, tạo metadata và điền giá trị mặc
-   định cho `favicon`, `showInBreadcrumb`.
+2. Route builder xác định `layout` mặc định, tạo metadata; `favicon` mặc định
+   là `/favicon.png`, còn `showInBreadcrumb` mặc định là `false`.
 3. Route được đưa vào nhánh layout tương ứng và được bọc guard theo
    `requireAuth`, `policy` hoặc policy mặc định của layout.
 4. Khi URL match, React Router render `element`; `RootLayout` cung cấp
    `Suspense` cho page/layout lazy.
 5. `RouteHead` đọc metadata của match sâu nhất để cập nhật title và favicon.
-6. Layout dùng danh sách route ID để tạo menu; Admin và Instructor dùng metadata
-   để tạo breadcrumb.
+6. Layout dùng danh sách route ID để tạo menu. User, Admin và Instructor chỉ
+   render breadcrumb trong `main` nếu route hiện tại bật cờ tương ứng.
 
 ### Các tổ hợp thường dùng
 
@@ -339,8 +340,8 @@ requireAuth: true,
 Route User cần policy riêng dùng `policy` thay cho `requireAuth`. Route
 Instructor tự kế thừa `InstructorOnly` khi dùng `AppLayout.Instructor`, trừ
 khi route khai báo `policy: AuthorizationPolicy.Public`. Policy này mở trang ở
-mọi môi trường, không làm API backend thành public. Route `teaching` hiện dùng
-`Public` để mọi người xem được trang giảng viên.
+mọi môi trường, không làm API backend thành public. Route `teaching` hiện không
+khai báo `Public` nên chỉ Instructor được truy cập.
 
 ### 5. Thêm vào navigation nếu cần
 
@@ -385,16 +386,17 @@ route config.
 ## Navigation và breadcrumb
 
 Danh sách Admin nằm trong `src/app/router/admin-navigation.tsx` cùng các nhóm
-menu có thể mở/đóng. Chỉ `management` là route đang hoạt động; các mục chưa có
-page không được đăng ký vào router. Danh sách Instructor và User nằm trong
+menu có thể mở/đóng. Mục có `routeId` trỏ tới route đã đăng ký là liên kết;
+mục chưa có route ở trạng thái disabled. Danh sách Instructor và User nằm trong
 `src/app/router/route-config.tsx`:
 
 ```ts
-ADMIN_NAVIGATION_GROUPS;
-ADMIN_NAVIGATION_ROUTE_IDS;
 INSTRUCTOR_NAVIGATION_ROUTE_IDS;
 USER_NAVIGATION_ROUTE_IDS;
 ```
+
+`ADMIN_NAVIGATION_GROUPS` và `ADMIN_NAVIGATION_ROUTE_IDS` được export từ
+`admin-navigation.tsx`.
 
 `AdminLayout` chỉ tạo liên kết cho những mục có route thực tế.
 `useLayoutNavigation()` bỏ qua ID không tồn tại và tạo path có locale cho các
@@ -405,12 +407,45 @@ locale trong URL.
 `useRouteBreadcrumbs()`:
 
 - lấy metadata của route match sâu nhất;
-- lần theo `breadcrumbParentId` qua `appRoutes`;
-- dịch title và tạo URL có locale cho từng phần tử;
-- trả về mảng rỗng khi route hiện tại có `showInBreadcrumb: false`.
+- trả về mảng rỗng nếu route hiện tại không khai báo chính xác
+  `showInBreadcrumb: true` (bỏ trống hoặc `false` đều ẩn);
+- nếu được bật, lần theo `breadcrumbParentId` qua `appRoutes`;
+- dịch title và tạo URL có locale cho từng phần tử.
 
-Breadcrumb được render trong Admin và Instructor layout.
-`breadcrumbParentId` là quan hệ logic; route URL không cần được khai báo nested.
+`UserLayout`, `AdminLayout` và `InstructorLayout` render component
+`AppBreadcrumb` từ `src/shared/components/breadcrumb` ở đầu `main`, trước
+`Outlet`. Khi hook trả về mảng rỗng, vùng breadcrumb không được render; Admin
+và Instructor giữ lại padding đầu nội dung như khi chưa bật breadcrumb.
+`Standalone` không có layout chứa breadcrumb.
+
+### Bật breadcrumb cho một route
+
+Trong `src/app/router/route-config.tsx`, thêm `showInBreadcrumb: true` vào
+route muốn hiển thị. Thêm `breadcrumbParentId` khi cần đường dẫn cha:
+
+```tsx
+{
+  id: "course-detail",
+  path: "courses/:id",
+  titleKey: RouteTitleKey.CourseDetail,
+  element: <CourseDetailPage />,
+  showInBreadcrumb: true,
+  breadcrumbParentId: "courses",
+}
+```
+
+Ví dụ này sẽ hiển thị `Khóa học / Chi tiết khóa học`; nhãn lấy từ `titleKey`
+trong cả hai file locale. `breadcrumbParentId` trỏ tới `id` route, không phải
+URL. Nếu bỏ `breadcrumbParentId`, breadcrumb chỉ có route hiện tại. Muốn có
+nhiều cấp, khai báo tiếp `breadcrumbParentId` trên từng route cha; không tạo
+vòng lặp. Route cha vẫn có thể xuất hiện trong chuỗi của route con khi chính
+route cha không bật `showInBreadcrumb` — cờ chỉ quyết định breadcrumb của
+route đang truy cập. Link cha được tạo có prefix locale; phần tử cuối là nhãn
+trang hiện tại, không phải link.
+
+Hiện chưa route nào bật cờ hoặc khai báo quan hệ cha. Không render thêm
+breadcrumb hard-code trong từng page; thay đổi nhãn qua `titleKey`/locale và
+thay đổi cấu trúc qua `breadcrumbParentId` trong route config.
 
 ## Điều hướng sau login
 
@@ -431,25 +466,25 @@ trước khi navigate.
 
 ## File liên quan
 
-| File                                         | Trách nhiệm                                               |
-| -------------------------------------------- | --------------------------------------------------------- |
-| `src/app/router/index.tsx`                   | Browser router, locale route tree và public guard exports |
-| `src/app/router/route-config.tsx`            | Route config, favicon mặc định và danh sách navigation    |
-| `src/app/router/config/route-types.ts`       | Layout, title key và contract config/metadata             |
-| `src/app/router/config/route-components.ts`  | Lazy import page                                          |
-| `src/app/router/config/layout-components.ts` | Lazy import layout                                        |
-| `src/app/router/config/route-builder.tsx`    | Chuyển config thành route tree, layout và guard           |
-| `src/app/router/config/route-guards.tsx`     | Auth/policy guard và login redirect                       |
-| `src/app/router/config/route-navigation.ts`  | Menu selection và breadcrumb                              |
-| `src/app/router/config/route-head.tsx`       | Document title và favicon                                 |
-| `src/app/router/config/locale-routing.tsx`   | Locale boundary và canonical redirect                     |
-| `src/app/layouts/<layout-name>/`             | Component, style và public export của từng loại layout    |
-| `src/app/layouts/_components/`               | Component và style dùng chung giữa nhiều layout           |
-| `src/shared/hooks/use-locale-router.ts`      | Tạo path theo locale và expose navigation helpers         |
-| `src/shared/auth/authorization.ts`           | Policy mapping và landing path theo role                  |
-| `src/shared/icons/index.ts`                  | Public API SVG icon được sinh tự động                     |
-| `src/shared/utils/safe-return-url.ts`        | Kiểm tra an toàn cho `returnUrl`                          |
-| `scripts/generate-icon-exports.mjs`          | Sinh và kiểm tra named exports cho thư viện icon          |
+| File                                         | Trách nhiệm                                            |
+| -------------------------------------------- | ------------------------------------------------------ |
+| `src/app/router/index.tsx`                   | Browser router và locale route tree                    |
+| `src/app/router/route-config.tsx`            | Route config, favicon mặc định và danh sách navigation |
+| `src/app/router/config/route-types.ts`       | Layout, title key và contract config/metadata          |
+| `src/app/router/config/route-components.ts`  | Lazy import page                                       |
+| `src/app/router/config/layout-components.ts` | Lazy import layout                                     |
+| `src/app/router/config/route-builder.tsx`    | Chuyển config thành route tree, layout và guard        |
+| `src/app/router/config/route-guards.tsx`     | Auth/policy guard và login redirect                    |
+| `src/app/router/config/route-navigation.ts`  | Menu selection và breadcrumb                           |
+| `src/app/router/config/route-head.tsx`       | Document title và favicon                              |
+| `src/app/router/config/locale-routing.tsx`   | Locale boundary và canonical redirect                  |
+| `src/app/layouts/<layout-name>/`             | Component, style và public export của từng loại layout |
+| `src/app/layouts/_components/`               | Component và style dùng chung giữa nhiều layout        |
+| `src/shared/hooks/use-locale-router.ts`      | Tạo path theo locale và expose navigation helpers      |
+| `src/shared/auth/authorization.ts`           | Policy mapping và landing path theo role               |
+| `src/shared/icons/index.ts`                  | Public API SVG icon được sinh tự động                  |
+| `src/shared/utils/safe-return-url.ts`        | Kiểm tra an toàn cho `returnUrl`                       |
+| `scripts/generate-icon-exports.mjs`          | Sinh và kiểm tra named exports cho thư viện icon       |
 
 ## Checklist route mới
 
@@ -461,6 +496,7 @@ trước khi navigate.
 - Layout, `requireAuth` và `policy` phù hợp với nhóm người dùng.
 - Route ID được thêm vào navigation nếu cần hiển thị trong menu.
 - Navigation icon được import từ `@/shared/icons` và đánh dấu decorative.
+- Breadcrumb chỉ hiển thị khi route khai báo `showInBreadcrumb: true`.
 - `breadcrumbParentId` trỏ tới route ID tồn tại nếu được khai báo.
 - Không hardcode localized URL, translated title hoặc role string trong page.
 - `npm run icons:check`, `npm run lint` và `npm run build` đều pass.

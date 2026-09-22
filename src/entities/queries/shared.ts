@@ -1,5 +1,5 @@
 import type { QueryClient, QueryKey } from '@tanstack/react-query'
-import type { ApiCallOptions, UploadApiCallOptions } from '@/shared/api'
+import type { ApiCallOptions, UploadApiCallOptions } from '@/shared/api/options'
 
 export interface IdPayload<TPayload> {
   id: number

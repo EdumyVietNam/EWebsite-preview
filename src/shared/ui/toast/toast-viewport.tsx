@@ -1,5 +1,5 @@
 import { SP_CONSTANT } from '@/shared/constants/localize'
-import { useTranslationCustom } from '@/shared/hooks'
+import { useTranslationCustom } from '@/shared/hooks/use-translation-custom'
 import { CircleCheckIcon, OctagonWarningIcon } from '@/shared/icons'
 import { useToastStore } from './toast-store'
 import styles from './toast.module.scss'

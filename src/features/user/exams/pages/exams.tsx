@@ -1,14 +1,16 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Alert, Input, Skeleton } from "antd";
-import { examQueryOptions } from "@/entities";
-import { Button } from "@/shared/components";
+import { examQueryOptions } from "@/entities/queries/course-module/exam.query";
+import { Button } from "@/shared/components/button/button";
 import { SP_CONSTANT } from "@/shared/constants/localize";
-import { useLocaleRouter, useTranslationCustom } from "@/shared/hooks";
+import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
+import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import { FileDocumentIcon } from "@/shared/icons";
-import { formatDate, formatNumber } from "@/shared/lib/i18n";
-import { ProfileCollectionLayout, ProfileCollectionPagination } from "@/features/user/_components/collection";
-import { ProfileEmptyState } from "@/features/user/_components/feedback";
+import { formatDate, formatNumber } from "@/shared/lib/i18n/formatters";
+import { ProfileCollectionLayout } from "@/features/user/_components/collection/profile-collection-layout";
+import { ProfileCollectionPagination } from "@/features/user/_components/collection/profile-collection-pagination";
+import { ProfileEmptyState } from "@/features/user/_components/feedback/profile-empty-state";
 import styles from "./exams.module.scss";
 
 const pageSize = 6;

@@ -2,13 +2,13 @@
 
 ## Phân loại contract
 
-| Loại | Vị trí | Ý nghĩa |
-| --- | --- | --- |
-| Model/entity | `src/entities/models/*.type.ts` | Graph database chuẩn từ System Management |
-| Request DTO | `src/entities/dtos/<name>/index.ts` | Body/query object gửi backend |
-| View model | `src/entities/viewmodels/<name>/index.ts` | Payload trả về cho browser/SignalR |
-| Shared wire type | `src/shared/types/*.ts` | Envelope, paging, date, UUID, base entity |
-| Enum-like constant | `src/shared/constants/index.ts` | Giá trị runtime khớp enum backend |
+| Loại               | Vị trí                                    | Ý nghĩa                                   |
+| ------------------ | ----------------------------------------- | ----------------------------------------- |
+| Model/entity       | `src/entities/models/*.type.ts`           | Graph database chuẩn từ System Management |
+| Request DTO        | `src/entities/dtos/<name>/index.ts`       | Body/query object gửi backend             |
+| View model         | `src/entities/viewmodels/<name>/index.ts` | Payload trả về cho browser/SignalR        |
+| Shared wire type   | `src/shared/types/*.ts`                   | Envelope, paging, date, UUID, base entity |
+| Enum-like constant | `src/shared/constants/index.ts`           | Giá trị runtime khớp enum backend         |
 
 Không dùng database model làm response mặc định. Ưu tiên VM/response mà controller
 thực sự trả về; model chỉ dùng khi endpoint trả entity trực tiếp hoặc cần mô tả
@@ -21,21 +21,20 @@ Mỗi entity có một file kết thúc bằng `.type.ts`:
 ```text
 src/entities/models/
 ├── course.type.ts
-├── courseComment.type.ts
-└── index.ts
+└── courseComment.type.ts
 ```
 
 Ví dụ:
 
 ```ts
-import type { BusinessStatus } from '@/shared/constants'
-import type { BaseEntity } from '@/shared/types'
+import type { BusinessStatus } from "@/shared/constants";
+import type { BaseEntity } from "@/shared/types/base-entity";
 
 export interface Course extends BaseEntity {
-  title: string
-  price: number
-  promotionPrice: number | null
-  businessStatus: BusinessStatus
+  title: string;
+  price: number;
+  promotionPrice: number | null;
+  businessStatus: BusinessStatus;
 }
 ```
 
@@ -45,8 +44,7 @@ export interface Course extends BaseEntity {
 - identity/display fields: `id`, `code`, `name`, `description`;
 - ordering/default/status fields.
 
-Không gộp định nghĩa shared type vào `src/shared/types/index.ts`; `index.ts` chỉ
-re-export.
+Không gộp định nghĩa shared type vào một barrel; import trực tiếp file cần dùng.
 
 ## DTO và view model
 
@@ -54,19 +52,19 @@ Mỗi contract có folder kebab-case và `index.ts`:
 
 ```ts
 // src/entities/dtos/course-paging-request/index.ts
-import type { PagingRequest } from '@/shared/types'
+import type { PagingRequest } from "@/shared/types/paging-request";
 
 export interface CoursePagingRequest extends PagingRequest {
-  courseTypeId?: number | null
-  tagId?: number | null
-  subjectCategoryId?: number | null
+  courseTypeId?: number | null;
+  tagId?: number | null;
+  subjectCategoryId?: number | null;
 }
 ```
 
-Sau đó thêm type export vào barrel tương ứng:
+Consumer dùng type trực tiếp:
 
 ```ts
-export type { CoursePagingRequest } from './course-paging-request'
+import type { CoursePagingRequest } from "@/entities/dtos/course-paging-request";
 ```
 
 Quy tắc nullability:
@@ -84,21 +82,21 @@ JSON không truyền object `Date`; backend `DateTime`/`DateTimeOffset` được
 thành chuỗi ISO. Vì vậy wire contract phải là:
 
 ```ts
-export type ISODateString = string
+export type ISODateString = string;
 ```
 
 Điều này tránh khai báo sai rằng response có các method như `getTime()`.
 Chuyển đổi tại nơi sử dụng:
 
 ```ts
-const createdAt = new Date(course.createdAt)
-const label = new Intl.DateTimeFormat('vi-VN').format(createdAt)
+const createdAt = new Date(course.createdAt);
+const label = new Intl.DateTimeFormat("vi-VN").format(createdAt);
 ```
 
 Khi gửi ngày, serialize rõ ràng:
 
 ```ts
-const payload = { startsAt: selectedDate.toISOString() }
+const payload = { startsAt: selectedDate.toISOString() };
 ```
 
 Không đổi toàn bộ response sang `Date` trong interceptor chung vì sẽ mất type
@@ -115,9 +113,9 @@ export const OrderStatus = {
   Failed: 2,
   Cancelled: 3,
   Expired: 4,
-} as const
+} as const;
 
-export type OrderStatus = (typeof OrderStatus)[keyof typeof OrderStatus]
+export type OrderStatus = (typeof OrderStatus)[keyof typeof OrderStatus];
 ```
 
 Ưu điểm: có giá trị runtime để so sánh, union type chính xác, không phát sinh
@@ -126,15 +124,15 @@ runtime enum wrapper và tương thích `erasableSyntaxOnly` trong TypeScript co
 Sử dụng:
 
 ```ts
-const isFinal = status !== OrderStatus.Pending
+const isFinal = status !== OrderStatus.Pending;
 
 const labels: Record<OrderStatus, string> = {
-  [OrderStatus.Pending]: 'Đang chờ',
-  [OrderStatus.Paid]: 'Đã thanh toán',
-  [OrderStatus.Failed]: 'Thất bại',
-  [OrderStatus.Cancelled]: 'Đã hủy',
-  [OrderStatus.Expired]: 'Hết hạn',
-}
+  [OrderStatus.Pending]: "Đang chờ",
+  [OrderStatus.Paid]: "Đã thanh toán",
+  [OrderStatus.Failed]: "Thất bại",
+  [OrderStatus.Cancelled]: "Đã hủy",
+  [OrderStatus.Expired]: "Hết hạn",
+};
 ```
 
 Không trộn các enum backend có cùng tên nhưng khác value set. Ví dụ:
@@ -151,7 +149,7 @@ Không viết:
 
 ```ts
 // Sai: claims.roles là string[], SystemRole.Admin là number.
-claims.roles.includes(SystemRole.Admin)
+claims.roles.includes(SystemRole.Admin);
 ```
 
 Dùng `useAuthorization()` hoặc `AuthRole.Admin`.
@@ -162,9 +160,9 @@ Backend global filter thường trả:
 
 ```ts
 interface ApiResponse<T> {
-  success: boolean
-  error: string
-  data: T
+  success: boolean;
+  error: string;
+  data: T;
 }
 ```
 
@@ -172,16 +170,16 @@ interface ApiResponse<T> {
 báo `ApiResponse<T>`:
 
 ```ts
-courseRequest<CourseResponse>({ method: 'GET', url })
+courseRequest<CourseResponse>({ method: "GET", url });
 ```
 
 Paging chuẩn:
 
 ```ts
 interface PagingResponse<T> {
-  pageNumber: number
-  totalRecords: number
-  records: T[] | null
+  pageNumber: number;
+  totalRecords: number;
+  records: T[] | null;
 }
 ```
 
@@ -202,7 +200,7 @@ của `T` và phải được giữ nguyên; xem audit để biết các drift �
 6. Kiểm tra JSON naming/enum/date serialization.
 7. Kiểm tra inheritance và ignored navigation properties.
 8. Khai báo frontend contract ở đúng nhóm.
-9. Export qua barrel và dùng `import type`.
+9. Export tại file khai báo và dùng `import type` trực tiếp từ file đó.
 10. Cập nhật backend audit nếu phát hiện drift/security risk.
 
 ## Khi backend thay đổi

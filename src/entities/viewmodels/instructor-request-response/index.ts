@@ -1,5 +1,5 @@
 import type { Gender, GeneralStatus } from '@/shared/constants'
-import type { ISODateString } from '@/shared/types'
+import type { ISODateString } from '@/shared/types/iso-date-string'
 import type { InstructorApplicationRequirementResponse } from '../instructor-application-requirement-response'
 import type { LevelResponse } from '../level-response'
 import type { OccupationResponse } from '../occupation-response'

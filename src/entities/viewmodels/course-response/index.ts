@@ -1,5 +1,5 @@
 import type { BusinessStatus, GeneralStatus } from '@/shared/constants'
-import type { ISODateString } from '@/shared/types'
+import type { ISODateString } from '@/shared/types/iso-date-string'
 import type { CourseSectionResponse } from '../course-section-response'
 
 /** Backend: CourseManagement CourseVM. */

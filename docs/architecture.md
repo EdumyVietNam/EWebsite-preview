@@ -15,13 +15,13 @@ app -> features -> widgets -> entities -> shared
 
 Một layer chỉ được import layer nằm bên phải nó:
 
-| Layer | Trách nhiệm | Có thể import |
-| --- | --- | --- |
-| `app` | Bootstrap, providers, router, global styles | Mọi layer dưới |
-| `features` | Màn hình và use case người dùng | widgets, entities, shared |
-| `widgets` | Khối UI lớn dùng lại | entities, shared |
-| `entities` | Contract backend, API và query options | shared |
-| `shared` | Hạ tầng/domain-agnostic primitives | Chỉ nội bộ shared và thư viện ngoài |
+| Layer      | Trách nhiệm                                 | Có thể import                       |
+| ---------- | ------------------------------------------- | ----------------------------------- |
+| `app`      | Bootstrap, providers, router, global styles | Mọi layer dưới                      |
+| `features` | Màn hình và use case người dùng             | widgets, entities, shared           |
+| `widgets`  | Khối UI lớn dùng lại                        | entities, shared                    |
+| `entities` | Contract backend, API và query options      | shared                              |
+| `shared`   | Hạ tầng/domain-agnostic primitives          | Chỉ nội bộ shared và thư viện ngoài |
 
 Ví dụ sai: `shared/api` import component từ `features/auth`; điều này tạo vòng
 phụ thuộc. Interceptor hiện chỉ phát DOM event `auth:unauthorized`, còn
@@ -107,7 +107,8 @@ User layout được dùng mặc định.
 
 Admin layout tự áp dụng policy `AdminOrMaintainer`; Instructor layout tự áp dụng
 `InstructorOnly`. Route riêng có thể khai báo policy chặt hơn. Menu và breadcrumb
-đọc lại chính metadata này để tránh duplicate path/title.
+đọc lại chính metadata này để tránh duplicate path/title. Breadcrumb mặc định
+ẩn và chỉ hiển thị khi route khai báo `showInBreadcrumb: true`.
 
 Chi tiết: [Layout và route config](./layouts-and-route-config.md).
 
@@ -121,28 +122,33 @@ Chi tiết: [Layout và route config](./layouts-and-route-config.md).
 
 Chi tiết: [State management](./state-management.md).
 
-## Public API và barrel exports
+## Import trực tiếp từ module
 
-Consumer ưu tiên import từ public boundary:
+Consumer import từ file khai báo thay vì barrel trung gian:
 
 ```ts
-import type { CourseResponse, UpdateCourseRequest } from '@/entities'
-import { courseMutationOptions, courseQueryOptions } from '@/entities'
-import { ApiError } from '@/shared/api'
+import type { CourseResponse } from "@/entities/viewmodels/course-response";
+import type { UpdateCourseRequest } from "@/entities/dtos/update-course-request";
+import {
+  courseMutationOptions,
+  courseQueryOptions,
+} from "@/entities/queries/course-module/course.query";
+import { ApiError } from "@/shared/api/api-error";
 ```
 
-Deep import được dùng bên trong `entities` để tránh self-reference qua barrel và
-giảm rủi ro circular dependency. Không export implementation private nếu
-consumer không cần.
+Không tạo `index.ts` chỉ để gom export; ngoại lệ là
+`src/shared/icons/index.ts` được sinh tự động. Các `index.ts` chứa khai báo,
+logic hoặc entrypoint thật vẫn được giữ. Import trực tiếp giúp tránh
+self-reference và giảm rủi ro circular dependency.
 
 ## Ranh giới backend module
 
-| Module | Axios client | Prefix runtime |
-| --- | --- | --- |
-| Authentication | `authApiClient` | `/authen-module` từ base URL |
-| Course Management | `courseApiClient` | `/course-module` |
-| Payment | `paymentApiClient` | `/payment-module` |
-| System Management | `systemApiClient` | `/system-module` |
+| Module            | Axios client       | Prefix runtime               |
+| ----------------- | ------------------ | ---------------------------- |
+| Authentication    | `authApiClient`    | `/authen-module` từ base URL |
+| Course Management | `courseApiClient`  | `/course-module`             |
+| Payment           | `paymentApiClient` | `/payment-module`            |
+| System Management | `systemApiClient`  | `/system-module`             |
 
 Tên module là ranh giới transport, không phải lý do để duplicate shared database
 models. System Management là nguồn chuẩn của entity database; DTO/VM vẫn theo

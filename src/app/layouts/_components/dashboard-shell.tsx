@@ -1,17 +1,12 @@
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import {
-  Breadcrumb,
-  Button,
-  Grid,
-  Layout,
-  Menu,
-  Typography,
-} from "antd";
-import { Drawer } from "@/shared/components/drawer";
-import { LanguageSwitcher } from "@/shared/components/language/change-language";
+import { Button, Grid, Layout, Menu, Typography } from "antd";
+import { AppBreadcrumb } from "@/shared/components/breadcrumb/app-breadcrumb";
+import { Drawer } from "@/shared/components/drawer/drawer";
+import { LanguageSwitcher } from "@/shared/components/language/change-language/ui/language-switcher";
 import { SP_CONSTANT } from "@/shared/constants/localize";
-import { useLocaleRouter, useTranslationCustom } from "@/shared/hooks";
+import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
+import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import {
   useLayoutNavigation,
   useRouteBreadcrumbs,
@@ -103,22 +98,25 @@ export const DashboardShell = ({
             >
               {isDesktop ? (collapsed ? ">" : "<") : "☰"}
             </Button>
-            <Breadcrumb
-              className={styles.breadcrumb}
-              items={breadcrumbs.map((item, index) => ({
-                title:
-                  index < breadcrumbs.length - 1 && item.path ? (
-                    <Link to={item.path}>{item.title}</Link>
-                  ) : (
-                    item.title
-                  ),
-              }))}
-            />
           </div>
           <LanguageSwitcher />
         </Layout.Header>
 
-        <Layout.Content className={styles.content}>{children}</Layout.Content>
+        <Layout.Content className={styles.content}>
+          {breadcrumbs.length > 0 && (
+            <div className={styles.mainBreadcrumb}>
+              <AppBreadcrumb
+                ariaLabel={portalTitle}
+                items={breadcrumbs.map((item) => ({
+                  label: item.title,
+                  to: item.path,
+                }))}
+                variant="compact"
+              />
+            </div>
+          )}
+          {children}
+        </Layout.Content>
       </Layout>
     </Layout>
   );

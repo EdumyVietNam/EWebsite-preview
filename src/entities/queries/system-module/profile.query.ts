@@ -1,7 +1,9 @@
 import { mutationOptions, queryOptions, type QueryClient } from '@tanstack/react-query'
-import type { UpdateProfileRequest } from '@/entities/dtos'
+import type { UpdateProfileRequest } from '@/entities/dtos/update-profile-request'
 import { profileApi, type UploadUserDocumentInput } from '@/entities/apis/system-module/profile.api'
-import { authQueryKeys, systemMutationKeys, systemQueryKeys } from '@/shared/api'
+import { authQueryKeys } from '@/shared/api/query-keys/auth-query-keys'
+import { systemMutationKeys } from '@/shared/api/query-keys/system-mutation-keys'
+import { systemQueryKeys } from '@/shared/api/query-keys/system-query-keys'
 import {
   invalidateKeys,
   type FileUploadMutationVariables,

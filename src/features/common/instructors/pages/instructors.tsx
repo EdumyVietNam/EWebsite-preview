@@ -1,8 +1,10 @@
 import type { ComponentType, SVGProps } from 'react'
 import { Link, Navigate } from 'react-router-dom'
-import { AuthRole, hasRole } from '@/shared/auth'
+import { AuthRole } from '@/shared/auth/types'
+import { hasRole } from '@/shared/auth/authorization'
 import { SP_CONSTANT } from '@/shared/constants/localize'
-import { useLocaleRouter, useTranslationCustom } from '@/shared/hooks'
+import { useLocaleRouter } from '@/shared/hooks/use-locale-router'
+import { useTranslationCustom } from '@/shared/hooks/use-translation-custom'
 import {
   ArrowRightMDIcon,
   BookOpenIcon,
@@ -15,7 +17,7 @@ import {
   UserAddIcon,
   UsersGroupIcon,
 } from '@/shared/icons'
-import { useAuthStore } from '@/shared/stores'
+import { useAuthStore } from '@/shared/stores/auth'
 import styles from './instructors.module.scss'
 
 type IconComponent = ComponentType<SVGProps<SVGSVGElement>>

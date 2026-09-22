@@ -1,9 +1,10 @@
 import { mutationOptions, queryOptions, type QueryClient } from '@tanstack/react-query'
-import type { CreateInstructorRequestRequest } from '@/entities/dtos'
+import type { CreateInstructorRequestRequest } from '@/entities/dtos/create-instructor-request-request'
 import { instructorRequestApi } from '@/entities/apis/system-module/instructor-request.api'
 import { invalidateKeys, type IdPayload } from '@/entities/queries/shared'
-import { systemMutationKeys, systemQueryKeys } from '@/shared/api'
-import type { PagingRequest } from '@/shared/types'
+import { systemMutationKeys } from '@/shared/api/query-keys/system-mutation-keys'
+import { systemQueryKeys } from '@/shared/api/query-keys/system-query-keys'
+import type { PagingRequest } from '@/shared/types/paging-request'
 
 export const instructorRequestQueryOptions = {
   getActive: () => queryOptions({

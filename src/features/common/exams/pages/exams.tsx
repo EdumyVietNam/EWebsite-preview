@@ -1,11 +1,13 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Alert, Pagination, Skeleton } from "antd";
-import { examQueryOptions, type ExamResponse } from "@/entities";
-import { Button } from "@/shared/components";
+import { examQueryOptions } from "@/entities/queries/course-module/exam.query";
+import { type ExamResponse } from "@/entities/viewmodels/exam-response";
+import { Button } from "@/shared/components/button/button";
 import { ExamType } from "@/shared/constants";
 import { SP_CONSTANT } from "@/shared/constants/localize";
-import { useLocaleRouter, useTranslationCustom } from "@/shared/hooks";
+import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
+import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import {
   ChartLineIcon,
   ClockIcon,
@@ -15,7 +17,7 @@ import {
   ShieldCheckIcon,
   StarIcon,
 } from "@/shared/icons";
-import { formatCurrency, formatNumber } from "@/shared/lib/i18n";
+import { formatCurrency, formatNumber } from "@/shared/lib/i18n/formatters";
 import styles from "./exams.module.scss";
 
 const PAGE_SIZE = 9;

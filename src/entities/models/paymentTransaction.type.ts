@@ -1,5 +1,6 @@
 import type { TransactionProcessStatus } from '@/shared/constants'
-import type { BaseEntity, ISODateString } from '@/shared/types'
+import type { BaseEntity } from '@/shared/types/base-entity'
+import type { ISODateString } from '@/shared/types/iso-date-string'
 import type { PaymentOrder } from './paymentOrder.type'
 
 export interface PaymentTransaction extends BaseEntity {

@@ -1,4 +1,4 @@
-import type { BaseEntity } from '@/shared/types'
+import type { BaseEntity } from '@/shared/types/base-entity'
 import type { Lesson } from './lesson.type'
 
 export interface Article extends BaseEntity {

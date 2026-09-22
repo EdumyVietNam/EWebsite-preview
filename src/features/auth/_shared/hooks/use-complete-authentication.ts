@@ -1,12 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query'
-import { profileQueryOptions } from '@/entities'
-import { authQueryKeys } from '@/shared/api'
-import {
-  clearAuthTokens,
-  getAccessToken,
-  useAuthStore,
-  type AuthTokens,
-} from '@/shared/stores'
+import { profileQueryOptions } from '@/entities/queries/system-module/profile.query'
+import { authQueryKeys } from '@/shared/api/query-keys/auth-query-keys'
+import { clearAuthTokens, getAccessToken, useAuthStore, type AuthTokens } from '@/shared/stores/auth'
 
 export const useCompleteAuthentication = () => {
   const queryClient = useQueryClient()

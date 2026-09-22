@@ -1,15 +1,16 @@
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Alert, Avatar, Dropdown, Pagination } from "antd";
-import {
-  instructorRequestQueryOptions,
-  permissionMutationOptions,
-} from "@/entities";
-import type { InstructorRequestPaginationResponse } from "@/entities/viewmodels";
-import { getApiError } from "@/shared/api";
-import { Button, Table, type TableProps } from "@/shared/components";
+import { instructorRequestQueryOptions } from "@/entities/queries/system-module/instructor-request.query";
+import { permissionMutationOptions } from "@/entities/queries/authen-module/permission.query";
+import type { InstructorRequestPaginationResponse } from "@/entities/viewmodels/instructor-request-response";
+import { getApiError } from "@/shared/api/api-error";
+import { Button } from "@/shared/components/button/button";
+import { Table } from "@/shared/components/table";
+import { type TableProps } from "@/shared/components/table/table";
 import { SP_CONSTANT } from "@/shared/constants/localize";
-import { useLocaleRouter, useTranslationCustom } from "@/shared/hooks";
+import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
+import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import {
   CheckIcon,
   CloseCircleIcon,
@@ -17,15 +18,15 @@ import {
   MoreVerticalIcon,
   SearchMagnifyingGlassIcon,
 } from "@/shared/icons";
-import { formatDate, formatNumber } from "@/shared/lib/i18n";
-import { toast } from "@/shared/ui";
-import { InstructorRequestDecisionDialog } from "../_components/dialog";
-import { InstructorRequestDetailDrawer } from "../_components/drawer";
+import { formatDate, formatNumber } from "@/shared/lib/i18n/formatters";
+import { toast } from "@/shared/ui/toast/toast-store";
+import { InstructorRequestDecisionDialog } from "../_components/dialog/instructor-request-decision-dialog";
+import { InstructorRequestDetailDrawer } from "../_components/drawer/instructor-request-detail-drawer";
 import {
   InstructorRequestStatus,
   type InstructorRequestDecision,
 } from "../_components/request-status";
-import { InstructorRequestStatusBadge } from "../_components/status";
+import { InstructorRequestStatusBadge } from "../_components/status/instructor-request-status-badge";
 import styles from "./instructor-requests.module.scss";
 
 const PAGE_SIZE = 10;

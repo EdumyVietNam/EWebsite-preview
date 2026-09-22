@@ -244,6 +244,7 @@
     "helpCenter": "Trung tâm trợ giúp",
     "instructors": "Giảng viên",
     "courses": "Khóa học",
+    "courseDetail": "Chi tiết khóa học",
     "exams": "Đề thi",
     "profile": "Hồ sơ cá nhân",
     "profileInformation": "Thông tin cá nhân",
@@ -361,6 +362,7 @@
     },
     "copyright": "Nền tảng học trực tuyến Edumy",
     "public": {
+      "breadcrumbLabel": "Vị trí trang",
       "navigationLabel": "Điều hướng chính",
       "home": "Trang chủ",
       "courses": "Khóa học",
@@ -824,7 +826,6 @@
       "pagination": "Phân trang đề thi"
     },
     "profileInstructorApplication": {
-      "eyebrow": "Hồ sơ cá nhân / Giảng viên",
       "title": "Gửi yêu cầu giảng viên",
       "description": "Kiểm tra thông tin hồ sơ và gửi yêu cầu cấp quyền giảng viên tới EDUMY.",
       "viewStatus": "Xem trạng thái",
@@ -868,7 +869,6 @@
       "denied": "Từ chối"
     },
     "profileDocuments": {
-      "eyebrow": "Hồ sơ cá nhân / Giảng viên",
       "title": "Hồ sơ minh chứng",
       "description": "Chuẩn bị tài liệu theo từng danh mục để hỗ trợ xét duyệt quyền giảng viên.",
       "loading": "Đang tải hồ sơ minh chứng",
@@ -970,10 +970,30 @@
           }
         }
       },
+      "mentor": {
+        "eyebrow": "HỖ TRỢ CÁ NHÂN",
+        "title": "Không phải tự tìm lời giải một mình",
+        "description": "Khi gặp điều chưa rõ, bạn có thể trao đổi 1–1 với giảng viên để gỡ vướng, nhận thêm góc nhìn chuyên môn và tiếp tục học với sự tự tin.",
+        "highlights": {
+          "conversation": "Trao đổi trực tiếp với giảng viên",
+          "guidance": "Gỡ vướng đúng lúc cần",
+          "confidence": "Tiến bộ theo nhịp học của riêng bạn"
+        },
+        "action": "Khám phá khóa học",
+        "prompt": "Một câu hỏi nhỏ có thể mở ra cách hiểu mới.",
+        "imageAlt": "Giảng viên cầm sổ ghi chép, sẵn sàng hỗ trợ người học"
+      },
       "partners": {
         "eyebrow": "ĐỒNG HÀNH CÙNG EDUMY",
         "title": "Kết nối giáo dục với công nghệ",
         "description": "Những đơn vị và nền tảng góp phần tạo nên hệ sinh thái học tập hiện đại, ổn định và dễ tiếp cận."
+      },
+      "studentStory": {
+        "eyebrow": "TIẾNG NÓI NGƯỜI HỌC",
+        "title": "Mỗi bước tiến đều đáng được ghi nhận",
+        "quote": "Mình thích cảm giác luôn biết mình đang ở đâu trong lộ trình. Nội dung rõ ràng, có thể học lại khi cần và việc trao đổi với giảng viên giúp mình tự tin hơn để đi tiếp.",
+        "credit": "Kattie Hung",
+        "imageAlt": "Học viên vui vẻ ôm sổ tay và cầm bút chì"
       },
       "testimonials": {
         "eyebrow": "GÓC NHÌN TỪ ĐỐI TÁC",
@@ -1008,10 +1028,6 @@
       "loading": "Đang tải giỏ hàng",
       "loadError": "Không thể tải giỏ hàng. Vui lòng thử lại.",
       "retry": "Thử lại",
-      "breadcrumb": {
-        "label": "Điều hướng giỏ hàng",
-        "home": "Trang chủ"
-      },
       "empty": {
         "title": "Giỏ hàng đang trống",
         "description": "Bạn chưa thêm khóa học hoặc đề thi nào. Hãy khám phá nội dung phù hợp để bắt đầu hành trình học tập.",
@@ -1403,9 +1419,6 @@
       }
     },
     "courses": {
-      "breadcrumb": "Đường dẫn trang khóa học",
-      "breadcrumbHome": "Trang chủ",
-      "breadcrumbCurrent": "Khóa học",
       "title": "Danh sách khóa học",
       "description": "Khám phá các khóa học đang mở và chọn nội dung phù hợp với mục tiêu học tập của bạn.",
       "stats": {

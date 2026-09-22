@@ -2,22 +2,20 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Alert, Skeleton } from "antd";
 import { Link, useSearchParams } from "react-router-dom";
-import {
-  enrollmentQueryOptions,
-  paymentOrderMutationOptions,
-  paymentOrderQueryOptions,
-  type EnrollmentCourseResponse,
-  type EnrollmentExamResponse,
-} from "@/entities";
-import { Button, Dialog } from "@/shared/components";
-import { getApiError } from "@/shared/api";
+import { enrollmentQueryOptions } from "@/entities/queries/course-module/enrollment.query";
+import { paymentOrderMutationOptions, paymentOrderQueryOptions } from "@/entities/queries/payment-module/payment-order.query";
+import { type EnrollmentCourseResponse } from "@/entities/viewmodels/enrollment-course-response";
+import { type EnrollmentExamResponse } from "@/entities/viewmodels/enrollment-exam-response";
+import { Button } from "@/shared/components/button/button";
+import { Dialog } from "@/shared/components/dialog/dialog";
+import { getApiError } from "@/shared/api/api-error";
 import { OrderItemType, OrderStatus } from "@/shared/constants";
 import { SP_CONSTANT } from "@/shared/constants/localize";
-import { useLocaleRouter, useTranslationCustom } from "@/shared/hooks";
+import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
+import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import {
   BookOpenIcon,
   CheckIcon,
-  ChevronRightMDIcon,
   CloseCircleIcon,
   CreditCard01Icon,
   FileDocumentIcon,
@@ -25,8 +23,8 @@ import {
   ShoppingCart01Icon,
   TrashEmptyIcon,
 } from "@/shared/icons";
-import { formatCurrency, formatDate } from "@/shared/lib/i18n";
-import { toast } from "@/shared/ui";
+import { formatCurrency, formatDate } from "@/shared/lib/i18n/formatters";
+import { toast } from "@/shared/ui/toast/toast-store";
 import styles from "./cart.module.scss";
 
 const courseKey = (id: number) => `course:${id}`;
@@ -407,11 +405,6 @@ const CartPage = () => {
 
   return (
     <div className={styles.page}>
-      <nav aria-label={t("breadcrumb.label")} className={styles.breadcrumb}>
-        <Link to={buildPath("/")}>{t("breadcrumb.home")}</Link>
-        <ChevronRightMDIcon aria-hidden focusable={false} />
-        <span>{t("title")}</span>
-      </nav>
       <h1>{t("title")}</h1>
 
       {cartQuery.isPending ? (

@@ -1,17 +1,13 @@
-import type {
-  CreateQuestionRequest,
-  CreateUpdateQuestionRequest,
-  QuestionPagingRequest,
-  UpdateQuestionRequest,
-} from "@/entities/dtos";
-import type { QuestionResponse } from "@/entities/viewmodels";
-import {
-  buildEndpoint,
-  courseApiClient,
-  createApiRequester,
-  type ApiCallOptions,
-} from "@/shared/api";
-import type { PagingResponse } from "@/shared/types";
+import type { CreateQuestionRequest } from "@/entities/dtos/create-question-request";
+import type { CreateUpdateQuestionRequest } from "@/entities/dtos/create-update-question-request";
+import type { QuestionPagingRequest } from "@/entities/dtos/question-paging-request";
+import type { UpdateQuestionRequest } from "@/entities/dtos/update-question-request";
+import type { QuestionResponse } from "@/entities/viewmodels/question-response";
+import { buildEndpoint } from "@/shared/api/endpoints";
+import { courseApiClient } from "@/shared/api/axios";
+import { createApiRequester } from "@/shared/api/request";
+import { type ApiCallOptions } from "@/shared/api/options";
+import type { PagingResponse } from "@/shared/types/paging-response";
 
 const courseRequest = createApiRequester(courseApiClient);
 const path = "/api/v2/Question";

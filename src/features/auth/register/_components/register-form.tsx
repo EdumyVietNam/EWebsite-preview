@@ -1,9 +1,10 @@
 import { useMemo, useState, type FormEventHandler } from 'react'
 import type { FieldErrors, UseFormRegister } from 'react-hook-form'
 import { Link } from 'react-router-dom'
-import type { ProvinceResponse } from '@/entities/viewmodels'
+import type { ProvinceResponse } from '@/entities/viewmodels/province-response'
 import { SP_CONSTANT } from '@/shared/constants/localize'
-import { useLocaleRouter, useTranslationCustom } from '@/shared/hooks'
+import { useLocaleRouter } from '@/shared/hooks/use-locale-router'
+import { useTranslationCustom } from '@/shared/hooks/use-translation-custom'
 import {
   CalendarIcon,
   ChevronDownIcon,

@@ -1,12 +1,8 @@
-import {
-  authApiClient,
-  createApiRequester,
-  type ApiCallOptions,
-} from "@/shared/api";
-import type {
-  GoogleLoginRequest,
-  GoogleLoginResponse,
-} from "@/entities/dtos";
+import { authApiClient } from "@/shared/api/axios";
+import { createApiRequester } from "@/shared/api/request";
+import { type ApiCallOptions } from "@/shared/api/options";
+import type { GoogleLoginRequest } from "@/entities/dtos/google-login-request";
+import type { GoogleLoginResponse } from "@/entities/dtos/google-login-response";
 
 const googleRequest = createApiRequester(authApiClient);
 const googlePath = "/api/v2/Google";

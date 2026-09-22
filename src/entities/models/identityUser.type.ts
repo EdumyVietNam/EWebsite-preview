@@ -1,4 +1,4 @@
-import type { ISODateString } from '@/shared/types'
+import type { ISODateString } from '@/shared/types/iso-date-string'
 
 /** Fields inherited from Microsoft.AspNetCore.Identity.IdentityUser. */
 export interface IdentityUser {

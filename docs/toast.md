@@ -16,15 +16,15 @@ Toast không tự áp dụng cho:
 
 ## Hành vi mặc định
 
-| Hành vi | Giá trị |
-| --- | --- |
-| Vị trí | Góc trên bên phải |
-| Thứ tự | Toast mới nối xuống dưới |
-| Số lượng tối đa | 3 toast |
-| Thời gian hiển thị | 2 giây |
-| Hover hoặc focus | Nâng nhẹ toast và tạm dừng bộ đếm |
-| Rời hover hoặc blur | Tiếp tục từ thời gian còn lại |
-| Click, Enter hoặc Space | Bắt đầu hiệu ứng đóng ngay |
+| Hành vi                 | Giá trị                           |
+| ----------------------- | --------------------------------- |
+| Vị trí                  | Góc trên bên phải                 |
+| Thứ tự                  | Toast mới nối xuống dưới          |
+| Số lượng tối đa         | 3 toast                           |
+| Thời gian hiển thị      | 2 giây                            |
+| Hover hoặc focus        | Nâng nhẹ toast và tạm dừng bộ đếm |
+| Rời hover hoặc blur     | Tiếp tục từ thời gian còn lại     |
+| Click, Enter hoặc Space | Bắt đầu hiệu ứng đóng ngay        |
 
 Khi toast thứ tư xuất hiện, toast cũ nhất bị loại. Khi hết thời gian hoặc được
 đóng thủ công, toast trượt nhẹ sang phải, thu nhỏ và fade-out trước khi bị xóa
@@ -37,10 +37,10 @@ Form phải opt-in tại mutation options factory bằng
 `meta.showErrorToast: true`:
 
 ```ts
-import { mutationOptions } from '@tanstack/react-query'
-import { authApi } from '@/entities/apis'
-import type { LoginRequest } from '@/entities/dtos'
-import { authMutationKeys } from '@/shared/api'
+import { mutationOptions } from "@tanstack/react-query";
+import { authApi } from "@/entities/apis/authen-module/auth.api";
+import type { LoginRequest } from "@/entities/dtos/login-request";
+import { authMutationKeys } from "@/shared/api/query-keys/auth-mutation-keys";
 
 export const authMutationOptions = {
   login: () =>
@@ -49,21 +49,21 @@ export const authMutationOptions = {
       mutationFn: (payload: LoginRequest) => authApi.login(payload),
       meta: { showErrorToast: true },
     }),
-} as const
+} as const;
 ```
 
 Component chỉ cần dùng factory như bình thường:
 
 ```tsx
-const loginMutation = useMutation(authMutationOptions.login())
+const loginMutation = useMutation(authMutationOptions.login());
 
 const submit = handleSubmit((payload) => {
   loginMutation.mutate(payload, {
     onSuccess: () => {
       // Điều hướng, đóng modal hoặc reset form.
     },
-  })
-})
+  });
+});
 ```
 
 Khi mutation thất bại, `MutationCache` toàn cục tự normalize lỗi và tạo toast.
@@ -80,17 +80,17 @@ toast tổng quát vẫn được tạo bởi `MutationCache`:
 ```tsx
 const submit = handleSubmit(async (payload) => {
   try {
-    await updateCourse.mutateAsync(payload)
+    await updateCourse.mutateAsync(payload);
   } catch (cause) {
-    const error = getApiError(cause)
+    const error = getApiError(cause);
 
     for (const [field, messages] of Object.entries(error.fieldErrors ?? {})) {
       if (field in payload && messages[0]) {
-        setError(field as keyof FormValues, { message: messages[0] })
+        setError(field as keyof FormValues, { message: messages[0] });
       }
     }
   }
-})
+});
 ```
 
 Không gọi thêm `toast.error(error.message)` trong `catch`, vì mutation đã opt-in
@@ -102,18 +102,18 @@ Dùng public export `toast` cho lỗi phía client, response thành công nhưng
 thiếu dữ liệu bắt buộc, hoặc để xác nhận một thao tác đã hoàn tất:
 
 ```ts
-import { toast } from '@/shared/ui'
+import { toast } from "@/shared/ui/toast/toast-store";
 
-toast.error(t('errors.missingAccessToken'))
-toast.success(t('pages.profileInformation.saved'))
+toast.error(t("errors.missingAccessToken"));
+toast.success(t("pages.profileInformation.saved"));
 ```
 
 `toast.error()` và `toast.success()` đều trả về ID nếu cần đóng toast bằng code:
 
 ```ts
-const toastId = toast.error(t('errors.missingAccessToken'))
+const toastId = toast.error(t("errors.missingAccessToken"));
 
-toast.dismiss(toastId)
+toast.dismiss(toastId);
 ```
 
 Chỉ gọi `toast.success()` sau khi mutation thành công; không gọi khi request
@@ -126,13 +126,13 @@ Không thêm meta cho các trường hợp sau:
 
 ```ts
 // Query tải dữ liệu: page tự render ErrorState phù hợp.
-useQuery(courseQueryOptions.getById(courseId))
+useQuery(courseQueryOptions.getById(courseId));
 
 // Mutation nền không bắt nguồn từ form.
 mutationOptions({
   mutationKey: systemMutationKeys.notifications.markAsRead(),
   mutationFn: markAsRead,
-})
+});
 ```
 
 Lỗi query nên được xử lý bằng loading/error/empty state tại vùng nội dung.
@@ -157,13 +157,13 @@ viewport trong page, layout, modal hoặc từng feature.
 
 ## Files chính
 
-| File | Trách nhiệm |
-| --- | --- |
-| `src/shared/ui/toast/toast-store.ts` | Queue, giới hạn, timer, pause/resume và public API |
-| `src/shared/ui/toast/toast-viewport.tsx` | Render toast và xử lý tương tác |
-| `src/shared/ui/toast/toast.module.scss` | Vị trí, màu, hover và animation |
-| `src/app/providers/mutation-error-toast.ts` | Điều kiện opt-in và normalize API error |
-| `src/app/providers/query-provider.tsx` | Kết nối global `MutationCache.onError` |
+| File                                        | Trách nhiệm                                        |
+| ------------------------------------------- | -------------------------------------------------- |
+| `src/shared/ui/toast/toast-store.ts`        | Queue, giới hạn, timer, pause/resume và public API |
+| `src/shared/ui/toast/toast-viewport.tsx`    | Render toast và xử lý tương tác                    |
+| `src/shared/ui/toast/toast.module.scss`     | Vị trí, màu, hover và animation                    |
+| `src/app/providers/mutation-error-toast.ts` | Điều kiện opt-in và normalize API error            |
+| `src/app/providers/query-provider.tsx`      | Kết nối global `MutationCache.onError`             |
 
 ## Checklist form mới
 

@@ -1,13 +1,17 @@
-import { useState } from 'react'
-import { useQuery } from '@tanstack/react-query'
-import { Link, NavLink, Outlet, useMatches } from 'react-router-dom'
-import { Avatar, Dropdown, Grid, type MenuProps } from 'antd'
-import { authApi, enrollmentQueryOptions } from '@/entities'
-import { Button } from '@/shared/components/button'
-import { Drawer } from '@/shared/components/drawer'
-import { LanguageSwitcher } from '@/shared/components/language/change-language'
-import { SP_CONSTANT } from '@/shared/constants/localize'
-import { useLocaleRouter, useLogout, useTranslationCustom } from '@/shared/hooks'
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { Link, NavLink, Outlet, useMatches } from "react-router-dom";
+import { Avatar, Dropdown, Grid, type MenuProps } from "antd";
+import { authApi } from "@/entities/apis/authen-module/auth.api";
+import { enrollmentQueryOptions } from "@/entities/queries/course-module/enrollment.query";
+import { AppBreadcrumb } from "@/shared/components/breadcrumb/app-breadcrumb";
+import { Button } from "@/shared/components/button/button";
+import { Drawer } from "@/shared/components/drawer/drawer";
+import { LanguageSwitcher } from "@/shared/components/language/change-language/ui/language-switcher";
+import { SP_CONSTANT } from "@/shared/constants/localize";
+import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
+import { useLogout } from "@/shared/hooks/use-logout";
+import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import {
   BellIcon,
   ChevronDownIcon,
@@ -17,10 +21,11 @@ import {
   SearchMagnifyingGlassIcon,
   ShoppingCart01Icon,
   UserCircleIcon,
-} from '@/shared/icons'
-import { useAuthStore } from '@/shared/stores'
-import type { AppRouteHandle } from '@/app/router/config/route-types'
-import styles from './user-layout.module.scss'
+} from "@/shared/icons";
+import { useAuthStore } from "@/shared/stores/auth";
+import type { AppRouteHandle } from "@/app/router/config/route-types";
+import { useRouteBreadcrumbs } from "@/app/router/config/route-navigation";
+import styles from "./user-layout.module.scss";
 
 const getUserInitials = (name: string) =>
   name
@@ -28,111 +33,112 @@ const getUserInitials = (name: string) =>
     .split(/\s+/)
     .slice(0, 2)
     .map((part) => Array.from(part)[0])
-    .join('')
-    .toLocaleUpperCase()
+    .join("")
+    .toLocaleUpperCase();
 
 export const UserLayout = () => {
-  const [drawerOpen, setDrawerOpen] = useState(false)
-  const matches = useMatches()
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const breadcrumbs = useRouteBreadcrumbs();
+  const matches = useMatches();
   const routeMetadata = matches
     .map((match) => (match.handle as AppRouteHandle | undefined)?.routeMetadata)
     .filter((metadata) => metadata !== undefined)
-    .at(-1)
-  const hasLeftSide = routeMetadata?.leftSide ?? false
-  const hasRightSide = routeMetadata?.rightSide ?? false
-  const screens = Grid.useBreakpoint()
-  const isDesktop = Boolean(screens.xl)
-  const { buildPath } = useLocaleRouter()
+    .at(-1);
+  const hasLeftSide = routeMetadata?.leftSide ?? false;
+  const hasRightSide = routeMetadata?.rightSide ?? false;
+  const screens = Grid.useBreakpoint();
+  const isDesktop = Boolean(screens.xl);
+  const { buildPath } = useLocaleRouter();
   const { t } = useTranslationCustom({
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.layouts,
-  })
-  const currentUser = useAuthStore((state) => state.currentUser)
-  const sessionStatus = useAuthStore((state) => state.sessionStatus)
-  const { logout, isLoggingOut } = useLogout({ revokeSession: authApi.logout })
+  });
+  const currentUser = useAuthStore((state) => state.currentUser);
+  const sessionStatus = useAuthStore((state) => state.sessionStatus);
+  const { logout, isLoggingOut } = useLogout({ revokeSession: authApi.logout });
   const isAuthenticated =
-    sessionStatus === 'authenticated' && currentUser !== null
+    sessionStatus === "authenticated" && currentUser !== null;
   const cartQuery = useQuery({
     ...enrollmentQueryOptions.getCart(),
     enabled: isAuthenticated,
-  })
+  });
   const displayName = currentUser
     ? currentUser.fullName?.trim() || currentUser.userName || currentUser.email
-    : ''
-  const accountItems: MenuProps['items'] = [
+    : "";
+  const accountItems: MenuProps["items"] = [
     {
-      key: 'profile',
+      key: "profile",
       icon: <UserCircleIcon aria-hidden focusable={false} />,
-      label: <Link to={buildPath('/profile')}>{t('profile')}</Link>,
+      label: <Link to={buildPath("/profile")}>{t("profile")}</Link>,
     },
-    { type: 'divider' },
+    { type: "divider" },
     {
-      key: 'logout',
+      key: "logout",
       icon: <LogOutIcon aria-hidden focusable={false} />,
-      label: isLoggingOut ? t('loggingOut') : t('logout'),
+      label: isLoggingOut ? t("loggingOut") : t("logout"),
       disabled: isLoggingOut,
       onClick: logout,
     },
-  ]
+  ];
 
   const renderNavigation = (mobile = false) => (
     <nav
-      aria-label={t('public.navigationLabel')}
+      aria-label={t("public.navigationLabel")}
       className={mobile ? styles.drawerNavigation : styles.navigation}
     >
       <NavLink
         className={({ isActive }) =>
-          `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`
+          `${styles.navLink} ${isActive ? styles.navLinkActive : ""}`
         }
         end
         onClick={() => setDrawerOpen(false)}
-        to={buildPath('/')}
+        to={buildPath("/")}
       >
-        {t('public.home')}
+        {t("public.home")}
       </NavLink>
       <NavLink
         className={({ isActive }) =>
-          `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`
+          `${styles.navLink} ${isActive ? styles.navLinkActive : ""}`
         }
         onClick={() => setDrawerOpen(false)}
-        to={buildPath('/courses')}
+        to={buildPath("/courses")}
       >
-        {t('public.courses')}
+        {t("public.courses")}
       </NavLink>
       <NavLink
         className={({ isActive }) =>
-          `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`
+          `${styles.navLink} ${isActive ? styles.navLinkActive : ""}`
         }
         onClick={() => setDrawerOpen(false)}
-        to={buildPath('/exams')}
+        to={buildPath("/exams")}
       >
-        {t('public.exams')}
+        {t("public.exams")}
       </NavLink>
       <NavLink
         className={({ isActive }) =>
-          `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`
+          `${styles.navLink} ${isActive ? styles.navLinkActive : ""}`
         }
         onClick={() => setDrawerOpen(false)}
-        to={buildPath('/instructors')}
+        to={buildPath("/instructors")}
       >
-        {t('public.instructors')}
+        {t("public.instructors")}
       </NavLink>
       <NavLink
         className={({ isActive }) =>
-          `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`
+          `${styles.navLink} ${isActive ? styles.navLinkActive : ""}`
         }
         onClick={() => setDrawerOpen(false)}
-        to={buildPath('/help-center')}
+        to={buildPath("/help-center")}
       >
-        {t('public.helpCenter')}
+        {t("public.helpCenter")}
       </NavLink>
     </nav>
-  )
+  );
 
   return (
     <div className={styles.shell}>
       <header className={styles.header}>
         <div className={styles.headerInner}>
-          <Link className={styles.brand} to={buildPath('/')}>
+          <Link className={styles.brand} to={buildPath("/")}>
             <img alt="" aria-hidden src="/favicon.png" />
             <span>EDUMY</span>
           </Link>
@@ -140,12 +146,12 @@ export const UserLayout = () => {
           {renderNavigation()}
 
           <div className={styles.actions}>
-            <label className={styles.searchBox} title={t('public.comingSoon')}>
+            <label className={styles.searchBox} title={t("public.comingSoon")}>
               <SearchMagnifyingGlassIcon aria-hidden focusable={false} />
               <input
-                aria-label={t('public.search')}
+                aria-label={t("public.search")}
                 disabled
-                placeholder={t('public.search')}
+                placeholder={t("public.search")}
                 type="search"
               />
             </label>
@@ -153,17 +159,19 @@ export const UserLayout = () => {
             <div className={styles.quickActions}>
               <Button
                 appearance="icon"
-                aria-label={t('public.cart')}
-                badgeCount={isAuthenticated ? cartQuery.data?.totalItems : undefined}
-                href={buildPath('/cart')}
+                aria-label={t("public.cart")}
+                badgeCount={
+                  isAuthenticated ? cartQuery.data?.totalItems : undefined
+                }
+                href={buildPath("/cart")}
                 icon={<ShoppingCart01Icon aria-hidden focusable={false} />}
               />
               <Button
                 appearance="icon"
-                aria-label={t('public.notifications')}
+                aria-label={t("public.notifications")}
                 disabled
                 icon={<BellIcon aria-hidden focusable={false} />}
-                title={t('public.comingSoon')}
+                title={t("public.comingSoon")}
               />
             </div>
 
@@ -175,10 +183,10 @@ export const UserLayout = () => {
               <Dropdown
                 menu={{ items: accountItems }}
                 placement="bottomRight"
-                trigger={['click']}
+                trigger={["click"]}
               >
                 <button
-                  aria-label={t('accountMenu', { name: displayName })}
+                  aria-label={t("accountMenu", { name: displayName })}
                   className={styles.accountTrigger}
                   type="button"
                 >
@@ -198,14 +206,14 @@ export const UserLayout = () => {
                 </button>
               </Dropdown>
             ) : (
-              <Link className={styles.loginLink} to={buildPath('/login')}>
-                {t('login')}
+              <Link className={styles.loginLink} to={buildPath("/login")}>
+                {t("login")}
               </Link>
             )}
 
             <button
               aria-expanded={drawerOpen && !isDesktop}
-              aria-label={t('openMenu')}
+              aria-label={t("openMenu")}
               className={styles.menuTrigger}
               onClick={() => setDrawerOpen(true)}
               type="button"
@@ -224,7 +232,7 @@ export const UserLayout = () => {
           <Link
             className={styles.brand}
             onClick={() => setDrawerOpen(false)}
-            to={buildPath('/')}
+            to={buildPath("/")}
           >
             <img alt="" aria-hidden src="/favicon.png" />
             <span>EDUMY</span>
@@ -242,51 +250,63 @@ export const UserLayout = () => {
               <Link
                 className={styles.drawerProfile}
                 onClick={() => setDrawerOpen(false)}
-                to={buildPath('/profile')}
+                to={buildPath("/profile")}
               >
                 <UserCircleIcon aria-hidden focusable={false} />
-                {t('profile')}
+                {t("profile")}
               </Link>
               <button
                 className={styles.drawerLogout}
                 disabled={isLoggingOut}
                 onClick={() => {
-                  setDrawerOpen(false)
-                  logout()
+                  setDrawerOpen(false);
+                  logout();
                 }}
                 type="button"
               >
                 <LogOutIcon aria-hidden focusable={false} />
-                {isLoggingOut ? t('loggingOut') : t('logout')}
+                {isLoggingOut ? t("loggingOut") : t("logout")}
               </button>
             </>
           ) : (
             <Link
               className={styles.drawerLogin}
               onClick={() => setDrawerOpen(false)}
-              to={buildPath('/login')}
+              to={buildPath("/login")}
             >
-              {t('login')}
+              {t("login")}
             </Link>
           )}
         </div>
       </Drawer>
 
       <main className={styles.content}>
+        {breadcrumbs.length > 0 && (
+          <div className={styles.mainBreadcrumb}>
+            <AppBreadcrumb
+              ariaLabel={t("public.breadcrumbLabel")}
+              items={breadcrumbs.map(({ title, path }) => ({
+                label: title,
+                to: path,
+              }))}
+              variant="compact"
+            />
+          </div>
+        )}
         <div
           className={[
             styles.contentGrid,
-            routeMetadata?.noPadding ? styles.noPadding : '',
+            routeMetadata?.noPadding ? styles.noPadding : "",
             hasLeftSide && hasRightSide
               ? styles.withBothSides
               : hasLeftSide
                 ? styles.withLeftSide
                 : hasRightSide
                   ? styles.withRightSide
-                  : '',
+                  : "",
           ]
             .filter(Boolean)
-            .join(' ')}
+            .join(" ")}
         >
           {hasLeftSide && (
             <aside className={styles.leftSide}>
@@ -307,23 +327,23 @@ export const UserLayout = () => {
       <footer className={styles.footer}>
         <div className={styles.footerMain}>
           <div className={styles.footerBrand}>
-            <Link className={styles.footerLogo} to={buildPath('/')}>
+            <Link className={styles.footerLogo} to={buildPath("/")}>
               <img alt="" aria-hidden src="/favicon.png" />
               <span>EDUMY</span>
             </Link>
-            <p>{t('public.footerDescription')}</p>
+            <p>{t("public.footerDescription")}</p>
             <div className={styles.socials}>
-              {(['f', '▶', 'Z', '♪'] as const).map((symbol, index) => (
+              {(["f", "▶", "Z", "♪"] as const).map((symbol, index) => (
                 <span
                   className={styles.socialPlaceholder}
                   key={symbol}
-                  title={`${['Facebook', 'YouTube', 'Zalo', 'TikTok'][index]} — ${t('public.comingSoon')}`}
+                  title={`${["Facebook", "YouTube", "Zalo", "TikTok"][index]} — ${t("public.comingSoon")}`}
                 >
                   {symbol}
                 </span>
               ))}
               <a
-                aria-label={t('public.email')}
+                aria-label={t("public.email")}
                 className={styles.socialLink}
                 href="mailto:quangnhathung2005@gmail.com"
               >
@@ -333,62 +353,90 @@ export const UserLayout = () => {
           </div>
 
           <div className={styles.footerColumn}>
-            <h2>{t('public.aboutTitle')}</h2>
+            <h2>{t("public.aboutTitle")}</h2>
             <ul>
-              {(['about', 'careers', 'guide'] as const).map((key) => (
+              {(["about", "careers", "guide"] as const).map((key) => (
                 <li key={key}>
-                  <span title={t('public.comingSoon')}>{t(`public.${key}`)}</span>
+                  <span title={t("public.comingSoon")}>
+                    {t(`public.${key}`)}
+                  </span>
                 </li>
               ))}
               <li>
-                <Link to={buildPath('/instructors')}>
-                  {t('public.partnership')}
+                <Link to={buildPath("/instructors")}>
+                  {t("public.partnership")}
                 </Link>
               </li>
             </ul>
           </div>
 
           <div className={styles.footerColumn}>
-            <h2>{t('public.coursesTitle')}</h2>
+            <h2>{t("public.coursesTitle")}</h2>
             <ul>
-              {(['web', 'it', 'ai', 'languages', 'softSkills'] as const).map((key) => (
+              {(["web", "it", "ai", "languages", "softSkills"] as const).map(
+                (key) => (
+                  <li key={key}>
+                    <span title={t("public.comingSoon")}>
+                      {t(`public.${key}`)}
+                    </span>
+                  </li>
+                ),
+              )}
+            </ul>
+          </div>
+
+          <div className={styles.footerColumn}>
+            <h2>{t("public.supportTitle")}</h2>
+            <ul>
+              <li>
+                <Link to={buildPath("/help-center")}>
+                  {t("public.helpCenter")}
+                </Link>
+              </li>
+              {(["faq", "terms", "privacy", "refund"] as const).map((key) => (
                 <li key={key}>
-                  <span title={t('public.comingSoon')}>{t(`public.${key}`)}</span>
+                  <span title={t("public.comingSoon")}>
+                    {t(`public.${key}`)}
+                  </span>
                 </li>
               ))}
             </ul>
           </div>
 
           <div className={styles.footerColumn}>
-            <h2>{t('public.supportTitle')}</h2>
-            <ul>
-              <li><Link to={buildPath('/help-center')}>{t('public.helpCenter')}</Link></li>
-              {(['faq', 'terms', 'privacy', 'refund'] as const).map((key) => (
-                <li key={key}>
-                  <span title={t('public.comingSoon')}>{t(`public.${key}`)}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className={styles.footerColumn}>
-            <h2>{t('public.contactTitle')}</h2>
+            <h2>{t("public.contactTitle")}</h2>
             <ul className={styles.contactList}>
-              <li><span aria-hidden>📍</span><span>{t('public.address')}</span></li>
-              <li><span aria-hidden>📞</span><a href="tel:+84838557433">0838 557 433</a></li>
-              <li><span aria-hidden>✉️</span><a href="mailto:quangnhathung2005@gmail.com">quangnhathung2005@gmail.com</a></li>
-              <li><span aria-hidden>🌐</span><Link to={buildPath('/')}>production.nhathungdev.site</Link></li>
+              <li>
+                <span aria-hidden>📍</span>
+                <span>{t("public.address")}</span>
+              </li>
+              <li>
+                <span aria-hidden>📞</span>
+                <a href="tel:+84838557433">0838 557 433</a>
+              </li>
+              <li>
+                <span aria-hidden>✉️</span>
+                <a href="mailto:quangnhathung2005@gmail.com">
+                  quangnhathung2005@gmail.com
+                </a>
+              </li>
+              <li>
+                <span aria-hidden>🌐</span>
+                <Link to={buildPath("/")}>production.nhathungdev.site</Link>
+              </li>
             </ul>
           </div>
         </div>
 
         <div className={styles.footerBottom}>
           <div className={styles.footerBottomInner}>
-            <span>{t('public.copyright', { year: new Date().getFullYear() })}</span>
-            <Link to={buildPath('/help-center')}>{t('public.helpCenter')}</Link>
+            <span>
+              {t("public.copyright", { year: new Date().getFullYear() })}
+            </span>
+            <Link to={buildPath("/help-center")}>{t("public.helpCenter")}</Link>
           </div>
         </div>
       </footer>
     </div>
-  )
-}
+  );
+};

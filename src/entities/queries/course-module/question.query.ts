@@ -1,7 +1,11 @@
 import { mutationOptions, queryOptions, type QueryClient } from '@tanstack/react-query'
-import type { CreateQuestionRequest, CreateUpdateQuestionRequest, QuestionPagingRequest, UpdateQuestionRequest } from '@/entities/dtos'
+import type { CreateQuestionRequest } from '@/entities/dtos/create-question-request'
+import type { CreateUpdateQuestionRequest } from '@/entities/dtos/create-update-question-request'
+import type { QuestionPagingRequest } from '@/entities/dtos/question-paging-request'
+import type { UpdateQuestionRequest } from '@/entities/dtos/update-question-request'
 import { questionApi } from '@/entities/apis/course-module/question.api'
-import { courseMutationKeys, courseQueryKeys } from '@/shared/api'
+import { courseMutationKeys } from '@/shared/api/query-keys/course-mutation-keys'
+import { courseQueryKeys } from '@/shared/api/query-keys/course-query-keys'
 import { invalidateKeys, type IdPayload } from '@/entities/queries/shared'
 
 export const questionQueryOptions = {

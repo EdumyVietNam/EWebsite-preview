@@ -4,16 +4,11 @@ import axios, {
   type AxiosInstance,
   type InternalAxiosRequestConfig,
 } from "axios";
-import type { RefreshTokenResponse } from "@/entities";
+import type { RefreshTokenResponse } from "@/entities/dtos/refresh-token-response";
 import { appConfig } from "@/shared/config";
-import { getCurrentLanguage } from "@/shared/lib/i18n";
-import {
-  clearAuthTokens,
-  getAccessToken,
-  getRefreshToken,
-  setAuthTokens,
-} from "@/shared/stores";
-import type { ApiResponse } from "@/shared/types";
+import { getCurrentLanguage } from "@/shared/lib/i18n/config";
+import { clearAuthTokens, getAccessToken, getRefreshToken, setAuthTokens } from "@/shared/stores/auth";
+import type { ApiResponse } from "@/shared/types/api-response";
 
 export const AUTH_UNAUTHORIZED_EVENT = "auth:unauthorized";
 

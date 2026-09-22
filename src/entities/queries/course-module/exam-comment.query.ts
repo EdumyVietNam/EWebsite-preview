@@ -1,11 +1,10 @@
 import { mutationOptions, queryOptions, type QueryClient } from '@tanstack/react-query'
-import type {
-  CreateExamCommentRequest,
-  ExamCommentPagingRequest,
-  UpdateExamCommentRequest,
-} from '@/entities/dtos'
+import type { CreateExamCommentRequest } from '@/entities/dtos/create-exam-comment-request'
+import type { ExamCommentPagingRequest } from '@/entities/dtos/exam-comment-paging-request'
+import type { UpdateExamCommentRequest } from '@/entities/dtos/update-exam-comment-request'
 import { examCommentApi } from '@/entities/apis/course-module/exam-comment.api'
-import { courseMutationKeys, courseQueryKeys } from '@/shared/api'
+import { courseMutationKeys } from '@/shared/api/query-keys/course-mutation-keys'
+import { courseQueryKeys } from '@/shared/api/query-keys/course-query-keys'
 import { invalidateKeys, type IdPayload } from '@/entities/queries/shared'
 
 export interface ExamCommentsByUserParams {

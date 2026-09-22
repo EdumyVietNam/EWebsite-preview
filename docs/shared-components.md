@@ -1,20 +1,59 @@
-# Table, Tabs, Dialog, Drawer và ToggleSwitch
+# Component giao diện dùng chung
 
-`Table`, `Tabs`, `Dialog` và `Drawer` kế thừa Ant Design 6. `ToggleSwitch` là
-công tắc ON/OFF dùng chung; tất cả dùng màu và typography EDUMY. Import từ
-barrel chung:
+## Breadcrumb
+
+`AppBreadcrumb` nằm trong `src/shared/components/breadcrumb/app-breadcrumb.tsx`.
+Truyền `ariaLabel` và danh sách `items` gồm `label`,
+`to?`; phần tử cuối được đánh dấu là trang hiện tại và không render thành link.
+`variant="compact"` bỏ margin dưới, phù hợp khi đặt trong layout.
 
 ```tsx
-import { Button, Table, Tabs, Dialog, DialogActions, Drawer, ToggleSwitch } from '@/shared/components'
-import type { TableProps, TabsProps, DialogProps, DrawerProps, ToggleSwitchProps } from '@/shared/components'
+import { AppBreadcrumb } from '@/shared/components/breadcrumb/app-breadcrumb'
+import { useLocaleRouter } from '@/shared/hooks/use-locale-router'
+
+const { buildPath } = useLocaleRouter() // Bên trong component React
+
+<AppBreadcrumb
+  ariaLabel="Vị trí trang"
+  items={[{ label: 'Trang chủ', to: buildPath('/') }, { label: 'Khóa học' }]}
+  variant="compact"
+/>
+```
+
+Các layout đã lấy dữ liệu breadcrumb từ route metadata. Với page thuộc router,
+không render thêm component này trong page; bật bằng `showInBreadcrumb: true`
+trong `src/app/router/route-config.tsx` (xem [hướng dẫn route](./layouts-and-route-config.md#bật-breadcrumb-cho-một-route)).
+
+## Table, Tabs, Dialog, Drawer và ToggleSwitch
+
+`Table`, `Tabs`, `Dialog` và `Drawer` kế thừa Ant Design 6. `ToggleSwitch` là
+công tắc ON/OFF dùng chung; tất cả dùng màu và typography EDUMY. Import trực
+tiếp file khai báo:
+
+```tsx
+import { Button } from "@/shared/components/button/button";
+import { Table } from "@/shared/components/table";
+import type { TableProps } from "@/shared/components/table/table";
+import { Tabs } from "@/shared/components/tabs";
+import type { TabsProps } from "@/shared/components/tabs/tabs";
+import {
+  Dialog,
+  DialogActions,
+  type DialogProps,
+} from "@/shared/components/dialog/dialog";
+import { Drawer, type DrawerProps } from "@/shared/components/drawer/drawer";
+import {
+  ToggleSwitch,
+  type ToggleSwitchProps,
+} from "@/shared/components/toggle-switch/toggle-switch";
 ```
 
 Với các wrapper AntD, props và callback vẫn được truyền nguyên vẹn. `className`,
 `rootClassName`, `classNames`, `styles`, `style`, `ref` (nếu AntD hỗ trợ) và
 `getContainer` có thể dùng để tùy biến từng màn hình. Style mặc định được gắn
 qua `rootClassName`, không ghi đè class của caller.
-Ở layout hoặc route tải sớm, import trực tiếp từ thư mục component (ví dụ
-`@/shared/components/drawer`) để tránh tải mã Table/Dialog chưa dùng.
+`Table` và `Tabs` là ngoại lệ: file `index.ts` của từng thư mục chứa logic
+ghép static helpers của AntD, không phải barrel re-export.
 
 ## Table
 
@@ -48,7 +87,13 @@ Khi trang có khung bảng flex với chiều cao cố định và phân trang r
 
 ```tsx
 <div className={styles.tableFrame}>
-  <Table<Row> fillHeight scroll={{}} pagination={false} columns={columns} dataSource={rows} />
+  <Table<Row>
+    fillHeight
+    scroll={{}}
+    pagination={false}
+    columns={columns}
+    dataSource={rows}
+  />
   <Pagination current={page} total={total} onChange={setPage} />
 </div>
 ```
@@ -64,8 +109,8 @@ Khi trang có khung bảng flex với chiều cao cố định và phân trang r
   activeKey={activeTab}
   onChange={setActiveTab}
   items={[
-    { key: 'overview', label: 'Tổng quan', children: <Overview /> },
-    { key: 'history', label: 'Lịch sử', children: <History /> },
+    { key: "overview", label: "Tổng quan", children: <Overview /> },
+    { key: "history", label: "Lịch sử", children: <History /> },
   ]}
 />
 ```
@@ -99,7 +144,9 @@ cùng chiều rộng và chiều cao:
     {/* fields */}
     <DialogActions>
       <Button onClick={close}>Hủy</Button>
-      <Button appearance="primary" htmlType="submit">Lưu</Button>
+      <Button appearance="primary" htmlType="submit">
+        Lưu
+      </Button>
     </DialogActions>
   </form>
 </Dialog>

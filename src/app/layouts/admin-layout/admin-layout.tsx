@@ -1,15 +1,14 @@
 import { useState } from "react";
 import { Link, Outlet, useLocation, useMatches } from "react-router-dom";
 import { Avatar, Grid } from "antd";
-import { authApi } from "@/entities";
-import { Drawer } from "@/shared/components/drawer";
-import { LanguageSwitcher } from "@/shared/components/language/change-language";
+import { authApi } from "@/entities/apis/authen-module/auth.api";
+import { AppBreadcrumb } from "@/shared/components/breadcrumb/app-breadcrumb";
+import { Drawer } from "@/shared/components/drawer/drawer";
+import { LanguageSwitcher } from "@/shared/components/language/change-language/ui/language-switcher";
 import { SP_CONSTANT } from "@/shared/constants/localize";
-import {
-  useLocaleRouter,
-  useLogout,
-  useTranslationCustom,
-} from "@/shared/hooks";
+import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
+import { useLogout } from "@/shared/hooks/use-logout";
+import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import {
   ArrowUpRightSMIcon,
   ChevronDownIcon,
@@ -20,7 +19,7 @@ import {
   MenuAlt01Icon,
   ShieldCheckIcon,
 } from "@/shared/icons";
-import { useAuthStore } from "@/shared/stores";
+import { useAuthStore } from "@/shared/stores/auth";
 import {
   ADMIN_NAVIGATION_GROUPS,
   ADMIN_NAVIGATION_ROUTE_IDS,
@@ -70,14 +69,13 @@ export const AdminLayout = () => {
     )
     .sort((a, b) => b.path.length - a.path.length)[0];
   const [expandedGroups, setExpandedGroups] = useState<Set<string>>(
-    () => new Set(
-      ADMIN_NAVIGATION_GROUPS
-        .filter((group) => group.items.some((item) => item.routeId === activeItem?.key))
-        .map((group) => group.key),
-    ),
+    () =>
+      new Set(
+        ADMIN_NAVIGATION_GROUPS.filter((group) =>
+          group.items.some((item) => item.routeId === activeItem?.key),
+        ).map((group) => group.key),
+      ),
   );
-  const currentTitle = breadcrumbs.at(-1)?.title ?? t("admin.overview");
-  const parentTitle = breadcrumbs.at(-2)?.title ?? t("admin.workspace");
 
   const toggleGroup = (key: string) => {
     setExpandedGroups((current) => {
@@ -268,14 +266,6 @@ export const AdminLayout = () => {
           >
             <MenuAlt01Icon aria-hidden focusable={false} />
           </button>
-          <nav
-            aria-label={t("admin.breadcrumbLabel")}
-            className={styles.breadcrumb}
-          >
-            <span>{parentTitle}</span>
-            <span aria-hidden="true">/</span>
-            <strong>{currentTitle}</strong>
-          </nav>
           <div className={styles.headerActions}>
             <LanguageSwitcher />
           </div>
@@ -285,11 +275,24 @@ export const AdminLayout = () => {
           className={[
             styles.content,
             routeMetadata?.noPadding ? styles.noPadding : "",
+            breadcrumbs.length === 0 ? styles.withoutBreadcrumb : "",
           ]
             .filter(Boolean)
             .join(" ")}
           id="admin-content"
         >
+          {breadcrumbs.length > 0 && (
+            <div className={styles.mainBreadcrumb}>
+              <AppBreadcrumb
+                ariaLabel={t("admin.breadcrumbLabel")}
+                items={breadcrumbs.map(({ title, path }) => ({
+                  label: title,
+                  to: path,
+                }))}
+                variant="compact"
+              />
+            </div>
+          )}
           <Outlet />
         </main>
 

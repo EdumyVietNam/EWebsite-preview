@@ -1,8 +1,12 @@
 import { mutationOptions, queryOptions, type QueryClient } from '@tanstack/react-query'
-import type { CreateRoleRequest, GrantRolesRequest, UpdateRoleRequest } from '@/entities/dtos'
+import type { CreateRoleRequest } from '@/entities/dtos/create-role-request'
+import type { GrantRolesRequest } from '@/entities/dtos/grant-roles-request'
+import type { UpdateRoleRequest } from '@/entities/dtos/update-role-request'
 import { permissionApi } from '@/entities/apis/authen-module/permission.api'
 import { invalidateKeys } from '@/entities/queries/shared'
-import { authMutationKeys, authQueryKeys, systemQueryKeys } from '@/shared/api'
+import { authMutationKeys } from '@/shared/api/query-keys/auth-mutation-keys'
+import { authQueryKeys } from '@/shared/api/query-keys/auth-query-keys'
+import { systemQueryKeys } from '@/shared/api/query-keys/system-query-keys'
 
 export const permissionQueryOptions = {
   listRoles: () => queryOptions({

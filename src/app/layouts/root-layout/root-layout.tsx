@@ -1,13 +1,13 @@
-import { Outlet } from 'react-router-dom'
-import { Suspense, type FC } from 'react'
-import { SP_CONSTANT } from '@/shared/constants/localize'
-import { useTranslationCustom } from '@/shared/hooks'
-import { RouteHead } from '@/app/router/config/route-head'
+import { Outlet } from "react-router-dom";
+import { Suspense, type FC } from "react";
+import { SP_CONSTANT } from "@/shared/constants/localize";
+import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
+import { RouteHead } from "@/app/router/config/route-head";
 
 export const RootLayout: FC = () => {
   const { t } = useTranslationCustom({
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.common,
-  })
+  });
 
   return (
     <>
@@ -15,12 +15,12 @@ export const RootLayout: FC = () => {
       <Suspense
         fallback={
           <div className="flex h-screen items-center justify-center">
-            {t('loading')}
+            {t("loading")}
           </div>
         }
       >
         <Outlet />
       </Suspense>
     </>
-  )
-}
+  );
+};

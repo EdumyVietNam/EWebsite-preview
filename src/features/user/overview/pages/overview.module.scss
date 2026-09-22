@@ -1,6 +1,6 @@
 @use '@/app/styles/variables' as *;
 
-.page { width: 100%; min-width: 0; padding-block: 2rem 4.5rem; }
+.page { width: 100%; min-width: 0; padding-block: 0.75rem 4.5rem; }
 .layout { display: grid; grid-template-columns: 17.5rem minmax(0, 1fr); align-items: start; gap: 1.5rem; width: 100%; min-width: 0; }
 .recentCard, .loading, .error { border: 1px solid $color-border-default; border-radius: 1rem; background: $color-surface-card; box-shadow: 0 2px 10px rgb(15 23 42 / 4%); }
 .main { min-width: 0; }
@@ -19,4 +19,4 @@
 @media (max-width: 900px) {
   .layout { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 640px) { .page { padding-block: 1.5rem 3rem; } }
+@media (max-width: 640px) { .page { padding-block: 0.75rem 3rem; } }

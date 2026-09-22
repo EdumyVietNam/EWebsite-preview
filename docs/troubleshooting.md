@@ -139,7 +139,7 @@ content type trước khi tự động lưu.
 Do `verbatimModuleSyntax`, đổi sang:
 
 ```ts
-import type { CourseResponse } from '@/entities'
+import type { CourseResponse } from "@/entities/viewmodels/course-response";
 ```
 
 Nếu import alias không resolve, reload workspace TypeScript và kiểm tra cả
