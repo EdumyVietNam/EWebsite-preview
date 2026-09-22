@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, Outlet, useMatches } from "react-router-dom";
 import { Avatar, Grid } from "antd";
 import { Drawer } from "@/shared/components/drawer";
+import { AppBreadcrumb } from "@/shared/components/breadcrumb";
 import { LanguageSwitcher } from "@/shared/components/language/change-language";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter, useTranslationCustom } from "@/shared/hooks";
@@ -18,7 +19,7 @@ import {
 } from "@/shared/icons";
 import { useAuthStore } from "@/shared/stores";
 import { INSTRUCTOR_NAVIGATION_ROUTE_IDS } from "@/app/router/route-config";
-import { useLayoutNavigation } from "@/app/router/config/route-navigation";
+import { useLayoutNavigation, useRouteBreadcrumbs } from "@/app/router/config/route-navigation";
 import type { AppRouteHandle } from "@/app/router/config/route-types";
 import styles from "../_components/portal-layout.module.scss";
 
@@ -33,6 +34,7 @@ const initialsOf = (name: string) =>
 
 export const InstructorLayout = () => {
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const breadcrumbs = useRouteBreadcrumbs();
   const matches = useMatches();
   const routeMetadata = matches
     .map((match) => (match.handle as AppRouteHandle | undefined)?.routeMetadata)
@@ -203,25 +205,30 @@ export const InstructorLayout = () => {
           >
             <MenuAlt01Icon aria-hidden focusable={false} />
           </button>
-          <nav
-            aria-label={t("instructor.breadcrumbLabel")}
-            className={styles.breadcrumb}
-          >
-            <span>{t("instructor.workspace")}</span>
-            <span aria-hidden="true">/</span>
-            <strong>{t("instructor.overview")}</strong>
-          </nav>
           <div className={styles.headerActions}>
             <LanguageSwitcher />
           </div>
         </header>
 
         <main
-          className={[styles.content, routeMetadata?.noPadding ? styles.noPadding : ""]
+          className={[
+            styles.content,
+            routeMetadata?.noPadding ? styles.noPadding : "",
+            breadcrumbs.length === 0 ? styles.withoutBreadcrumb : "",
+          ]
             .filter(Boolean)
             .join(" ")}
           id="instructor-content"
         >
+          {breadcrumbs.length > 0 && (
+            <div className={styles.mainBreadcrumb}>
+              <AppBreadcrumb
+                ariaLabel={t("instructor.breadcrumbLabel")}
+                items={breadcrumbs.map(({ title, path }) => ({ label: title, to: path }))}
+                variant="compact"
+              />
+            </div>
+          )}
           <Outlet />
         </main>
         <footer className={styles.footer}>

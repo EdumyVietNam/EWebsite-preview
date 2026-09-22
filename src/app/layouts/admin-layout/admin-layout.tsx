@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, Outlet, useLocation, useMatches } from "react-router-dom";
 import { Avatar, Grid } from "antd";
 import { authApi } from "@/entities";
+import { AppBreadcrumb } from "@/shared/components/breadcrumb";
 import { Drawer } from "@/shared/components/drawer";
 import { LanguageSwitcher } from "@/shared/components/language/change-language";
 import { SP_CONSTANT } from "@/shared/constants/localize";
@@ -76,8 +77,6 @@ export const AdminLayout = () => {
         .map((group) => group.key),
     ),
   );
-  const currentTitle = breadcrumbs.at(-1)?.title ?? t("admin.overview");
-  const parentTitle = breadcrumbs.at(-2)?.title ?? t("admin.workspace");
 
   const toggleGroup = (key: string) => {
     setExpandedGroups((current) => {
@@ -268,14 +267,6 @@ export const AdminLayout = () => {
           >
             <MenuAlt01Icon aria-hidden focusable={false} />
           </button>
-          <nav
-            aria-label={t("admin.breadcrumbLabel")}
-            className={styles.breadcrumb}
-          >
-            <span>{parentTitle}</span>
-            <span aria-hidden="true">/</span>
-            <strong>{currentTitle}</strong>
-          </nav>
           <div className={styles.headerActions}>
             <LanguageSwitcher />
           </div>
@@ -285,11 +276,21 @@ export const AdminLayout = () => {
           className={[
             styles.content,
             routeMetadata?.noPadding ? styles.noPadding : "",
+            breadcrumbs.length === 0 ? styles.withoutBreadcrumb : "",
           ]
             .filter(Boolean)
             .join(" ")}
           id="admin-content"
         >
+          {breadcrumbs.length > 0 && (
+            <div className={styles.mainBreadcrumb}>
+              <AppBreadcrumb
+                ariaLabel={t("admin.breadcrumbLabel")}
+                items={breadcrumbs.map(({ title, path }) => ({ label: title, to: path }))}
+                variant="compact"
+              />
+            </div>
+          )}
           <Outlet />
         </main>
 

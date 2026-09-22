@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { Link, NavLink, Outlet, useMatches } from 'react-router-dom'
 import { Avatar, Dropdown, Grid, type MenuProps } from 'antd'
 import { authApi, enrollmentQueryOptions } from '@/entities'
+import { AppBreadcrumb } from '@/shared/components/breadcrumb'
 import { Button } from '@/shared/components/button'
 import { Drawer } from '@/shared/components/drawer'
 import { LanguageSwitcher } from '@/shared/components/language/change-language'
@@ -20,6 +21,7 @@ import {
 } from '@/shared/icons'
 import { useAuthStore } from '@/shared/stores'
 import type { AppRouteHandle } from '@/app/router/config/route-types'
+import { useRouteBreadcrumbs } from '@/app/router/config/route-navigation'
 import styles from './user-layout.module.scss'
 
 const getUserInitials = (name: string) =>
@@ -33,6 +35,7 @@ const getUserInitials = (name: string) =>
 
 export const UserLayout = () => {
   const [drawerOpen, setDrawerOpen] = useState(false)
+  const breadcrumbs = useRouteBreadcrumbs()
   const matches = useMatches()
   const routeMetadata = matches
     .map((match) => (match.handle as AppRouteHandle | undefined)?.routeMetadata)
@@ -273,6 +276,15 @@ export const UserLayout = () => {
       </Drawer>
 
       <main className={styles.content}>
+        {breadcrumbs.length > 0 && (
+          <div className={styles.mainBreadcrumb}>
+            <AppBreadcrumb
+              ariaLabel={t('public.breadcrumbLabel')}
+              items={breadcrumbs.map(({ title, path }) => ({ label: title, to: path }))}
+              variant="compact"
+            />
+          </div>
+        )}
         <div
           className={[
             styles.contentGrid,
