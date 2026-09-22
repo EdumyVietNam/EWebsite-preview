@@ -1,26 +1,20 @@
-import type {
-  ChangeStatusRequest,
-  CreateExamRequest,
-  SubmitExamRequest,
-  UpdateExamRequest,
-} from "@/entities/dtos";
-import type { ExamEnrollment } from "@/entities/models";
-import type {
-  ExamPaperResponse,
-  ExamResponse,
-  OwnExamResponse,
-  ExamResultResponse,
-  QuestionImportResponse,
-  WordQuestionImportResponse,
-} from "@/entities/viewmodels";
-import {
-  buildEndpoint,
-  courseApiClient,
-  createApiRequester,
-  type ApiCallOptions,
-  type UploadApiCallOptions,
-} from "@/shared/api";
-import type { PagingRequest, PagingResponse } from "@/shared/types";
+import type { ChangeStatusRequest } from "@/entities/dtos/change-status-request";
+import type { CreateExamRequest } from "@/entities/dtos/create-exam-request";
+import type { SubmitExamRequest } from "@/entities/dtos/submit-exam-request";
+import type { UpdateExamRequest } from "@/entities/dtos/update-exam-request";
+import type { ExamEnrollment } from "@/entities/models/examEnrollment.type";
+import type { ExamPaperResponse } from "@/entities/viewmodels/exam-paper-response";
+import type { ExamResponse } from "@/entities/viewmodels/exam-response";
+import type { OwnExamResponse } from "@/entities/viewmodels/own-exam-response";
+import type { ExamResultResponse } from "@/entities/viewmodels/exam-result-response";
+import type { QuestionImportResponse } from "@/entities/viewmodels/question-import-response";
+import type { WordQuestionImportResponse } from "@/entities/viewmodels/word-question-import-response";
+import { buildEndpoint } from "@/shared/api/endpoints";
+import { courseApiClient } from "@/shared/api/axios";
+import { createApiRequester } from "@/shared/api/request";
+import { type ApiCallOptions, type UploadApiCallOptions } from "@/shared/api/options";
+import type { PagingRequest } from "@/shared/types/paging-request";
+import type { PagingResponse } from "@/shared/types/paging-response";
 
 const courseRequest = createApiRequester(courseApiClient);
 const path = "/api/v2/Exam";

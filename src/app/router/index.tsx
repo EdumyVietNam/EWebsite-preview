@@ -1,12 +1,9 @@
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { lazy, type FC } from "react";
-import { RootLayout } from "@/app/layouts/root-layout";
+import { RootLayout } from "@/app/layouts/root-layout/root-layout";
 import { RouteErrorPage } from "./config/route-error-page";
 import { appRoutes, googleCallbackRoute } from "./route-config";
-import {
-  buildConfiguredRoutes,
-  createLeafRoute,
-} from "./config/route-builder";
+import { buildConfiguredRoutes, createLeafRoute } from "./config/route-builder";
 import {
   CanonicalLocaleRedirect,
   LocaleBoundary,
@@ -46,5 +43,3 @@ const router = createBrowserRouter([
 ]);
 
 export const AppRouter: FC = () => <RouterProvider router={router} />;
-
-export { RequireAuth, RequirePolicy } from "./config/route-guards";

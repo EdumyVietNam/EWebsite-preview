@@ -1,5 +1,5 @@
 import type { Gender, GeneralStatus } from "@/shared/constants";
-import type { ISODateString } from "@/shared/types";
+import type { ISODateString } from "@/shared/types/iso-date-string";
 
 export const AuthRole = {
   Admin: "Admin",

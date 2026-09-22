@@ -1,7 +1,7 @@
 import type { Ref } from 'react'
 import { Table as AntTable, type TableProps as AntTableProps } from 'antd'
 import { SP_CONSTANT } from '@/shared/constants/localize'
-import { useTranslationCustom } from '@/shared/hooks'
+import { useTranslationCustom } from '@/shared/hooks/use-translation-custom'
 import styles from './table.module.scss'
 
 export type TableProps<RecordType extends object = Record<string, unknown>> =

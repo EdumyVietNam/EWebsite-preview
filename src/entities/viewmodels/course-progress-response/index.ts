@@ -1,4 +1,4 @@
-import type { ISODateString } from '@/shared/types'
+import type { ISODateString } from '@/shared/types/iso-date-string'
 
 /** Backend: CourseManagement CourseProgressVM. */
 export interface CourseProgressResponse {

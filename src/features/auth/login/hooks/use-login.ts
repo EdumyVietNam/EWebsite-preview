@@ -3,17 +3,15 @@ import { useMutation } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import type { ZodType } from 'zod'
-import { authMutationOptions } from '@/entities'
-import { getApiError } from '@/shared/api'
-import { resolveDefaultLandingPath } from '@/shared/auth'
+import { authMutationOptions } from '@/entities/queries/authen-module/auth.query'
+import { getApiError } from '@/shared/api/api-error'
+import { resolveDefaultLandingPath } from '@/shared/auth/authorization'
 import { SP_CONSTANT } from '@/shared/constants/localize'
-import { useLocaleRouter, useTranslationCustom } from '@/shared/hooks'
-import {
-  getAuthRoles,
-  useAuthStore,
-} from '@/shared/stores'
-import { toast } from '@/shared/ui'
-import { getSafeReturnUrl } from '@/shared/utils'
+import { useLocaleRouter } from '@/shared/hooks/use-locale-router'
+import { useTranslationCustom } from '@/shared/hooks/use-translation-custom'
+import { getAuthRoles, useAuthStore } from '@/shared/stores/auth'
+import { toast } from '@/shared/ui/toast/toast-store'
+import { getSafeReturnUrl } from '@/shared/utils/safe-return-url'
 import { useCompleteAuthentication } from '../../_shared/hooks/use-complete-authentication'
 
 export interface LoginFormValues {

@@ -1,11 +1,12 @@
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { Button, Grid, Layout, Menu, Typography } from "antd";
-import { AppBreadcrumb } from "@/shared/components/breadcrumb";
-import { Drawer } from "@/shared/components/drawer";
-import { LanguageSwitcher } from "@/shared/components/language/change-language";
+import { AppBreadcrumb } from "@/shared/components/breadcrumb/app-breadcrumb";
+import { Drawer } from "@/shared/components/drawer/drawer";
+import { LanguageSwitcher } from "@/shared/components/language/change-language/ui/language-switcher";
 import { SP_CONSTANT } from "@/shared/constants/localize";
-import { useLocaleRouter, useTranslationCustom } from "@/shared/hooks";
+import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
+import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import {
   useLayoutNavigation,
   useRouteBreadcrumbs,

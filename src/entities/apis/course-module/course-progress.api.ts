@@ -1,13 +1,9 @@
-import type {
-  ActiveCourseResponse,
-  CourseProgressResponse,
-} from "@/entities/viewmodels";
-import {
-  buildEndpoint,
-  courseApiClient,
-  createApiRequester,
-  type ApiCallOptions,
-} from "@/shared/api";
+import type { ActiveCourseResponse } from "@/entities/viewmodels/active-course-response";
+import type { CourseProgressResponse } from "@/entities/viewmodels/course-progress-response";
+import { buildEndpoint } from "@/shared/api/endpoints";
+import { courseApiClient } from "@/shared/api/axios";
+import { createApiRequester } from "@/shared/api/request";
+import { type ApiCallOptions } from "@/shared/api/options";
 
 const courseRequest = createApiRequester(courseApiClient);
 const path = "/api/v2/CourseProgress";

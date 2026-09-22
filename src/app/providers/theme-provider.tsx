@@ -1,9 +1,12 @@
-import { ConfigProvider, theme } from 'antd'
-import type { FC, ReactNode } from 'react'
-import { ColorTokens, TypographyTokens } from '@/shared/constants'
+import { ConfigProvider, theme } from "antd";
+import type { FC, ReactNode } from "react";
+import {
+  ColorTokens,
+  TypographyTokens,
+} from "@/shared/constants/design-tokens";
 
 interface ThemeProviderProps {
-  children: ReactNode
+  children: ReactNode;
 }
 
 export const ThemeProvider: FC<ThemeProviderProps> = ({ children }) => (
@@ -43,4 +46,4 @@ export const ThemeProvider: FC<ThemeProviderProps> = ({ children }) => (
   >
     {children}
   </ConfigProvider>
-)
+);

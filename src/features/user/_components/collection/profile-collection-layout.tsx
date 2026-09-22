@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ProfileSidebar } from "../navigation";
+import { ProfileSidebar } from "../navigation/profile-sidebar";
 import styles from "./profile-collection-layout.module.scss";
 
 interface ProfileCollectionLayoutProps {

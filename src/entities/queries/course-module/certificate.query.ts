@@ -1,7 +1,8 @@
 import { mutationOptions, queryOptions, type QueryClient } from '@tanstack/react-query'
-import type { GenerateCertificateRequest } from '@/entities/dtos'
+import type { GenerateCertificateRequest } from '@/entities/dtos/generate-certificate-request'
 import { certificateApi } from '@/entities/apis/course-module/certificate.api'
-import { courseMutationKeys, courseQueryKeys } from '@/shared/api'
+import { courseMutationKeys } from '@/shared/api/query-keys/course-mutation-keys'
+import { courseQueryKeys } from '@/shared/api/query-keys/course-query-keys'
 import { invalidateKeys } from '@/entities/queries/shared'
 
 export const certificateQueryOptions = {

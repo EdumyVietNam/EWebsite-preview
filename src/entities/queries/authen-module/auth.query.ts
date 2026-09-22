@@ -1,14 +1,16 @@
 import { mutationOptions, queryOptions, type QueryClient } from '@tanstack/react-query'
-import type {
-  ChangePasswordRequest,
-  ForgotPasswordRequest,
-  LoginRequest,
-  RefreshTokenRequest,
-  RegisterRequest,
-  ResetPasswordRequest,
-} from '@/entities/dtos'
+import type { ChangePasswordRequest } from '@/entities/dtos/change-password-request'
+import type { ForgotPasswordRequest } from '@/entities/dtos/forgot-password-request'
+import type { LoginRequest } from '@/entities/dtos/login-request'
+import type { RefreshTokenRequest } from '@/entities/dtos/refresh-token-request'
+import type { RegisterRequest } from '@/entities/dtos/register-request'
+import type { ResetPasswordRequest } from '@/entities/dtos/reset-password-request'
 import { authApi } from '@/entities/apis/authen-module/auth.api'
-import { authMutationKeys, authQueryKeys, courseQueryKeys, paymentQueryKeys, systemQueryKeys } from '@/shared/api'
+import { authMutationKeys } from '@/shared/api/query-keys/auth-mutation-keys'
+import { authQueryKeys } from '@/shared/api/query-keys/auth-query-keys'
+import { courseQueryKeys } from '@/shared/api/query-keys/course-query-keys'
+import { paymentQueryKeys } from '@/shared/api/query-keys/payment-query-keys'
+import { systemQueryKeys } from '@/shared/api/query-keys/system-query-keys'
 
 export const authQueryOptions = {
   getProfile: (userId: string) =>

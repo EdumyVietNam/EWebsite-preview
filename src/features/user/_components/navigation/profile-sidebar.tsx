@@ -1,7 +1,8 @@
 import { Avatar, Tooltip } from "antd";
 import { NavLink } from "react-router-dom";
 import { SP_CONSTANT } from "@/shared/constants/localize";
-import { useLocaleRouter, useTranslationCustom } from "@/shared/hooks";
+import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
+import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import {
   BookOpenIcon,
   CreditCard01Icon,
@@ -11,7 +12,7 @@ import {
   UserCircleIcon,
   UsersGroupIcon,
 } from "@/shared/icons";
-import { useAuthStore } from "@/shared/stores";
+import { useAuthStore } from "@/shared/stores/auth";
 import styles from "./profile-sidebar.module.scss";
 
 const initials = (name: string) =>

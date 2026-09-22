@@ -1,9 +1,10 @@
 import { useEffect, useRef } from "react";
 import { Alert, Empty, Pagination, Skeleton } from "antd";
-import { Button } from "@/shared/components";
+import { Button } from "@/shared/components/button/button";
 import { SP_CONSTANT } from "@/shared/constants/localize";
-import { useLocaleRouter, useTranslationCustom } from "@/shared/hooks";
-import { formatNumber } from "@/shared/lib/i18n";
+import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
+import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
+import { formatNumber } from "@/shared/lib/i18n/formatters";
 import { CourseCard } from "../_components/course-card";
 import { CourseFilterBar } from "../_components/course-filter-bar";
 import { coursePageSize, useCourses } from "../hooks/use-courses";

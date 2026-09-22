@@ -1,5 +1,5 @@
 import type { GeneralStatus } from '@/shared/constants'
-import type { ISODateString } from '@/shared/types'
+import type { ISODateString } from '@/shared/types/iso-date-string'
 import type { SystemCourseResponse } from '../system-course-response'
 
 /** Backend: SystemManagement ExamVM. */

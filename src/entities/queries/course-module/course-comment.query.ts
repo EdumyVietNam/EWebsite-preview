@@ -1,12 +1,11 @@
 import { mutationOptions, queryOptions, type QueryClient } from '@tanstack/react-query'
-import type {
-  CourseCommentPagingRequest,
-  CreateCourseCommentRequest,
-  UpdateCourseCommentRequest,
-} from '@/entities/dtos'
+import type { CourseCommentPagingRequest } from '@/entities/dtos/course-comment-paging-request'
+import type { CreateCourseCommentRequest } from '@/entities/dtos/create-course-comment-request'
+import type { UpdateCourseCommentRequest } from '@/entities/dtos/update-course-comment-request'
 import { courseCommentApi } from '@/entities/apis/course-module/course-comment.api'
-import { courseMutationKeys, courseQueryKeys } from '@/shared/api'
-import type { PagingRequest } from '@/shared/types'
+import { courseMutationKeys } from '@/shared/api/query-keys/course-mutation-keys'
+import { courseQueryKeys } from '@/shared/api/query-keys/course-query-keys'
+import type { PagingRequest } from '@/shared/types/paging-request'
 import { invalidateKeys, type IdPayload } from '@/entities/queries/shared'
 
 export interface CourseCommentRepliesParams {

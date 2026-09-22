@@ -1,11 +1,10 @@
-import type { ExamAttemptResponse } from "@/entities/viewmodels";
-import {
-  buildEndpoint,
-  courseApiClient,
-  createApiRequester,
-  type ApiCallOptions,
-} from "@/shared/api";
-import type { PagingRequest, PagingResponse } from "@/shared/types";
+import type { ExamAttemptResponse } from "@/entities/viewmodels/exam-attempt-response";
+import { buildEndpoint } from "@/shared/api/endpoints";
+import { courseApiClient } from "@/shared/api/axios";
+import { createApiRequester } from "@/shared/api/request";
+import { type ApiCallOptions } from "@/shared/api/options";
+import type { PagingRequest } from "@/shared/types/paging-request";
+import type { PagingResponse } from "@/shared/types/paging-response";
 
 const courseRequest = createApiRequester(courseApiClient);
 const path = "/api/v2/ExamAttempt";

@@ -1,9 +1,10 @@
 import { mutationOptions, queryOptions, type QueryClient } from '@tanstack/react-query'
-import type { UpdateUserRequest } from '@/entities/dtos'
+import type { UpdateUserRequest } from '@/entities/dtos/update-user-request'
 import { userApi } from '@/entities/apis/authen-module/user.api'
 import { invalidateKeys } from '@/entities/queries/shared'
-import { authMutationKeys, authQueryKeys } from '@/shared/api'
-import type { PagingRequest } from '@/shared/types'
+import { authMutationKeys } from '@/shared/api/query-keys/auth-mutation-keys'
+import { authQueryKeys } from '@/shared/api/query-keys/auth-query-keys'
+import type { PagingRequest } from '@/shared/types/paging-request'
 
 export const userQueryOptions = {
   pagination: (params: PagingRequest) => {

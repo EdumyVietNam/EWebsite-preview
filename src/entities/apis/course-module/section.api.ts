@@ -1,17 +1,13 @@
-import type {
-  ChangeStatusRequest,
-  CreateSectionRequest,
-  SectionPagingRequest,
-  UpdateSectionRequest,
-} from "@/entities/dtos";
-import type { CourseSectionResponse } from "@/entities/viewmodels";
-import {
-  buildEndpoint,
-  courseApiClient,
-  createApiRequester,
-  type ApiCallOptions,
-} from "@/shared/api";
-import type { PagingResponse } from "@/shared/types";
+import type { ChangeStatusRequest } from "@/entities/dtos/change-status-request";
+import type { CreateSectionRequest } from "@/entities/dtos/create-section-request";
+import type { SectionPagingRequest } from "@/entities/dtos/section-paging-request";
+import type { UpdateSectionRequest } from "@/entities/dtos/update-section-request";
+import type { CourseSectionResponse } from "@/entities/viewmodels/course-section-response";
+import { buildEndpoint } from "@/shared/api/endpoints";
+import { courseApiClient } from "@/shared/api/axios";
+import { createApiRequester } from "@/shared/api/request";
+import { type ApiCallOptions } from "@/shared/api/options";
+import type { PagingResponse } from "@/shared/types/paging-response";
 
 const courseRequest = createApiRequester(courseApiClient);
 const path = "/api/v2/Section";

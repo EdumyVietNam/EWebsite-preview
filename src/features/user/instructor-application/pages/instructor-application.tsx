@@ -2,23 +2,23 @@ import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Alert, Skeleton } from "antd";
 import { Link, Navigate } from "react-router-dom";
-import {
-  catInstructorApplicationRequirementQueryOptions,
-  instructorRequestMutationOptions,
-  instructorRequestQueryOptions,
-  profileQueryOptions,
-} from "@/entities";
-import { ProfileCollectionLayout } from "@/features/user/_components/collection";
-import { getApiError } from "@/shared/api";
-import { AuthRole, hasRole } from "@/shared/auth";
-import { Button, Dialog } from "@/shared/components";
+import { catInstructorApplicationRequirementQueryOptions } from "@/entities/queries/system-module/cat-instructor-application-requirement.query";
+import { instructorRequestMutationOptions, instructorRequestQueryOptions } from "@/entities/queries/system-module/instructor-request.query";
+import { profileQueryOptions } from "@/entities/queries/system-module/profile.query";
+import { ProfileCollectionLayout } from "@/features/user/_components/collection/profile-collection-layout";
+import { getApiError } from "@/shared/api/api-error";
+import { AuthRole } from "@/shared/auth/types";
+import { hasRole } from "@/shared/auth/authorization";
+import { Button } from "@/shared/components/button/button";
+import { Dialog } from "@/shared/components/dialog/dialog";
 import { GeneralStatus } from "@/shared/constants";
 import { SP_CONSTANT } from "@/shared/constants/localize";
-import { useLocaleRouter, useTranslationCustom } from "@/shared/hooks";
+import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
+import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import { CheckIcon, ClockIcon, FileDocumentIcon, UserCircleIcon } from "@/shared/icons";
-import { formatDate, formatNumber } from "@/shared/lib/i18n";
-import { useAuthStore } from "@/shared/stores";
-import { toast } from "@/shared/ui";
+import { formatDate, formatNumber } from "@/shared/lib/i18n/formatters";
+import { useAuthStore } from "@/shared/stores/auth";
+import { toast } from "@/shared/ui/toast/toast-store";
 import styles from "./instructor-application.module.scss";
 
 const ProfileInstructorApplicationPage = () => {

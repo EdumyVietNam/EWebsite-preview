@@ -1,5 +1,5 @@
 import type { Gender } from '@/shared/constants'
-import type { ISODateString } from '@/shared/types'
+import type { ISODateString } from '@/shared/types/iso-date-string'
 
 /** Backend: SystemManagement ProfileVM. */
 export interface ProfileResponse {

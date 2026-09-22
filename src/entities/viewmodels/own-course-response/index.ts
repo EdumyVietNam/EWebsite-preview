@@ -1,4 +1,4 @@
-import type { ISODateString } from '@/shared/types'
+import type { ISODateString } from '@/shared/types/iso-date-string'
 import type { CourseResponse } from '../course-response'
 
 /** CourseVM enriched by Course/OwnCoursesPagination from Enrollment. */

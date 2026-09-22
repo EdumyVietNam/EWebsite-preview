@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { Link, Outlet, useMatches } from "react-router-dom";
 import { Avatar, Grid } from "antd";
-import { Drawer } from "@/shared/components/drawer";
-import { AppBreadcrumb } from "@/shared/components/breadcrumb";
-import { LanguageSwitcher } from "@/shared/components/language/change-language";
+import { Drawer } from "@/shared/components/drawer/drawer";
+import { AppBreadcrumb } from "@/shared/components/breadcrumb/app-breadcrumb";
+import { LanguageSwitcher } from "@/shared/components/language/change-language/ui/language-switcher";
 import { SP_CONSTANT } from "@/shared/constants/localize";
-import { useLocaleRouter, useTranslationCustom } from "@/shared/hooks";
+import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
+import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import {
   AddPlusCircleIcon,
   BookOpenIcon,
@@ -17,9 +18,12 @@ import {
   MoreGridBigIcon,
   User01Icon,
 } from "@/shared/icons";
-import { useAuthStore } from "@/shared/stores";
+import { useAuthStore } from "@/shared/stores/auth";
 import { INSTRUCTOR_NAVIGATION_ROUTE_IDS } from "@/app/router/route-config";
-import { useLayoutNavigation, useRouteBreadcrumbs } from "@/app/router/config/route-navigation";
+import {
+  useLayoutNavigation,
+  useRouteBreadcrumbs,
+} from "@/app/router/config/route-navigation";
 import type { AppRouteHandle } from "@/app/router/config/route-types";
 import styles from "../_components/portal-layout.module.scss";
 
@@ -224,7 +228,10 @@ export const InstructorLayout = () => {
             <div className={styles.mainBreadcrumb}>
               <AppBreadcrumb
                 ariaLabel={t("instructor.breadcrumbLabel")}
-                items={breadcrumbs.map(({ title, path }) => ({ label: title, to: path }))}
+                items={breadcrumbs.map(({ title, path }) => ({
+                  label: title,
+                  to: path,
+                }))}
                 variant="compact"
               />
             </div>

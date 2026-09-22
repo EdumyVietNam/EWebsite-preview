@@ -1,7 +1,8 @@
 import type { QueryKey } from "@tanstack/react-query";
-import type { ApiCallOptions } from "@/shared/api";
+import type { ApiCallOptions } from "@/shared/api/options";
 import type { GeneralStatus } from "@/shared/constants";
-import type { PagingRequest, PagingResponse } from "@/shared/types";
+import type { PagingRequest } from "@/shared/types/paging-request";
+import type { PagingResponse } from "@/shared/types/paging-response";
 
 export interface CatalogEntry {
   id: number;

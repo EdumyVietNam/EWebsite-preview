@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { AuthorizationPolicy } from "@/shared/auth";
+import type { AuthorizationPolicy } from "@/shared/auth/types";
 
 export const AppLayout = {
   User: "user",

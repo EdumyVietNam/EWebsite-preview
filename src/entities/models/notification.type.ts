@@ -1,4 +1,4 @@
-import type { BaseEntity } from '@/shared/types'
+import type { BaseEntity } from '@/shared/types/base-entity'
 import type { NotificationType } from './notificationType.type'
 import type { UserNotification } from './userNotification.type'
 

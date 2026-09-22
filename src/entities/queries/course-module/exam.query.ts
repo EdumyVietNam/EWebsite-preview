@@ -1,13 +1,13 @@
 import { mutationOptions, queryOptions, type QueryClient } from '@tanstack/react-query'
-import type {
-  ChangeStatusRequest,
-  CreateExamRequest,
-  SubmitExamRequest,
-  UpdateExamRequest,
-} from '@/entities/dtos'
+import type { ChangeStatusRequest } from '@/entities/dtos/change-status-request'
+import type { CreateExamRequest } from '@/entities/dtos/create-exam-request'
+import type { SubmitExamRequest } from '@/entities/dtos/submit-exam-request'
+import type { UpdateExamRequest } from '@/entities/dtos/update-exam-request'
 import { examApi, type ImportWordQuestionsInput } from '@/entities/apis/course-module/exam.api'
-import { courseMutationKeys, courseQueryKeys, systemQueryKeys } from '@/shared/api'
-import type { PagingRequest } from '@/shared/types'
+import { courseMutationKeys } from '@/shared/api/query-keys/course-mutation-keys'
+import { courseQueryKeys } from '@/shared/api/query-keys/course-query-keys'
+import { systemQueryKeys } from '@/shared/api/query-keys/system-query-keys'
+import type { PagingRequest } from '@/shared/types/paging-request'
 import {
   invalidateKeys,
   type AttemptPayload,

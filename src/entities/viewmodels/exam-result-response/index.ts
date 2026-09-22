@@ -1,4 +1,4 @@
-import type { ISODateString } from '@/shared/types'
+import type { ISODateString } from '@/shared/types/iso-date-string'
 import type { ExamResultQuestionResponse } from '../exam-result-question-response'
 
 /** Backend: CourseManagement ExamResultVM. */

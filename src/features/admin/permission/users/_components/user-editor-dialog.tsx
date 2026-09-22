@@ -4,18 +4,16 @@ import { Alert } from "antd";
 import { useQuery } from "@tanstack/react-query";
 import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
-import { catProvinceQueryOptions } from "@/entities";
-import type { RegisterRequest, UpdateUserRequest } from "@/entities/dtos";
-import type { UserResponse } from "@/entities/viewmodels";
-import {
-  Button,
-  Dialog,
-  DialogActions,
-  ToggleSwitch,
-} from "@/shared/components";
+import { catProvinceQueryOptions } from "@/entities/queries/system-module/cat-province.query";
+import type { RegisterRequest } from "@/entities/dtos/register-request";
+import type { UpdateUserRequest } from "@/entities/dtos/update-user-request";
+import type { UserResponse } from "@/entities/viewmodels/user-response";
+import { Button } from "@/shared/components/button/button";
+import { Dialog, DialogActions } from "@/shared/components/dialog/dialog";
+import { ToggleSwitch } from "@/shared/components/toggle-switch/toggle-switch";
 import { Gender, GeneralStatus } from "@/shared/constants";
 import { SP_CONSTANT } from "@/shared/constants/localize";
-import { useTranslationCustom } from "@/shared/hooks";
+import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import styles from "./users.module.scss";
 
 export type UserEditorState =

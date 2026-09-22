@@ -1,9 +1,10 @@
 import { useMutation } from '@tanstack/react-query'
-import { googleMutationOptions } from '@/entities'
+import { googleMutationOptions } from '@/entities/queries/authen-module/google.query'
 import { SP_CONSTANT } from '@/shared/constants/localize'
-import { useLocaleRouter, useTranslationCustom } from '@/shared/hooks'
-import { toast } from '@/shared/ui'
-import { getSafeReturnUrl } from '@/shared/utils'
+import { useLocaleRouter } from '@/shared/hooks/use-locale-router'
+import { useTranslationCustom } from '@/shared/hooks/use-translation-custom'
+import { toast } from '@/shared/ui/toast/toast-store'
+import { getSafeReturnUrl } from '@/shared/utils/safe-return-url'
 import {
   buildGoogleAuthorizationUrl,
   clearGoogleOAuthTransaction,

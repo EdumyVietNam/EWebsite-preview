@@ -1,13 +1,15 @@
 import { useQuery } from "@tanstack/react-query";
 import { Alert, Skeleton } from "antd";
-import { catCourseTypeQueryOptions } from "@/entities";
-import type { CourseTypeResponse } from "@/entities/viewmodels";
-import { Button, Drawer } from "@/shared/components";
+import { catCourseTypeQueryOptions } from "@/entities/queries/system-module/cat-course-type.query";
+import type { CourseTypeResponse } from "@/entities/viewmodels/course-type-response";
+import { Button } from "@/shared/components/button/button";
+import { Drawer } from "@/shared/components/drawer/drawer";
 import { SP_CONSTANT } from "@/shared/constants/localize";
-import { useLocaleRouter, useTranslationCustom } from "@/shared/hooks";
+import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
+import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import { EditPencil01Icon } from "@/shared/icons";
-import { formatDate } from "@/shared/lib/i18n";
-import { CourseTypeStatusBadge } from "../status";
+import { formatDate } from "@/shared/lib/i18n/formatters";
+import { CourseTypeStatusBadge } from "../status/course-type-status-badge";
 import styles from "./course-type-detail-drawer.module.scss";
 
 interface CourseTypeDetailDrawerProps {

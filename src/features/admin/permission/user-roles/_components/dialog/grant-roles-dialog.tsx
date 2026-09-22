@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { Avatar, Checkbox } from "antd";
-import type { RoleResponse, UserResponse } from "@/entities/viewmodels";
-import { Button, Dialog, DialogActions } from "@/shared/components";
+import type { RoleResponse } from "@/entities/viewmodels/role-response";
+import type { UserResponse } from "@/entities/viewmodels/user-response";
+import { Button } from "@/shared/components/button/button";
+import { Dialog, DialogActions } from "@/shared/components/dialog/dialog";
 import { SP_CONSTANT } from "@/shared/constants/localize";
-import { useTranslationCustom } from "@/shared/hooks";
+import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import styles from "./role-dialog.module.scss";
 
 interface GrantRolesDialogProps {

@@ -1,4 +1,4 @@
-import { AuthorizationPolicy } from "@/shared/auth";
+import { AuthorizationPolicy } from "@/shared/auth/types";
 import {
   ActiveAccountPage,
   AdminCourseTypesPage,

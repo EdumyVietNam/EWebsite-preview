@@ -1,5 +1,5 @@
 import type { RouteObject } from "react-router-dom";
-import { AuthorizationPolicy } from "@/shared/auth";
+import { AuthorizationPolicy } from "@/shared/auth/types";
 import {
   RedirectHomeByRole,
   RequireAuth,

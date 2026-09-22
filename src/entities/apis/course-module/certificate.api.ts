@@ -1,14 +1,10 @@
-import type {
-  CertificateVerifyResponse,
-  GenerateCertificateRequest,
-} from "@/entities/dtos";
-import type { CertificateResponse } from "@/entities/viewmodels";
-import {
-  buildEndpoint,
-  courseApiClient,
-  createApiRequester,
-  type ApiCallOptions,
-} from "@/shared/api";
+import type { CertificateVerifyResponse } from "@/entities/dtos/certificate-verify-response";
+import type { GenerateCertificateRequest } from "@/entities/dtos/generate-certificate-request";
+import type { CertificateResponse } from "@/entities/viewmodels/certificate-response";
+import { buildEndpoint } from "@/shared/api/endpoints";
+import { courseApiClient } from "@/shared/api/axios";
+import { createApiRequester } from "@/shared/api/request";
+import { type ApiCallOptions } from "@/shared/api/options";
 
 const courseRequest = createApiRequester(courseApiClient);
 const path = "/api/v2/Certificate";

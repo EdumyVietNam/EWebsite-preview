@@ -1,8 +1,9 @@
 import { Link } from "react-router-dom";
 import { Alert, Button as AntButton, Empty, Skeleton } from "antd";
-import { Button } from "@/shared/components";
+import { Button } from "@/shared/components/button/button";
 import { SP_CONSTANT } from "@/shared/constants/localize";
-import { useLocaleRouter, useTranslationCustom } from "@/shared/hooks";
+import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
+import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import {
   BookOpenIcon,
   ClockIcon,
@@ -10,7 +11,7 @@ import {
   StarIcon,
   User01Icon,
 } from "@/shared/icons";
-import { formatCurrency, formatNumber } from "@/shared/lib/i18n";
+import { formatCurrency, formatNumber } from "@/shared/lib/i18n/formatters";
 import { useCourseDetail } from "../hooks/use-course-detail";
 import styles from "./course-detail.module.scss";
 

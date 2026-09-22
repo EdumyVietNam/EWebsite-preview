@@ -1,15 +1,11 @@
-import type {
-  CreateRoleRequest,
-  GrantRolesRequest,
-  UpdateRoleRequest,
-} from "@/entities/dtos";
-import type { RoleResponse } from "@/entities/viewmodels";
-import {
-  authApiClient,
-  buildEndpoint,
-  createApiRequester,
-  type ApiCallOptions,
-} from "@/shared/api";
+import type { CreateRoleRequest } from "@/entities/dtos/create-role-request";
+import type { GrantRolesRequest } from "@/entities/dtos/grant-roles-request";
+import type { UpdateRoleRequest } from "@/entities/dtos/update-role-request";
+import type { RoleResponse } from "@/entities/viewmodels/role-response";
+import { authApiClient } from "@/shared/api/axios";
+import { buildEndpoint } from "@/shared/api/endpoints";
+import { createApiRequester } from "@/shared/api/request";
+import { type ApiCallOptions } from "@/shared/api/options";
 
 const permissionRequest = createApiRequester(authApiClient);
 const path = "/api/v2/Permission";

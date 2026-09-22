@@ -1,15 +1,11 @@
-import type {
-  ChangeStatusRequest,
-  CreateLessonRequest,
-  UpdateLessonRequest,
-} from "@/entities/dtos";
-import type { LessonResponse } from "@/entities/viewmodels";
-import {
-  buildEndpoint,
-  courseApiClient,
-  createApiRequester,
-  type ApiCallOptions,
-} from "@/shared/api";
+import type { ChangeStatusRequest } from "@/entities/dtos/change-status-request";
+import type { CreateLessonRequest } from "@/entities/dtos/create-lesson-request";
+import type { UpdateLessonRequest } from "@/entities/dtos/update-lesson-request";
+import type { LessonResponse } from "@/entities/viewmodels/lesson-response";
+import { buildEndpoint } from "@/shared/api/endpoints";
+import { courseApiClient } from "@/shared/api/axios";
+import { createApiRequester } from "@/shared/api/request";
+import { type ApiCallOptions } from "@/shared/api/options";
 
 const courseRequest = createApiRequester(courseApiClient);
 const path = "/api/v2/Lesson";

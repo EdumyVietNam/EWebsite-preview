@@ -1,7 +1,8 @@
-import type { InstructorRequestPaginationResponse } from "@/entities/viewmodels";
-import { Button, Dialog, DialogActions } from "@/shared/components";
+import type { InstructorRequestPaginationResponse } from "@/entities/viewmodels/instructor-request-response";
+import { Button } from "@/shared/components/button/button";
+import { Dialog, DialogActions } from "@/shared/components/dialog/dialog";
 import { SP_CONSTANT } from "@/shared/constants/localize";
-import { useTranslationCustom } from "@/shared/hooks";
+import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import { CircleCheckIcon, CircleWarningIcon } from "@/shared/icons";
 import type { InstructorRequestDecision } from "../request-status";
 import styles from "./instructor-request-decision-dialog.module.scss";

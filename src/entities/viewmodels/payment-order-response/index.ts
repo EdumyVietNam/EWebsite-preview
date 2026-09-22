@@ -1,4 +1,4 @@
-import type { ISODateString } from '@/shared/types'
+import type { ISODateString } from '@/shared/types/iso-date-string'
 
 /** Backend: Payment PaymentOrderVM. OrderStatus is mapped to a string. */
 export interface PaymentOrderResponse {

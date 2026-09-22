@@ -1,4 +1,4 @@
-import type { PagingRequest } from '@/shared/types'
+import type { PagingRequest } from '@/shared/types/paging-request'
 
 const authRootKey = ['auth'] as const
 

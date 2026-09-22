@@ -1,28 +1,24 @@
-import {
-  catDocumentTypeApi,
-  catExamCategoryApi,
-  catInstructorApplicationRequirementApi,
-  catLevelApi,
-  catNotificationTypeApi,
-  catOccupationApi,
-  catProvinceApi,
-  catSubjectCategoryApi,
-  catTagApi,
-  catVoucherTypeApi,
-} from "@/entities";
-import type {
-  DocumentTypeResponse,
-  ExamCategoryResponse,
-  InstructorApplicationRequirementResponse,
-  LevelResponse,
-  NotificationTypeResponse,
-  OccupationResponse,
-  ProvinceResponse,
-  SubjectCategoryResponse,
-  TagResponse,
-  VoucherTypeResponse,
-} from "@/entities/viewmodels";
-import { systemQueryKeys } from "@/shared/api";
+import { catDocumentTypeApi } from "@/entities/apis/system-module/cat-document-type.api";
+import { catExamCategoryApi } from "@/entities/apis/system-module/cat-exam-category.api";
+import { catInstructorApplicationRequirementApi } from "@/entities/apis/system-module/cat-instructor-application-requirement.api";
+import { catLevelApi } from "@/entities/apis/system-module/cat-level.api";
+import { catNotificationTypeApi } from "@/entities/apis/system-module/cat-notification-type.api";
+import { catOccupationApi } from "@/entities/apis/system-module/cat-occupation.api";
+import { catProvinceApi } from "@/entities/apis/system-module/cat-province.api";
+import { catSubjectCategoryApi } from "@/entities/apis/system-module/cat-subject-category.api";
+import { catTagApi } from "@/entities/apis/system-module/cat-tag.api";
+import { catVoucherTypeApi } from "@/entities/apis/system-module/cat-voucher-type.api";
+import type { DocumentTypeResponse } from "@/entities/viewmodels/document-type-response";
+import type { ExamCategoryResponse } from "@/entities/viewmodels/exam-category-response";
+import type { InstructorApplicationRequirementResponse } from "@/entities/viewmodels/instructor-application-requirement-response";
+import type { LevelResponse } from "@/entities/viewmodels/level-response";
+import type { NotificationTypeResponse } from "@/entities/viewmodels/notification-type-response";
+import type { OccupationResponse } from "@/entities/viewmodels/occupation-response";
+import type { ProvinceResponse } from "@/entities/viewmodels/province-response";
+import type { SubjectCategoryResponse } from "@/entities/viewmodels/subject-category-response";
+import type { TagResponse } from "@/entities/viewmodels/tag-response";
+import type { VoucherTypeResponse } from "@/entities/viewmodels/voucher-type-response";
+import { systemQueryKeys } from "@/shared/api/query-keys/system-query-keys";
 import type { CatalogConfig } from "./types";
 
 export const documentTypesConfig = {

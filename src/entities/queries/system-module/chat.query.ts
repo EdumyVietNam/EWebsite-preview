@@ -1,8 +1,11 @@
 import { infiniteQueryOptions, mutationOptions, queryOptions, type QueryClient } from '@tanstack/react-query'
-import type { CreateChatConversationRequest, CreateChatMessageRequest, UpdateChatReadRequest } from '@/entities/dtos'
+import type { CreateChatConversationRequest } from '@/entities/dtos/create-chat-conversation-request'
+import type { CreateChatMessageRequest } from '@/entities/dtos/create-chat-message-request'
+import type { UpdateChatReadRequest } from '@/entities/dtos/update-chat-read-request'
 import { chatApi } from '@/entities/apis/system-module/chat.api'
-import { systemMutationKeys, systemQueryKeys } from '@/shared/api'
-import type { PagingRequest } from '@/shared/types'
+import { systemMutationKeys } from '@/shared/api/query-keys/system-mutation-keys'
+import { systemQueryKeys } from '@/shared/api/query-keys/system-query-keys'
+import type { PagingRequest } from '@/shared/types/paging-request'
 import { invalidateKeys, type IdPayload } from '@/entities/queries/shared'
 
 export interface ChatMessagesParams {

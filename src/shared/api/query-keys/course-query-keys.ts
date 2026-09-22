@@ -1,11 +1,9 @@
-import type {
-  CourseCommentPagingRequest,
-  CoursePagingRequest,
-  ExamCommentPagingRequest,
-  QuestionPagingRequest,
-  SectionPagingRequest,
-} from '@/entities'
-import type { PagingRequest } from '@/shared/types'
+import type { CourseCommentPagingRequest } from '@/entities/dtos/course-comment-paging-request'
+import type { CoursePagingRequest } from '@/entities/dtos/course-paging-request'
+import type { ExamCommentPagingRequest } from '@/entities/dtos/exam-comment-paging-request'
+import type { QuestionPagingRequest } from '@/entities/dtos/question-paging-request'
+import type { SectionPagingRequest } from '@/entities/dtos/section-paging-request'
+import type { PagingRequest } from '@/shared/types/paging-request'
 
 interface ExamAttemptFilters {
   examId?: number | null

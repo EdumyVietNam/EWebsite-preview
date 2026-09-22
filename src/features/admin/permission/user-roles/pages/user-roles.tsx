@@ -1,17 +1,18 @@
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Alert, Avatar, Dropdown, Pagination } from "antd";
-import {
-  permissionMutationOptions,
-  permissionQueryOptions,
-  userQueryOptions,
-} from "@/entities";
-import type { RoleResponse, UserResponse } from "@/entities/viewmodels";
-import { getApiError } from "@/shared/api";
-import { AuthRole } from "@/shared/auth";
-import { Button, Table, type TableProps } from "@/shared/components";
+import { permissionMutationOptions, permissionQueryOptions } from "@/entities/queries/authen-module/permission.query";
+import { userQueryOptions } from "@/entities/queries/authen-module/user.query";
+import type { RoleResponse } from "@/entities/viewmodels/role-response";
+import type { UserResponse } from "@/entities/viewmodels/user-response";
+import { getApiError } from "@/shared/api/api-error";
+import { AuthRole } from "@/shared/auth/types";
+import { Button } from "@/shared/components/button/button";
+import { Table } from "@/shared/components/table";
+import { type TableProps } from "@/shared/components/table/table";
 import { SP_CONSTANT } from "@/shared/constants/localize";
-import { useLocaleRouter, useTranslationCustom } from "@/shared/hooks";
+import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
+import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import {
   CircleCheckIcon,
   CloseCircleIcon,
@@ -20,13 +21,11 @@ import {
   UserAddIcon,
   UserRemoveIcon,
 } from "@/shared/icons";
-import { formatNumber } from "@/shared/lib/i18n";
-import { useAuthStore } from "@/shared/stores";
-import { toast } from "@/shared/ui";
-import {
-  GrantRolesDialog,
-  RevokeRoleDialog,
-} from "../_components/dialog";
+import { formatNumber } from "@/shared/lib/i18n/formatters";
+import { useAuthStore } from "@/shared/stores/auth";
+import { toast } from "@/shared/ui/toast/toast-store";
+import { GrantRolesDialog } from "../_components/dialog/grant-roles-dialog";
+import { RevokeRoleDialog } from "../_components/dialog/revoke-role-dialog";
 import styles from "./user-roles.module.scss";
 
 const PAGE_SIZE = 10;

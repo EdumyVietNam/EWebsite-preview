@@ -1,8 +1,9 @@
 import { Link, useNavigate } from "react-router-dom";
 import type { FC, MouseEvent as ReactMouseEvent } from "react";
-import type { CourseResponse } from "@/entities";
+import type { CourseResponse } from "@/entities/viewmodels/course-response";
 import { SP_CONSTANT } from "@/shared/constants/localize";
-import { useLocaleRouter, useTranslationCustom } from "@/shared/hooks";
+import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
+import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import {
   BookOpenIcon,
   FileDocumentIcon,
@@ -10,7 +11,7 @@ import {
   StarIcon,
   User01Icon,
 } from "@/shared/icons";
-import { formatCurrency, formatNumber } from "@/shared/lib/i18n";
+import { formatCurrency, formatNumber } from "@/shared/lib/i18n/formatters";
 import styles from "./course-card.module.scss";
 
 interface CourseCardProps {

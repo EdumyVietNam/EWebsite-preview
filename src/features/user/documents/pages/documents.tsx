@@ -1,31 +1,28 @@
 import { useEffect, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Alert, Skeleton } from "antd";
-import {
-  catInstructorApplicationRequirementQueryOptions,
-  profileMutationOptions,
-  profileQueryOptions,
-  systemJobQueryOptions,
-} from "@/entities";
-import type {
-  InstructorApplicationRequirementResponse,
-  UserDocumentResponse,
-} from "@/entities/viewmodels";
-import { ProfileCollectionLayout } from "@/features/user/_components/collection";
-import { ProfileEmptyState } from "@/features/user/_components/feedback";
-import { getApiError } from "@/shared/api";
-import { Button, Dialog } from "@/shared/components";
+import { catInstructorApplicationRequirementQueryOptions } from "@/entities/queries/system-module/cat-instructor-application-requirement.query";
+import { profileMutationOptions, profileQueryOptions } from "@/entities/queries/system-module/profile.query";
+import { systemJobQueryOptions } from "@/entities/queries/system-module/job.query";
+import type { InstructorApplicationRequirementResponse } from "@/entities/viewmodels/instructor-application-requirement-response";
+import type { UserDocumentResponse } from "@/entities/viewmodels/user-document-response";
+import { ProfileCollectionLayout } from "@/features/user/_components/collection/profile-collection-layout";
+import { ProfileEmptyState } from "@/features/user/_components/feedback/profile-empty-state";
+import { getApiError } from "@/shared/api/api-error";
+import { Button } from "@/shared/components/button/button";
+import { Dialog } from "@/shared/components/dialog/dialog";
 import { GeneralStatus } from "@/shared/constants";
 import { SP_CONSTANT } from "@/shared/constants/localize";
-import { useLocaleRouter, useTranslationCustom } from "@/shared/hooks";
+import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
+import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import {
   CloudUploadIcon,
   FileCheckIcon,
   FileDocumentIcon,
   TrashEmptyIcon,
 } from "@/shared/icons";
-import { formatDate, formatNumber } from "@/shared/lib/i18n";
-import { toast } from "@/shared/ui";
+import { formatDate, formatNumber } from "@/shared/lib/i18n/formatters";
+import { toast } from "@/shared/ui/toast/toast-store";
 import styles from "./documents.module.scss";
 
 const MAX_FILE_BYTES = 20 * 1024 * 1024;

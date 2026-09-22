@@ -1,7 +1,8 @@
 import { useMemo } from "react";
 import { useLocation, useMatches } from "react-router-dom";
 import { SP_CONSTANT } from "@/shared/constants/localize";
-import { useLocaleRouter, useTranslationCustom } from "@/shared/hooks";
+import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
+import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import { getAppRouteById, getAppRoutePath } from "../route-config";
 import type {
   AppRouteConfig,

@@ -1,25 +1,18 @@
-import type {
-  ChangeStatusRequest,
-  CoursePagingRequest,
-  CreateCourseRequest,
-  UpdateCourseRequest,
-} from "@/entities/dtos";
-import type { Enrollment } from "@/entities/models";
-import type {
-  CourseDocumentUploadResponse,
-  CourseResponse,
-  OwnCourseResponse,
-  CourseThumbnailUploadResponse,
-  CourseVideoUploadResponse,
-} from "@/entities/viewmodels";
-import {
-  buildEndpoint,
-  courseApiClient,
-  createApiRequester,
-  type ApiCallOptions,
-  type UploadApiCallOptions,
-} from "@/shared/api";
-import type { PagingResponse } from "@/shared/types";
+import type { ChangeStatusRequest } from "@/entities/dtos/change-status-request";
+import type { CoursePagingRequest } from "@/entities/dtos/course-paging-request";
+import type { CreateCourseRequest } from "@/entities/dtos/create-course-request";
+import type { UpdateCourseRequest } from "@/entities/dtos/update-course-request";
+import type { Enrollment } from "@/entities/models/enrollment.type";
+import type { CourseDocumentUploadResponse } from "@/entities/viewmodels/course-document-upload-response";
+import type { CourseResponse } from "@/entities/viewmodels/course-response";
+import type { OwnCourseResponse } from "@/entities/viewmodels/own-course-response";
+import type { CourseThumbnailUploadResponse } from "@/entities/viewmodels/course-thumbnail-upload-response";
+import type { CourseVideoUploadResponse } from "@/entities/viewmodels/course-video-upload-response";
+import { buildEndpoint } from "@/shared/api/endpoints";
+import { courseApiClient } from "@/shared/api/axios";
+import { createApiRequester } from "@/shared/api/request";
+import { type ApiCallOptions, type UploadApiCallOptions } from "@/shared/api/options";
+import type { PagingResponse } from "@/shared/types/paging-response";
 
 const courseRequest = createApiRequester(courseApiClient);
 const path = "/api/v2/Course";

@@ -6,15 +6,11 @@ import {
   useParams,
 } from 'react-router-dom'
 import { SP_CONSTANT } from '@/shared/constants/localize'
-import { useTranslationCustom } from '@/shared/hooks'
-import {
-  buildLocalizedPath,
-  changeLanguage,
-  getCurrentLanguage,
-  isSupportedLanguage,
-  resolveLanguage,
-} from '@/shared/lib/i18n'
-import { getLanguagePreference } from '@/shared/stores'
+import { useTranslationCustom } from '@/shared/hooks/use-translation-custom'
+import { buildLocalizedPath, resolveLanguage } from '@/shared/lib/i18n/locale-path'
+import { changeLanguage, getCurrentLanguage } from '@/shared/lib/i18n/config'
+import { isSupportedLanguage } from '@/shared/lib/i18n/languages'
+import { getLanguagePreference } from '@/shared/stores/language'
 
 const NotFoundPage = lazy(
   () => import('@/features/common/not-found/pages/not-found'),
