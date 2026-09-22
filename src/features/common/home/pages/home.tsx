@@ -1,4 +1,4 @@
-import { useEffect, useState, type ComponentType, type SVGProps } from "react";
+import { useEffect, useRef, useState, type ComponentType, type SVGProps } from "react";
 import { Link } from "react-router-dom";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
@@ -94,6 +94,7 @@ const partners = [
 
 const HomePage = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const pageRef = useRef<HTMLDivElement>(null);
   const { buildPath } = useLocaleRouter();
   const { t } = useTranslationCustom({
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.home,
@@ -107,8 +108,40 @@ const HomePage = () => {
     return () => window.clearTimeout(timeoutId);
   }, [currentSlide]);
 
+  useEffect(() => {
+    const page = pageRef.current;
+    if (
+      !page ||
+      !('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+
+    const revealTargets = page.querySelectorAll<HTMLElement>('[data-home-reveal]');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add(styles.isVisible);
+          observer.unobserve(entry.target);
+        });
+      },
+      { rootMargin: '0px 0px -5% 0px', threshold: 0.1 },
+    );
+
+    page.classList.add(styles.revealEnabled);
+    revealTargets.forEach((target) => observer.observe(target));
+
+    return () => {
+      observer.disconnect();
+      page.classList.remove(styles.revealEnabled);
+      revealTargets.forEach((target) => target.classList.remove(styles.isVisible));
+    };
+  }, []);
+
   return (
-    <div className={styles.page}>
+    <div className={styles.page} ref={pageRef}>
       <section
         aria-label={t("carousel.label")}
         aria-roledescription="carousel"
@@ -168,7 +201,7 @@ const HomePage = () => {
       <div className={styles.content}>
         <section className={styles.stats} aria-label={t("stats.label")}>
           <div className={styles.sectionInner}>
-            <div className={styles.statsGrid}>
+            <div className={styles.statsGrid} data-home-reveal>
               {(
                 ["courses", "learners", "instructors", "satisfaction"] as const
               ).map((id) => (
@@ -186,14 +219,19 @@ const HomePage = () => {
           aria-labelledby="home-benefits-title"
         >
           <div className={styles.sectionInner}>
-            <div className={styles.sectionHeading}>
+            <div className={styles.sectionHeading} data-home-reveal>
               <span>{t("benefits.eyebrow")}</span>
               <h2 id="home-benefits-title">{t("benefits.title")}</h2>
               <p>{t("benefits.description")}</p>
             </div>
             <div className={styles.benefitGrid}>
-              {benefits.map(({ id, icon: Icon }) => (
-                <article className={styles.benefitCard} key={id}>
+              {benefits.map(({ id, icon: Icon }, index) => (
+                <article
+                  className={styles.benefitCard}
+                  data-home-reveal
+                  data-reveal-order={index}
+                  key={id}
+                >
                   <span className={styles.cardIcon}>
                     <Icon aria-hidden focusable={false} />
                   </span>
@@ -211,7 +249,7 @@ const HomePage = () => {
         >
           <div className={styles.sectionInner}>
             <div className={styles.journeyLayout}>
-              <div className={styles.journeyIntro}>
+              <div className={styles.journeyIntro} data-home-reveal>
                 <span className={styles.sectionEyebrow}>
                   {t("journey.eyebrow")}
                 </span>
@@ -224,7 +262,7 @@ const HomePage = () => {
               </div>
               <ol className={styles.stepList}>
                 {learningSteps.map(({ id, icon: Icon }, index) => (
-                  <li className={styles.stepItem} key={id}>
+                  <li className={styles.stepItem} data-home-reveal data-reveal-order={index} key={id}>
                     <span className={styles.stepIcon}>
                       <Icon aria-hidden focusable={false} />
                     </span>
@@ -247,16 +285,18 @@ const HomePage = () => {
           aria-labelledby="home-partners-title"
         >
           <div className={styles.sectionInner}>
-            <div className={styles.sectionHeading}>
+            <div className={styles.sectionHeading} data-home-reveal>
               <span>{t("partners.eyebrow")}</span>
               <h2 id="home-partners-title">{t("partners.title")}</h2>
               <p>{t("partners.description")}</p>
             </div>
             <div className={styles.partnerGrid}>
-              {partners.map(({ id, name, icon: Icon }) => (
+              {partners.map(({ id, name, icon: Icon }, index) => (
                 <div
                   className={styles.partnerCard}
+                  data-home-reveal
                   data-partner={id}
+                  data-reveal-order={index}
                   key={id}
                 >
                   <div className={styles.partnerLogo}>
@@ -274,17 +314,19 @@ const HomePage = () => {
           aria-labelledby="home-testimonials-title"
         >
           <div className={styles.sectionInner}>
-            <div className={styles.testimonialHeading}>
+            <div className={styles.testimonialHeading} data-home-reveal>
               <span>{t("testimonials.eyebrow")}</span>
               <h2 id="home-testimonials-title">{t("testimonials.title")}</h2>
               <p>{t("testimonials.description")}</p>
             </div>
 
             <div className={styles.reviewGrid}>
-              {partners.map(({ id, name, icon: Icon, actionPath, reviewImage }) => (
+              {partners.map(({ id, name, icon: Icon, actionPath, reviewImage }, index) => (
                 <article
                   className={styles.reviewCard}
+                  data-home-reveal
                   data-partner={id}
+                  data-reveal-order={index}
                   key={id}
                 >
                   <DoubleQuotesLIcon
@@ -298,7 +340,7 @@ const HomePage = () => {
                   <div className={styles.reviewAuthor}>
                     <span className={styles.reviewAvatar}>
                       {reviewImage ? (
-                        <img alt="" aria-hidden src={reviewImage} />
+                        <img alt="" aria-hidden loading="lazy" src={reviewImage} />
                       ) : (
                         <Icon aria-hidden focusable={false} />
                       )}

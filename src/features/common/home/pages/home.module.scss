@@ -10,6 +10,39 @@
   background: $color-neutral-0;
 }
 
+.page.revealEnabled [data-home-reveal]:not(.isVisible) {
+  opacity: 0;
+  transform: translate3d(0, 1.5rem, 0);
+}
+
+.page.revealEnabled [data-home-reveal].isVisible {
+  animation: homeReveal 1100ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.page.revealEnabled [data-home-reveal][data-reveal-order='1'].isVisible {
+  animation-delay: 140ms;
+}
+
+.page.revealEnabled [data-home-reveal][data-reveal-order='2'].isVisible {
+  animation-delay: 280ms;
+}
+
+.page.revealEnabled [data-home-reveal][data-reveal-order='3'].isVisible {
+  animation-delay: 420ms;
+}
+
+@keyframes homeReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 1.5rem, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 .carousel {
   position: relative;
   min-height: clamp(31rem, 47vw, 43rem);
@@ -758,6 +791,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .page.revealEnabled [data-home-reveal] {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
   .slide,
   .benefitCard,
   .partnerCard,
