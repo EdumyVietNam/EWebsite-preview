@@ -1,8 +1,7 @@
 import { AuthorizationPolicy } from "@/shared/auth";
 import {
   ActiveAccountPage,
-  AdminCourseTypesPage,
-  AdminDocumentTypesPage,
+  AdminCourseTypesPage,  AdminDocumentTypesPage,
   AdminExamCategoriesPage,
   AdminInstructorRequirementsPage,
   AdminLevelsPage,
@@ -13,6 +12,8 @@ import {
   AdminTagsPage,
   AdminVoucherTypesPage,
   CheckEmailPage,
+  CourseDetailPage,
+  CoursesPage,
   ForgotPasswordPage,
   GoogleCallbackPage,
   HelpCenterPage,
@@ -75,6 +76,20 @@ export const appRoutes: AppRouteConfig[] = [
     path: "help-center",
     titleKey: RouteTitleKey.HelpCenter,
     element: <HelpCenterPage />,
+    showInBreadcrumb: false,
+  },
+  {
+    id: "courses",
+    path: "courses",
+    titleKey: RouteTitleKey.Courses,
+    element: <CoursesPage />,
+    showInBreadcrumb: false,
+  },
+  {
+    id: "course-detail",
+    path: "courses/:id",
+    titleKey: RouteTitleKey.Courses,
+    element: <CourseDetailPage />,
     showInBreadcrumb: false,
   },
   {
