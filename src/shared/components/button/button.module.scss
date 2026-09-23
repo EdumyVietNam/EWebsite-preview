@@ -2,9 +2,8 @@
 
 // Repeat the local class to keep EDUMY states ahead of AntD's runtime CSS.
 %base {
-  min-height: 2.75rem;
-  padding: 0.8125rem 1.75rem;
-  border-radius: 0.75rem;
+  padding-inline: 1.375rem;
+  border-radius: 0.5rem;
   font-family: $font-sans;
   font-size: 0.9375rem;
   font-weight: $font-weight-bold;
@@ -19,6 +18,11 @@
     outline: 2px solid $color-border-focus;
     outline-offset: 3px;
   }
+}
+
+.button.button:global(.ant-btn):not(:global(.ant-btn-sm)):not(:global(.ant-btn-lg)) {
+  height: 2.5rem;
+  min-height: 2.5rem;
 }
 
 %disabledFill {
@@ -115,16 +119,17 @@
 
 .icon.icon:global(.ant-btn) {
   position: relative;
-  width: 2.75rem;
-  min-width: 2.75rem;
-  height: 2.75rem;
+  width: 2.5rem;
+  min-width: 2.5rem;
+  height: 2.5rem;
+  min-height: 2.5rem;
   padding: 0;
   border: 1px solid $color-neutral-200;
-  border-radius: 0.75rem;
+  border-radius: 0.625rem;
   background: $color-neutral-0;
   box-shadow: none;
   color: $color-neutral-600;
-  font-size: 1.1875rem;
+  font-size: 1.125rem;
   transition:
     background-color 0.2s,
     border-color 0.2s,
@@ -157,8 +162,8 @@
 
 .badge {
   position: absolute;
-  top: 0.25rem;
-  right: 0.25rem;
+  top: 0.1875rem;
+  right: 0.1875rem;
   display: grid;
   min-width: 0.9375rem;
   height: 0.9375rem;

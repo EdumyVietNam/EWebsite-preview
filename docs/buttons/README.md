@@ -15,7 +15,7 @@ import { Button } from "@/shared/components/button/button";
 | `primary`    | CTA chính                    | Primary 500                       | Primary 400                      | Primary 600                       | Neutral 100/400                   |
 | `secondary`  | Hành động phụ cần nhấn mạnh  | Secondary 500                     | Secondary 400                    | Secondary 600                     | Neutral 100/400                   |
 | `outline`    | Hành động phụ nhẹ            | Viền Primary 200, chữ Primary 600 | Nền Primary 50, viền Primary 400 | Nền Primary 100, viền Primary 500 | Viền Neutral 200, chữ Neutral 300 |
-| `icon`       | Hành động compact 44 × 44 px | Nền trắng, viền Neutral 200       | Nền Primary 50                   | Nền Primary 100                   | Neutral 100/300                   |
+| `icon`       | Hành động compact 40 × 40 px | Nền trắng, viền Neutral 200       | Nền Primary 50                   | Nền Primary 100                   | Neutral 100/300                   |
 
 Không truyền `appearance` thì component dùng giao diện Ant Design nguyên bản.
 Điều này hữu ích cho các `type="text"`, `type="link"`, `danger`, `ghost` hoặc
@@ -88,7 +88,7 @@ AntD vẫn dùng bình thường, gồm `loading`, `disabled`, `size`, `shape`, 
 
 `loading` do AntD quản lý: hiển thị spinner và ngăn click lặp. `disabled`
 khóa tương tác và kích hoạt màu disabled của design. `block` giãn chiều ngang
-theo container; riêng icon variant luôn cố định 44 × 44 px theo design. Có
+theo container; riêng icon variant luôn cố định 40 × 40 px theo design. Có
 thể truyền `className` cho layout cục bộ, nhưng tránh override lại màu/trạng
 thái của variant.
 
