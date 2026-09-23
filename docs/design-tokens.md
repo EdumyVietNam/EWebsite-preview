@@ -11,7 +11,7 @@ SCSS, TypeScript và Ant Design.
 | JSX/TSX thông thường           | Class typography và Tailwind color utilities      |
 | Responsive hoặc cần ghép style | Tailwind typography utilities                     |
 | CSS Module phức tạp            | SCSS variables                                    |
-| Cấu hình thư viện/inline style | `ColorTokens`, `TypographyTokens`                 |
+| Cấu hình thư viện/inline style | `ColorTokens`, `TypographyTokens`, `ControlTokens` |
 | Component Ant Design           | Dùng bình thường; `ThemeProvider` đã ánh xạ token |
 
 Ưu tiên semantic color như `text.primary`, `surface.card` hoặc
@@ -129,6 +129,7 @@ dùng barrel export):
 ```tsx
 import {
   ColorTokens,
+  ControlTokens,
   TypographyTokens,
 } from "@/shared/constants/design-tokens";
 
@@ -137,6 +138,7 @@ const chartOptions = {
 };
 
 const body = TypographyTokens.body.normal.regular;
+const controlHeight = ControlTokens.height.medium;
 const emptyStateStyle = {
   fontSize: body.fontSize,
   lineHeight: `${body.lineHeight}px`,
@@ -194,6 +196,13 @@ import { Button, Typography } from 'antd'
 
 Chỉ override token ở cấp component khi thiết kế thật sự yêu cầu khác theme
 chung; không hard-code lại cùng giá trị HEX trong JSX.
+
+`ControlTokens` hiện quản lý chiều cao small/medium/large, border radius, focus
+ring, horizontal padding và kích thước switch. Các giá trị này được ánh xạ ở
+`ThemeProvider`, không cần đặt lại trong từng wrapper.
+
+Token và component thật có thể kiểm tra trực quan tại `/typography`; xem
+[quy trình duy trì trang preview](./component-preview.md).
 
 ## Quy tắc sử dụng
 

@@ -1,5 +1,34 @@
 # Component giao diện dùng chung
 
+Tất cả component trong tài liệu này phải có ví dụ chạy thật trên trang
+`/typography`. Khi thêm hoặc thay đổi shared component, làm theo
+[quy trình cập nhật trang preview](./component-preview.md).
+
+## Form controls dựa trên Ant Design
+
+Các wrapper form giữ nguyên props, ref, generic và compound API của Ant Design,
+nhưng nhận typography, màu, kích thước và trạng thái từ `ThemeProvider`:
+
+```tsx
+import { AppCheckbox } from '@/shared/components/checkbox/app-checkbox'
+import { AppDatePicker } from '@/shared/components/date-picker/app-date-picker'
+import { AppInput } from '@/shared/components/input/app-input'
+import { AppRadio } from '@/shared/components/radio/app-radio'
+import { AppSelect } from '@/shared/components/select/app-select'
+import { AppSwitch } from '@/shared/components/switch/app-switch'
+
+<AppInput.Search allowClear onSearch={setKeyword} />
+<AppSelect<string> options={options} onChange={setValue} />
+<AppDatePicker.RangePicker />
+<AppCheckbox.Group options={permissions} />
+<AppRadio.Group options={roles} />
+<AppSwitch checked={enabled} onChange={setEnabled} />
+```
+
+Không sửa source antd và không copy component chỉ để đổi style. Nếu design có
+thể biểu diễn bằng token, cập nhật `ControlTokens` và cấu hình component trong
+`ThemeProvider`. Chỉ thêm wrapper logic khi có behavior dùng chung thực sự.
+
 ## Breadcrumb
 
 `AppBreadcrumb` nằm trong `src/shared/components/breadcrumb/app-breadcrumb.tsx`.
