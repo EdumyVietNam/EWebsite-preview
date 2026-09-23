@@ -238,7 +238,8 @@ export const appRoutes: AppRouteConfig[] = [
     titleKey: RouteTitleKey.Management,
     element: <ManagementDashboardPage />,
     layout: AppLayout.Admin,
-    // policy: AuthorizationPolicy.Public, // public to test.
+    requireAuth: true,
+    policy: AuthorizationPolicy.AdminOrMaintainer,
     navigationIcon: <SettingsIcon aria-hidden focusable={false} />,
   },
   {
