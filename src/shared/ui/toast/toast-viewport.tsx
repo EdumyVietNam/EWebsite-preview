@@ -1,8 +1,13 @@
+import type { CSSProperties } from 'react'
 import { SP_CONSTANT } from '@/shared/constants/localize'
 import { useTranslationCustom } from '@/shared/hooks/use-translation-custom'
 import { CircleCheckIcon, OctagonWarningIcon } from '@/shared/icons'
-import { useToastStore } from './toast-store'
+import { TOAST_DURATION_MS, useToastStore } from './toast-store'
 import styles from './toast.module.scss'
+
+const toastDurationStyle = {
+  '--toast-duration': `${TOAST_DURATION_MS}ms`,
+} as CSSProperties
 
 export const ToastViewport = () => {
   const { t } = useTranslationCustom({
@@ -29,6 +34,7 @@ export const ToastViewport = () => {
           }`}
           disabled={item.status === 'exiting'}
           key={item.id}
+          style={toastDurationStyle}
           type="button"
           onBlur={() => resume(item.id)}
           onClick={() => dismiss(item.id)}
