@@ -159,8 +159,10 @@ Khi trang có khung bảng flex với chiều cao cố định và phân trang r
 `Dialog` là wrapper của `Modal`, dùng `open`, `onCancel`, `onOk`, `footer`,
 `confirmLoading`, `mask`, `keyboard` và các props native khác. Nhãn xác nhận/hủy
 mặc định theo i18n; `okText` và `cancelText` có thể override. Dialog là
-controlled component, caller quản lý trạng thái mở/đóng. Nền dialog xám nhạt,
-khác với nền trắng của input; nội dung dài tự cuộn trong giới hạn viewport.
+controlled component, caller quản lý trạng thái mở/đóng. Dialog mặc định được
+căn giữa viewport; truyền `centered={false}` nếu cần vị trí phía trên theo mặc
+định của antd. Nền dialog xám nhạt, khác với nền trắng của input; nội dung dài
+tự cuộn trong giới hạn viewport.
 
 ```tsx
 <Dialog
