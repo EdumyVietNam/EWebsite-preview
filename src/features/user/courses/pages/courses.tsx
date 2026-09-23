@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Alert, Input, Skeleton } from "antd";
+import { Alert, Skeleton } from "antd";
 import { courseQueryOptions } from "@/entities/queries/course-module/course.query";
 import { Button } from "@/shared/components/button/button";
+import { AppInput } from "@/shared/components/input/app-input";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
 import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
@@ -35,7 +36,7 @@ const ProfileCoursesPage = () => {
     <ProfileCollectionLayout title={t("title")} description={t("description")}>
       <div className={styles.toolbar}>
         <p>{t("total", { count: formatNumber(data?.totalRecords ?? 0, language) })}</p>
-        <Input.Search
+        <AppInput.Search
           allowClear
           aria-label={t("search")}
           className={styles.search}

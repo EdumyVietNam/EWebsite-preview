@@ -1,8 +1,9 @@
 import { useState, type FC } from "react";
-import { Input, Select } from "antd";
 import type { CourseTypeResponse } from "@/entities/viewmodels/course-type-response";
 import type { SubjectCategoryResponse } from "@/entities/viewmodels/subject-category-response";
 import type { TagResponse } from "@/entities/viewmodels/tag-response";
+import { AppInput } from "@/shared/components/input/app-input";
+import { AppSelect } from "@/shared/components/select/app-select";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import { CheckIcon, CloseSMIcon, ArrowReload02Icon, FilterIcon, SearchMagnifyingGlassIcon, AddPlusIcon, RemoveMinusIcon } from "@/shared/icons";
@@ -218,7 +219,7 @@ export const CourseFilterBar: FC<CourseFilterBarProps> = ({
   return (
     <div className={styles.filterBar}>
       <div className={styles.topRow}>
-        <Input
+        <AppInput
           allowClear
           aria-label={t("search")}
           className={styles.search}
@@ -235,7 +236,7 @@ export const CourseFilterBar: FC<CourseFilterBarProps> = ({
         />
         <label className={styles.sortLabel}>
           <span id="course-price-label">{t("priceLevel")}</span>
-          <Select
+          <AppSelect
             aria-labelledby="course-price-label"
             className={styles.sort}
             onChange={(value: CoursePricePreset) => onSelectPricePreset(value)}
@@ -253,7 +254,7 @@ export const CourseFilterBar: FC<CourseFilterBarProps> = ({
         </label>
         <label className={styles.sortLabel}>
           <span id="course-sort-label">{t("sort")}</span>
-          <Select
+          <AppSelect
             aria-labelledby="course-sort-label"
             className={styles.sort}
             onChange={(value: CourseSortKey) => onSortChange(value)}
