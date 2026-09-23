@@ -16,11 +16,21 @@ const appSelectBase = <
   ValueType = SelectProps['value'],
   OptionType extends BaseOptionType | DefaultOptionType = DefaultOptionType,
 >(
-  props: PropsWithChildren<AppSelectProps<ValueType, OptionType>> &
+  {
+    optionFilterProp = 'label',
+    showSearch = true,
+    ...props
+  }: PropsWithChildren<AppSelectProps<ValueType, OptionType>> &
     RefAttributes<RefSelectProps>,
-) => <AntSelect<ValueType, OptionType> {...props} />
+) => (
+  <AntSelect<ValueType, OptionType>
+    {...props}
+    optionFilterProp={optionFilterProp}
+    showSearch={showSearch}
+  />
+)
 
-/** Generic Ant Design Select with EDUMY theme tokens and native options API. */
+/** Searchable Ant Design Select with EDUMY theme tokens and native options API. */
 export const AppSelect = Object.assign(appSelectBase, {
   OptGroup: AntSelect.OptGroup,
   Option: AntSelect.Option,

@@ -273,7 +273,7 @@ const TypographyPage = () => {
             <article className={styles.componentPanel}>
               <div className={styles.previewHeader}>
                 <h3>AppSelect · AppDatePicker</h3>
-                <code>antd composition</code>
+                <code>searchable combobox</code>
               </div>
               <div className={styles.controlStack}>
                 <AppSelect
