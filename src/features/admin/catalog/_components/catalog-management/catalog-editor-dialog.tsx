@@ -1,8 +1,9 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm, useWatch } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
 import { Button } from "@/shared/components/button/button";
 import { Dialog, DialogActions } from "@/shared/components/dialog/dialog";
+import { AppSelect } from "@/shared/components/select/app-select";
 import { ToggleSwitch } from "@/shared/components/toggle-switch/toggle-switch";
 import { GeneralStatus } from "@/shared/constants";
 import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
@@ -120,11 +121,37 @@ export const CatalogEditorDialog = <T extends CatalogEntry>({
         </div>}
         {fields.includes("parentId") && !(record && parentCreateOnly) && <div className={styles.field}>
           <label htmlFor="catalog-parent">{t("columns.parentId")}</label>
-          <select id="catalog-parent" onChange={(event) => setValue("parentId", event.target.value ? Number(event.target.value) : null)} value={parentId ?? ""}>
-            <option value="">{t("noParent")}</option>
-            {parentId && !availableParents.some((item) => item.id === parentId) && <option value={parentId}>{record?.parent?.name ?? parentId}</option>}
-            {availableParents.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
-          </select>
+          <Controller
+            control={control}
+            name="parentId"
+            render={({ field }) => (
+              <AppSelect<number>
+                {...field}
+                allowClear
+                aria-label={t("columns.parentId")}
+                className={styles.combobox}
+                id="catalog-parent"
+                onChange={(value) => field.onChange(value ?? null)}
+                options={[
+                  ...(parentId &&
+                  !availableParents.some((item) => item.id === parentId)
+                    ? [
+                        {
+                          label: record?.parent?.name ?? String(parentId),
+                          value: parentId,
+                        },
+                      ]
+                    : []),
+                  ...availableParents.map((item) => ({
+                    label: item.name,
+                    value: item.id,
+                  })),
+                ]}
+                placeholder={t("noParent")}
+                value={field.value ?? undefined}
+              />
+            )}
+          />
         </div>}
         {fields.includes("icon") && <div className={styles.field}><label htmlFor="catalog-icon">{t("columns.icon")}</label><input id="catalog-icon" {...register("icon")} /></div>}
         {fields.includes("color") && <div className={styles.field}><label htmlFor="catalog-color">{t("columns.color")}</label><input id="catalog-color" {...register("color")} /></div>}
