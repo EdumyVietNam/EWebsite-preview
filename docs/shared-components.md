@@ -30,6 +30,11 @@ và nội dung được lọc theo `label` của option. Vẫn có thể truyề
 props của antd; dùng `showSearch={false}` để trở về select thuần hoặc đổi
 `optionFilterProp` khi dữ liệu dùng field khác.
 
+Khi dùng `mode="multiple"` hoặc `mode="tags"`, mỗi option hiển thị checkbox ở
+cuối hàng và đồng bộ với trạng thái được chọn. Checkbox này chỉ biểu diễn trạng
+thái; keyboard và ARIA selection vẫn do Select quản lý. Truyền
+`menuItemSelectedIcon` nếu màn hình cần icon trạng thái khác.
+
 Không sửa source antd và không copy component chỉ để đổi style. Nếu design có
 thể biểu diễn bằng token, cập nhật `ControlTokens` và cấu hình component trong
 `ThemeProvider`. Chỉ thêm wrapper logic khi có behavior dùng chung thực sự.
