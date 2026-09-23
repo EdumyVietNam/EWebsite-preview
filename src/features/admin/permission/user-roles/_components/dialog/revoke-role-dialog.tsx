@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { Avatar, Radio } from "antd";
+import { Avatar } from "antd";
 import type { UserResponse } from "@/entities/viewmodels/user-response";
 import { Button } from "@/shared/components/button/button";
 import { Dialog, DialogActions } from "@/shared/components/dialog/dialog";
+import { AppRadio } from "@/shared/components/radio/app-radio";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import styles from "./role-dialog.module.scss";
@@ -60,22 +61,22 @@ export const RevokeRoleDialog = ({
       </p>
 
       {user.roles.length ? (
-        <Radio.Group
+        <AppRadio.Group
           className={styles.selectionList}
           disabled={busy}
           onChange={(event) => setSelectedRoleId(String(event.target.value))}
           value={selectedRoleId}
         >
           {user.roles.map((role) => (
-            <Radio
+            <AppRadio
               className={styles.selectionOption}
               key={role.id}
               value={role.id}
             >
               <span>{role.name?.trim() || role.id}</span>
-            </Radio>
+            </AppRadio>
           ))}
-        </Radio.Group>
+        </AppRadio.Group>
       ) : (
         <p className={styles.empty}>{t("revokeDialog.empty")}</p>
       )}
