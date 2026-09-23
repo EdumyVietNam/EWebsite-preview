@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Avatar } from "antd";
-import { useForm, useWatch } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
 import { catOccupationQueryOptions } from "@/entities/queries/system-module/cat-occupation.query";
 import { catLevelQueryOptions } from "@/entities/queries/system-module/cat-level.query";
@@ -11,6 +11,7 @@ import { profileApi } from "@/entities/apis/system-module/profile.api";
 import { profileMutationOptions } from "@/entities/queries/system-module/profile.query";
 import { ProfileSidebar } from "@/features/user/_components/navigation/profile-sidebar";
 import { Button } from "@/shared/components/button/button";
+import { AppSelect } from "@/shared/components/select/app-select";
 import { getApiError } from "@/shared/api/api-error";
 import { authQueryKeys } from "@/shared/api/query-keys/auth-query-keys";
 import { Gender, type Gender as GenderValue } from "@/shared/constants";
@@ -308,12 +309,35 @@ const ProfileInformationPage = () => {
                 </label>
                 <label>
                   <span>{t("gender")}</span>
-                  <select {...register("gender")}>
-                    <option value="">{t("genderPlaceholder")}</option>
-                    <option value={Gender.Male}>{t("genderMale")}</option>
-                    <option value={Gender.Female}>{t("genderFemale")}</option>
-                    <option value={Gender.Other}>{t("genderOther")}</option>
-                  </select>
+                  <Controller
+                    control={control}
+                    name="gender"
+                    render={({ field }) => (
+                      <AppSelect<string>
+                        {...field}
+                        allowClear
+                        aria-label={t("gender")}
+                        className={styles.combobox}
+                        onChange={(value) => field.onChange(value ?? "")}
+                        options={[
+                          {
+                            label: t("genderMale"),
+                            value: String(Gender.Male),
+                          },
+                          {
+                            label: t("genderFemale"),
+                            value: String(Gender.Female),
+                          },
+                          {
+                            label: t("genderOther"),
+                            value: String(Gender.Other),
+                          },
+                        ]}
+                        placeholder={t("genderPlaceholder")}
+                        value={field.value || undefined}
+                      />
+                    )}
+                  />
                 </label>
                 <label className={styles.fullWidth}>
                   <span>{t("address")}</span>
@@ -324,104 +348,170 @@ const ProfileInformationPage = () => {
                 </label>
                 <label>
                   <span>{t("province")}</span>
-                  <select
-                    {...register("provinceId", {
-                      onChange: () =>
-                        setValue("wardId", "", { shouldDirty: true }),
-                    })}
-                    disabled={provinceQuery.isPending || provinceQuery.isError}
-                  >
-                    <option value="">{t("provincePlaceholder")}</option>
-                    {currentUser?.provinceId != null &&
-                      currentUser.province?.parentId == null &&
-                      !provinceOptions.some(
-                        (item) => item.id === currentUser.provinceId,
-                      ) && (
-                        <option value={currentUser.provinceId}>
-                          {currentUser.province?.name ||
-                            `#${currentUser.provinceId}`}
-                        </option>
-                      )}
-                    {provinceOptions.map((item) => (
-                      <option key={item.id} value={item.id}>
-                        {item.name || `#${item.id}`}
-                      </option>
-                    ))}
-                  </select>
+                  <Controller
+                    control={control}
+                    name="provinceId"
+                    render={({ field }) => (
+                      <AppSelect<string>
+                        {...field}
+                        allowClear
+                        aria-label={t("province")}
+                        className={styles.combobox}
+                        disabled={
+                          provinceQuery.isPending || provinceQuery.isError
+                        }
+                        loading={provinceQuery.isPending}
+                        onChange={(value) => {
+                          field.onChange(value ?? "");
+                          setValue("wardId", "", { shouldDirty: true });
+                        }}
+                        options={[
+                          ...(currentUser?.provinceId != null &&
+                          currentUser.province?.parentId == null &&
+                          !provinceOptions.some(
+                            (item) => item.id === currentUser.provinceId,
+                          )
+                            ? [
+                                {
+                                  label:
+                                    currentUser.province?.name ||
+                                    `#${currentUser.provinceId}`,
+                                  value: String(currentUser.provinceId),
+                                },
+                              ]
+                            : []),
+                          ...provinceOptions.map((item) => ({
+                            label: item.name || `#${item.id}`,
+                            value: String(item.id),
+                          })),
+                        ]}
+                        placeholder={t("provincePlaceholder")}
+                        value={field.value || undefined}
+                      />
+                    )}
+                  />
                 </label>
                 <label>
                   <span>{t("ward")}</span>
-                  <select
-                    {...register("wardId")}
-                    disabled={
-                      !selectedProvinceId ||
-                      provinceQuery.isPending ||
-                      provinceQuery.isError
-                    }
-                  >
-                    <option value="">{t("wardPlaceholder")}</option>
-                    {currentUser?.province?.parentId != null &&
-                      !wardOptions.some(
-                        (item) => item.id === currentUser.provinceId,
-                      ) && (
-                        <option value={currentUser.province.id}>
-                          {currentUser.province.name ||
-                            `#${currentUser.province.id}`}
-                        </option>
-                      )}
-                    {wardOptions.map((item) => (
-                      <option key={item.id} value={item.id}>
-                        {item.name || `#${item.id}`}
-                      </option>
-                    ))}
-                  </select>
+                  <Controller
+                    control={control}
+                    name="wardId"
+                    render={({ field }) => (
+                      <AppSelect<string>
+                        {...field}
+                        allowClear
+                        aria-label={t("ward")}
+                        className={styles.combobox}
+                        disabled={
+                          !selectedProvinceId ||
+                          provinceQuery.isPending ||
+                          provinceQuery.isError
+                        }
+                        onChange={(value) => field.onChange(value ?? "")}
+                        options={[
+                          ...(currentUser?.province?.parentId != null &&
+                          !wardOptions.some(
+                            (item) => item.id === currentUser.provinceId,
+                          )
+                            ? [
+                                {
+                                  label:
+                                    currentUser.province.name ||
+                                    `#${currentUser.province.id}`,
+                                  value: String(currentUser.province.id),
+                                },
+                              ]
+                            : []),
+                          ...wardOptions.map((item) => ({
+                            label: item.name || `#${item.id}`,
+                            value: String(item.id),
+                          })),
+                        ]}
+                        placeholder={t("wardPlaceholder")}
+                        value={field.value || undefined}
+                      />
+                    )}
+                  />
                 </label>
                 <label>
                   <span>{t("occupation")}</span>
-                  <select
-                    {...register("occupationId")}
-                    disabled={
-                      occupationQuery.isPending || occupationQuery.isError
-                    }
-                  >
-                    <option value="">{t("occupationPlaceholder")}</option>
-                    {currentUser?.occupationId != null &&
-                      !occupationOptions.some(
-                        (item) => item.id === currentUser.occupationId,
-                      ) && (
-                        <option value={currentUser.occupationId}>
-                          {currentUser.occupation?.name ||
-                            `#${currentUser.occupationId}`}
-                        </option>
-                      )}
-                    {occupationOptions.map((item) => (
-                      <option key={item.id} value={item.id}>
-                        {item.name || `#${item.id}`}
-                      </option>
-                    ))}
-                  </select>
+                  <Controller
+                    control={control}
+                    name="occupationId"
+                    render={({ field }) => (
+                      <AppSelect<string>
+                        {...field}
+                        allowClear
+                        aria-label={t("occupation")}
+                        className={styles.combobox}
+                        disabled={
+                          occupationQuery.isPending || occupationQuery.isError
+                        }
+                        loading={occupationQuery.isPending}
+                        onChange={(value) => field.onChange(value ?? "")}
+                        options={[
+                          ...(currentUser?.occupationId != null &&
+                          !occupationOptions.some(
+                            (item) => item.id === currentUser.occupationId,
+                          )
+                            ? [
+                                {
+                                  label:
+                                    currentUser.occupation?.name ||
+                                    `#${currentUser.occupationId}`,
+                                  value: String(currentUser.occupationId),
+                                },
+                              ]
+                            : []),
+                          ...occupationOptions.map((item) => ({
+                            label: item.name || `#${item.id}`,
+                            value: String(item.id),
+                          })),
+                        ]}
+                        placeholder={t("occupationPlaceholder")}
+                        value={field.value || undefined}
+                      />
+                    )}
+                  />
                 </label>
                 <label>
                   <span>{t("level")}</span>
-                  <select
-                    {...register("levelId")}
-                    disabled={levelQuery.isPending || levelQuery.isError}
-                  >
-                    <option value="">{t("levelPlaceholder")}</option>
-                    {currentUser?.levelId != null &&
-                      !levelOptions.some(
-                        (item) => item.id === currentUser.levelId,
-                      ) && (
-                        <option value={currentUser.levelId}>
-                          {currentUser.level?.name || `#${currentUser.levelId}`}
-                        </option>
-                      )}
-                    {levelOptions.map((item) => (
-                      <option key={item.id} value={item.id}>
-                        {item.name || `#${item.id}`}
-                      </option>
-                    ))}
-                  </select>
+                  <Controller
+                    control={control}
+                    name="levelId"
+                    render={({ field }) => (
+                      <AppSelect<string>
+                        {...field}
+                        allowClear
+                        aria-label={t("level")}
+                        className={styles.combobox}
+                        disabled={levelQuery.isPending || levelQuery.isError}
+                        loading={levelQuery.isPending}
+                        onChange={(value) => field.onChange(value ?? "")}
+                        options={[
+                          ...(currentUser?.levelId != null &&
+                          !levelOptions.some(
+                            (item) => item.id === currentUser.levelId,
+                          )
+                            ? [
+                                {
+                                  label:
+                                    currentUser.level?.name ||
+                                    `#${currentUser.levelId}`,
+                                  value: String(currentUser.levelId),
+                                },
+                              ]
+                            : []),
+                          ...levelOptions.map((item) => ({
+                            label: item.name || `#${item.id}`,
+                            value: String(item.id),
+                          })),
+                        ]}
+                        placeholder={t("levelPlaceholder")}
+                        value={field.value || undefined}
+                      />
+                    )}
+                  />
                 </label>
               </div>
               {(provinceQuery.isError ||
