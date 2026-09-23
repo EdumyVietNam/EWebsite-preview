@@ -177,20 +177,22 @@
 .combobox {
   width: 100%;
   min-width: 0;
+  min-height: 2.875rem;
+  padding-inline: 0.875rem !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
 
-  :global(.ant-select-selector) {
-    min-height: 2.875rem;
-    padding-left: 2.625rem !important;
-    border: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
+  :global(.ant-select-prefix) {
+    color: $color-text-placeholder;
   }
 
-  :global(.ant-select-selection-search) {
-    inset-inline-start: 2.625rem !important;
+  :global(.ant-select-prefix) svg {
+    width: 1.0625rem;
+    height: 1.0625rem;
   }
 
-  :global(.ant-select-selection-search-input) {
+  :global(.ant-select-input) {
     padding: 0 !important;
   }
 }
@@ -551,8 +553,8 @@
     }
   }
 
-  .combobox :global(.ant-select-selector) {
-    min-height: 2.375rem;
+  .combobox {
+    min-height: 2.5rem;
   }
 
   .fieldError {

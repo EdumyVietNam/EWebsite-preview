@@ -250,7 +250,6 @@ export const RegisterForm = ({
               {t('fields.gender')} <span aria-hidden>*</span>
             </label>
             <div className={inputClass(Boolean(errors.gender))}>
-              <UserAddIcon aria-hidden focusable={false} />
               <Controller
                 control={control}
                 name="gender"
@@ -267,8 +266,10 @@ export const RegisterForm = ({
                       { label: t('gender.other'), value: '0' },
                     ]}
                     placeholder={t('placeholders.gender')}
+                    prefix={<UserAddIcon aria-hidden focusable={false} />}
                     status={errors.gender ? 'error' : undefined}
                     value={field.value || undefined}
+                    variant="borderless"
                   />
                 )}
               />
@@ -287,7 +288,6 @@ export const RegisterForm = ({
               {t('fields.province')}
             </label>
             <div className={inputClass(Boolean(errors.provinceId))}>
-              <MapPinIcon aria-hidden focusable={false} />
               <Controller
                 control={control}
                 name="provinceId"
@@ -309,8 +309,10 @@ export const RegisterForm = ({
                         ? t('province.loading')
                         : t('placeholders.province')
                     }
+                    prefix={<MapPinIcon aria-hidden focusable={false} />}
                     status={errors.provinceId ? 'error' : undefined}
                     value={field.value || undefined}
+                    variant="borderless"
                   />
                 )}
               />
@@ -327,7 +329,6 @@ export const RegisterForm = ({
               {t('fields.ward')}
             </label>
             <div className={inputClass(Boolean(errors.wardId))}>
-              <MapPinIcon aria-hidden focusable={false} />
               <Controller
                 control={control}
                 name="wardId"
@@ -344,8 +345,10 @@ export const RegisterForm = ({
                       value: String(ward.id),
                     }))}
                     placeholder={t('placeholders.ward')}
+                    prefix={<MapPinIcon aria-hidden focusable={false} />}
                     status={errors.wardId ? 'error' : undefined}
                     value={field.value || undefined}
+                    variant="borderless"
                   />
                 )}
               />
