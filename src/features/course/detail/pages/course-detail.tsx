@@ -1,5 +1,4 @@
-import { Link } from "react-router-dom";
-import { Alert, Button as AntButton, Empty, Skeleton } from "antd";
+import { Alert, Empty, Skeleton } from "antd";
 import { Button } from "@/shared/components/button/button";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
@@ -28,9 +27,7 @@ const CourseDetailPage = () => {
       <div className={styles.page}>
         <div className={styles.state}>
           <Empty description={t("detail.invalidId")} />
-          <Link to={buildPath("/courses")}>
-            <Button>{t("detail.backToList")}</Button>
-          </Link>
+          <Button href={buildPath("/courses")}>{t("detail.backToList")}</Button>
         </div>
       </div>
     );
@@ -156,16 +153,16 @@ const CourseDetailPage = () => {
                 </>
               )}
             </p>
-            <AntButton
+            <Button
+              appearance="primary"
               loading={adding}
               onClick={() => addToCart(isFree)}
-              type="primary"
             >
               {!adding && (
                 <ShoppingCart01Icon aria-hidden focusable={false} />
               )}
               {isFree ? t("card.enroll") : t("card.buy")}
-            </AntButton>
+            </Button>
           </div>
         </div>
       </section>

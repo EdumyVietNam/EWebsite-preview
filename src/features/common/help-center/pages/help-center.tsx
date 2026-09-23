@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import type { ComponentType, SVGProps } from "react";
 import { Link } from "react-router-dom";
+import { AppInput } from "@/shared/components/input/app-input";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
 import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
@@ -124,7 +125,7 @@ const HelpCenterPage = () => {
             <label className={styles.searchBox}>
               <SearchMagnifyingGlassIcon aria-hidden focusable={false} />
               <span className={styles.visuallyHidden}>{t("searchLabel")}</span>
-              <input
+              <AppInput
                 onChange={(event) => setSearch(event.target.value)}
                 onKeyDown={(event) => {
                   if (event.key === "Enter") jumpToFaq();

@@ -4,6 +4,7 @@ import { Alert, Pagination, Skeleton } from "antd";
 import { examQueryOptions } from "@/entities/queries/course-module/exam.query";
 import { type ExamResponse } from "@/entities/viewmodels/exam-response";
 import { Button } from "@/shared/components/button/button";
+import { AppInput } from "@/shared/components/input/app-input";
 import { ExamType } from "@/shared/constants";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
@@ -162,25 +163,30 @@ const ExamsPage = () => {
             role="search"
           >
             <SearchMagnifyingGlassIcon aria-hidden focusable={false} />
-            <input
+            <AppInput
               aria-label={t("searchLabel")}
               onChange={(event) => setSearchInput(event.target.value)}
               placeholder={t("search")}
+              className="!shadow-none"
               type="search"
               value={searchInput}
             />
             {searchInput && (
-              <button
+              <Button
                 className={styles.clearInput}
                 onClick={clearSearch}
-                type="button"
+                type="text"
               >
                 {t("clearSearch")}
-              </button>
+              </Button>
             )}
-            <button className={styles.searchButton} type="submit">
+            <Button
+              appearance="primary"
+              className={styles.searchButton}
+              htmlType="submit"
+            >
               {t("searchAction")}
-            </button>
+            </Button>
           </form>
         </section>
 

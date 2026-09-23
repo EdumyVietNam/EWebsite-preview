@@ -7,6 +7,7 @@ import { enrollmentQueryOptions } from "@/entities/queries/course-module/enrollm
 import { AppBreadcrumb } from "@/shared/components/breadcrumb/app-breadcrumb";
 import { Button } from "@/shared/components/button/button";
 import { Drawer } from "@/shared/components/drawer/drawer";
+import { AppInput } from "@/shared/components/input/app-input";
 import { LanguageSwitcher } from "@/shared/components/language/change-language/ui/language-switcher";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
@@ -148,7 +149,7 @@ export const UserLayout = () => {
           <div className={styles.actions}>
             <label className={styles.searchBox} title={t("public.comingSoon")}>
               <SearchMagnifyingGlassIcon aria-hidden focusable={false} />
-              <input
+              <AppInput
                 aria-label={t("public.search")}
                 disabled
                 placeholder={t("public.search")}
