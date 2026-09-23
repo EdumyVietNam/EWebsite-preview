@@ -1,14 +1,19 @@
 import { useMemo, useState, type FormEventHandler } from 'react'
-import type { FieldErrors, UseFormRegister } from 'react-hook-form'
+import {
+  Controller,
+  type Control,
+  type FieldErrors,
+  type UseFormRegister,
+} from 'react-hook-form'
 import { Link } from 'react-router-dom'
 import type { ProvinceResponse } from '@/entities/viewmodels/province-response'
 import { Button } from '@/shared/components/button/button'
+import { AppSelect } from '@/shared/components/select/app-select'
 import { SP_CONSTANT } from '@/shared/constants/localize'
 import { useLocaleRouter } from '@/shared/hooks/use-locale-router'
 import { useTranslationCustom } from '@/shared/hooks/use-translation-custom'
 import {
   CalendarIcon,
-  ChevronDownIcon,
   HideIcon,
   LockIcon,
   MailIcon,
@@ -21,6 +26,7 @@ import type { RegisterFormValues } from '../hooks/use-register'
 import styles from '../pages/register.module.scss'
 
 interface RegisterFormProps {
+  control: Control<RegisterFormValues>
   errors: FieldErrors<RegisterFormValues>
   isPending: boolean
   isProvinceError: boolean
@@ -33,6 +39,7 @@ interface RegisterFormProps {
 }
 
 export const RegisterForm = ({
+  control,
   errors,
   isPending,
   isProvinceError,
@@ -244,17 +251,27 @@ export const RegisterForm = ({
             </label>
             <div className={inputClass(Boolean(errors.gender))}>
               <UserAddIcon aria-hidden focusable={false} />
-              <select
-                {...register('gender')}
-                id="register-gender"
-                aria-invalid={Boolean(errors.gender)}
-              >
-                <option value="">{t('placeholders.gender')}</option>
-                <option value="1">{t('gender.male')}</option>
-                <option value="2">{t('gender.female')}</option>
-                <option value="0">{t('gender.other')}</option>
-              </select>
-              <ChevronDownIcon className={styles.chevron} aria-hidden />
+              <Controller
+                control={control}
+                name="gender"
+                render={({ field }) => (
+                  <AppSelect<string>
+                    {...field}
+                    aria-invalid={Boolean(errors.gender)}
+                    className={styles.combobox}
+                    id="register-gender"
+                    onChange={(value) => field.onChange(value ?? '')}
+                    options={[
+                      { label: t('gender.male'), value: '1' },
+                      { label: t('gender.female'), value: '2' },
+                      { label: t('gender.other'), value: '0' },
+                    ]}
+                    placeholder={t('placeholders.gender')}
+                    status={errors.gender ? 'error' : undefined}
+                    value={field.value || undefined}
+                  />
+                )}
+              />
             </div>
             {errors.gender && (
               <p className={styles.fieldError} role="alert">
@@ -271,24 +288,32 @@ export const RegisterForm = ({
             </label>
             <div className={inputClass(Boolean(errors.provinceId))}>
               <MapPinIcon aria-hidden focusable={false} />
-              <select
-                {...register('provinceId')}
-                id="register-province"
-                disabled={isProvinceLoading || isProvinceError}
-                aria-invalid={Boolean(errors.provinceId)}
-              >
-                <option value="">
-                  {isProvinceLoading
-                    ? t('province.loading')
-                    : t('placeholders.province')}
-                </option>
-                {provinceOptions.map((province) => (
-                  <option key={province.id} value={province.id}>
-                    {province.name}
-                  </option>
-                ))}
-              </select>
-              <ChevronDownIcon className={styles.chevron} aria-hidden />
+              <Controller
+                control={control}
+                name="provinceId"
+                render={({ field }) => (
+                  <AppSelect<string>
+                    {...field}
+                    aria-invalid={Boolean(errors.provinceId)}
+                    className={styles.combobox}
+                    disabled={isProvinceLoading || isProvinceError}
+                    id="register-province"
+                    loading={isProvinceLoading}
+                    onChange={(value) => field.onChange(value ?? '')}
+                    options={provinceOptions.map((province) => ({
+                      label: province.name,
+                      value: String(province.id),
+                    }))}
+                    placeholder={
+                      isProvinceLoading
+                        ? t('province.loading')
+                        : t('placeholders.province')
+                    }
+                    status={errors.provinceId ? 'error' : undefined}
+                    value={field.value || undefined}
+                  />
+                )}
+              />
             </div>
             {errors.provinceId && (
               <p className={styles.fieldError} role="alert">
@@ -303,20 +328,27 @@ export const RegisterForm = ({
             </label>
             <div className={inputClass(Boolean(errors.wardId))}>
               <MapPinIcon aria-hidden focusable={false} />
-              <select
-                {...register('wardId')}
-                id="register-ward"
-                disabled={!selectedProvinceId || isProvinceLoading}
-                aria-invalid={Boolean(errors.wardId)}
-              >
-                <option value="">{t('placeholders.ward')}</option>
-                {wardOptions.map((ward) => (
-                  <option key={ward.id} value={ward.id}>
-                    {ward.name}
-                  </option>
-                ))}
-              </select>
-              <ChevronDownIcon className={styles.chevron} aria-hidden />
+              <Controller
+                control={control}
+                name="wardId"
+                render={({ field }) => (
+                  <AppSelect<string>
+                    {...field}
+                    aria-invalid={Boolean(errors.wardId)}
+                    className={styles.combobox}
+                    disabled={!selectedProvinceId || isProvinceLoading}
+                    id="register-ward"
+                    onChange={(value) => field.onChange(value ?? '')}
+                    options={wardOptions.map((ward) => ({
+                      label: ward.name,
+                      value: String(ward.id),
+                    }))}
+                    placeholder={t('placeholders.ward')}
+                    status={errors.wardId ? 'error' : undefined}
+                    value={field.value || undefined}
+                  />
+                )}
+              />
             </div>
             {errors.wardId && (
               <p className={styles.fieldError} role="alert">

@@ -151,8 +151,7 @@
     box-shadow: 0 0 0 4px $color-primary-50;
   }
 
-  input,
-  select {
+  input {
     width: 100%;
     min-width: 0;
     padding: 0.75rem 2.625rem;
@@ -165,8 +164,7 @@
     font-size: 0.9375rem;
   }
 
-  input::placeholder,
-  select:invalid {
+  input::placeholder {
     color: $color-text-placeholder;
   }
 
@@ -174,14 +172,26 @@
     min-height: 2.875rem;
   }
 
-  select {
-    padding-right: 2.5rem;
-    cursor: pointer;
+}
 
-    &:disabled {
-      cursor: not-allowed;
-      color: $color-text-disabled;
-    }
+.combobox {
+  width: 100%;
+  min-width: 0;
+
+  :global(.ant-select-selector) {
+    min-height: 2.875rem;
+    padding-left: 2.625rem !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  :global(.ant-select-selection-search) {
+    inset-inline-start: 2.625rem !important;
+  }
+
+  :global(.ant-select-selection-search-input) {
+    padding: 0 !important;
   }
 }
 
@@ -192,15 +202,6 @@
     border-color: $color-error-500;
     box-shadow: 0 0 0 4px $color-error-50;
   }
-}
-
-.chevron {
-  position: absolute;
-  right: 0.875rem;
-  width: 0.875rem;
-  height: 0.875rem;
-  color: $color-text-placeholder;
-  pointer-events: none;
 }
 
 .passwordToggle {
@@ -540,8 +541,7 @@
   }
 
   .inputWrapper {
-    input,
-    select {
+    input {
       padding-block: 0.5rem;
       font-size: $font-size-body-small;
     }
@@ -549,6 +549,10 @@
     input[type='date'] {
       min-height: 2.375rem;
     }
+  }
+
+  .combobox :global(.ant-select-selector) {
+    min-height: 2.375rem;
   }
 
   .fieldError {
