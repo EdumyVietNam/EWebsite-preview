@@ -65,6 +65,12 @@ authoritative.
 
 ## Confirmed backend drift
 
+- `SystemDashboardController` là endpoint tổng hợp read-only thuộc System
+  Management, dùng chung database cho Identity, Course/Exam và Payment. Endpoint
+  yêu cầu policy `AdminOrMaintainer`; doanh thu chỉ lấy đơn `Paid`, còn role
+  distribution phân loại mỗi tài khoản theo vai trò có quyền cao nhất để tránh
+  đếm trùng.
+
 - System `MediaType.Other` is `3`; Course adds `Image = 3` and moves `Other` to
   `4`. Database models use the System value set.
 - System `JobType` contains Email, AvatarUpload, and DocumentUpload. Course has
