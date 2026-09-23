@@ -9,6 +9,9 @@ export const CartPage = lazy(
 export const HelpCenterPage = lazy(
   () => import('@/features/common/help-center/pages/help-center'),
 )
+export const TypographyPage = lazy(
+  () => import('@/features/common/typography/pages/typography'),
+)
 export const InstructorsPage = lazy(
   () => import('@/features/common/instructors/pages/instructors'),
 )

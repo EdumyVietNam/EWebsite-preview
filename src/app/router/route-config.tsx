@@ -39,6 +39,7 @@ import {
   ResetPasswordPage,
   ResetSuccessPage,
   TeachingDashboardPage,
+  TypographyPage,
 } from "./config/route-components";
 import {
   AppLayout,
@@ -88,6 +89,16 @@ export const appRoutes: AppRouteConfig[] = [
     path: "help-center",
     titleKey: RouteTitleKey.HelpCenter,
     element: <HelpCenterPage />,
+  },
+  {
+    id: "typography",
+    path: "typography",
+    titleKey: RouteTitleKey.Typography,
+    element: <TypographyPage />,
+    layout: AppLayout.User,
+    requireAuth: false,
+    policy: AuthorizationPolicy.Public,
+    noPadding: true,
   },
   {
     id: "courses",
