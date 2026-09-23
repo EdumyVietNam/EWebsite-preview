@@ -10,9 +10,9 @@ import { MetricCard } from "@/shared/components/metric-card/metric-card";
 import { AppRadio } from "@/shared/components/radio/app-radio";
 import { AppSelect } from "@/shared/components/select/app-select";
 import { AppSwitch } from "@/shared/components/switch/app-switch";
-import { Table } from "@/shared/components/table";
+import { Table } from "@/shared/components/table/table";
 import type { TableProps } from "@/shared/components/table/table";
-import { Tabs } from "@/shared/components/tabs";
+import { Tabs } from "@/shared/components/tabs/tabs";
 import { ToggleSwitch } from "@/shared/components/toggle-switch/toggle-switch";
 import {
   BellIcon,

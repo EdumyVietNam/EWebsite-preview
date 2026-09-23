@@ -5,15 +5,19 @@ import styles from './tabs.module.scss'
 
 export type TabsProps = AntTabsProps
 
-export const TabsBase = forwardRef<TabsRef, TabsProps>(function Tabs(
-  { rootClassName, ...props },
-  ref,
-) {
-  return (
-    <AntTabs
-      {...props}
-      ref={ref}
-      rootClassName={[styles.tabs, rootClassName].filter(Boolean).join(' ')}
-    />
-  )
-})
+/** Native AntD tabs, including TabPane, with EDUMY visual tokens. */
+export const Tabs = Object.assign(
+  forwardRef<TabsRef, TabsProps>(function Tabs(
+    { rootClassName, ...props },
+    ref,
+  ) {
+    return (
+      <AntTabs
+        {...props}
+        ref={ref}
+        rootClassName={[styles.tabs, rootClassName].filter(Boolean).join(' ')}
+      />
+    )
+  }),
+  { TabPane: AntTabs.TabPane },
+)
