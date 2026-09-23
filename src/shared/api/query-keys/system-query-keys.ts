@@ -1,4 +1,5 @@
 import type { PagingRequest } from '@/shared/types/paging-request'
+import type { SystemDashboardRequest } from '@/entities/dtos/system-dashboard-request'
 
 const systemRootKey = ['system'] as const
 
@@ -26,6 +27,8 @@ export const systemQueryKeys = {
     [...systemRootKey, 'profile', 'dashboard'] as const,
   profileDocuments: () =>
     [...systemRootKey, 'profile', 'documents'] as const,
+  dashboardOverview: (params: Readonly<SystemDashboardRequest>) =>
+    [...systemRootKey, 'dashboard', 'overview', params] as const,
   jobProgress: (jobId: string) =>
     [...systemRootKey, 'jobs', jobId, 'progress'] as const,
 
