@@ -2,6 +2,7 @@ import { useMemo, useState, type FormEventHandler } from 'react'
 import type { FieldErrors, UseFormRegister } from 'react-hook-form'
 import { Link } from 'react-router-dom'
 import type { ProvinceResponse } from '@/entities/viewmodels/province-response'
+import { Button } from '@/shared/components/button/button'
 import { SP_CONSTANT } from '@/shared/constants/localize'
 import { useLocaleRouter } from '@/shared/hooks/use-locale-router'
 import { useTranslationCustom } from '@/shared/hooks/use-translation-custom'
@@ -367,13 +368,14 @@ export const RegisterForm = ({
           </p>
         )}
 
-        <button
+        <Button
+          appearance="primary"
           className={styles.submitButton}
           disabled={isPending}
-          type="submit"
+          htmlType="submit"
         >
           {isPending ? t('actions.pending') : t('actions.submit')}
-        </button>
+        </Button>
       </form>
 
       <p className={styles.loginHint}>
