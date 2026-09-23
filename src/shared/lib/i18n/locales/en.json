@@ -398,6 +398,134 @@
     }
   },
   "pages": {
+    "adminDashboard": {
+      "eyebrow": "Operations center",
+      "fallbackAdmin": "Administrator",
+      "greeting": {
+        "morning": "Good morning, {{name}}",
+        "afternoon": "Good afternoon, {{name}}",
+        "evening": "Good evening, {{name}}"
+      },
+      "description": "Monitor EDUMY users, content, revenue, and operational tasks in one place.",
+      "period": {
+        "label": "Reporting period",
+        "last7Days": "Last 7 days",
+        "last30Days": "Last 30 days",
+        "currentYear": "Current year"
+      },
+      "dataNote": "Data is aggregated directly from the system's accounts, content, and payment records.",
+      "updatedAt": "Updated {{value}}",
+      "noComparison": "No comparison data",
+      "loadError": "Unable to load the dashboard",
+      "loadErrorDescription": "Management data is currently unavailable. Check the connection and try again.",
+      "retry": "Retry",
+      "kpis": {
+        "users": {
+          "title": "Total accounts",
+          "description": "{{count}} new accounts in this period"
+        },
+        "content": {
+          "title": "Active content",
+          "description": "+{{count}} new courses and exams"
+        },
+        "revenue": {
+          "title": "Period revenue",
+          "description": "compared with the previous period"
+        },
+        "pending": {
+          "title": "Pending tasks",
+          "description": "{{count}} new tasks in the last 24 hours"
+        }
+      },
+      "revenue": {
+        "title": "Revenue trend",
+        "description": "Successful payment orders in the selected period",
+        "change": "{{value}} versus the previous period",
+        "current": "Current period",
+        "comparison": "Comparison period",
+        "chartAria": "Bar chart comparing current-period and comparison-period revenue",
+        "footnote": "Unit: Vietnamese dong · Successful payment orders only"
+      },
+      "transactions": {
+        "title": "Recent transactions",
+        "description": "Latest bank transactions in the selected period",
+        "columns": {
+          "transaction": "Transaction",
+          "user": "User",
+          "time": "Time",
+          "amount": "Amount",
+          "status": "Status"
+        },
+        "unknownGateway": "Unknown bank",
+        "unmatchedUser": "Unmatched account",
+        "status": {
+          "pending": "Processing",
+          "matched": "Matched",
+          "unmatched": "Unmatched",
+          "amountMismatch": "Amount mismatch",
+          "duplicate": "Duplicate",
+          "ignored": "Ignored"
+        }
+      },
+      "queue": {
+        "title": "Processing queue",
+        "description": "Prioritize tasks that need administrator attention",
+        "instructors": {
+          "title": "Instructor applications",
+          "description": "Requests awaiting approval"
+        },
+        "transactions": {
+          "title": "Reconciliation required",
+          "description": "Unmatched transactions or amount mismatch"
+        },
+        "content": {
+          "title": "Draft content",
+          "description": "Courses and exams awaiting publication"
+        }
+      },
+      "roles": {
+        "title": "Account distribution",
+        "description": "Each account is classified by its highest-privilege role",
+        "accounts": "Accounts",
+        "ariaLabel": "Distribution of {{count}} accounts by role",
+        "items": {
+          "User": "Learner",
+          "Instructor": "Instructor",
+          "Maintainer": "Maintainer",
+          "Admin": "Admin"
+        }
+      },
+      "quick": {
+        "title": "Quick access",
+        "description": "Frequently used management tasks",
+        "users": {
+          "title": "Manage accounts",
+          "description": "Create and update users"
+        },
+        "catalogs": {
+          "title": "Manage catalogs",
+          "description": "Configure system content"
+        },
+        "requests": {
+          "title": "Review applications",
+          "description": "Process instructor requests"
+        },
+        "revenue": {
+          "title": "View revenue",
+          "description": "Analyze the current period"
+        }
+      },
+      "export": {
+        "action": "Export report",
+        "metric": "Metric",
+        "value": "Value",
+        "transaction": "Transaction",
+        "user": "User",
+        "time": "Time",
+        "amount": "Amount",
+        "status": "Status"
+      }
+    },
     "adminUsers": {
       "title": "User management",
       "description": "Review accounts and roles, and update user details or account status across the system.",
@@ -924,8 +1052,14 @@
         "label": "EDUMY in numbers",
         "courses": { "value": "24/7", "label": "Learn on your schedule" },
         "learners": { "value": "3 steps", "label": "A simple way to begin" },
-        "instructors": { "value": "Anywhere", "label": "Learning without limits" },
-        "satisfaction": { "value": "One place", "label": "Learn and keep growing" }
+        "instructors": {
+          "value": "Anywhere",
+          "label": "Learning without limits"
+        },
+        "satisfaction": {
+          "value": "One place",
+          "label": "Learn and keep growing"
+        }
       },
       "benefits": {
         "eyebrow": "THE LEARNING EXPERIENCE",

@@ -398,6 +398,90 @@
     }
   },
   "pages": {
+    "adminDashboard": {
+      "eyebrow": "Trung tâm điều hành",
+      "fallbackAdmin": "Quản trị viên",
+      "greeting": {
+        "morning": "Chào buổi sáng, {{name}}",
+        "afternoon": "Chào buổi chiều, {{name}}",
+        "evening": "Chào buổi tối, {{name}}"
+      },
+      "description": "Theo dõi người dùng, nội dung, doanh thu và các tác vụ cần xử lý của EDUMY tại một nơi.",
+      "period": {
+        "label": "Khoảng thời gian thống kê",
+        "last7Days": "7 ngày gần nhất",
+        "last30Days": "30 ngày gần nhất",
+        "currentYear": "Năm nay"
+      },
+      "dataNote": "Dữ liệu được tổng hợp trực tiếp từ tài khoản, nội dung và thanh toán của hệ thống.",
+      "updatedAt": "Cập nhật {{value}}",
+      "noComparison": "Chưa có kỳ đối chiếu",
+      "loadError": "Không thể tải dashboard",
+      "loadErrorDescription": "Dữ liệu quản trị hiện chưa sẵn sàng. Vui lòng kiểm tra kết nối và thử lại.",
+      "retry": "Thử lại",
+      "kpis": {
+        "users": { "title": "Tổng tài khoản", "description": "{{count}} tài khoản mới trong kỳ" },
+        "content": { "title": "Nội dung đang hoạt động", "description": "+{{count}} khóa học và bài thi mới" },
+        "revenue": { "title": "Doanh thu trong kỳ", "description": "so với kỳ trước" },
+        "pending": { "title": "Tác vụ chờ xử lý", "description": "{{count}} tác vụ mới trong 24 giờ" }
+      },
+      "revenue": {
+        "title": "Xu hướng doanh thu",
+        "description": "Đơn thanh toán thành công trong kỳ đã chọn",
+        "change": "{{value}} so với kỳ trước",
+        "current": "Kỳ hiện tại",
+        "comparison": "Kỳ đối chiếu",
+        "chartAria": "Biểu đồ cột so sánh doanh thu kỳ hiện tại với kỳ đối chiếu",
+        "footnote": "Đơn vị: Việt Nam đồng · Chỉ tính đơn thanh toán thành công"
+      },
+      "transactions": {
+        "title": "Giao dịch gần đây",
+        "description": "Các giao dịch ngân hàng mới nhất trong khoảng thời gian đã chọn",
+        "columns": { "transaction": "Giao dịch", "user": "Người dùng", "time": "Thời gian", "amount": "Số tiền", "status": "Trạng thái" },
+        "unknownGateway": "Chưa xác định ngân hàng",
+        "unmatchedUser": "Chưa khớp tài khoản",
+        "status": {
+          "pending": "Đang xử lý",
+          "matched": "Đã khớp",
+          "unmatched": "Chưa khớp",
+          "amountMismatch": "Lệch số tiền",
+          "duplicate": "Trùng lặp",
+          "ignored": "Đã bỏ qua"
+        }
+      },
+      "queue": {
+        "title": "Hàng đợi xử lý",
+        "description": "Ưu tiên các tác vụ cần quản trị viên can thiệp",
+        "instructors": { "title": "Hồ sơ giảng viên", "description": "Yêu cầu đang chờ phê duyệt" },
+        "transactions": { "title": "Giao dịch cần đối soát", "description": "Chưa khớp hoặc lệch số tiền" },
+        "content": { "title": "Nội dung bản nháp", "description": "Khóa học và bài thi chờ xuất bản" }
+      },
+      "roles": {
+        "title": "Cơ cấu tài khoản",
+        "description": "Mỗi tài khoản được xếp theo vai trò có quyền cao nhất",
+        "accounts": "Tài khoản",
+        "ariaLabel": "Phân bổ {{count}} tài khoản theo vai trò",
+        "items": { "User": "Người học", "Instructor": "Giảng viên", "Maintainer": "Maintainer", "Admin": "Admin" }
+      },
+      "quick": {
+        "title": "Truy cập nhanh",
+        "description": "Các tác vụ quản trị thường dùng",
+        "users": { "title": "Quản lý tài khoản", "description": "Tạo và cập nhật người dùng" },
+        "catalogs": { "title": "Quản lý danh mục", "description": "Cấu hình nội dung hệ thống" },
+        "requests": { "title": "Duyệt hồ sơ", "description": "Xử lý đơn giảng viên" },
+        "revenue": { "title": "Xem doanh thu", "description": "Phân tích kỳ hiện tại" }
+      },
+      "export": {
+        "action": "Xuất báo cáo",
+        "metric": "Chỉ số",
+        "value": "Giá trị",
+        "transaction": "Giao dịch",
+        "user": "Người dùng",
+        "time": "Thời gian",
+        "amount": "Số tiền",
+        "status": "Trạng thái"
+      }
+    },
     "adminUsers": {
       "title": "Quản lý người dùng",
       "description": "Theo dõi tài khoản, xem vai trò và cập nhật thông tin hoặc trạng thái người dùng trong hệ thống.",
