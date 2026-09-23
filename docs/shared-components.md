@@ -25,6 +25,11 @@ import { AppSwitch } from '@/shared/components/switch/app-switch'
 <AppSwitch checked={enabled} onChange={setEnabled} />
 ```
 
+`AppSelect` hoạt động như combobox tìm kiếm theo mặc định: `showSearch` được bật
+và nội dung được lọc theo `label` của option. Vẫn có thể truyền toàn bộ Select
+props của antd; dùng `showSearch={false}` để trở về select thuần hoặc đổi
+`optionFilterProp` khi dữ liệu dùng field khác.
+
 Không sửa source antd và không copy component chỉ để đổi style. Nếu design có
 thể biểu diễn bằng token, cập nhật `ControlTokens` và cấu hình component trong
 `ThemeProvider`. Chỉ thêm wrapper logic khi có behavior dùng chung thực sự.

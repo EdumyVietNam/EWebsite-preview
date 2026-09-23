@@ -10,7 +10,7 @@ giao diện, trạng thái và tính nhất quán trước khi sử dụng compo
 - Font family, heading scale và body scale từ `TypographyTokens`.
 - Các `ControlTokens` dùng bởi Ant Design `ConfigProvider`.
 - `Button` và các appearance/trạng thái của dự án.
-- `AppInput`, `AppSelect`, `AppDatePicker`, `AppCheckbox`, `AppRadio`,
+- `AppInput`, searchable-combobox `AppSelect`, `AppDatePicker`, `AppCheckbox`, `AppRadio`,
   `AppSwitch` cùng các compound component chính.
 - `AppBreadcrumb`, `Tabs`, `MetricCard`, `Table`, `ToggleSwitch`.
 - Preview tương tác cho `Dialog`, `Drawer` và toast.
