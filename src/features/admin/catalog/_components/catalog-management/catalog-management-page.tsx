@@ -5,8 +5,8 @@ import { CatalogDeleteDialog } from "@/features/admin/catalog/_components/dialog
 import { getApiError } from "@/shared/api/api-error";
 import { Button } from "@/shared/components/button/button";
 import { Drawer } from "@/shared/components/drawer/drawer";
-import { Table } from "@/shared/components/table";
-import { type TableProps } from "@/shared/components/table/table";
+import { AppInput } from "@/shared/components/input/app-input";
+import { Table, type TableProps } from "@/shared/components/table/table";
 import { GeneralStatus } from "@/shared/constants";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
 import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
@@ -136,7 +136,7 @@ export const CatalogManagementPage = <T extends CatalogEntry>({ config }: { conf
       <div className={styles.toolbarRow}>
         <strong className={styles.tableMeta}>{t("total", { total: formatNumber(total, language) })}</strong>
         <div className={styles.toolbar}>
-          <div className={styles.searchField}><SearchMagnifyingGlassIcon aria-hidden focusable={false} /><input aria-label={t("searchPlaceholder")} onChange={(event) => setSearchInput(event.target.value)} placeholder={t("searchPlaceholder")} type="search" value={searchInput} /></div>
+          <div className={styles.searchField}><SearchMagnifyingGlassIcon aria-hidden focusable={false} /><AppInput aria-label={t("searchPlaceholder")} onChange={(event) => setSearchInput(event.target.value)} placeholder={t("searchPlaceholder")} type="search" value={searchInput} /></div>
           <Button appearance="primary" onClick={() => setEditor({ record: null })}>{t("add")}</Button>
         </div>
       </div>

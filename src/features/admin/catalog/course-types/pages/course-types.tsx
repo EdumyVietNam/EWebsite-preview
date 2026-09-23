@@ -6,8 +6,8 @@ import type { CreateCourseTypeRequest } from "@/entities/dtos/create-course-type
 import type { CourseTypeResponse } from "@/entities/viewmodels/course-type-response";
 import { getApiError } from "@/shared/api/api-error";
 import { Button } from "@/shared/components/button/button";
-import { Table } from "@/shared/components/table";
-import { type TableProps } from "@/shared/components/table/table";
+import { AppInput } from "@/shared/components/input/app-input";
+import { Table, type TableProps } from "@/shared/components/table/table";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
 import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
@@ -219,7 +219,7 @@ const AdminCourseTypesPage = () => {
             <div className={styles.searchGroup}>
               <div className={styles.searchField}>
                 <SearchMagnifyingGlassIcon aria-hidden focusable={false} />
-                <input
+                <AppInput
                   aria-label={t("searchPlaceholder")}
                   onChange={(event) => setSearchInput(event.target.value)}
                   placeholder={t("searchPlaceholder")}

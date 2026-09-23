@@ -2,15 +2,18 @@ import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Alert, Avatar, Dropdown, Pagination } from "antd";
 import { authMutationOptions } from "@/entities/queries/authen-module/auth.query";
-import { userMutationOptions, userQueryOptions } from "@/entities/queries/authen-module/user.query";
+import {
+  userMutationOptions,
+  userQueryOptions,
+} from "@/entities/queries/authen-module/user.query";
 import type { RegisterRequest } from "@/entities/dtos/register-request";
 import type { UpdateUserRequest } from "@/entities/dtos/update-user-request";
 import type { UserResponse } from "@/entities/viewmodels/user-response";
 import { getApiError } from "@/shared/api/api-error";
 import { AuthRole } from "@/shared/auth/types";
 import { Button } from "@/shared/components/button/button";
-import { Table } from "@/shared/components/table";
-import { type TableProps } from "@/shared/components/table/table";
+import { AppInput } from "@/shared/components/input/app-input";
+import { Table, type TableProps } from "@/shared/components/table/table";
 import { GeneralStatus } from "@/shared/constants";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
@@ -254,7 +257,7 @@ const AdminUsersPage = () => {
           <div className={styles.toolbar}>
             <div className={styles.searchField}>
               <SearchMagnifyingGlassIcon aria-hidden focusable={false} />
-              <input
+              <AppInput
                 aria-label={t("searchPlaceholder")}
                 onChange={(event) => setSearchInput(event.target.value)}
                 placeholder={t("searchPlaceholder")}
