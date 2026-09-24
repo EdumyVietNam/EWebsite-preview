@@ -42,7 +42,7 @@ interface ChipGroupProps {
   onSelect: (id: number | null) => void;
 }
 
-const VISIBLE_CHIP_COUNT = 10;
+const VISIBLE_CHIP_COUNT = 5;
 
 const ChipGroup: FC<ChipGroupProps> = ({
   label,
