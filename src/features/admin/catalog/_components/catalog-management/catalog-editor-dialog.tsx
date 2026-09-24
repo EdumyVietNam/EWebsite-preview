@@ -102,21 +102,21 @@ export const CatalogEditorDialog = <T extends CatalogEntry>({
       <form className={styles.form} noValidate onSubmit={(event) => void save(event)}>
         <div className={styles.field}>
           <label htmlFor="catalog-code">{t("columns.code")} <span aria-hidden="true">*</span></label>
-          <input aria-invalid={Boolean(errors.code)} autoComplete="off" id="catalog-code" maxLength={50} {...register("code")} />
+          <input aria-invalid={Boolean(errors.code)} autoComplete="off" id="catalog-code" maxLength={50} placeholder={t("placeholders.code")} {...register("code")} />
           {errors.code && <small>{errors.code.type === "too_big" ? t("validation.codeTooLong") : t("validation.codeRequired")}</small>}
         </div>
         <div className={styles.field}>
           <label htmlFor="catalog-name">{t("columns.name")} <span aria-hidden="true">*</span></label>
-          <input aria-invalid={Boolean(errors.name)} id="catalog-name" maxLength={255} {...register("name")} />
+          <input aria-invalid={Boolean(errors.name)} id="catalog-name" maxLength={255} placeholder={t("placeholders.name")} {...register("name")} />
           {errors.name && <small>{errors.name.type === "too_big" ? t("validation.nameTooLong") : t("validation.nameRequired")}</small>}
         </div>
         <div className={styles.field}>
           <label htmlFor="catalog-description">{t("columns.description")}</label>
-          <textarea id="catalog-description" rows={3} {...register("description")} />
+          <textarea id="catalog-description" placeholder={t("placeholders.description")} rows={3} {...register("description")} />
         </div>
         {fields.includes("sortOrder") && <div className={styles.field}>
           <label htmlFor="catalog-sort-order">{t("columns.sortOrder")}</label>
-          <input aria-invalid={Boolean(errors.sortOrder)} id="catalog-sort-order" min={0} type="number" {...register("sortOrder", { valueAsNumber: true })} />
+          <input aria-invalid={Boolean(errors.sortOrder)} id="catalog-sort-order" min={0} placeholder={t("placeholders.sortOrder")} type="number" {...register("sortOrder", { valueAsNumber: true })} />
           {errors.sortOrder && <small>{t("validation.sortOrder")}</small>}
         </div>}
         {fields.includes("parentId") && !(record && parentCreateOnly) && <div className={styles.field}>
@@ -153,8 +153,8 @@ export const CatalogEditorDialog = <T extends CatalogEntry>({
             )}
           />
         </div>}
-        {fields.includes("icon") && <div className={styles.field}><label htmlFor="catalog-icon">{t("columns.icon")}</label><input id="catalog-icon" {...register("icon")} /></div>}
-        {fields.includes("color") && <div className={styles.field}><label htmlFor="catalog-color">{t("columns.color")}</label><input id="catalog-color" {...register("color")} /></div>}
+        {fields.includes("icon") && <div className={styles.field}><label htmlFor="catalog-icon">{t("columns.icon")}</label><input id="catalog-icon" placeholder={t("placeholders.icon")} {...register("icon")} /></div>}
+        {fields.includes("color") && <div className={styles.field}><label htmlFor="catalog-color">{t("columns.color")}</label><input id="catalog-color" placeholder={t("placeholders.color")} {...register("color")} /></div>}
         {fields.includes("isDefault") && <label className={styles.switchRow}>
           <ToggleSwitch aria-label={t("columns.isDefault")} checked={isDefault} disabled={busy} onCheckedChange={(checked) => setValue("isDefault", checked, { shouldDirty: true })} />
           {t("columns.isDefault")}
