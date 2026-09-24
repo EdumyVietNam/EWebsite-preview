@@ -44,7 +44,7 @@ interface ChipGroupProps {
 
 const COLLAPSED_ROWS = 2;
 const EXPANDED_ROWS = 3;
-const EXPAND_ANIMATION_MS = 350;
+const EXPAND_ANIMATION_MS = 500;
 
 const ChipGroup: FC<ChipGroupProps> = ({
   label,
@@ -58,8 +58,9 @@ const ChipGroup: FC<ChipGroupProps> = ({
   });
   const [expanded, setExpanded] = useState(false);
   // DOM đi sau chiều cao 1 nhịp animation: đổi DOM (thêm/bớt chip ghim,
-  // bật/tắt scroll) ngay lúc bấm sẽ giật layout. Đợi hết .35s mới swap.
+  // bật/tắt scroll) ngay lúc bấm sẽ giật layout. Đợi hết animation mới swap.
   const [shownExpanded, setShownExpanded] = useState(false);
+  const [animate, setAnimate] = useState(false);
   const syncTimer = useRef<number | undefined>(undefined);
   const listRef = useRef<HTMLDivElement>(null);
   const [collapsedHeight, setCollapsedHeight] = useState(0);
@@ -68,25 +69,44 @@ const ChipGroup: FC<ChipGroupProps> = ({
   const [collapsible, setCollapsible] = useState(false);
   const [clippedIds, setClippedIds] = useState<ReadonlySet<number>>(new Set());
 
-  // Đo chiều cao thật theo hàng: thu gọn hiện đúng 2 hàng đầy theo width,
-  // xổ ra tối đa 3 hàng + cuộn. Chạy trước paint nên không chớp.
+  // Đo đáy hàng thật (không đoán theo công thức): thu gọn kẹp đúng 2 hàng
+  // đầy theo width, xổ ra tối đa 3 hàng + cuộn. Chạy trước paint nên không chớp.
   useLayoutEffect(() => {
     const el = listRef.current;
     if (!el) return;
     const measure = () => {
-      const first = el.querySelector<HTMLElement>("[data-chip]");
-      if (!first) return;
-      const gap = parseFloat(getComputedStyle(el).columnGap || "8") || 8;
-      const rowHeight = first.offsetHeight + gap;
-      const collapsedH = COLLAPSED_ROWS * rowHeight - gap;
-      const expandedH = EXPANDED_ROWS * rowHeight - gap;
+      const base = el.querySelector<HTMLElement>("[data-chip]");
+      if (!base) return;
+      const baseTop = base.offsetTop;
+      // Gom chip theo hàng thật (dung sai 2px cho zoom lẻ): hàng cao thấp
+      // cỡ nào nắp cũng lấy đúng đáy thật browser vẽ ra, không cắt lửng.
+      const rows: { top: number; bottom: number }[] = [];
+      el.querySelectorAll<HTMLElement>('[data-kind="item"]').forEach(
+        (chip) => {
+          const top = chip.offsetTop - baseTop;
+          const bottom = top + chip.offsetHeight;
+          const row = rows.find((r) => Math.abs(r.top - top) <= 2);
+          if (row === undefined) {
+            rows.push({ top, bottom });
+          } else {
+            if (top < row.top) row.top = top;
+            if (bottom > row.bottom) row.bottom = bottom;
+          }
+        },
+      );
+      rows.sort((a, b) => a.top - b.top);
+      const fullH = el.scrollHeight;
+      const bottomOf = (count: number) =>
+        rows.length <= count ? fullH : rows[count - 1].bottom;
+      const collapsedH = bottomOf(COLLAPSED_ROWS);
+      const expandedH = bottomOf(EXPANDED_ROWS);
       const nextClipped = new Set<number>();
       el.querySelectorAll<HTMLElement>('[data-kind="item"]').forEach(
         (chip) => {
           const id = Number(chip.dataset.id);
           if (
             !Number.isNaN(id) &&
-            chip.offsetTop - first.offsetTop >= collapsedH - 1
+            chip.offsetTop - baseTop >= collapsedH - 1
           ) {
             nextClipped.add(id);
           }
@@ -94,11 +114,10 @@ const ChipGroup: FC<ChipGroupProps> = ({
       );
       setCollapsedHeight((prev) => (prev === collapsedH ? prev : collapsedH));
       setExpandedHeight((prev) => (prev === expandedH ? prev : expandedH));
-      const fullH = el.scrollHeight;
       setFullHeight((prev) =>
         Math.abs(prev - fullH) < 1 ? prev : fullH,
       );
-      setCollapsible(fullH > collapsedH + 1);
+      setCollapsible(rows.length > COLLAPSED_ROWS);
       setClippedIds((prev) => {
         if (
           prev.size === nextClipped.size &&
@@ -180,13 +199,19 @@ const ChipGroup: FC<ChipGroupProps> = ({
     // Thu lại từ hộp đang cuộn thì đưa về đầu để không kẹp giữa chừng.
     if (expanded) listRef.current?.scrollTo({ top: 0 });
     // Chiều cao animate ngay, DOM swap sau khi hết animation để không giật.
+    // Transition chỉ bật trong nhịp toggle; các lần đo do resize/font set
+    // số im lặng nên kéo tab không còn trạng thái nửa vời.
     window.clearTimeout(syncTimer.current);
     const reduceMotion =
       typeof window !== "undefined" &&
       typeof window.matchMedia === "function" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setAnimate(!reduceMotion);
     syncTimer.current = window.setTimeout(
-      () => setShownExpanded(next),
+      () => {
+        setShownExpanded(next);
+        setAnimate(false);
+      },
       reduceMotion ? 0 : EXPAND_ANIMATION_MS,
     );
   };
@@ -217,7 +242,10 @@ const ChipGroup: FC<ChipGroupProps> = ({
         className={`${styles.chipsFlow} ${shownExpanded && collapsible ? styles.chipsFlowExpanded : ""} ${capped ? styles.chipsFlowGutter : ""}`}
         style={
           collapsible
-            ? { maxHeight: expanded ? expandedTarget : collapsedHeight }
+            ? {
+                maxHeight: expanded ? expandedTarget : collapsedHeight,
+                transition: animate ? "max-height .500s ease" : "none",
+              }
             : undefined
         }
       >
