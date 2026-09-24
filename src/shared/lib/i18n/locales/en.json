@@ -526,6 +526,81 @@
         "status": "Status"
       }
     },
+    "instructorDashboard": {
+      "eyebrow": "Teaching workspace",
+      "fallbackInstructor": "Instructor",
+      "greeting": "Hello {{name}}, how are your classes today?",
+      "description": "Track content performance, learners, revenue, and feedback in one focused workspace.",
+      "period": {
+        "label": "Reporting period",
+        "last7Days": "Last 7 days",
+        "last30Days": "Last 30 days",
+        "currentYear": "Current year"
+      },
+      "dataNote": "Data only includes courses and exams owned by the current instructor account.",
+      "updatedAt": "Updated {{value}}",
+      "noComparison": "No comparison data",
+      "loadError": "Unable to load the instructor dashboard",
+      "loadErrorDescription": "Teaching data is currently unavailable. Check the connection and try again.",
+      "retry": "Retry",
+      "contentType": { "course": "Course", "exam": "Exam" },
+      "kpis": {
+        "content": {
+          "title": "Published content",
+          "description": "{{count}} items are still drafts"
+        },
+        "students": {
+          "title": "Total learners",
+          "description": "{{count}} new enrollments this period"
+        },
+        "revenue": {
+          "title": "Period revenue",
+          "change": "{{value}} versus the previous period"
+        },
+        "rating": {
+          "title": "Average rating",
+          "description": "{{count}} unread learner messages"
+        }
+      },
+      "performance": {
+        "title": "Teaching performance",
+        "description": "Revenue and enrollments for the selected reporting period",
+        "current": "Current period",
+        "comparison": "Comparison period",
+        "chartAria": "Chart of instructor revenue and enrollment volume",
+        "pointTitle": "{{revenue}} · {{count}} enrollments",
+        "footnote": "Numbers above labels show enrollments · Revenue uses each content item's selling price in paid orders"
+      },
+      "enrollments": {
+        "title": "Recent learners",
+        "description": "Latest enrollments during the selected period",
+        "columns": {
+          "student": "Learner",
+          "content": "Content",
+          "time": "Enrolled"
+        },
+        "empty": "There are no new enrollments in this period."
+      },
+      "topContent": {
+        "title": "Top content",
+        "description": "Ranked by revenue and enrollments in this period",
+        "meta": "{{count}} enrollments · {{revenue}}",
+        "empty": "You do not have any courses or exams yet."
+      },
+      "queue": {
+        "title": "Needs attention",
+        "description": "A summary of content and conversations waiting for you",
+        "draftCourses": "Draft courses",
+        "draftExams": "Draft exams",
+        "unreadMessages": "Unread messages"
+      },
+      "reviews": {
+        "title": "Recent learner feedback",
+        "description": "Valid ratings left on your content during the selected period",
+        "empty": "There is no new feedback in this period."
+      },
+      "scopeNote": "All metrics are restricted to content owned by the signed-in instructor."
+    },
     "adminUsers": {
       "title": "User management",
       "description": "Review accounts and roles, and update user details or account status across the system.",

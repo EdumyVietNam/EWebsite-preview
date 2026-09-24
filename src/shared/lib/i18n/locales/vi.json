@@ -420,10 +420,22 @@
       "loadErrorDescription": "Dữ liệu quản trị hiện chưa sẵn sàng. Vui lòng kiểm tra kết nối và thử lại.",
       "retry": "Thử lại",
       "kpis": {
-        "users": { "title": "Tổng tài khoản", "description": "{{count}} tài khoản mới trong kỳ" },
-        "content": { "title": "Nội dung đang hoạt động", "description": "+{{count}} khóa học và bài thi mới" },
-        "revenue": { "title": "Doanh thu trong kỳ", "description": "so với kỳ trước" },
-        "pending": { "title": "Tác vụ chờ xử lý", "description": "{{count}} tác vụ mới trong 24 giờ" }
+        "users": {
+          "title": "Tổng tài khoản",
+          "description": "{{count}} tài khoản mới trong kỳ"
+        },
+        "content": {
+          "title": "Nội dung đang hoạt động",
+          "description": "+{{count}} khóa học và bài thi mới"
+        },
+        "revenue": {
+          "title": "Doanh thu trong kỳ",
+          "description": "so với kỳ trước"
+        },
+        "pending": {
+          "title": "Tác vụ chờ xử lý",
+          "description": "{{count}} tác vụ mới trong 24 giờ"
+        }
       },
       "revenue": {
         "title": "Xu hướng doanh thu",
@@ -437,7 +449,13 @@
       "transactions": {
         "title": "Giao dịch gần đây",
         "description": "Các giao dịch ngân hàng mới nhất trong khoảng thời gian đã chọn",
-        "columns": { "transaction": "Giao dịch", "user": "Người dùng", "time": "Thời gian", "amount": "Số tiền", "status": "Trạng thái" },
+        "columns": {
+          "transaction": "Giao dịch",
+          "user": "Người dùng",
+          "time": "Thời gian",
+          "amount": "Số tiền",
+          "status": "Trạng thái"
+        },
         "unknownGateway": "Chưa xác định ngân hàng",
         "unmatchedUser": "Chưa khớp tài khoản",
         "status": {
@@ -452,24 +470,50 @@
       "queue": {
         "title": "Hàng đợi xử lý",
         "description": "Ưu tiên các tác vụ cần quản trị viên can thiệp",
-        "instructors": { "title": "Hồ sơ giảng viên", "description": "Yêu cầu đang chờ phê duyệt" },
-        "transactions": { "title": "Giao dịch cần đối soát", "description": "Chưa khớp hoặc lệch số tiền" },
-        "content": { "title": "Nội dung bản nháp", "description": "Khóa học và bài thi chờ xuất bản" }
+        "instructors": {
+          "title": "Hồ sơ giảng viên",
+          "description": "Yêu cầu đang chờ phê duyệt"
+        },
+        "transactions": {
+          "title": "Giao dịch cần đối soát",
+          "description": "Chưa khớp hoặc lệch số tiền"
+        },
+        "content": {
+          "title": "Nội dung bản nháp",
+          "description": "Khóa học và bài thi chờ xuất bản"
+        }
       },
       "roles": {
         "title": "Cơ cấu tài khoản",
         "description": "Mỗi tài khoản được xếp theo vai trò có quyền cao nhất",
         "accounts": "Tài khoản",
         "ariaLabel": "Phân bổ {{count}} tài khoản theo vai trò",
-        "items": { "User": "Người học", "Instructor": "Giảng viên", "Maintainer": "Maintainer", "Admin": "Admin" }
+        "items": {
+          "User": "Người học",
+          "Instructor": "Giảng viên",
+          "Maintainer": "Maintainer",
+          "Admin": "Admin"
+        }
       },
       "quick": {
         "title": "Truy cập nhanh",
         "description": "Các tác vụ quản trị thường dùng",
-        "users": { "title": "Quản lý tài khoản", "description": "Tạo và cập nhật người dùng" },
-        "catalogs": { "title": "Quản lý danh mục", "description": "Cấu hình nội dung hệ thống" },
-        "requests": { "title": "Duyệt hồ sơ", "description": "Xử lý đơn giảng viên" },
-        "revenue": { "title": "Xem doanh thu", "description": "Phân tích kỳ hiện tại" }
+        "users": {
+          "title": "Quản lý tài khoản",
+          "description": "Tạo và cập nhật người dùng"
+        },
+        "catalogs": {
+          "title": "Quản lý danh mục",
+          "description": "Cấu hình nội dung hệ thống"
+        },
+        "requests": {
+          "title": "Duyệt hồ sơ",
+          "description": "Xử lý đơn giảng viên"
+        },
+        "revenue": {
+          "title": "Xem doanh thu",
+          "description": "Phân tích kỳ hiện tại"
+        }
       },
       "export": {
         "action": "Xuất báo cáo",
@@ -481,6 +525,81 @@
         "amount": "Số tiền",
         "status": "Trạng thái"
       }
+    },
+    "instructorDashboard": {
+      "eyebrow": "Không gian giảng dạy",
+      "fallbackInstructor": "Giảng viên",
+      "greeting": "Chào {{name}}, hôm nay lớp học thế nào?",
+      "description": "Theo dõi hiệu quả nội dung, học viên, doanh thu và phản hồi trong một không gian làm việc tập trung.",
+      "period": {
+        "label": "Khoảng thời gian thống kê",
+        "last7Days": "7 ngày gần nhất",
+        "last30Days": "30 ngày gần nhất",
+        "currentYear": "Năm nay"
+      },
+      "dataNote": "Dữ liệu chỉ bao gồm khóa học và đề thi thuộc sở hữu của tài khoản giảng viên hiện tại.",
+      "updatedAt": "Cập nhật {{value}}",
+      "noComparison": "Chưa có kỳ đối chiếu",
+      "loadError": "Không thể tải dashboard giảng viên",
+      "loadErrorDescription": "Dữ liệu giảng dạy hiện chưa sẵn sàng. Vui lòng kiểm tra kết nối và thử lại.",
+      "retry": "Thử lại",
+      "contentType": { "course": "Khóa học", "exam": "Đề thi" },
+      "kpis": {
+        "content": {
+          "title": "Nội dung đã xuất bản",
+          "description": "{{count}} nội dung đang ở bản nháp"
+        },
+        "students": {
+          "title": "Tổng học viên",
+          "description": "{{count}} lượt ghi danh mới trong kỳ"
+        },
+        "revenue": {
+          "title": "Doanh thu trong kỳ",
+          "change": "{{value}} so với kỳ trước"
+        },
+        "rating": {
+          "title": "Điểm đánh giá",
+          "description": "{{count}} tin nhắn học viên chưa đọc"
+        }
+      },
+      "performance": {
+        "title": "Hiệu quả giảng dạy",
+        "description": "Doanh thu và lượt ghi danh theo khoảng thời gian đã chọn",
+        "current": "Kỳ hiện tại",
+        "comparison": "Kỳ đối chiếu",
+        "chartAria": "Biểu đồ doanh thu và số lượt ghi danh của giảng viên",
+        "pointTitle": "{{revenue}} · {{count}} lượt ghi danh",
+        "footnote": "Số trên mỗi cột là lượt ghi danh · Doanh thu được tính theo giá bán của từng nội dung trong đơn đã thanh toán"
+      },
+      "enrollments": {
+        "title": "Học viên mới gần đây",
+        "description": "Các lượt ghi danh mới nhất trong kỳ đã chọn",
+        "columns": {
+          "student": "Học viên",
+          "content": "Nội dung",
+          "time": "Ngày ghi danh"
+        },
+        "empty": "Chưa có lượt ghi danh mới trong kỳ này."
+      },
+      "topContent": {
+        "title": "Nội dung nổi bật",
+        "description": "Xếp hạng theo doanh thu và lượt ghi danh trong kỳ",
+        "meta": "{{count}} lượt · {{revenue}}",
+        "empty": "Bạn chưa có khóa học hoặc đề thi nào."
+      },
+      "queue": {
+        "title": "Việc cần chú ý",
+        "description": "Tóm tắt nội dung và trao đổi đang chờ xử lý",
+        "draftCourses": "Khóa học bản nháp",
+        "draftExams": "Đề thi bản nháp",
+        "unreadMessages": "Tin nhắn chưa đọc"
+      },
+      "reviews": {
+        "title": "Phản hồi mới từ học viên",
+        "description": "Đánh giá hợp lệ cho nội dung của bạn trong kỳ đã chọn",
+        "empty": "Chưa có đánh giá mới trong kỳ này."
+      },
+      "scopeNote": "Các chỉ số được giới hạn theo quyền sở hữu nội dung của giảng viên đang đăng nhập."
     },
     "adminUsers": {
       "title": "Quản lý người dùng",
@@ -1008,7 +1127,10 @@
         "label": "EDUMY qua những con số",
         "courses": { "value": "24/7", "label": "Chủ động thời gian học" },
         "learners": { "value": "3 bước", "label": "Bắt đầu thật đơn giản" },
-        "instructors": { "value": "Mọi nơi", "label": "Học tập không giới hạn" },
+        "instructors": {
+          "value": "Mọi nơi",
+          "label": "Học tập không giới hạn"
+        },
         "satisfaction": { "value": "Một nơi", "label": "Học và phát triển" }
       },
       "benefits": {
