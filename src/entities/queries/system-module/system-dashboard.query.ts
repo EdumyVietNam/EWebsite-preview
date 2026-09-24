@@ -12,4 +12,13 @@ export const systemDashboardQueryOptions = {
       staleTime: 60_000,
     });
   },
+  instructorOverview: (params: SystemDashboardRequest) => {
+    const request = { ...params };
+    return queryOptions({
+      queryKey: systemQueryKeys.instructorDashboardOverview(request),
+      queryFn: ({ signal }) =>
+        systemDashboardApi.instructorOverview(request, { signal }),
+      staleTime: 60_000,
+    });
+  },
 } as const;
