@@ -1,4 +1,4 @@
-import { useState, type FC } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type FC } from "react";
 import type { CourseTypeResponse } from "@/entities/viewmodels/course-type-response";
 import type { SubjectCategoryResponse } from "@/entities/viewmodels/subject-category-response";
 import type { TagResponse } from "@/entities/viewmodels/tag-response";
@@ -42,7 +42,9 @@ interface ChipGroupProps {
   onSelect: (id: number | null) => void;
 }
 
-const VISIBLE_CHIP_COUNT = 5;
+const COLLAPSED_ROWS = 2;
+const EXPANDED_ROWS = 3;
+const EXPAND_ANIMATION_MS = 350;
 
 const ChipGroup: FC<ChipGroupProps> = ({
   label,
@@ -55,35 +57,137 @@ const ChipGroup: FC<ChipGroupProps> = ({
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.courses,
   });
   const [expanded, setExpanded] = useState(false);
-  const collapsible = items.length > VISIBLE_CHIP_COUNT;
-  const visibleItems =
-    !collapsible || expanded ? items : items.slice(0, VISIBLE_CHIP_COUNT);
+  // DOM đi sau chiều cao 1 nhịp animation: đổi DOM (thêm/bớt chip ghim,
+  // bật/tắt scroll) ngay lúc bấm sẽ giật layout. Đợi hết .35s mới swap.
+  const [shownExpanded, setShownExpanded] = useState(false);
+  const syncTimer = useRef<number | undefined>(undefined);
+  const listRef = useRef<HTMLDivElement>(null);
+  const [collapsedHeight, setCollapsedHeight] = useState(0);
+  const [expandedHeight, setExpandedHeight] = useState(0);
+  const [fullHeight, setFullHeight] = useState(0);
+  const [collapsible, setCollapsible] = useState(false);
+  const [clippedIds, setClippedIds] = useState<ReadonlySet<number>>(new Set());
+
+  // Đo chiều cao thật theo hàng: thu gọn hiện đúng 2 hàng đầy theo width,
+  // xổ ra tối đa 3 hàng + cuộn. Chạy trước paint nên không chớp.
+  useLayoutEffect(() => {
+    const el = listRef.current;
+    if (!el) return;
+    const measure = () => {
+      const first = el.querySelector<HTMLElement>("[data-chip]");
+      if (!first) return;
+      const gap = parseFloat(getComputedStyle(el).columnGap || "8") || 8;
+      const rowHeight = first.offsetHeight + gap;
+      const collapsedH = COLLAPSED_ROWS * rowHeight - gap;
+      const expandedH = EXPANDED_ROWS * rowHeight - gap;
+      const nextClipped = new Set<number>();
+      el.querySelectorAll<HTMLElement>('[data-kind="item"]').forEach(
+        (chip) => {
+          const id = Number(chip.dataset.id);
+          if (
+            !Number.isNaN(id) &&
+            chip.offsetTop - first.offsetTop >= collapsedH - 1
+          ) {
+            nextClipped.add(id);
+          }
+        },
+      );
+      setCollapsedHeight((prev) => (prev === collapsedH ? prev : collapsedH));
+      setExpandedHeight((prev) => (prev === expandedH ? prev : expandedH));
+      const fullH = el.scrollHeight;
+      setFullHeight((prev) =>
+        Math.abs(prev - fullH) < 1 ? prev : fullH,
+      );
+      setCollapsible(fullH > collapsedH + 1);
+      setClippedIds((prev) => {
+        if (
+          prev.size === nextClipped.size &&
+          [...prev].every((id) => nextClipped.has(id))
+        ) {
+          return prev;
+        }
+        return nextClipped;
+      });
+    };
+    measure();
+    let observer: ResizeObserver | undefined;
+    if (typeof ResizeObserver !== "undefined") {
+      observer = new ResizeObserver(measure);
+      observer.observe(el);
+    }
+    window.addEventListener("resize", measure);
+    document.fonts?.ready.then(measure).catch(() => undefined);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, [items, activeId, shownExpanded, clippedIds]);
+
+  useEffect(() => () => window.clearTimeout(syncTimer.current), []);
+
   const activeItem =
     activeId === null
       ? null
       : (items.find((item) => item.id === activeId) ?? null);
   // Thu lại vẫn ghim chip đang chọn để user thấy filter nào đang áp dụng.
+  // Dùng shownExpanded (đi sau animation) để chip ghim không nhảy lúc đang mượt.
   const pinnedItem =
-    !expanded &&
-    collapsible &&
-    activeItem !== null &&
-    !visibleItems.some((item) => item.id === activeItem.id)
+    !shownExpanded && activeItem !== null && clippedIds.has(activeItem.id)
       ? activeItem
       : null;
+  // Quá 3 hàng mới cần hộp cuộn; lúc đó giữ gutter cả 2 trạng thái để
+  // width dòng chip không đổi → không rewrap nhảy hàng khi toggle.
+  const capped =
+    collapsible && fullHeight > expandedHeight + 1 && expandedHeight > 0;
+  // Animate đúng chiều cao thật (min(full, cap)) thay vì animate cái cap:
+  // max-height animate cái cap thì phần nhìn thấy xong sớm (xổ) hoặc
+  // đứng im rồi rụp cuối (thu) — chính là cảm giác giật.
+  const expandedTarget =
+    fullHeight > 0 ? Math.min(fullHeight, expandedHeight) : expandedHeight;
 
-  const renderChip = (item: { id: number; name: string }) => {
+  const renderChip = (
+    item: { id: number; name: string },
+    state?: {
+      tabIndex?: number;
+      hidden?: boolean;
+      kind?: "item" | "pinned";
+    },
+  ) => {
     const active = activeId === item.id;
+    const kind = state?.kind ?? "item";
     return (
       <button
+        aria-hidden={state?.hidden || undefined}
         aria-pressed={active}
         className={`${styles.chip} ${active ? styles.chipActive : ""}`}
-        key={item.id}
+        data-chip
+        data-id={item.id}
+        data-kind={kind}
+        key={kind === "pinned" ? `pinned-${item.id}` : item.id}
         onClick={() => onSelect(active ? null : item.id)}
+        tabIndex={state?.tabIndex}
         type="button"
       >
         {active && <CheckIcon aria-hidden focusable={false} />}
         {item.name}
       </button>
+    );
+  };
+
+  const handleToggle = () => {
+    const next = !expanded;
+    setExpanded(next);
+    // Thu lại từ hộp đang cuộn thì đưa về đầu để không kẹp giữa chừng.
+    if (expanded) listRef.current?.scrollTo({ top: 0 });
+    // Chiều cao animate ngay, DOM swap sau khi hết animation để không giật.
+    window.clearTimeout(syncTimer.current);
+    const reduceMotion =
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    syncTimer.current = window.setTimeout(
+      () => setShownExpanded(next),
+      reduceMotion ? 0 : EXPAND_ANIMATION_MS,
     );
   };
 
@@ -97,7 +201,7 @@ const ChipGroup: FC<ChipGroupProps> = ({
         })}
         className={styles.expandToggle}
         disabled={!collapsible}
-        onClick={() => setExpanded((current) => !current)}
+        onClick={handleToggle}
         type="button"
       >
         {expanded ? (
@@ -106,10 +210,22 @@ const ChipGroup: FC<ChipGroupProps> = ({
           <AddPlusIcon aria-hidden focusable={false} />
         )}
       </button>
-      <div aria-label={label} className={styles.chips} role="group">
+      <div
+        ref={listRef}
+        aria-label={label}
+        role="group"
+        className={`${styles.chipsFlow} ${shownExpanded && collapsible ? styles.chipsFlowExpanded : ""} ${capped ? styles.chipsFlowGutter : ""}`}
+        style={
+          collapsible
+            ? { maxHeight: expanded ? expandedTarget : collapsedHeight }
+            : undefined
+        }
+      >
         <button
           aria-pressed={activeId === null}
           className={`${styles.chip} ${activeId === null ? styles.chipActive : ""}`}
+          data-chip
+          data-kind="all"
           onClick={() => onSelect(null)}
           type="button"
         >
@@ -118,8 +234,15 @@ const ChipGroup: FC<ChipGroupProps> = ({
           )}
           {allLabel}
         </button>
-        {pinnedItem !== null && renderChip(pinnedItem)}
-        {visibleItems.map((item) => renderChip(item))}
+        {pinnedItem !== null &&
+          renderChip(pinnedItem, { kind: "pinned" })}
+        {items.map((item) => {
+          const clipped = !shownExpanded && clippedIds.has(item.id);
+          return renderChip(item, {
+            hidden: clipped,
+            tabIndex: clipped ? -1 : undefined,
+          });
+        })}
       </div>
     </div>
   );
