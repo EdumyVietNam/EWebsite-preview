@@ -14,6 +14,7 @@
     },
     "language": {
       "label": "Ngôn ngữ",
+      "placeholder": "Chọn ngôn ngữ",
       "vietnamese": "Tiếng Việt",
       "english": "English"
     },
@@ -107,6 +108,7 @@
         "email": "Nhập địa chỉ email của bạn",
         "password": "Tối thiểu 8 ký tự",
         "confirmPassword": "Nhập lại mật khẩu",
+        "dateOfBirth": "Chọn ngày sinh",
         "gender": "Chọn giới tính",
         "province": "Chọn tỉnh / thành phố (không bắt buộc)",
         "ward": "Chọn phường / xã (không bắt buộc)",
@@ -413,6 +415,7 @@
       "description": "Theo dõi người dùng, nội dung, doanh thu và các tác vụ cần xử lý của EDUMY tại một nơi.",
       "period": {
         "label": "Khoảng thời gian thống kê",
+        "placeholder": "Chọn khoảng thời gian",
         "last7Days": "7 ngày gần nhất",
         "last30Days": "30 ngày gần nhất",
         "currentYear": "Năm nay"
@@ -537,6 +540,7 @@
       "description": "Theo dõi hiệu quả nội dung, học viên, doanh thu và phản hồi trong một không gian làm việc tập trung.",
       "period": {
         "label": "Khoảng thời gian thống kê",
+        "placeholder": "Chọn khoảng thời gian",
         "last7Days": "7 ngày gần nhất",
         "last30Days": "30 ngày gần nhất",
         "currentYear": "Năm nay"
@@ -661,6 +665,7 @@
         "firstName": "Nhập tên",
         "lastName": "Nhập họ",
         "email": "Nhập địa chỉ email",
+        "dateOfBirth": "Chọn ngày sinh",
         "address": "Nhập địa chỉ (không bắt buộc)",
         "password": "Nhập mật khẩu",
         "newPassword": "Nhập mật khẩu mới (không bắt buộc)",
@@ -829,6 +834,14 @@
       },
       "add": "Thêm mới",
       "searchPlaceholder": "Tìm danh mục",
+      "placeholders": {
+        "code": "Nhập mã danh mục",
+        "name": "Nhập tên danh mục",
+        "description": "Nhập mô tả (không bắt buộc)",
+        "sortOrder": "Nhập thứ tự hiển thị",
+        "icon": "Nhập tên hoặc mã biểu tượng",
+        "color": "Nhập mã màu, ví dụ #7c3aed"
+      },
       "total": "{{total}} bản ghi",
       "loadError": "Không thể tải danh sách danh mục.",
       "detailError": "Không thể tải chi tiết danh mục.",
@@ -937,13 +950,16 @@
       "formTitle": "Hồ sơ cơ bản",
       "formDescription": "Những thông tin này được lưu trong hồ sơ cá nhân của bạn.",
       "fullName": "Họ và tên",
+      "fullNamePlaceholder": "Nhập họ và tên",
       "dateOfBirth": "Ngày sinh",
+      "dateOfBirthPlaceholder": "Chọn ngày sinh",
       "gender": "Giới tính",
       "genderPlaceholder": "Chọn giới tính",
       "genderMale": "Nam",
       "genderFemale": "Nữ",
       "genderOther": "Khác",
       "address": "Địa chỉ",
+      "addressPlaceholder": "Nhập địa chỉ",
       "province": "Tỉnh / Thành phố",
       "provincePlaceholder": "Chọn tỉnh / thành phố",
       "ward": "Phường / Xã",
@@ -1638,6 +1654,7 @@
       },
       "search": "Tìm kiếm khóa học, kỹ năng...",
       "sort": "Sắp xếp",
+      "sortPlaceholder": "Chọn cách sắp xếp",
       "sortNewest": "Mới nhất",
       "sortOldest": "Cũ nhất",
       "sortPriceAsc": "Giá tăng dần",
@@ -1649,6 +1666,7 @@
       "subjects": "Môn học",
       "allSubjects": "Tất cả",
       "priceLevel": "Mức giá",
+      "pricePlaceholder": "Chọn mức giá",
       "allPrices": "Tất cả mức giá",
       "priceLt500": "Dưới 500K",
       "price500To1m": "500K - 1 triệu",

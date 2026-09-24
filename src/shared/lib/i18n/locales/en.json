@@ -14,6 +14,7 @@
     },
     "language": {
       "label": "Language",
+      "placeholder": "Select a language",
       "vietnamese": "Tiếng Việt",
       "english": "English"
     },
@@ -107,6 +108,7 @@
         "email": "Enter your email address",
         "password": "At least 8 characters",
         "confirmPassword": "Enter your password again",
+        "dateOfBirth": "Select date of birth",
         "gender": "Select gender",
         "province": "Select a province or city (optional)",
         "ward": "Select a ward or commune (optional)",
@@ -413,6 +415,7 @@
       "description": "Monitor EDUMY users, content, revenue, and operational tasks in one place.",
       "period": {
         "label": "Reporting period",
+        "placeholder": "Select a reporting period",
         "last7Days": "Last 7 days",
         "last30Days": "Last 30 days",
         "currentYear": "Current year"
@@ -537,6 +540,7 @@
       "description": "Track content performance, learners, revenue, and feedback in one focused workspace.",
       "period": {
         "label": "Reporting period",
+        "placeholder": "Select a reporting period",
         "last7Days": "Last 7 days",
         "last30Days": "Last 30 days",
         "currentYear": "Current year"
@@ -661,6 +665,7 @@
         "firstName": "Enter first name",
         "lastName": "Enter last name",
         "email": "Enter email address",
+        "dateOfBirth": "Select date of birth",
         "address": "Enter address (optional)",
         "password": "Enter password",
         "newPassword": "Enter new password (optional)",
@@ -829,6 +834,14 @@
       },
       "add": "Add new",
       "searchPlaceholder": "Search catalog",
+      "placeholders": {
+        "code": "Enter catalog code",
+        "name": "Enter catalog name",
+        "description": "Enter a description (optional)",
+        "sortOrder": "Enter display order",
+        "icon": "Enter an icon name or code",
+        "color": "Enter a color code, for example #7c3aed"
+      },
       "total": "{{total}} records",
       "loadError": "Unable to load catalog entries.",
       "detailError": "Unable to load catalog details.",
@@ -937,13 +950,16 @@
       "formTitle": "Basic profile",
       "formDescription": "This information is saved to your personal profile.",
       "fullName": "Full name",
+      "fullNamePlaceholder": "Enter full name",
       "dateOfBirth": "Date of birth",
+      "dateOfBirthPlaceholder": "Select date of birth",
       "gender": "Gender",
       "genderPlaceholder": "Select gender",
       "genderMale": "Male",
       "genderFemale": "Female",
       "genderOther": "Other",
       "address": "Address",
+      "addressPlaceholder": "Enter address",
       "province": "Province / City",
       "provincePlaceholder": "Select province / city",
       "ward": "Ward",
@@ -1641,6 +1657,7 @@
       },
       "search": "Search courses, skills...",
       "sort": "Sort by",
+      "sortPlaceholder": "Select a sorting option",
       "sortNewest": "Newest",
       "sortOldest": "Oldest",
       "sortPriceAsc": "Price: low to high",
@@ -1652,6 +1669,7 @@
       "subjects": "Subjects",
       "allSubjects": "All",
       "priceLevel": "Price level",
+      "pricePlaceholder": "Select a price range",
       "allPrices": "All prices",
       "priceLt500": "Under 500K",
       "price500To1m": "500K - 1M",
