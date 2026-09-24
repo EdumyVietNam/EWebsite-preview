@@ -235,6 +235,7 @@ export const RegisterForm = ({
                 id="register-date-of-birth"
                 type="date"
                 max={new Date().toISOString().slice(0, 10)}
+                placeholder={t('placeholders.dateOfBirth')}
                 aria-invalid={Boolean(errors.dateOfBirth)}
               />
             </div>

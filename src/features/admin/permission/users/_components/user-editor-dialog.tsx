@@ -259,6 +259,7 @@ export const UserEditorDialog = ({
               id="admin-user-dateOfBirth"
               type="date"
               max={new Date().toISOString().slice(0, 10)}
+              placeholder={t("placeholders.dateOfBirth")}
               aria-invalid={Boolean(errors.dateOfBirth)}
               {...register("dateOfBirth")}
             />,

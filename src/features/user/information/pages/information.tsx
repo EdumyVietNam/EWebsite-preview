@@ -287,6 +287,7 @@ const ProfileInformationPage = () => {
                     aria-invalid={Boolean(errors.fullName)}
                     {...register("fullName")}
                     autoComplete="name"
+                    placeholder={t("fullNamePlaceholder")}
                   />
                   {errors.fullName && (
                     <small className={styles.fieldError} role="alert">
@@ -299,6 +300,7 @@ const ProfileInformationPage = () => {
                   <input
                     aria-invalid={Boolean(errors.dateOfBirth)}
                     {...register("dateOfBirth")}
+                    placeholder={t("dateOfBirthPlaceholder")}
                     type="date"
                   />
                   {errors.dateOfBirth && (
@@ -344,6 +346,7 @@ const ProfileInformationPage = () => {
                   <input
                     {...register("address")}
                     autoComplete="street-address"
+                    placeholder={t("addressPlaceholder")}
                   />
                 </label>
                 <label>
