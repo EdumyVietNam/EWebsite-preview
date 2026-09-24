@@ -1,14 +1,16 @@
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Alert, Avatar, Dropdown, Pagination } from "antd";
+import { Alert, Avatar, Dropdown } from "antd";
 import { instructorRequestQueryOptions } from "@/entities/queries/system-module/instructor-request.query";
 import { permissionMutationOptions } from "@/entities/queries/authen-module/permission.query";
 import type { InstructorRequestPaginationResponse } from "@/entities/viewmodels/instructor-request-response";
 import { getApiError } from "@/shared/api/api-error";
 import { Button } from "@/shared/components/button/button";
 import { AppInput } from "@/shared/components/input/app-input";
+import { AppPagination } from "@/shared/components/pagination/app-pagination";
 import { Table, type TableProps } from "@/shared/components/table/table";
 import { SP_CONSTANT } from "@/shared/constants/localize";
+import { PAGINATION_CONFIG } from "@/shared/constants/pagination";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
 import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import {
@@ -29,7 +31,7 @@ import {
 import { InstructorRequestStatusBadge } from "../_components/status/instructor-request-status-badge";
 import styles from "./instructor-requests.module.scss";
 
-const PAGE_SIZE = 10;
+const PAGE_SIZE = PAGINATION_CONFIG.pageSize.default;
 const SEARCH_DEBOUNCE_MS = 350;
 
 interface DecisionTarget {
@@ -50,7 +52,7 @@ const AdminInstructorRequestsPage = () => {
   });
   const { language } = useLocaleRouter();
   const queryClient = useQueryClient();
-  const [page, setPage] = useState(1);
+  const [page, setPage] = useState(PAGINATION_CONFIG.initialPage);
   const [searchInput, setSearchInput] = useState("");
   const [keyword, setKeyword] = useState("");
   const [detail, setDetail] =
@@ -61,7 +63,7 @@ const AdminInstructorRequestsPage = () => {
 
   useEffect(() => {
     const timeout = window.setTimeout(() => {
-      setPage(1);
+      setPage(PAGINATION_CONFIG.initialPage);
       setKeyword(searchInput.trim());
     }, SEARCH_DEBOUNCE_MS);
     return () => window.clearTimeout(timeout);
@@ -285,20 +287,14 @@ const AdminInstructorRequestsPage = () => {
             fillHeight
             loading={listQuery.isPending || listQuery.isFetching}
             locale={{ emptyText: t("empty") }}
-            pagination={false}
             rowKey="id"
             scroll={{ x: "max-content" }}
             tableLayout="fixed"
           />
-          <Pagination
-            className={styles.pagination}
+          <AppPagination
             current={page}
-            hideOnSinglePage={false}
             onChange={setPage}
             pageSize={PAGE_SIZE}
-            showTotal={(count) =>
-              t("total", { total: formatNumber(count, language) })
-            }
             total={total}
           />
         </div>

@@ -1,13 +1,15 @@
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Alert, Dropdown, Pagination, Skeleton } from "antd";
+import { Alert, Dropdown, Skeleton } from "antd";
 import { CatalogDeleteDialog } from "@/features/admin/catalog/_components/dialog/catalog-delete-dialog";
 import { getApiError } from "@/shared/api/api-error";
 import { Button } from "@/shared/components/button/button";
 import { Drawer } from "@/shared/components/drawer/drawer";
 import { AppInput } from "@/shared/components/input/app-input";
+import { AppPagination } from "@/shared/components/pagination/app-pagination";
 import { Table, type TableProps } from "@/shared/components/table/table";
 import { GeneralStatus } from "@/shared/constants";
+import { PAGINATION_CONFIG } from "@/shared/constants/pagination";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
 import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import {
@@ -28,7 +30,7 @@ import type {
 } from "./types";
 import styles from "./catalog-management.module.scss";
 
-const PAGE_SIZE = 10;
+const PAGE_SIZE = PAGINATION_CONFIG.pageSize.default;
 const SEARCH_DEBOUNCE_MS = 350;
 
 const displayValue = (value: unknown) => {
@@ -47,7 +49,7 @@ export const CatalogManagementPage = <T extends CatalogEntry>({
   });
   const { language } = useLocaleRouter();
   const queryClient = useQueryClient();
-  const [page, setPage] = useState(1);
+  const [page, setPage] = useState(PAGINATION_CONFIG.initialPage);
   const [searchInput, setSearchInput] = useState("");
   const [keyword, setKeyword] = useState("");
   const [viewId, setViewId] = useState<number | null>(null);
@@ -58,7 +60,7 @@ export const CatalogManagementPage = <T extends CatalogEntry>({
 
   useEffect(() => {
     const timeout = window.setTimeout(() => {
-      setPage(1);
+      setPage(PAGINATION_CONFIG.initialPage);
       setKeyword(searchInput.trim());
     }, SEARCH_DEBOUNCE_MS);
     return () => window.clearTimeout(timeout);
@@ -109,7 +111,7 @@ export const CatalogManagementPage = <T extends CatalogEntry>({
         toast.success(t("updated", { name: title }));
       } else {
         await createMutation.mutateAsync(payload);
-        setPage(1);
+        setPage(PAGINATION_CONFIG.initialPage);
         toast.success(t("created", { name: title }));
       }
       return true;
@@ -292,19 +294,13 @@ export const CatalogManagementPage = <T extends CatalogEntry>({
             fillHeight
             loading={listQuery.isPending || listQuery.isFetching}
             locale={{ emptyText: t("empty") }}
-            pagination={false}
             rowKey="id"
             tableLayout="fixed"
           />
-          <Pagination
-            className={styles.pagination}
+          <AppPagination
             current={page}
-            hideOnSinglePage={false}
             onChange={setPage}
             pageSize={PAGE_SIZE}
-            showTotal={(count) =>
-              t("total", { total: formatNumber(count, language) })
-            }
             total={total}
           />
         </div>

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Alert, Avatar, Dropdown, Pagination } from "antd";
+import { Alert, Avatar, Dropdown } from "antd";
 import { permissionMutationOptions, permissionQueryOptions } from "@/entities/queries/authen-module/permission.query";
 import { userQueryOptions } from "@/entities/queries/authen-module/user.query";
 import type { RoleResponse } from "@/entities/viewmodels/role-response";
@@ -9,8 +9,10 @@ import { getApiError } from "@/shared/api/api-error";
 import { AuthRole } from "@/shared/auth/types";
 import { Button } from "@/shared/components/button/button";
 import { AppInput } from "@/shared/components/input/app-input";
+import { AppPagination } from "@/shared/components/pagination/app-pagination";
 import { Table, type TableProps } from "@/shared/components/table/table";
 import { SP_CONSTANT } from "@/shared/constants/localize";
+import { PAGINATION_CONFIG } from "@/shared/constants/pagination";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
 import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import {
@@ -28,7 +30,7 @@ import { GrantRolesDialog } from "../_components/dialog/grant-roles-dialog";
 import { RevokeRoleDialog } from "../_components/dialog/revoke-role-dialog";
 import styles from "./user-roles.module.scss";
 
-const PAGE_SIZE = 10;
+const PAGE_SIZE = PAGINATION_CONFIG.pageSize.default;
 const SEARCH_DEBOUNCE_MS = 350;
 
 const displayNameOf = (user: UserResponse) =>
@@ -46,7 +48,7 @@ const AdminUserRolesPage = () => {
   const canManage = useAuthStore((state) =>
     state.roles.includes(AuthRole.Admin),
   );
-  const [page, setPage] = useState(1);
+  const [page, setPage] = useState(PAGINATION_CONFIG.initialPage);
   const [searchInput, setSearchInput] = useState("");
   const [keyword, setKeyword] = useState("");
   const [grantTarget, setGrantTarget] = useState<UserResponse | null>(null);
@@ -54,7 +56,7 @@ const AdminUserRolesPage = () => {
 
   useEffect(() => {
     const timeout = window.setTimeout(() => {
-      setPage(1);
+      setPage(PAGINATION_CONFIG.initialPage);
       setKeyword(searchInput.trim());
     }, SEARCH_DEBOUNCE_MS);
     return () => window.clearTimeout(timeout);
@@ -256,20 +258,14 @@ const AdminUserRolesPage = () => {
               rolesQuery.isFetching
             }
             locale={{ emptyText: t("empty") }}
-            pagination={false}
             rowKey="id"
             scroll={{ x: "max-content" }}
             tableLayout="fixed"
           />
-          <Pagination
-            className={styles.pagination}
+          <AppPagination
             current={page}
-            hideOnSinglePage={false}
             onChange={setPage}
             pageSize={PAGE_SIZE}
-            showTotal={(count) =>
-              t("total", { total: formatNumber(count, language) })
-            }
             total={total}
           />
         </div>

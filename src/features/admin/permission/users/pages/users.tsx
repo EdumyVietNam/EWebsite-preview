@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Alert, Avatar, Dropdown, Pagination } from "antd";
+import { Alert, Avatar, Dropdown } from "antd";
 import { authMutationOptions } from "@/entities/queries/authen-module/auth.query";
 import {
   userMutationOptions,
@@ -13,9 +13,11 @@ import { getApiError } from "@/shared/api/api-error";
 import { AuthRole } from "@/shared/auth/types";
 import { Button } from "@/shared/components/button/button";
 import { AppInput } from "@/shared/components/input/app-input";
+import { AppPagination } from "@/shared/components/pagination/app-pagination";
 import { Table, type TableProps } from "@/shared/components/table/table";
 import { GeneralStatus } from "@/shared/constants";
 import { SP_CONSTANT } from "@/shared/constants/localize";
+import { PAGINATION_CONFIG } from "@/shared/constants/pagination";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
 import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import {
@@ -35,7 +37,7 @@ import {
 } from "../_components/user-editor-dialog";
 import styles from "../_components/users.module.scss";
 
-const PAGE_SIZE = 10;
+const PAGE_SIZE = PAGINATION_CONFIG.pageSize.default;
 const SEARCH_DEBOUNCE_MS = 350;
 
 const AdminUsersPage = () => {
@@ -47,7 +49,7 @@ const AdminUsersPage = () => {
   const canManage = useAuthStore((state) =>
     state.roles.includes(AuthRole.Admin),
   );
-  const [page, setPage] = useState(1);
+  const [page, setPage] = useState(PAGINATION_CONFIG.initialPage);
   const [searchInput, setSearchInput] = useState("");
   const [keyword, setKeyword] = useState("");
   const [viewUser, setViewUser] = useState<UserResponse | null>(null);
@@ -55,7 +57,7 @@ const AdminUsersPage = () => {
 
   useEffect(() => {
     const timeout = window.setTimeout(() => {
-      setPage(1);
+      setPage(PAGINATION_CONFIG.initialPage);
       setKeyword(searchInput.trim());
     }, SEARCH_DEBOUNCE_MS);
     return () => window.clearTimeout(timeout);
@@ -79,7 +81,7 @@ const AdminUsersPage = () => {
   const create = async (payload: RegisterRequest) => {
     try {
       await createMutation.mutateAsync(payload);
-      setPage(1);
+      setPage(PAGINATION_CONFIG.initialPage);
       setSearchInput(payload.email);
       toast.success(t("created"));
       return true;
@@ -290,20 +292,14 @@ const AdminUsersPage = () => {
             fillHeight
             loading={listQuery.isPending || listQuery.isFetching}
             locale={{ emptyText: t("empty") }}
-            pagination={false}
             rowKey="id"
             scroll={{}}
             tableLayout="fixed"
           />
-          <Pagination
-            className={styles.pagination}
+          <AppPagination
             current={page}
-            hideOnSinglePage={false}
             onChange={setPage}
             pageSize={PAGE_SIZE}
-            showTotal={(count) =>
-              t("total", { total: formatNumber(count, language) })
-            }
             total={total}
           />
         </div>
