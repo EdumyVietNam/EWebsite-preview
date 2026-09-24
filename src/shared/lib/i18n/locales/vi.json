@@ -242,6 +242,7 @@
     "home": "Trang chủ",
     "cart": "Giỏ hàng",
     "helpCenter": "Trung tâm trợ giúp",
+    "typography": "Design system",
     "instructors": "Giảng viên",
     "courses": "Khóa học",
     "courseDetail": "Chi tiết khóa học",
@@ -1485,6 +1486,89 @@
         "ratingValue": "{{value}} ({{count}} đánh giá)",
         "durationValue": "{{value}} phút",
         "curriculum": "Nội dung khóa học"
+      }
+    },
+    "typography": {
+      "eyebrow": "EDUMY DESIGN SYSTEM",
+      "title": "Nền tảng giao diện dùng chung",
+      "description": "Trang tham chiếu trực quan cho màu sắc, typography, form control và component dùng chung. Mọi trạng thái tại đây đều chạy bằng component thật của dự án.",
+      "navigation": "Điều hướng design system",
+      "sections": {
+        "colors": {
+          "title": "Màu sắc",
+          "description": "Primitive palette và semantic token được đọc trực tiếp từ design token TypeScript. Ưu tiên semantic token trong feature code."
+        },
+        "typography": {
+          "title": "Typography",
+          "description": "Font Inter, thang heading và body chính thức của EDUMY với size, line-height và weight tương ứng."
+        },
+        "buttons": {
+          "title": "Button",
+          "description": "Các appearance, trạng thái và cách dùng icon/badge của Button dùng chung."
+        },
+        "forms": {
+          "title": "Form controls",
+          "description": "Wrapper Ant Design giữ nguyên props, behavior và accessibility, đồng thời nhận token giao diện từ ConfigProvider."
+        },
+        "components": {
+          "title": "Shared components",
+          "description": "Các thành phần điều hướng và hiển thị dữ liệu có thể tái sử dụng giữa nhiều feature."
+        },
+        "feedback": {
+          "title": "Overlay và feedback",
+          "description": "Mở component thật để kiểm tra focus, keyboard, overlay, animation và trạng thái thông báo."
+        }
+      },
+      "demo": {
+        "component": "Component",
+        "source": "Nguồn",
+        "status": "Trạng thái",
+        "ready": "Sẵn sàng",
+        "primary": "Chính",
+        "secondary": "Phụ",
+        "outline": "Viền",
+        "native": "Mặc định antd",
+        "disabled": "Đã vô hiệu hóa",
+        "loading": "Đang tải",
+        "notifications": "Thông báo",
+        "search": "Tìm kiếm",
+        "inputPlaceholder": "Nhập nội dung",
+        "withPrefix": "Input có prefix icon",
+        "password": "Nhập mật khẩu",
+        "searchPlaceholder": "Tìm kiếm khóa học",
+        "errorState": "Trạng thái lỗi",
+        "disabledState": "Không thể chỉnh sửa",
+        "textArea": "Nội dung nhiều dòng",
+        "otp": "Mã xác thực một lần",
+        "student": "Học viên",
+        "instructor": "Giảng viên",
+        "selectPlaceholder": "Nhập để tìm và chọn vai trò",
+        "multiSelect": "Nhập để tìm và chọn nhiều kỹ năng",
+        "pickDate": "Chọn ngày",
+        "startDate": "Ngày bắt đầu",
+        "endDate": "Ngày kết thúc",
+        "checkbox": "Nhận cập nhật khóa học",
+        "appSwitch": "AppSwitch từ antd",
+        "legacySwitch": "ToggleSwitch tùy biến",
+        "breadcrumb": "Vị trí trang preview",
+        "home": "Trang chủ",
+        "overview": "Tổng quan",
+        "tabOverview": "Nội dung tổng quan của component và các trường hợp sử dụng chính.",
+        "tabApi": "Props của wrapper kế thừa trực tiếp component Ant Design tương ứng.",
+        "tabAccessibility": "Giữ nguyên keyboard interaction, focus management và ARIA behavior của antd.",
+        "courses": "Khóa học",
+        "learners": "Học viên",
+        "completion": "Hoàn thành",
+        "openDialog": "Mở dialog",
+        "openDrawer": "Mở drawer",
+        "success": "Toast thành công",
+        "error": "Toast lỗi",
+        "successToast": "Component đã hoạt động đúng.",
+        "errorToast": "Đây là trạng thái lỗi dùng để preview.",
+        "dialogTitle": "Preview dialog",
+        "dialogBody": "Dialog sử dụng typography, màu sắc và action mặc định của design system.",
+        "drawerTitle": "Preview drawer",
+        "drawerBody": "Drawer giữ nguyên focus management và thao tác đóng của Ant Design."
       }
     },
     "notFound": {

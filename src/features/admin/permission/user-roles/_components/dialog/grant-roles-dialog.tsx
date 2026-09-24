@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { Avatar, Checkbox } from "antd";
+import { Avatar } from "antd";
 import type { RoleResponse } from "@/entities/viewmodels/role-response";
 import type { UserResponse } from "@/entities/viewmodels/user-response";
 import { Button } from "@/shared/components/button/button";
+import { AppCheckbox } from "@/shared/components/checkbox/app-checkbox";
 import { Dialog, DialogActions } from "@/shared/components/dialog/dialog";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
@@ -77,7 +78,7 @@ export const GrantRolesDialog = ({
       {availableRoles.length ? (
         <div className={styles.selectionList}>
           {availableRoles.map((role) => (
-            <Checkbox
+            <AppCheckbox
               checked={selectedRoleIds.includes(role.id)}
               className={styles.selectionOption}
               disabled={busy}
@@ -85,7 +86,7 @@ export const GrantRolesDialog = ({
               onChange={(event) => toggleRole(role.id, event.target.checked)}
             >
               <span>{roleNameOf(role)}</span>
-            </Checkbox>
+            </AppCheckbox>
           ))}
         </div>
       ) : (

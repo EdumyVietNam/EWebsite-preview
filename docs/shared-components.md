@@ -1,5 +1,44 @@
 # Component giao diện dùng chung
 
+Tất cả component trong tài liệu này phải có ví dụ chạy thật trên trang
+`/typography`. Khi thêm hoặc thay đổi shared component, làm theo
+[quy trình cập nhật trang preview](./component-preview.md).
+
+## Form controls dựa trên Ant Design
+
+Các wrapper form giữ nguyên props, ref, generic và compound API của Ant Design,
+nhưng nhận typography, màu, kích thước và trạng thái từ `ThemeProvider`:
+
+```tsx
+import { AppCheckbox } from '@/shared/components/checkbox/app-checkbox'
+import { AppDatePicker } from '@/shared/components/date-picker/app-date-picker'
+import { AppInput } from '@/shared/components/input/app-input'
+import { AppRadio } from '@/shared/components/radio/app-radio'
+import { AppSelect } from '@/shared/components/select/app-select'
+import { AppSwitch } from '@/shared/components/switch/app-switch'
+
+<AppInput.Search allowClear onSearch={setKeyword} />
+<AppSelect<string> options={options} onChange={setValue} />
+<AppDatePicker.RangePicker />
+<AppCheckbox.Group options={permissions} />
+<AppRadio.Group options={roles} />
+<AppSwitch checked={enabled} onChange={setEnabled} />
+```
+
+`AppSelect` hoạt động như combobox tìm kiếm theo mặc định: `showSearch` được bật
+và nội dung được lọc theo `label` của option. Vẫn có thể truyền toàn bộ Select
+props của antd; dùng `showSearch={false}` để trở về select thuần hoặc đổi
+`optionFilterProp` khi dữ liệu dùng field khác.
+
+Khi dùng `mode="multiple"` hoặc `mode="tags"`, mỗi option hiển thị checkbox ở
+cuối hàng và đồng bộ với trạng thái được chọn. Checkbox này chỉ biểu diễn trạng
+thái; keyboard và ARIA selection vẫn do Select quản lý. Truyền
+`menuItemSelectedIcon` nếu màn hình cần icon trạng thái khác.
+
+Không sửa source antd và không copy component chỉ để đổi style. Nếu design có
+thể biểu diễn bằng token, cập nhật `ControlTokens` và cấu hình component trong
+`ThemeProvider`. Chỉ thêm wrapper logic khi có behavior dùng chung thực sự.
+
 ## Breadcrumb
 
 `AppBreadcrumb` nằm trong `src/shared/components/breadcrumb/app-breadcrumb.tsx`.
@@ -120,8 +159,10 @@ Khi trang có khung bảng flex với chiều cao cố định và phân trang r
 `Dialog` là wrapper của `Modal`, dùng `open`, `onCancel`, `onOk`, `footer`,
 `confirmLoading`, `mask`, `keyboard` và các props native khác. Nhãn xác nhận/hủy
 mặc định theo i18n; `okText` và `cancelText` có thể override. Dialog là
-controlled component, caller quản lý trạng thái mở/đóng. Nền dialog xám nhạt,
-khác với nền trắng của input; nội dung dài tự cuộn trong giới hạn viewport.
+controlled component, caller quản lý trạng thái mở/đóng. Dialog mặc định được
+căn giữa viewport; truyền `centered={false}` nếu cần vị trí phía trên theo mặc
+định của antd. Nền dialog xám nhạt, khác với nền trắng của input; nội dung dài
+tự cuộn trong giới hạn viewport.
 
 ```tsx
 <Dialog

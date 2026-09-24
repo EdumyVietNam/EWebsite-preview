@@ -22,6 +22,7 @@ Toast không tự áp dụng cho:
 | Thứ tự                  | Toast mới nối xuống dưới          |
 | Số lượng tối đa         | 3 toast                           |
 | Thời gian hiển thị      | 2 giây                            |
+| Viền thời gian          | Thu dần quanh toast trong 2 giây  |
 | Hover hoặc focus        | Nâng nhẹ toast và tạm dừng bộ đếm |
 | Rời hover hoặc blur     | Tiếp tục từ thời gian còn lại     |
 | Click, Enter hoặc Space | Bắt đầu hiệu ứng đóng ngay        |
@@ -30,6 +31,10 @@ Khi toast thứ tư xuất hiện, toast cũ nhất bị loại. Khi hết thờ
 đóng thủ công, toast trượt nhẹ sang phải, thu nhỏ và fade-out trước khi bị xóa
 khỏi queue. Trên mobile, viewport tự thu theo chiều rộng màn hình. Animation
 được tắt nếu thiết bị bật `prefers-reduced-motion`.
+
+Viền progress dùng cùng `TOAST_DURATION_MS` với timer đóng toast. Khi hover hoặc
+focus, cả timer và animation viền đều tạm dừng; khi rời khỏi toast chúng tiếp tục
+từ thời gian còn lại. Toast success dùng viền xanh lá, toast error dùng viền đỏ.
 
 ## Bật toast cho form mutation
 

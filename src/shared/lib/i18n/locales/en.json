@@ -242,6 +242,7 @@
     "home": "Home",
     "cart": "Cart",
     "helpCenter": "Help Center",
+    "typography": "Design system",
     "instructors": "Instructors",
     "courses": "Courses",
     "courseDetail": "Course details",
@@ -1485,6 +1486,89 @@
         "ratingValue": "{{value}} ({{count}} reviews)",
         "durationValue": "{{value}} minutes",
         "curriculum": "Course content"
+      }
+    },
+    "typography": {
+      "eyebrow": "EDUMY DESIGN SYSTEM",
+      "title": "A shared UI foundation",
+      "description": "A visual reference for colors, typography, form controls, and shared components. Every state shown here uses the project's real components.",
+      "navigation": "Design system navigation",
+      "sections": {
+        "colors": {
+          "title": "Colors",
+          "description": "Primitive palettes and semantic tokens rendered directly from the TypeScript design tokens. Prefer semantic tokens in feature code."
+        },
+        "typography": {
+          "title": "Typography",
+          "description": "The official EDUMY Inter typeface, heading scale, and body scale with their size, line-height, and weight."
+        },
+        "buttons": {
+          "title": "Buttons",
+          "description": "Shared Button appearances, states, and icon/badge usage."
+        },
+        "forms": {
+          "title": "Form controls",
+          "description": "Ant Design wrappers preserve native props, behavior, and accessibility while receiving project tokens from ConfigProvider."
+        },
+        "components": {
+          "title": "Shared components",
+          "description": "Navigation and data-display components designed for reuse across features."
+        },
+        "feedback": {
+          "title": "Overlays and feedback",
+          "description": "Open the real components to verify focus, keyboard behavior, overlays, animation, and notification states."
+        }
+      },
+      "demo": {
+        "component": "Component",
+        "source": "Source",
+        "status": "Status",
+        "ready": "Ready",
+        "primary": "Primary",
+        "secondary": "Secondary",
+        "outline": "Outline",
+        "native": "Antd default",
+        "disabled": "Disabled",
+        "loading": "Loading",
+        "notifications": "Notifications",
+        "search": "Search",
+        "inputPlaceholder": "Enter content",
+        "withPrefix": "Input with prefix icon",
+        "password": "Enter password",
+        "searchPlaceholder": "Search courses",
+        "errorState": "Error state",
+        "disabledState": "Cannot be edited",
+        "textArea": "Multiline content",
+        "otp": "One-time password",
+        "student": "Learner",
+        "instructor": "Instructor",
+        "selectPlaceholder": "Type to search and select a role",
+        "multiSelect": "Type to search and select multiple skills",
+        "pickDate": "Pick a date",
+        "startDate": "Start date",
+        "endDate": "End date",
+        "checkbox": "Receive course updates",
+        "appSwitch": "Antd AppSwitch",
+        "legacySwitch": "Custom ToggleSwitch",
+        "breadcrumb": "Preview page location",
+        "home": "Home",
+        "overview": "Overview",
+        "tabOverview": "An overview of the component and its primary use cases.",
+        "tabApi": "Wrapper props directly inherit from the corresponding Ant Design component.",
+        "tabAccessibility": "Antd keyboard interaction, focus management, and ARIA behavior are preserved.",
+        "courses": "Courses",
+        "learners": "Learners",
+        "completion": "Completion",
+        "openDialog": "Open dialog",
+        "openDrawer": "Open drawer",
+        "success": "Success toast",
+        "error": "Error toast",
+        "successToast": "The component is working correctly.",
+        "errorToast": "This is an error state for preview purposes.",
+        "dialogTitle": "Dialog preview",
+        "dialogBody": "The dialog uses the design system's default typography, colors, and actions.",
+        "drawerTitle": "Drawer preview",
+        "drawerBody": "The drawer preserves Ant Design focus management and close interactions."
       }
     },
     "notFound": {
