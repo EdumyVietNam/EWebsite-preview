@@ -2,7 +2,7 @@ import { useEffect, useMemo, type ReactNode } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Alert } from "antd";
 import { useQuery } from "@tanstack/react-query";
-import { useForm, useWatch } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
 import { catProvinceQueryOptions } from "@/entities/queries/system-module/cat-province.query";
 import type { RegisterRequest } from "@/entities/dtos/register-request";
@@ -10,6 +10,7 @@ import type { UpdateUserRequest } from "@/entities/dtos/update-user-request";
 import type { UserResponse } from "@/entities/viewmodels/user-response";
 import { Button } from "@/shared/components/button/button";
 import { Dialog, DialogActions } from "@/shared/components/dialog/dialog";
+import { AppSelect } from "@/shared/components/select/app-select";
 import { ToggleSwitch } from "@/shared/components/toggle-switch/toggle-switch";
 import { Gender, GeneralStatus } from "@/shared/constants";
 import { SP_CONSTANT } from "@/shared/constants/localize";
@@ -265,12 +266,36 @@ export const UserEditorDialog = ({
           {field(
             "gender",
             t("fields.gender"),
-            <select id="admin-user-gender" {...register("gender")}>
-              <option value="">{t("gender.none")}</option>
-              <option value={Gender.Other}>{t("gender.other")}</option>
-              <option value={Gender.Male}>{t("gender.male")}</option>
-              <option value={Gender.Female}>{t("gender.female")}</option>
-            </select>,
+            <Controller
+              control={control}
+              name="gender"
+              render={({ field: controllerField }) => (
+                <AppSelect<string>
+                  {...controllerField}
+                  allowClear
+                  aria-label={t("fields.gender")}
+                  className={styles.combobox}
+                  id="admin-user-gender"
+                  onChange={(value) => controllerField.onChange(value ?? "")}
+                  options={[
+                    {
+                      label: t("gender.other"),
+                      value: String(Gender.Other),
+                    },
+                    {
+                      label: t("gender.male"),
+                      value: String(Gender.Male),
+                    },
+                    {
+                      label: t("gender.female"),
+                      value: String(Gender.Female),
+                    },
+                  ]}
+                  placeholder={t("gender.none")}
+                  value={controllerField.value || undefined}
+                />
+              )}
+            />,
           )}
         </div>
         {!record && (
@@ -279,39 +304,65 @@ export const UserEditorDialog = ({
               {field(
                 "provinceId",
                 t("fields.province"),
-                <select
-                  id="admin-user-provinceId"
-                  disabled={provinceQuery.isPending || provinceQuery.isError}
-                  {...register("provinceId")}
-                >
-                  <option value="">{t("provincePlaceholder")}</option>
-                  {provinceOptions.map((item) => (
-                    <option key={item.id} value={item.id}>
-                      {item.name}
-                    </option>
-                  ))}
-                </select>,
+                <Controller
+                  control={control}
+                  name="provinceId"
+                  render={({ field: controllerField }) => (
+                    <AppSelect<string>
+                      {...controllerField}
+                      allowClear
+                      aria-label={t("fields.province")}
+                      className={styles.combobox}
+                      disabled={
+                        provinceQuery.isPending || provinceQuery.isError
+                      }
+                      id="admin-user-provinceId"
+                      loading={provinceQuery.isPending}
+                      onChange={(value) =>
+                        controllerField.onChange(value ?? "")
+                      }
+                      options={provinceOptions.map((item) => ({
+                        label: item.name,
+                        value: String(item.id),
+                      }))}
+                      placeholder={t("provincePlaceholder")}
+                      value={controllerField.value || undefined}
+                    />
+                  )}
+                />,
               )}
               {field(
                 "wardId",
                 t("fields.ward"),
-                <select
-                  id="admin-user-wardId"
-                  disabled={
-                    !provinceId ||
-                    provinceQuery.isPending ||
-                    provinceQuery.isError
-                  }
-                  aria-invalid={Boolean(errors.wardId)}
-                  {...register("wardId")}
-                >
-                  <option value="">{t("wardPlaceholder")}</option>
-                  {wardOptions.map((item) => (
-                    <option key={item.id} value={item.id}>
-                      {item.name}
-                    </option>
-                  ))}
-                </select>,
+                <Controller
+                  control={control}
+                  name="wardId"
+                  render={({ field: controllerField }) => (
+                    <AppSelect<string>
+                      {...controllerField}
+                      allowClear
+                      aria-invalid={Boolean(errors.wardId)}
+                      aria-label={t("fields.ward")}
+                      className={styles.combobox}
+                      disabled={
+                        !provinceId ||
+                        provinceQuery.isPending ||
+                        provinceQuery.isError
+                      }
+                      id="admin-user-wardId"
+                      onChange={(value) =>
+                        controllerField.onChange(value ?? "")
+                      }
+                      options={wardOptions.map((item) => ({
+                        label: item.name,
+                        value: String(item.id),
+                      }))}
+                      placeholder={t("wardPlaceholder")}
+                      status={errors.wardId ? "error" : undefined}
+                      value={controllerField.value || undefined}
+                    />
+                  )}
+                />,
               )}
             </div>
             {provinceQuery.isError && (

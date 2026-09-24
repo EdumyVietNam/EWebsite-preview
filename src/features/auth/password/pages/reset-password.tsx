@@ -6,6 +6,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { z } from 'zod'
 import { authMutationOptions } from '@/entities/queries/authen-module/auth.query'
 import { getApiError } from '@/shared/api/api-error'
+import { Button } from '@/shared/components/button/button'
 import { SP_CONSTANT } from '@/shared/constants/localize'
 import { useLocaleRouter } from '@/shared/hooks/use-locale-router'
 import { useTranslationCustom } from '@/shared/hooks/use-translation-custom'
@@ -101,9 +102,9 @@ const ResetPasswordPage = () => {
               <p>{getApiError(mutation.error).message}</p>
               <Link to={buildPath('/forgot-password')}>{t('requestNewLink')}</Link>
             </div>}
-            <button className={styles.submitButton} disabled={mutation.isPending} type="submit">
+            <Button appearance="primary" className={styles.submitButton} disabled={mutation.isPending} htmlType="submit">
               {mutation.isPending ? t('pending') : t('submit')}
-            </button>
+            </Button>
           </form>
         )}
         <p className={pageStyles.backLink}><Link to={buildPath('/login')}>{t('backToLogin')}</Link></p>

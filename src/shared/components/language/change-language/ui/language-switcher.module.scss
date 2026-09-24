@@ -1,0 +1,13 @@
+@use '@/app/styles/variables' as *;
+
+.root {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: $color-text-secondary;
+  font-size: 0.875rem;
+}
+
+.select {
+  min-width: 7.25rem;
+}

@@ -8,6 +8,7 @@ import { type EnrollmentCourseResponse } from "@/entities/viewmodels/enrollment-
 import { type EnrollmentExamResponse } from "@/entities/viewmodels/enrollment-exam-response";
 import { Button } from "@/shared/components/button/button";
 import { Dialog } from "@/shared/components/dialog/dialog";
+import { AppInput } from "@/shared/components/input/app-input";
 import { getApiError } from "@/shared/api/api-error";
 import { OrderItemType, OrderStatus } from "@/shared/constants";
 import { SP_CONSTANT } from "@/shared/constants/localize";
@@ -498,7 +499,7 @@ const CartPage = () => {
                 void applyVoucher();
               }}
             >
-              <input
+              <AppInput
                 aria-label={t("voucher.label")}
                 disabled={
                   Boolean(appliedVoucher) ||
@@ -513,13 +514,17 @@ const CartPage = () => {
                 value={voucherDraft}
               />
               {appliedVoucher ? (
-                <button onClick={clearVoucher} type="button">
+                <Button onClick={clearVoucher} type="text">
                   {t("voucher.remove")}
-                </button>
+                </Button>
               ) : (
-                <button disabled={isApplyingVoucher} type="submit">
+                <Button
+                  disabled={isApplyingVoucher}
+                  htmlType="submit"
+                  type="text"
+                >
                   {isApplyingVoucher ? t("voucher.applying") : t("voucher.apply")}
-                </button>
+                </Button>
               )}
             </form>
             {(voucherError || voucherPreviewQuery.isError) && (

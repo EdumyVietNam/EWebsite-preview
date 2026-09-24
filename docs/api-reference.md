@@ -4,15 +4,15 @@
 
 Catalog này phản ánh API objects đã khai báo trong `src/entities/apis` sau lần
 audit bốn backend modules, cộng với `InstructorRequestController` và đối chiếu lại
-`CourseController`, `ExamController`, `ProfileController`. Tổng cộng:
-32 controllers, 183 methods.
+`CourseController`, `ExamController`, `ProfileController` và
+`SystemDashboardController`. Tổng cộng: 33 controllers, 184 methods.
 
 | Module | Controllers | Methods | Base URL env |
 | --- | ---: | ---: | --- |
 | Authentication | 3 | 13 | `VITE_AUTH_API_BASE_URL` |
 | Course Management | 12 | 76 | `VITE_COURSE_API_BASE_URL` |
 | Payment | 1 | 3 | `VITE_PAYMENT_API_BASE_URL` |
-| System Management | 16 | 91 | `VITE_SYSTEM_API_BASE_URL` |
+| System Management | 17 | 92 | `VITE_SYSTEM_API_BASE_URL` |
 
 Mỗi row dùng format `HTTP_VERB frontendMethod -> route`. Route được nối vào base
 URL của module. Request/response signature chi tiết nằm ngay trong API file và
@@ -375,6 +375,18 @@ File: `src/entities/apis/system-module/exam.api.ts`
 
 Companion: `systemExamQueryOptions`, `systemExamMutationOptions`. System response
 shape khác Course Management Exam VM.
+
+### SystemDashboardController — `systemDashboardApi`
+
+File: `src/entities/apis/system-module/system-dashboard.api.ts`
+
+| Method | Endpoint | Quyền |
+| --- | --- | --- |
+| `overview` | `GET /api/v2/SystemDashboard?period=Last30Days` | Admin/Maintainer |
+
+`period` hỗ trợ `Last7Days`, `Last30Days`, `CurrentYear`. Response tổng hợp KPI,
+chuỗi doanh thu so sánh, 5 giao dịch gần nhất, hàng đợi xử lý và phân bổ tài
+khoản theo vai trò cao nhất. Companion: `systemDashboardQueryOptions`.
 
 ### ProfileController — `profileApi`
 

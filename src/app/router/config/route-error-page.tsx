@@ -4,6 +4,7 @@ import {
   useLocation,
   useRouteError,
 } from 'react-router-dom'
+import { Button } from '@/shared/components/button/button'
 import { SP_CONSTANT } from '@/shared/constants/localize'
 import { useTranslationCustom } from '@/shared/hooks/use-translation-custom'
 import styles from './route-error-page.module.scss'
@@ -53,9 +54,9 @@ export const RouteErrorPage = () => {
       <div className={styles.card}>
         <h1>{t('pageLoadError.title')}</h1>
         <p>{t('pageLoadError.description')}</p>
-        <button onClick={() => window.location.reload()} type="button">
+        <Button appearance="primary" onClick={() => window.location.reload()}>
           {t('pageLoadError.reload')}
-        </button>
+        </Button>
       </div>
     </main>
   )

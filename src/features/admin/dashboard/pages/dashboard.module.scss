@@ -1,0 +1,618 @@
+@use "@/app/styles/variables" as *;
+
+.page {
+  --role-user: #{$color-primary-500};
+  --role-instructor: #{$color-success-500};
+  --role-maintainer: #{$color-warning-500};
+  --role-admin: #{$color-secondary-500};
+  --dashboard-empty-ring: #{$color-neutral-200};
+
+  display: grid;
+  gap: 1.25rem;
+  max-width: 96rem;
+  margin: 0 auto;
+  color: $color-text-primary;
+}
+
+.pageHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+
+  h1 {
+    margin: 0.2rem 0 0.45rem;
+    font-size: clamp(1.65rem, 3vw, 2.25rem);
+    line-height: 1.15;
+  }
+
+  > div > p:last-child {
+    max-width: 46rem;
+    margin: 0;
+    color: $color-text-secondary;
+    line-height: 1.55;
+  }
+}
+
+.eyebrow {
+  margin: 0;
+  color: $color-primary-600;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.headerActions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.periodSelect {
+  width: 12rem;
+}
+
+.dataNote {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid $color-primary-100;
+  border-radius: 0.75rem;
+  background: $color-primary-50;
+  color: $color-primary-800;
+  font-size: 0.8rem;
+  line-height: 1.45;
+
+  svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    flex: none;
+  }
+
+  time {
+    margin-left: auto;
+    color: $color-primary-700;
+    white-space: nowrap;
+  }
+}
+
+.positiveTrend,
+.negativeTrend {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  color: $color-success-700;
+  font-weight: 700;
+
+  span {
+    color: $color-text-tertiary;
+    font-weight: 400;
+  }
+}
+
+.negativeTrend {
+  color: $color-error-600;
+}
+
+.dashboardGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(19rem, 0.9fr);
+  align-items: start;
+  gap: 1.25rem;
+}
+
+.primaryColumn,
+.secondaryColumn {
+  display: grid;
+  min-width: 0;
+  gap: 1.25rem;
+}
+
+.panel {
+  min-width: 0;
+  padding: 1.25rem;
+  border: 1px solid $color-border-default;
+  border-radius: 1rem;
+  background: $color-surface-card;
+  box-shadow: 0 3px 14px rgba($color-neutral-900, 0.045);
+}
+
+.panelHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+
+  h2 {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+
+  p {
+    margin: 0.3rem 0 0;
+    color: $color-text-tertiary;
+    font-size: 0.78rem;
+    line-height: 1.45;
+  }
+}
+
+.revenueSummary {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-top: 1rem;
+
+  > strong {
+    font-size: clamp(1.45rem, 3vw, 2rem);
+    line-height: 1.1;
+  }
+}
+
+.chartFigure {
+  margin: 1rem 0 0;
+}
+
+.chartLegend {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  color: $color-text-tertiary;
+  font-size: 0.72rem;
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  i {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 0.15rem;
+  }
+}
+
+.currentLegend,
+.currentBar {
+  background: $color-primary-500;
+}
+
+.comparisonLegend,
+.comparisonBar {
+  background: $color-primary-100;
+}
+
+.chartScroller {
+  overflow-x: auto;
+  padding: 0.75rem 0 0.2rem;
+  scrollbar-color: $color-neutral-300 transparent;
+  scrollbar-width: thin;
+}
+
+.chartPlot {
+  display: flex;
+  height: 15rem;
+  align-items: stretch;
+  gap: 0.45rem;
+  padding-top: 0.25rem;
+  border-bottom: 1px solid $color-border-default;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(25% - 1px),
+    $color-neutral-100 25%
+  );
+}
+
+.barGroup {
+  display: flex;
+  min-width: 2.35rem;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+
+  > span {
+    height: 1.75rem;
+    padding-top: 0.45rem;
+    color: $color-text-tertiary;
+    font-size: 0.65rem;
+    text-align: center;
+    white-space: nowrap;
+  }
+}
+
+.barTrack {
+  display: flex;
+  height: calc(100% - 1.75rem);
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.18rem;
+}
+
+.chartBar {
+  width: min(38%, 0.85rem);
+  height: var(--dashboard-bar-height);
+  min-height: 0.15rem;
+  border-radius: 0.3rem 0.3rem 0.08rem 0.08rem;
+  transition: height 250ms ease, filter 180ms ease;
+}
+
+.barGroup:hover .chartBar {
+  filter: saturate(1.25) brightness(0.96);
+}
+
+.panelFoot {
+  margin: 0.7rem 0 0;
+  color: $color-text-tertiary;
+  font-size: 0.7rem;
+}
+
+.tablePanel {
+  padding: 0;
+  overflow: hidden;
+
+  .panelHeader {
+    padding: 1.25rem 1.25rem 0.9rem;
+  }
+}
+
+.transactionCell,
+.userCell {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.65rem;
+
+  > span:last-child,
+  & {
+    min-width: 0;
+  }
+
+  strong,
+  small {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  small {
+    margin-top: 0.15rem;
+    color: $color-text-tertiary;
+    font-size: 0.7rem;
+  }
+}
+
+.userCell {
+  display: block;
+}
+
+.transactionIcon {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  place-items: center;
+  border-radius: 0.55rem;
+  background: $color-primary-50;
+  color: $color-primary-600;
+
+  svg {
+    width: 0.95rem;
+    height: 0.95rem;
+  }
+}
+
+.status {
+  display: inline-flex;
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  background: $color-warning-50;
+  color: $color-warning-700;
+  font-size: 0.68rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.matched {
+  background: $color-success-50;
+  color: $color-success-700;
+}
+
+.unmatched,
+.amountMismatch {
+  background: $color-error-50;
+  color: $color-error-700;
+}
+
+.duplicate,
+.ignored {
+  background: $color-neutral-100;
+  color: $color-text-secondary;
+}
+
+.queueList {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.queueItem {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.7rem;
+  border-radius: 0.75rem;
+  color: $color-text-primary;
+  text-decoration: none;
+  transition: background 160ms ease, transform 160ms ease;
+
+  &:hover {
+    transform: translateX(2px);
+    background: $color-surface-hover;
+  }
+
+  strong,
+  small {
+    display: block;
+  }
+
+  strong {
+    font-size: 0.8rem;
+  }
+
+  small {
+    margin-top: 0.18rem;
+    color: $color-text-tertiary;
+    font-size: 0.68rem;
+  }
+
+  b {
+    display: grid;
+    min-width: 1.8rem;
+    height: 1.8rem;
+    padding-inline: 0.35rem;
+    place-items: center;
+    border-radius: 0.55rem;
+    background: $color-neutral-100;
+    font-size: 0.75rem;
+  }
+}
+
+.queueIcon {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border-radius: 0.65rem;
+  background: $color-warning-50;
+  color: $color-warning-700;
+
+  svg {
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+}
+
+.queueDanger {
+  background: $color-error-50;
+  color: $color-error-700;
+}
+
+.queueInfo {
+  background: $color-info-50;
+  color: $color-info-700;
+}
+
+.roleContent {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.donut {
+  display: grid;
+  width: 8.5rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.donutCenter {
+  display: grid;
+  width: 64%;
+  aspect-ratio: 1;
+  place-content: center;
+  border-radius: 50%;
+  background: $color-neutral-0;
+  text-align: center;
+
+  strong {
+    font-size: 1.15rem;
+  }
+
+  span {
+    color: $color-text-tertiary;
+    font-size: 0.65rem;
+  }
+}
+
+.roleLegend {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.roleRow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.75rem;
+
+  i {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+  }
+
+  span {
+    color: $color-text-secondary;
+  }
+}
+
+.roleUser { background: var(--role-user); }
+.roleInstructor { background: var(--role-instructor); }
+.roleMaintainer { background: var(--role-maintainer); }
+.roleAdmin { background: var(--role-admin); }
+
+.quickGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-top: 1rem;
+
+  a {
+    display: flex;
+    min-width: 0;
+    align-items: flex-start;
+    gap: 0.55rem;
+    padding: 0.75rem;
+    border: 1px solid $color-border-light;
+    border-radius: 0.75rem;
+    color: $color-text-primary;
+    text-decoration: none;
+    transition: border-color 160ms ease, background 160ms ease;
+
+    &:hover {
+      border-color: $color-primary-200;
+      background: $color-primary-50;
+    }
+
+    > svg {
+      width: 1.05rem;
+      height: 1.05rem;
+      flex: none;
+      color: $color-primary-600;
+    }
+
+    strong,
+    small {
+      display: block;
+    }
+
+    strong {
+      font-size: 0.75rem;
+    }
+
+    small {
+      margin-top: 0.15rem;
+      color: $color-text-tertiary;
+      font-size: 0.65rem;
+      line-height: 1.35;
+    }
+  }
+}
+
+.loadingGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.loadingCard.loadingCard {
+  width: 100%;
+  height: 10rem;
+}
+
+@media (max-width: $breakpoint-xl) {
+  .dashboardGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .secondaryColumn {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    .panel:last-child {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+@media (max-width: $breakpoint-md) {
+  .pageHeader {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .headerActions {
+    width: 100%;
+
+    > button {
+      flex: 1;
+    }
+  }
+
+  .periodSelect {
+    flex: 1;
+    width: auto;
+  }
+
+  .dataNote {
+    align-items: flex-start;
+    flex-wrap: wrap;
+
+    time {
+      width: 100%;
+      margin-left: 1.75rem;
+    }
+  }
+
+  .secondaryColumn {
+    grid-template-columns: minmax(0, 1fr);
+
+    .panel:last-child {
+      grid-column: auto;
+    }
+  }
+
+  .loadingGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 30rem) {
+  .headerActions {
+    flex-direction: column;
+
+    > button,
+    .periodSelect {
+      width: 100%;
+    }
+  }
+
+  .panel {
+    padding: 1rem;
+  }
+
+  .roleContent {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+
+  .roleLegend {
+    width: 100%;
+  }
+
+  .quickGrid,
+  .loadingGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
