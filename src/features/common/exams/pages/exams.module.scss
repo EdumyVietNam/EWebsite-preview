@@ -727,12 +727,6 @@
   }
 }
 
-.pagination {
-  display: flex;
-  margin-top: 2.5rem;
-  justify-content: center;
-}
-
 .skeletonCard {
   &:hover {
     border-color: $color-border-default;

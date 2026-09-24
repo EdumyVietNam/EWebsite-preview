@@ -4,29 +4,30 @@ import { Alert, Skeleton } from "antd";
 import { courseQueryOptions } from "@/entities/queries/course-module/course.query";
 import { Button } from "@/shared/components/button/button";
 import { AppInput } from "@/shared/components/input/app-input";
+import { AppPagination } from "@/shared/components/pagination/app-pagination";
+import { PAGINATION_CONFIG } from "@/shared/constants/pagination";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
 import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import { BookOpenIcon } from "@/shared/icons";
 import { formatDate, formatNumber } from "@/shared/lib/i18n/formatters";
 import { ProfileCollectionLayout } from "@/features/user/_components/collection/profile-collection-layout";
-import { ProfileCollectionPagination } from "@/features/user/_components/collection/profile-collection-pagination";
 import { ProfileEmptyState } from "@/features/user/_components/feedback/profile-empty-state";
 import styles from "./courses.module.scss";
 
-const pageSize = 6;
+const PAGE_SIZE = PAGINATION_CONFIG.pageSize.compactCollection;
 
 const ProfileCoursesPage = () => {
   const { t } = useTranslationCustom({
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.profileCourses,
   });
   const { language } = useLocaleRouter();
-  const [page, setPage] = useState(1);
+  const [page, setPage] = useState(PAGINATION_CONFIG.initialPage);
   const [keyword, setKeyword] = useState("");
   const { data, isPending, isError, refetch } = useQuery(
     courseQueryOptions.ownCoursesPagination({
       pageNumber: page,
-      pageSize,
+      pageSize: PAGE_SIZE,
       keyword: keyword || null,
     }),
   );
@@ -41,7 +42,7 @@ const ProfileCoursesPage = () => {
           aria-label={t("search")}
           className={styles.search}
           onSearch={(value) => {
-            setPage(1);
+            setPage(PAGINATION_CONFIG.initialPage);
             setKeyword(value.trim());
           }}
           placeholder={t("search")}
@@ -119,11 +120,11 @@ const ProfileCoursesPage = () => {
               );
             })}
           </div>
-          <ProfileCollectionPagination
-            label={t("pagination")}
+          <AppPagination
+            ariaLabel={t("pagination")}
+            current={page}
             onChange={setPage}
-            page={page}
-            pageSize={pageSize}
+            pageSize={PAGE_SIZE}
             total={data?.totalRecords ?? 0}
           />
         </>

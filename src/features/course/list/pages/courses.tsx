@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
-import { Alert, Empty, Pagination, Skeleton } from "antd";
+import { Alert, Empty, Skeleton } from "antd";
 import { Button } from "@/shared/components/button/button";
+import { AppPagination } from "@/shared/components/pagination/app-pagination";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
 import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
@@ -197,18 +198,13 @@ const CoursesPage = () => {
               />
             ))}
           </div>
-          {totalRecords > coursePageSize && (
-            <nav aria-label={t("pagination")} className={styles.pagination}>
-              <Pagination
-                current={page}
-                onChange={(next) => setPage(next)}
-                pageSize={coursePageSize}
-                responsive
-                showSizeChanger={false}
-                total={totalRecords}
-              />
-            </nav>
-          )}
+          <AppPagination
+            ariaLabel={t("pagination")}
+            current={page}
+            onChange={setPage}
+            pageSize={coursePageSize}
+            total={totalRecords}
+          />
         </>
       )}
     </div>

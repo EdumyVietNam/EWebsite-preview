@@ -16,6 +16,7 @@ import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
 import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import { useAuthStore } from "@/shared/stores/auth";
 import { toast } from "@/shared/ui/toast/toast-store";
+import { PAGINATION_CONFIG } from "@/shared/constants/pagination";
 
 export type CourseSortKey = "newest" | "oldest" | "priceAsc" | "priceDesc";
 
@@ -27,7 +28,7 @@ export type CoursePricePreset =
   | "from2mTo3m"
   | "gt3m";
 
-export const coursePageSize = 12;
+export const coursePageSize = PAGINATION_CONFIG.pageSize.courseGrid;
 
 const pricePresetRange: Record<
   Exclude<CoursePricePreset, "all">,
@@ -71,7 +72,7 @@ export const useCourses = () => {
   const { buildPath, navigate } = useLocaleRouter();
   const location = useLocation();
   const queryClient = useQueryClient();
-  const [page, setPage] = useState(1);
+  const [page, setPage] = useState(PAGINATION_CONFIG.initialPage);
   const [keyword, setKeyword] = useState("");
   const [courseTypeId, setCourseTypeId] = useState<number | null>(null);
   const [tagId, setTagId] = useState<number | null>(null);
@@ -107,35 +108,35 @@ export const useCourses = () => {
   );
 
   const search = (value: string = draftKeyword) => {
-    setPage(1);
+    setPage(PAGINATION_CONFIG.initialPage);
     setKeyword(value.trim());
   };
 
   const clearKeyword = () => {
-    setPage(1);
+    setPage(PAGINATION_CONFIG.initialPage);
     setKeyword("");
     setDraftKeyword("");
   };
 
   const selectCourseType = (id: number | null) => {
-    setPage(1);
+    setPage(PAGINATION_CONFIG.initialPage);
     setCourseTypeId(id);
   };
 
   const selectTag = (id: number | null) => {
-    setPage(1);
+    setPage(PAGINATION_CONFIG.initialPage);
     setTagId(id);
   };
 
   const selectSubjectCategory = (id: number | null) => {
-    setPage(1);
+    setPage(PAGINATION_CONFIG.initialPage);
     setSubjectCategoryId(id);
   };
 
   const pricePreset = resolvePricePreset(minPrice, maxPrice);
 
   const selectPricePreset = (preset: CoursePricePreset) => {
-    setPage(1);
+    setPage(PAGINATION_CONFIG.initialPage);
     if (preset === "all") {
       setMinPrice(null);
       setMaxPrice(null);
@@ -146,7 +147,7 @@ export const useCourses = () => {
   };
 
   const changeSort = (value: CourseSortKey) => {
-    setPage(1);
+    setPage(PAGINATION_CONFIG.initialPage);
     setSort(value);
   };
 
@@ -155,7 +156,7 @@ export const useCourses = () => {
   };
 
   const resetFilters = () => {
-    setPage(1);
+    setPage(PAGINATION_CONFIG.initialPage);
     setKeyword("");
     setDraftKeyword("");
     setCourseTypeId(null);
