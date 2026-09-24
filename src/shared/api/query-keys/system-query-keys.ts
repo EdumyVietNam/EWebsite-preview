@@ -1,5 +1,6 @@
 import type { PagingRequest } from "@/shared/types/paging-request";
 import type { SystemDashboardRequest } from "@/entities/dtos/system-dashboard-request";
+import { PAGINATION_CONFIG } from "@/shared/constants/pagination";
 
 const systemRootKey = ["system"] as const;
 
@@ -76,7 +77,10 @@ export const systemQueryKeys = {
       conversationId,
       "messages",
     ] as const,
-  chatMessages: (conversationId: number, pageSize = 30) =>
+  chatMessages: (
+    conversationId: number,
+    pageSize = PAGINATION_CONFIG.pageSize.messages,
+  ) =>
     [
       ...systemRootKey,
       "chats",
