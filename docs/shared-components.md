@@ -13,6 +13,7 @@ nhưng nhận typography, màu, kích thước và trạng thái từ `ThemeProv
 import { AppCheckbox } from '@/shared/components/checkbox/app-checkbox'
 import { AppDatePicker } from '@/shared/components/date-picker/app-date-picker'
 import { AppInput } from '@/shared/components/input/app-input'
+import { AppPagination } from '@/shared/components/pagination/app-pagination'
 import { AppRadio } from '@/shared/components/radio/app-radio'
 import { AppSelect } from '@/shared/components/select/app-select'
 import { AppSwitch } from '@/shared/components/switch/app-switch'
@@ -94,6 +95,34 @@ qua `rootClassName`, không ghi đè class của caller.
 `Table` và `Tabs` là ngoại lệ: file `index.ts` của từng thư mục chứa logic
 ghép static helpers của AntD, không phải barrel re-export.
 
+## Pagination
+
+`AppPagination` là component phân trang duy nhất của hệ thống, kế thừa toàn bộ
+`PaginationProps` của Ant Design. Component tự áp dụng responsive, ẩn bộ chọn
+số dòng và ẩn phân trang một trang theo mặc định; nhãn điều hướng và tổng bản
+ghi được localize tập trung. Với controlled pagination, component tự đưa
+`current` về trang hợp lệ cuối cùng khi tổng bản ghi giảm sau thao tác xóa.
+
+```tsx
+import { AppPagination } from '@/shared/components/pagination/app-pagination'
+import { PAGINATION_CONFIG } from '@/shared/constants/pagination'
+
+const pageSize = PAGINATION_CONFIG.pageSize.default
+
+<AppPagination
+  current={page}
+  pageSize={pageSize}
+  total={data.totalRecords}
+  onChange={setPage}
+/>
+```
+
+Không import `Pagination` trực tiếp từ `antd`, không khai báo số trang hoặc
+`pageSize` bằng literal trong feature. Chọn preset phù hợp trong
+`PAGINATION_CONFIG`; nếu cần một preset mới, bổ sung tại cấu hình này thay vì
+tạo component phân trang theo feature. Với server pagination, truyền cùng một
+`pageSize` cho API request và `AppPagination`.
+
 ## Table
 
 `Table<T>` giữ generic record type cùng các static helper của AntD như
@@ -101,7 +130,9 @@ ghép static helpers của AntD, không phải barrel re-export.
 Mặc định bảng có đường phân cách cột, padding ô và typography đồng bộ; dùng
 `bordered={false}` nếu cần bỏ đường kẻ. Bảng cuộn ngang khi nội dung rộng hơn
 viewport; truyền `scroll={{}}` để tắt cuộn ngang. Empty text mặc định theo ngôn
-ngữ hiện tại và có thể override bằng `locale`.
+ngữ hiện tại và có thể override bằng `locale`. Pagination tích hợp của Table
+mặc định bị tắt; màn hình phân trang phải dùng `AppPagination` để bảo đảm chỉ
+có một behavior và giao diện phân trang trong hệ thống.
 
 ```tsx
 type Row = { id: number; name: string }
@@ -129,11 +160,15 @@ Khi trang có khung bảng flex với chiều cao cố định và phân trang r
   <Table<Row>
     fillHeight
     scroll={{}}
-    pagination={false}
     columns={columns}
     dataSource={rows}
   />
-  <Pagination current={page} total={total} onChange={setPage} />
+  <AppPagination
+    current={page}
+    pageSize={PAGINATION_CONFIG.pageSize.default}
+    total={total}
+    onChange={setPage}
+  />
 </div>
 ```
 
