@@ -38,6 +38,7 @@ export const LanguageSwitcher: FC = () => {
             value: SupportedLanguage.English,
           },
         ]}
+        placeholder={t('placeholder')}
         showSearch={false}
         value={language ?? SupportedLanguage.Vietnamese}
       />

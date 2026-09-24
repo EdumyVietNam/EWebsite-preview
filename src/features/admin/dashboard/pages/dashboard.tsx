@@ -266,6 +266,7 @@ const ManagementDashboardPage = () => {
             aria-label={t("period.label")}
             className={styles.periodSelect}
             options={periodOptions}
+            placeholder={t("period.placeholder")}
             showSearch={false}
             value={period}
             onChange={setPeriod}

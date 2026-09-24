@@ -241,6 +241,7 @@ export const CourseFilterBar: FC<CourseFilterBarProps> = ({
             className={styles.sort}
             onChange={(value: CoursePricePreset) => onSelectPricePreset(value)}
             popupClassName={styles.sortPopup}
+            placeholder={t("pricePlaceholder")}
             options={[
               { value: "all", label: t("allPrices") },
               { value: "lt500", label: t("priceLt500") },
@@ -259,6 +260,7 @@ export const CourseFilterBar: FC<CourseFilterBarProps> = ({
             className={styles.sort}
             onChange={(value: CourseSortKey) => onSortChange(value)}
             popupClassName={styles.sortPopup}
+            placeholder={t("sortPlaceholder")}
             options={[
               { value: "newest", label: t("sortNewest") },
               { value: "oldest", label: t("sortOldest") },

@@ -238,6 +238,7 @@ const TeachingDashboardPage = () => {
             className={styles.periodSelect}
             onChange={setPeriod}
             options={periodOptions}
+            placeholder={t("period.placeholder")}
             showSearch={false}
             value={period}
           />
