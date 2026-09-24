@@ -367,7 +367,8 @@ export const appRoutes: AppRouteConfig[] = [
     titleKey: RouteTitleKey.Teaching,
     element: <TeachingDashboardPage />,
     layout: AppLayout.Instructor,
-    // policy: AuthorizationPolicy.Public, // public to test.
+    requireAuth: true,
+    policy: AuthorizationPolicy.InstructorOnly,
     navigationIcon: <BookOpenIcon aria-hidden focusable={false} />,
   },
   {
