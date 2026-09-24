@@ -22,6 +22,10 @@
     },
     "components": {
       "table": { "empty": "No data" },
+      "pagination": {
+        "ariaLabel": "Pagination navigation",
+        "total": "Showing {{from}}–{{to}} of {{total}}"
+      },
       "dialog": { "confirm": "Confirm", "cancel": "Cancel" },
       "metricCard": {
         "scrollLeft": "Scroll cards left",

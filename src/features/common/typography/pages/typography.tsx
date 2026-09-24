@@ -7,6 +7,7 @@ import { Dialog } from "@/shared/components/dialog/dialog";
 import { Drawer } from "@/shared/components/drawer/drawer";
 import { AppInput } from "@/shared/components/input/app-input";
 import { MetricCard } from "@/shared/components/metric-card/metric-card";
+import { AppPagination } from "@/shared/components/pagination/app-pagination";
 import { AppRadio } from "@/shared/components/radio/app-radio";
 import { AppSelect } from "@/shared/components/select/app-select";
 import { AppSwitch } from "@/shared/components/switch/app-switch";
@@ -99,6 +100,7 @@ const TypographyPage = () => {
   const [switchChecked, setSwitchChecked] = useState(true);
   const [legacySwitchChecked, setLegacySwitchChecked] = useState(true);
   const [radioValue, setRadioValue] = useState("student");
+  const [paginationPage, setPaginationPage] = useState(2);
 
   const tableColumns: TableProps<PreviewRow>["columns"] = [
     { title: t("demo.component"), dataIndex: "component", key: "component" },
@@ -475,9 +477,20 @@ const TypographyPage = () => {
                   ...row,
                   status: t("demo.ready"),
                 }))}
-                pagination={false}
                 scroll={{}}
                 size="small"
+              />
+            </article>
+
+            <article className={styles.componentPanel}>
+              <div className={styles.previewHeader}>
+                <h3>AppPagination</h3>
+                <code>server pagination</code>
+              </div>
+              <AppPagination
+                current={paginationPage}
+                onChange={setPaginationPage}
+                total={96}
               />
             </article>
           </div>

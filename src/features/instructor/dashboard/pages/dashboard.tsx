@@ -346,7 +346,6 @@ const TeachingDashboardPage = () => {
               <Table<InstructorDashboardEnrollmentResponse>
                 columns={enrollmentColumns}
                 dataSource={dashboard.recentEnrollments}
-                pagination={false}
                 rowKey={(item) =>
                   `${item.contentType}-${item.contentId}-${item.studentId}`
                 }

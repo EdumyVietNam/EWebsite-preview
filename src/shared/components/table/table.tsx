@@ -19,6 +19,7 @@ export const Table = Object.assign(
     locale,
     fillHeight = false,
     bordered = true,
+    pagination = false,
     ...props
   }: TableProps<RecordType>) {
     const { t } = useTranslationCustom({
@@ -38,6 +39,7 @@ export const Table = Object.assign(
         ].filter(Boolean).join(' ')}
         scroll={scroll ?? { x: 'max-content' }}
         locale={{ emptyText: t('components.table.empty'), ...locale }}
+        pagination={pagination}
       />
     )
   },

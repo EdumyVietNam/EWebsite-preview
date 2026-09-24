@@ -22,6 +22,10 @@
     },
     "components": {
       "table": { "empty": "Không có dữ liệu" },
+      "pagination": {
+        "ariaLabel": "Điều hướng phân trang",
+        "total": "Hiển thị {{from}}–{{to}} trên {{total}}"
+      },
       "dialog": { "confirm": "Xác nhận", "cancel": "Hủy" },
       "metricCard": {
         "scrollLeft": "Cuộn thẻ sang trái",

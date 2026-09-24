@@ -318,7 +318,6 @@ const ManagementDashboardPage = () => {
             <Table<SystemDashboardTransactionResponse>
               columns={columns}
               dataSource={dashboard.recentTransactions}
-              pagination={false}
               rowKey="id"
               scroll={{ x: 790 }}
               size="small"
