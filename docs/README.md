@@ -85,7 +85,7 @@ runtime, pull request phải cập nhật tài liệu liên quan trong cùng tha
 ## Trạng thái hiện tại
 
 - 4 Axios clients: Authentication, Course, Payment và System.
-- 32 API object, 176 API methods và query/mutation options tương ứng.
+- 39 API object, 222 API methods và query/mutation options tương ứng.
 - JWT lưu bằng Zustand persistence; access token được decode để phục vụ UI.
 - Refresh token sử dụng single-flight và mỗi request chỉ retry tối đa một lần.
 - Router được sinh từ route config, hỗ trợ User, Admin/Maintainer, Instructor và

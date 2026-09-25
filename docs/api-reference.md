@@ -3,16 +3,16 @@
 ## Phạm vi và cách đọc
 
 Catalog này phản ánh API objects đã khai báo trong `src/entities/apis` sau lần
-audit bốn backend modules, cộng với `InstructorRequestController` và đối chiếu lại
-`CourseController`, `ExamController`, `ProfileController` và
-`SystemDashboardController`. Tổng cộng: 33 controllers, 184 methods.
+audit bốn backend modules. Các controller nội bộ, webhook, test và controller đã
+comment toàn bộ không thuộc catalog ứng dụng. Tổng cộng: 39 controllers, 222
+endpoints được khai báo ở frontend.
 
 | Module | Controllers | Methods | Base URL env |
 | --- | ---: | ---: | --- |
-| Authentication | 3 | 13 | `VITE_AUTH_API_BASE_URL` |
-| Course Management | 12 | 76 | `VITE_COURSE_API_BASE_URL` |
-| Payment | 1 | 3 | `VITE_PAYMENT_API_BASE_URL` |
-| System Management | 17 | 92 | `VITE_SYSTEM_API_BASE_URL` |
+| Authentication | 4 | 24 | `VITE_AUTH_API_BASE_URL` |
+| Course Management | 12 | 77 | `VITE_COURSE_API_BASE_URL` |
+| Payment | 3 | 13 | `VITE_PAYMENT_API_BASE_URL` |
+| System Management | 20 | 108 | `VITE_SYSTEM_API_BASE_URL` |
 
 Mỗi row dùng format `HTTP_VERB frontendMethod -> route`. Route được nối vào base
 URL của module. Request/response signature chi tiết nằm ngay trong API file và
@@ -31,6 +31,7 @@ File: `src/entities/apis/authen-module/auth.api.ts`
 | Method | Endpoint | Ghi chú |
 | --- | --- | --- |
 | `register` | `POST /api/v2/Auth/Register` | Auth lifecycle; không refresh khi 401 |
+| `createAccount` | `POST /api/v2/Auth/CreateAccount` | Admin-only; tạo tài khoản chưa active |
 | `login` | `POST /api/v2/Auth/Login` | Feature lưu token sau success |
 | `getProfile` | `GET /api/v2/Auth/GetProfile?userId=...` | Query profile |
 | `forgotPassword` | `POST /api/v2/Auth/ForgotPassword` | Auth lifecycle |
@@ -61,6 +62,24 @@ File: `src/entities/apis/authen-module/google.api.ts`
 Companion: `googleMutationOptions`. Hai request thuộc auth lifecycle, không tự
 refresh token khi nhận 401.
 
+### PermissionController — `permissionApi`
+
+File: `src/entities/apis/authen-module/permission.api.ts`
+
+| Method | Endpoint |
+| --- | --- |
+| `listRoles` | `GET /api/v2/Permission` |
+| `createRole` | `POST /api/v2/Permission` |
+| `updateRole` | `PUT /api/v2/Permission` |
+| `deleteRole` | `DELETE /api/v2/Permission/:id` |
+| `grantRole` | `POST /api/v2/Permission/users/:userId/roles/:roleId` |
+| `grantRoles` | `POST /api/v2/Permission/users/:userId/roles` |
+| `revokeRole` | `DELETE /api/v2/Permission/users/:userId/roles/:roleId` |
+| `confirmInstructor` | `POST /api/v2/Permission/ConfirmInstructor/:instructorRequestId` |
+| `rejectInstructor` | `POST /api/v2/Permission/RejectInstructor/:instructorRequestId` |
+
+Companion: `permissionQueryOptions`, `permissionMutationOptions`.
+
 ### UserController — `userApi`
 
 File: `src/entities/apis/authen-module/user.api.ts`
@@ -68,9 +87,11 @@ File: `src/entities/apis/authen-module/user.api.ts`
 | Method | Endpoint | Cảnh báo |
 | --- | --- | --- |
 | `pagination` | `POST /api/v2/User/Pagingnation` | Backend spelling; response entity có sensitive identity fields |
+| `update` | `PUT /api/v2/User/:userId` | Admin-only; trả `204` |
+| `hardDelete` | `DELETE /api/v2/User/:userId` | Admin-only, xóa vĩnh viễn; không expose trên UI mặc định |
 
-Companion: `userQueryOptions`. Không dùng trên production UI trước khi backend
-chuyển sang safe user DTO.
+Companion: `userQueryOptions`, `userMutationOptions`. Không dùng response phân
+trang trên production UI trước khi backend chuyển sang safe user DTO.
 
 ## Course Management module
 
@@ -145,8 +166,10 @@ File: `src/entities/apis/course-module/enrollment.api.ts`
 | Method | Endpoint |
 | --- | --- |
 | `getCart` | `GET /api/v2/Enrollment?voucherCode=...` |
+| `removeCartItem` | `DELETE /api/v2/Enrollment/Cart/:itemType/:itemId` |
 
-Companion: `enrollmentQueryOptions`.
+Companion: `enrollmentQueryOptions`, `enrollmentMutationOptions`. `itemType`
+dùng enum số `OrderItemType` (`Course = 0`, `Exam = 1`).
 
 ### ExamAttemptController — `examAttemptApi`
 
@@ -277,6 +300,36 @@ File: `src/entities/apis/payment-module/payment-order.api.ts`
 
 Companion: `paymentOrderQueryOptions`, `paymentOrderMutationOptions`.
 
+### AdminReportController — `adminReportApi`
+
+File: `src/entities/apis/payment-module/admin-report.api.ts`
+
+| Method | Endpoint |
+| --- | --- |
+| `getPlatformSummary` | `GET /api/v2/AdminReport/platform-summary` |
+| `getRevenueByInstructor` | `GET /api/v2/AdminReport/revenue-by-instructor` |
+| `getRevenueByCourse` | `GET /api/v2/AdminReport/revenue-by-course` |
+| `getRevenueByExam` | `GET /api/v2/AdminReport/revenue-by-exam` |
+| `getRevenueByPeriod` | `GET /api/v2/AdminReport/revenue-by-period` |
+| `getTopProducts` | `GET /api/v2/AdminReport/top-products` |
+
+Tất cả endpoint yêu cầu policy `AdminOrMaintainer`. Companion:
+`adminReportQueryOptions`.
+
+### InstructorReportController — `instructorReportApi`
+
+File: `src/entities/apis/payment-module/instructor-report.api.ts`
+
+| Method | Endpoint |
+| --- | --- |
+| `getRevenueSummary` | `GET /api/v2/InstructorReport/revenue-summary` |
+| `getRevenueByCourse` | `GET /api/v2/InstructorReport/revenue-by-course` |
+| `getRevenueByExam` | `GET /api/v2/InstructorReport/revenue-by-exam` |
+| `getRevenueByPeriod` | `GET /api/v2/InstructorReport/revenue-by-period` |
+
+Tất cả endpoint yêu cầu policy `InstructorOnly`. Companion:
+`instructorReportQueryOptions`.
+
 ## System Management module
 
 ### Catalog controllers
@@ -297,7 +350,7 @@ DELETE <root>/:id             -> delete
 | `catCourseTypeApi` | `/api/v2/CatCourseType` | `cat-course-type` |
 | `catDocumentTypeApi` | `/api/v2/CatDocumentType` | `cat-document-type` |
 | `catExamCategoryApi` | `/api/v2/CatExamCategory` | `cat-exam-category` |
-| `catGradingRuleApi` | `/api/v2/CatGradingRule` | `cat-grading-rule` |
+| `catGradingRuleApi` | `/api/v2/GradingRule` | `cat-grading-rule` |
 | `catInstructorApplicationRequirementApi` | `/api/v2/CatInstructorApplicationRequirement` | `cat-instructor-application-requirement` |
 | `catLevelApi` | `/api/v2/CatLevel` | `cat-level` |
 | `catNotificationTypeApi` | `/api/v2/CatNotificationType` | `cat-notification-type` |
@@ -309,6 +362,8 @@ DELETE <root>/:id             -> delete
 
 Mỗi API có `*QueryOptions` và `*MutationOptions` tương ứng. Mutation create,
 update, delete invalidate catalog list/detail phù hợp.
+Riêng `catProvinceApi` có thêm `POST /api/v2/CatProvince/Seed`; mutation seed
+invalidate toàn bộ cache province sau khi hoàn tất.
 Riêng `CatLevel`: `GET` danh sách cho phép anonymous; phân trang, xem chi tiết
 và các thao tác ghi yêu cầu Admin/Maintainer.
 
@@ -406,6 +461,16 @@ File: `src/entities/apis/system-module/profile.api.ts`
 
 Companion: `profileQueryOptions`, `profileMutationOptions`.
 
+### JobController (System) — `systemJobApi`
+
+File: `src/entities/apis/system-module/job.api.ts`
+
+| Method | Endpoint | Ghi chú |
+| --- | --- | --- |
+| `trackingProgress` | `GET /api/v2/Job/TrackingProgress/:jobId` | Poll 1,5 giây đến terminal state |
+
+Companion: `systemJobQueryOptions`.
+
 ### UserNotificationController — `userNotificationApi`
 
 File: `src/entities/apis/system-module/user-notification.api.ts`
@@ -420,15 +485,9 @@ Companion: `userNotificationQueryOptions`, `userNotificationMutationOptions`.
 
 ## Endpoint exclusions đã xác nhận
 
-| Backend action | Lý do |
-| --- | --- |
-| `CourseController.Disable` | Absolute template bypass module/controller prefix; chờ backend sửa |
-
-`ExamController.Disable` ở Course module vẫn hợp lệ và đã được khai báo.
-
 Các backend-only/internal contracts như push notification service request,
-webhook anonymous response, private voucher validation và test controllers không
-được expose.
+SePay webhook anonymous response, private voucher validation, weather/test
+controllers và `VideoController` đã comment toàn bộ không được expose.
 
 ## Quy tắc cập nhật catalog
 

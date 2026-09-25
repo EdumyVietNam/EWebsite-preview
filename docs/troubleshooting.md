@@ -26,10 +26,9 @@ Ví dụ course URL đúng:
 <VITE_COURSE_API_BASE_URL>/api/v2/Course/10
 ```
 
-Route backend đã biết không nên tự gọi:
-
-- `CourseController.Disable` dùng absolute route sai module prefix. Đây là course
-  controller disable, không phải `ExamController.Disable` đang hợp lệ.
+Các spelling đặc thù phải giữ đúng theo backend, ví dụ `RefrestToken`,
+`Pagingnation` và `InstuctorPagination`. Grading rule dùng route controller
+`/api/v2/GradingRule`, không phải `/api/v2/CatGradingRule`.
 
 ## CORS hoặc lỗi network nhưng backend vẫn chạy
 
