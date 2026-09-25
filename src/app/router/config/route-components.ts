@@ -100,6 +100,9 @@ export const AdminVoucherTypesPage = lazy(() => import('@/features/admin/catalog
 export const TeachingDashboardPage = lazy(
   () => import('@/features/instructor/dashboard/pages/dashboard'),
 )
+export const InstructorRevenuePage = lazy(
+  () => import('@/features/instructor/revenue/pages/revenue'),
+)
 export const NotFoundPage = lazy(
   () => import('@/features/common/not-found/pages/not-found'),
 )

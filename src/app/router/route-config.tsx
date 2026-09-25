@@ -25,6 +25,7 @@ import {
   HelpCenterPage,
   HomePage,
   InstructorsPage,
+  InstructorRevenuePage,
   LoginPage,
   ManagementDashboardPage,
   NotFoundPage,
@@ -48,6 +49,7 @@ import {
 } from "./config/route-types";
 import {
   BookOpenIcon,
+  ChartBarVertical01Icon,
   House01Icon,
   SettingsIcon,
   ShieldIcon,
@@ -372,6 +374,16 @@ export const appRoutes: AppRouteConfig[] = [
     navigationIcon: <BookOpenIcon aria-hidden focusable={false} />,
   },
   {
+    id: "instructor-revenue",
+    path: "instructor-panel/revenue",
+    titleKey: RouteTitleKey.InstructorRevenue,
+    element: <InstructorRevenuePage />,
+    layout: AppLayout.Instructor,
+    requireAuth: true,
+    policy: AuthorizationPolicy.InstructorOnly,
+    navigationIcon: <ChartBarVertical01Icon aria-hidden focusable={false} />,
+  },
+  {
     id: "not-found",
     path: "*",
     titleKey: RouteTitleKey.NotFound,
@@ -380,7 +392,10 @@ export const appRoutes: AppRouteConfig[] = [
   },
 ];
 
-export const INSTRUCTOR_NAVIGATION_ROUTE_IDS = ["teaching"] as const;
+export const INSTRUCTOR_NAVIGATION_ROUTE_IDS = [
+  "teaching",
+  "instructor-revenue",
+] as const;
 export const USER_NAVIGATION_ROUTE_IDS = [
   "home",
   "instructors",

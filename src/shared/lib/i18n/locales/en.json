@@ -284,6 +284,7 @@
     "adminTags": "Course tags",
     "adminVoucherTypes": "Voucher types",
     "teaching": "Teaching",
+    "instructorRevenue": "Revenue analytics",
     "notFound": "Page not found"
   },
   "layouts": {
@@ -613,6 +614,124 @@
         "empty": "There is no new feedback in this period."
       },
       "scopeNote": "All metrics are restricted to content owned by the signed-in instructor."
+    },
+    "instructorRevenue": {
+      "eyebrow": "Reviews & reports",
+      "title": "Revenue analytics",
+      "description": "Track gross revenue, paid orders, and the sales performance of your courses and exams.",
+      "retry": "Try again",
+      "loadError": "Unable to load the revenue report",
+      "loadErrorDescription": "Report data is not available right now. Check your connection and try again.",
+      "updating": "Updating data",
+      "ready": "Data is ready",
+      "filters": {
+        "label": "Revenue report filters",
+        "preset": "Date period",
+        "presetPlaceholder": "Select a date period",
+        "range": "Date range",
+        "fromDate": "Start date",
+        "toDate": "End date",
+        "period": "Aggregation",
+        "periodPlaceholder": "Select aggregation",
+        "presets": {
+          "last7Days": "Last 7 days",
+          "last30Days": "Last 30 days",
+          "currentYear": "This year",
+          "allTime": "All time",
+          "custom": "Custom"
+        },
+        "periods": {
+          "daily": "Daily",
+          "weekly": "Weekly",
+          "monthly": "Monthly"
+        }
+      },
+      "dataNote": {
+        "title": "Data scope:",
+        "description": "Revenue uses current content prices for paid orders owned by the signed-in instructor. It is not a settlement amount and does not allocate voucher discounts."
+      },
+      "kpis": {
+        "revenue": {
+          "title": "Total gross revenue",
+          "description": "Courses and exams in this period"
+        },
+        "orders": {
+          "title": "Paid orders",
+          "description": "Distinct completed orders"
+        },
+        "enrollments": {
+          "title": "Total enrollments",
+          "description": "{{courses}} courses · {{exams}} exams"
+        },
+        "average": {
+          "title": "Average per order",
+          "description": "Gross revenue per paid order"
+        }
+      },
+      "chart": {
+        "title": "Revenue trend",
+        "description": "Compare course and exam contributions over time",
+        "ariaLabel": "Instructor course and exam revenue chart",
+        "course": "Courses",
+        "exam": "Exams",
+        "orders": "Orders",
+        "week": "W{{week}}/{{year}}",
+        "empty": "No revenue was recorded in this date range.",
+        "footnote": "The number below each group is the count of paid orders in that period."
+      },
+      "top": {
+        "title": "Top-performing content",
+        "description": "Ranked by revenue in the selected date range",
+        "course": "Top course",
+        "exam": "Top exam",
+        "courseEmpty": "No course revenue yet",
+        "examEmpty": "No exam revenue yet"
+      },
+      "details": {
+        "title": "Performance by content",
+        "description": "Analyze enrollments and revenue for each product",
+        "searchLabel": "Search content",
+        "searchPlaceholder": "Search by content title",
+        "empty": "There is no revenue data for this content type.",
+        "noResults": "No matching content was found.",
+        "tabs": {
+          "courses": "Courses",
+          "exams": "Exams",
+          "coursesCount": "Courses ({{count}})",
+          "examsCount": "Exams ({{count}})"
+        },
+        "sort": {
+          "label": "Sort content",
+          "placeholder": "Select sort order",
+          "revenue": "Highest revenue",
+          "enrollments": "Most enrollments",
+          "title": "Title A–Z"
+        },
+        "columns": {
+          "content": "Content",
+          "price": "Current price",
+          "enrollments": "Enrollments",
+          "average": "Average/enrollment",
+          "revenue": "Revenue"
+        }
+      },
+      "export": {
+        "action": "Export CSV",
+        "section": "Data section",
+        "summary": "Summary",
+        "metric": "Metric",
+        "value": "Value",
+        "period": "Period",
+        "courseRevenue": "Course revenue",
+        "examRevenue": "Exam revenue",
+        "totalRevenue": "Total revenue",
+        "orders": "Orders",
+        "type": "Content type",
+        "id": "ID",
+        "content": "Content title",
+        "price": "Current price",
+        "enrollments": "Enrollments"
+      }
     },
     "adminUsers": {
       "title": "User management",

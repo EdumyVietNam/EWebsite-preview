@@ -58,6 +58,10 @@ export const InstructorLayout = () => {
     : t("instructor.role");
   const overviewPath = items[0]?.path ?? buildPath("/instructor-panel");
   const overviewActive = selectedKeys.includes("teaching");
+  const revenuePath = items.find(
+    (item) => item.key === "instructor-revenue",
+  )?.path;
+  const revenueActive = selectedKeys.includes("instructor-revenue");
   const upcoming = t("public.comingSoon");
 
   const renderUnavailable = (
@@ -138,7 +142,19 @@ export const InstructorLayout = () => {
         <p className={styles.navCaption}>
           {t("instructor.groups.assessmentAndReports")}
         </p>
-        {renderUnavailable("revenueAnalytics", ChartBarVertical01Icon)}
+        {revenuePath ? (
+          <Link
+            aria-current={revenueActive ? "page" : undefined}
+            className={`${styles.navLink} ${revenueActive ? styles.navLinkActive : ""}`}
+            onClick={() => setDrawerOpen(false)}
+            to={revenuePath}
+          >
+            <ChartBarVertical01Icon aria-hidden focusable={false} />
+            <span>{t("instructor.items.revenueAnalytics")}</span>
+          </Link>
+        ) : (
+          renderUnavailable("revenueAnalytics", ChartBarVertical01Icon)
+        )}
       </nav>
 
       <div className={styles.sidebarBottom}>

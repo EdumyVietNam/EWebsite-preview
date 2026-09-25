@@ -284,6 +284,7 @@
     "adminTags": "Thẻ khóa học",
     "adminVoucherTypes": "Loại voucher",
     "teaching": "Giảng dạy",
+    "instructorRevenue": "Thống kê doanh thu",
     "notFound": "Không tìm thấy trang"
   },
   "layouts": {
@@ -613,6 +614,124 @@
         "empty": "Chưa có đánh giá mới trong kỳ này."
       },
       "scopeNote": "Các chỉ số được giới hạn theo quyền sở hữu nội dung của giảng viên đang đăng nhập."
+    },
+    "instructorRevenue": {
+      "eyebrow": "Đánh giá & báo cáo",
+      "title": "Thống kê doanh thu",
+      "description": "Theo dõi doanh thu gộp, đơn hàng và hiệu quả bán khóa học, đề thi của riêng bạn.",
+      "retry": "Thử lại",
+      "loadError": "Không thể tải báo cáo doanh thu",
+      "loadErrorDescription": "Dữ liệu báo cáo hiện chưa sẵn sàng. Vui lòng kiểm tra kết nối và thử lại.",
+      "updating": "Đang cập nhật dữ liệu",
+      "ready": "Dữ liệu đã sẵn sàng",
+      "filters": {
+        "label": "Bộ lọc báo cáo doanh thu",
+        "preset": "Khoảng thời gian",
+        "presetPlaceholder": "Chọn khoảng thời gian",
+        "range": "Từ ngày đến ngày",
+        "fromDate": "Ngày bắt đầu",
+        "toDate": "Ngày kết thúc",
+        "period": "Mức tổng hợp",
+        "periodPlaceholder": "Chọn mức tổng hợp",
+        "presets": {
+          "last7Days": "7 ngày gần nhất",
+          "last30Days": "30 ngày gần nhất",
+          "currentYear": "Năm nay",
+          "allTime": "Toàn thời gian",
+          "custom": "Tùy chỉnh"
+        },
+        "periods": {
+          "daily": "Theo ngày",
+          "weekly": "Theo tuần",
+          "monthly": "Theo tháng"
+        }
+      },
+      "dataNote": {
+        "title": "Phạm vi số liệu:",
+        "description": "Doanh thu được tính theo giá hiện tại của nội dung trong các đơn đã thanh toán và thuộc giảng viên đang đăng nhập. Số liệu này chưa phải thu nhập quyết toán và chưa phân bổ giảm giá voucher."
+      },
+      "kpis": {
+        "revenue": {
+          "title": "Tổng doanh thu gộp",
+          "description": "Khóa học và đề thi trong kỳ"
+        },
+        "orders": {
+          "title": "Đơn đã thanh toán",
+          "description": "Số đơn hàng riêng biệt"
+        },
+        "enrollments": {
+          "title": "Tổng lượt ghi danh",
+          "description": "{{courses}} khóa học · {{exams}} đề thi"
+        },
+        "average": {
+          "title": "Trung bình mỗi đơn",
+          "description": "Doanh thu gộp trên đơn đã thanh toán"
+        }
+      },
+      "chart": {
+        "title": "Xu hướng doanh thu",
+        "description": "So sánh đóng góp từ khóa học và đề thi theo kỳ",
+        "ariaLabel": "Biểu đồ doanh thu khóa học và đề thi của giảng viên",
+        "course": "Khóa học",
+        "exam": "Đề thi",
+        "orders": "Đơn hàng",
+        "week": "T{{week}}/{{year}}",
+        "empty": "Chưa phát sinh doanh thu trong khoảng thời gian này.",
+        "footnote": "Số bên dưới mỗi cột là số đơn đã thanh toán trong kỳ tương ứng."
+      },
+      "top": {
+        "title": "Nội dung dẫn đầu",
+        "description": "Xếp hạng theo doanh thu trong khoảng thời gian đã chọn",
+        "course": "Khóa học nổi bật",
+        "exam": "Đề thi nổi bật",
+        "courseEmpty": "Chưa có doanh thu khóa học",
+        "examEmpty": "Chưa có doanh thu đề thi"
+      },
+      "details": {
+        "title": "Hiệu quả theo nội dung",
+        "description": "Phân tích lượt ghi danh và doanh thu của từng sản phẩm",
+        "searchLabel": "Tìm kiếm nội dung",
+        "searchPlaceholder": "Tìm theo tên nội dung",
+        "empty": "Chưa có dữ liệu doanh thu cho loại nội dung này.",
+        "noResults": "Không tìm thấy nội dung phù hợp.",
+        "tabs": {
+          "courses": "Khóa học",
+          "exams": "Đề thi",
+          "coursesCount": "Khóa học ({{count}})",
+          "examsCount": "Đề thi ({{count}})"
+        },
+        "sort": {
+          "label": "Sắp xếp nội dung",
+          "placeholder": "Chọn cách sắp xếp",
+          "revenue": "Doanh thu cao nhất",
+          "enrollments": "Ghi danh nhiều nhất",
+          "title": "Tên A–Z"
+        },
+        "columns": {
+          "content": "Nội dung",
+          "price": "Giá hiện tại",
+          "enrollments": "Lượt ghi danh",
+          "average": "Trung bình/lượt",
+          "revenue": "Doanh thu"
+        }
+      },
+      "export": {
+        "action": "Xuất CSV",
+        "section": "Nhóm dữ liệu",
+        "summary": "Tổng quan",
+        "metric": "Chỉ số",
+        "value": "Giá trị",
+        "period": "Kỳ",
+        "courseRevenue": "Doanh thu khóa học",
+        "examRevenue": "Doanh thu đề thi",
+        "totalRevenue": "Tổng doanh thu",
+        "orders": "Đơn hàng",
+        "type": "Loại nội dung",
+        "id": "Mã",
+        "content": "Tên nội dung",
+        "price": "Giá hiện tại",
+        "enrollments": "Lượt ghi danh"
+      }
     },
     "adminUsers": {
       "title": "Quản lý người dùng",

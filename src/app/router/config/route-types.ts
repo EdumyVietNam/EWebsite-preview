@@ -50,6 +50,7 @@ export const RouteTitleKey = {
   AdminTags: "adminTags",
   AdminVoucherTypes: "adminVoucherTypes",
   Teaching: "teaching",
+  InstructorRevenue: "instructorRevenue",
   NotFound: "notFound",
 } as const;
 
