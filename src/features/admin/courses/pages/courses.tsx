@@ -10,20 +10,22 @@ import { AppInput } from "@/shared/components/input/app-input";
 import { AppPagination } from "@/shared/components/pagination/app-pagination";
 import { AppSelect } from "@/shared/components/select/app-select";
 import { BusinessStatus, GeneralStatus } from "@/shared/constants";
+import { SP_CONSTANT } from "@/shared/constants/localize";
 import { PAGINATION_CONFIG } from "@/shared/constants/pagination";
+import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
+import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import { SearchMagnifyingGlassIcon } from "@/shared/icons";
+import { formatCurrency, formatDate } from "@/shared/lib/i18n/formatters";
 import { toast } from "@/shared/ui/toast/toast-store";
 import styles from "./courses.module.scss";
 
 const PAGE_SIZE = PAGINATION_CONFIG.pageSize.default;
-const labels: Record<number, string> = {
-  [BusinessStatus.PendingReview]: "Chờ duyệt",
-  [BusinessStatus.Published]: "Đã xuất bản",
-  [BusinessStatus.Draft]: "Bản nháp",
-  [BusinessStatus.Archived]: "Đã lưu trữ",
-};
 
 const AdminCoursesPage = () => {
+  const { t } = useTranslationCustom({
+    keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.adminCourses,
+  });
+  const { language } = useLocaleRouter();
   const client = useQueryClient();
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
@@ -32,6 +34,12 @@ const AdminCoursesPage = () => {
   const [selected, setSelected] = useState<CourseResponse | null>(null);
   const [rejecting, setRejecting] = useState(false);
   const [form] = Form.useForm<{ note: string }>();
+  const labels: Record<number, string> = {
+    [BusinessStatus.PendingReview]: t("status.pendingReview"),
+    [BusinessStatus.Published]: t("status.published"),
+    [BusinessStatus.Draft]: t("status.draft"),
+    [BusinessStatus.Archived]: t("status.archived"),
+  };
   useEffect(() => {
     const timer = window.setTimeout(() => {
       setPage(1);
@@ -69,7 +77,7 @@ const AdminCoursesPage = () => {
     onSuccess: async () => {
       await refresh();
       setSelected(null);
-      toast.success("Khóa học đã được phê duyệt và xuất bản.");
+      toast.success(t("toasts.approved"));
     },
     onError: (error) => toast.error(getApiError(error).message),
   });
@@ -81,7 +89,7 @@ const AdminCoursesPage = () => {
       setSelected(null);
       setRejecting(false);
       form.resetFields();
-      toast.success("Đã trả khóa học về bản nháp.");
+      toast.success(t("toasts.rejected"));
     },
     onError: (error) => toast.error(getApiError(error).message),
   });
@@ -93,8 +101,8 @@ const AdminCoursesPage = () => {
       setSelected(course);
       toast.success(
         course.status === GeneralStatus.Active
-          ? "Đã kích hoạt khóa học."
-          : "Đã vô hiệu hóa khóa học.",
+          ? t("toasts.activated")
+          : t("toasts.deactivated"),
       );
     },
     onError: (error) => toast.error(getApiError(error).message),
@@ -105,12 +113,9 @@ const AdminCoursesPage = () => {
     <section className={styles.page}>
       <header className={styles.header}>
         <div>
-          <span>Kiểm soát chất lượng nội dung</span>
-          <h1>Quản lý khóa học</h1>
-          <p>
-            Duyệt nội dung trước khi xuất bản và kiểm soát trạng thái hoạt động
-            trên toàn hệ thống.
-          </p>
+          <span>{t("eyebrow")}</span>
+          <h1>{t("title")}</h1>
+          <p>{t("description")}</p>
         </div>
         <div className={styles.summary}>
           <strong>{list.data?.totalRecords ?? 0}</strong>
@@ -121,7 +126,7 @@ const AdminCoursesPage = () => {
         <AppInput
           allowClear
           prefix={<SearchMagnifyingGlassIcon />}
-          placeholder="Tìm theo tên khóa học"
+          placeholder={t("searchPlaceholder")}
           value={search}
           onChange={(event) => setSearch(event.target.value)}
         />
@@ -141,7 +146,7 @@ const AdminCoursesPage = () => {
         <Alert
           showIcon
           type="error"
-          message="Không thể tải danh sách kiểm duyệt"
+          message={t("loadError")}
           description={getApiError(list.error).message}
         />
       )}
@@ -152,7 +157,7 @@ const AdminCoursesPage = () => {
         </div>
       ) : records.length === 0 ? (
         <div className={styles.empty}>
-          <Empty description="Không có khóa học trong trạng thái này" />
+          <Empty description={t("empty")} />
         </div>
       ) : (
         <div className={styles.list}>
@@ -174,9 +179,9 @@ const AdminCoursesPage = () => {
                 <strong>{item.title}</strong>
                 <span>
                   {item.instructorName || item.creatorId} ·{" "}
-                  {item.sections.length} chương
+                  {t("counts.sections", { count: item.sections.length })}
                 </span>
-                <p>{item.description || "Chưa có mô tả"}</p>
+                <p>{item.description || t("missingDescription")}</p>
               </div>
               <div className={styles.rowState}>
                 <Tag
@@ -191,7 +196,7 @@ const AdminCoursesPage = () => {
                   {labels[item.businessStatus]}
                 </Tag>
                 {item.status !== GeneralStatus.Active && (
-                  <Tag color="error">Vô hiệu hóa</Tag>
+                  <Tag color="error">{t("status.disabled")}</Tag>
                 )}
               </div>
             </button>
@@ -208,7 +213,7 @@ const AdminCoursesPage = () => {
         width={860}
         footer={null}
         open={selected != null}
-        title="Hồ sơ kiểm duyệt khóa học"
+        title={t("review.title")}
         onCancel={() => {
           setSelected(null);
           setRejecting(false);
@@ -233,24 +238,33 @@ const AdminCoursesPage = () => {
               items={[
                 {
                   key: "creator",
-                  label: "Giảng viên",
+                  label: t("review.instructor"),
                   children: course.instructorName || course.creatorId,
                 },
                 {
                   key: "price",
-                  label: "Giá",
-                  children: `${course.price.toLocaleString("vi-VN")} ₫`,
+                  label: t("review.price"),
+                  children: formatCurrency(course.price, language),
                 },
                 {
                   key: "sections",
-                  label: "Cấu trúc",
-                  children: `${course.sections.length} chương / ${course.sections.reduce((total, item) => total + item.lessons.length, 0)} bài`,
+                  label: t("review.structure"),
+                  children: t("review.structureValue", {
+                    sections: course.sections.length,
+                    lessons: course.sections.reduce(
+                      (total, item) => total + item.lessons.length,
+                      0,
+                    ),
+                  }),
                 },
                 {
                   key: "submitted",
-                  label: "Gửi duyệt",
+                  label: t("review.submittedAt"),
                   children: course.submittedAt
-                    ? new Date(course.submittedAt).toLocaleString("vi-VN")
+                    ? formatDate(new Date(course.submittedAt), language, {
+                        dateStyle: "short",
+                        timeStyle: "short",
+                      })
                     : "-",
                 },
               ]}
@@ -260,7 +274,9 @@ const AdminCoursesPage = () => {
                 <strong>
                   {section.order}. {section.title}
                 </strong>
-                <span>{section.lessons.length} bài học</span>
+                <span>
+                  {t("counts.lessons", { count: section.lessons.length })}
+                </span>
               </div>
             ))}
             {rejecting && (
@@ -270,19 +286,19 @@ const AdminCoursesPage = () => {
                 onFinish={({ note }) => reject.mutate({ id: course.id, note })}
               >
                 <Form.Item
-                  label="Lý do từ chối"
+                  label={t("rejection.label")}
                   name="note"
                   rules={[
                     {
                       required: true,
                       min: 3,
-                      message: "Vui lòng nêu lý do cụ thể",
+                      message: t("rejection.required"),
                     },
                   ]}
                 >
                   <AppInput.TextArea
                     rows={4}
-                    placeholder="Nêu rõ nội dung cần giảng viên điều chỉnh..."
+                    placeholder={t("rejection.placeholder")}
                   />
                 </Form.Item>
               </Form>
@@ -299,8 +315,8 @@ const AdminCoursesPage = () => {
                 }
               >
                 {course.status === GeneralStatus.Active
-                  ? "Vô hiệu hóa"
-                  : "Kích hoạt"}
+                  ? t("actions.deactivate")
+                  : t("actions.activate")}
               </Button>
               {course.businessStatus === BusinessStatus.PendingReview && (
                 <>
@@ -311,14 +327,14 @@ const AdminCoursesPage = () => {
                     }
                     loading={reject.isPending}
                   >
-                    Từ chối
+                    {t("actions.reject")}
                   </Button>
                   <Button
                     appearance="primary"
                     loading={approve.isPending}
                     onClick={() => approve.mutate(course.id)}
                   >
-                    Phê duyệt & xuất bản
+                    {t("actions.approve")}
                   </Button>
                 </>
               )}
