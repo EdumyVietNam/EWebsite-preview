@@ -15,6 +15,7 @@ export const Dialog = ({
   rootClassName,
   okText,
   cancelText,
+  centered = true,
   ...props
 }: DialogProps) => {
   const { t } = useTranslationCustom({ keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.common })
@@ -22,6 +23,7 @@ export const Dialog = ({
   return (
     <AntModal
       {...props}
+      centered={centered}
       rootClassName={[styles.dialog, rootClassName].filter(Boolean).join(' ')}
       okText={okText ?? t('components.dialog.confirm')}
       cancelText={cancelText ?? t('components.dialog.cancel')}

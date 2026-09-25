@@ -1,5 +1,50 @@
 # Component giao diện dùng chung
 
+Tất cả component trong tài liệu này phải có ví dụ chạy thật trên trang
+`/typography`. Khi thêm hoặc thay đổi shared component, làm theo
+[quy trình cập nhật trang preview](./component-preview.md).
+
+## Form controls dựa trên Ant Design
+
+Các wrapper form giữ nguyên props, ref, generic và compound API của Ant Design,
+nhưng nhận typography, màu, kích thước và trạng thái từ `ThemeProvider`:
+
+```tsx
+import { AppCheckbox } from '@/shared/components/checkbox/app-checkbox'
+import { AppDatePicker } from '@/shared/components/date-picker/app-date-picker'
+import { AppInput } from '@/shared/components/input/app-input'
+import { AppInputNumber } from '@/shared/components/input-number/app-input-number'
+import { AppPagination } from '@/shared/components/pagination/app-pagination'
+import { AppRadio } from '@/shared/components/radio/app-radio'
+import { AppSelect } from '@/shared/components/select/app-select'
+import { AppSwitch } from '@/shared/components/switch/app-switch'
+
+<AppInput.Search allowClear onSearch={setKeyword} />
+<AppInputNumber min={0} precision={0} placeholder="Nhập số lượng" />
+<AppSelect<string> options={options} onChange={setValue} />
+<AppDatePicker.RangePicker />
+<AppCheckbox.Group options={permissions} />
+<AppRadio.Group options={roles} />
+<AppSwitch checked={enabled} onChange={setEnabled} />
+```
+
+`AppSelect` hoạt động như combobox tìm kiếm theo mặc định: `showSearch` được bật
+và nội dung được lọc theo `label` của option. Vẫn có thể truyền toàn bộ Select
+props của antd; dùng `showSearch={false}` để trở về select thuần hoặc đổi
+`optionFilterProp` khi dữ liệu dùng field khác.
+
+Khi dùng `mode="multiple"` hoặc `mode="tags"`, mỗi option hiển thị checkbox ở
+cuối hàng và đồng bộ với trạng thái được chọn. Checkbox này chỉ biểu diễn trạng
+thái; keyboard và ARIA selection vẫn do Select quản lý. Truyền
+`menuItemSelectedIcon` nếu màn hình cần icon trạng thái khác.
+
+`AppInputNumber` kế thừa `InputNumberProps`, ref và keyboard behavior của antd;
+wrapper chỉ đồng bộ font và mặc định chiếm toàn bộ chiều rộng của form field.
+
+Không sửa source antd và không copy component chỉ để đổi style. Nếu design có
+thể biểu diễn bằng token, cập nhật `ControlTokens` và cấu hình component trong
+`ThemeProvider`. Chỉ thêm wrapper logic khi có behavior dùng chung thực sự.
+
 ## Breadcrumb
 
 `AppBreadcrumb` nằm trong `src/shared/components/breadcrumb/app-breadcrumb.tsx`.
@@ -55,6 +100,34 @@ qua `rootClassName`, không ghi đè class của caller.
 `Table` và `Tabs` là ngoại lệ: file `index.ts` của từng thư mục chứa logic
 ghép static helpers của AntD, không phải barrel re-export.
 
+## Pagination
+
+`AppPagination` là component phân trang duy nhất của hệ thống, kế thừa toàn bộ
+`PaginationProps` của Ant Design. Component tự áp dụng responsive, ẩn bộ chọn
+số dòng và ẩn phân trang một trang theo mặc định; nhãn điều hướng và tổng bản
+ghi được localize tập trung. Với controlled pagination, component tự đưa
+`current` về trang hợp lệ cuối cùng khi tổng bản ghi giảm sau thao tác xóa.
+
+```tsx
+import { AppPagination } from '@/shared/components/pagination/app-pagination'
+import { PAGINATION_CONFIG } from '@/shared/constants/pagination'
+
+const pageSize = PAGINATION_CONFIG.pageSize.default
+
+<AppPagination
+  current={page}
+  pageSize={pageSize}
+  total={data.totalRecords}
+  onChange={setPage}
+/>
+```
+
+Không import `Pagination` trực tiếp từ `antd`, không khai báo số trang hoặc
+`pageSize` bằng literal trong feature. Chọn preset phù hợp trong
+`PAGINATION_CONFIG`; nếu cần một preset mới, bổ sung tại cấu hình này thay vì
+tạo component phân trang theo feature. Với server pagination, truyền cùng một
+`pageSize` cho API request và `AppPagination`.
+
 ## Table
 
 `Table<T>` giữ generic record type cùng các static helper của AntD như
@@ -62,7 +135,9 @@ ghép static helpers của AntD, không phải barrel re-export.
 Mặc định bảng có đường phân cách cột, padding ô và typography đồng bộ; dùng
 `bordered={false}` nếu cần bỏ đường kẻ. Bảng cuộn ngang khi nội dung rộng hơn
 viewport; truyền `scroll={{}}` để tắt cuộn ngang. Empty text mặc định theo ngôn
-ngữ hiện tại và có thể override bằng `locale`.
+ngữ hiện tại và có thể override bằng `locale`. Pagination tích hợp của Table
+mặc định bị tắt; màn hình phân trang phải dùng `AppPagination` để bảo đảm chỉ
+có một behavior và giao diện phân trang trong hệ thống.
 
 ```tsx
 type Row = { id: number; name: string }
@@ -90,11 +165,15 @@ Khi trang có khung bảng flex với chiều cao cố định và phân trang r
   <Table<Row>
     fillHeight
     scroll={{}}
-    pagination={false}
     columns={columns}
     dataSource={rows}
   />
-  <Pagination current={page} total={total} onChange={setPage} />
+  <AppPagination
+    current={page}
+    pageSize={PAGINATION_CONFIG.pageSize.default}
+    total={total}
+    onChange={setPage}
+  />
 </div>
 ```
 
@@ -120,8 +199,10 @@ Khi trang có khung bảng flex với chiều cao cố định và phân trang r
 `Dialog` là wrapper của `Modal`, dùng `open`, `onCancel`, `onOk`, `footer`,
 `confirmLoading`, `mask`, `keyboard` và các props native khác. Nhãn xác nhận/hủy
 mặc định theo i18n; `okText` và `cancelText` có thể override. Dialog là
-controlled component, caller quản lý trạng thái mở/đóng. Nền dialog xám nhạt,
-khác với nền trắng của input; nội dung dài tự cuộn trong giới hạn viewport.
+controlled component, caller quản lý trạng thái mở/đóng. Dialog mặc định được
+căn giữa viewport; truyền `centered={false}` nếu cần vị trí phía trên theo mặc
+định của antd. Nền dialog xám nhạt, khác với nền trắng của input; nội dung dài
+tự cuộn trong giới hạn viewport.
 
 ```tsx
 <Dialog

@@ -1,31 +1,33 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Alert, Input, Skeleton } from "antd";
+import { Alert, Skeleton } from "antd";
 import { examQueryOptions } from "@/entities/queries/course-module/exam.query";
 import { Button } from "@/shared/components/button/button";
+import { AppInput } from "@/shared/components/input/app-input";
+import { AppPagination } from "@/shared/components/pagination/app-pagination";
+import { PAGINATION_CONFIG } from "@/shared/constants/pagination";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
 import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import { FileDocumentIcon } from "@/shared/icons";
 import { formatDate, formatNumber } from "@/shared/lib/i18n/formatters";
 import { ProfileCollectionLayout } from "@/features/user/_components/collection/profile-collection-layout";
-import { ProfileCollectionPagination } from "@/features/user/_components/collection/profile-collection-pagination";
 import { ProfileEmptyState } from "@/features/user/_components/feedback/profile-empty-state";
 import styles from "./exams.module.scss";
 
-const pageSize = 6;
+const PAGE_SIZE = PAGINATION_CONFIG.pageSize.compactCollection;
 
 const ProfileExamsPage = () => {
   const { t } = useTranslationCustom({
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.profileExams,
   });
   const { language } = useLocaleRouter();
-  const [page, setPage] = useState(1);
+  const [page, setPage] = useState(PAGINATION_CONFIG.initialPage);
   const [keyword, setKeyword] = useState("");
   const { data, isPending, isError, refetch } = useQuery(
     examQueryOptions.ownExamsPagination({
       pageNumber: page,
-      pageSize,
+      pageSize: PAGE_SIZE,
       keyword: keyword || null,
     }),
   );
@@ -35,12 +37,12 @@ const ProfileExamsPage = () => {
     <ProfileCollectionLayout title={t("title")} description={t("description")}>
       <div className={styles.toolbar}>
         <p>{t("total", { count: formatNumber(data?.totalRecords ?? 0, language) })}</p>
-        <Input.Search
+        <AppInput.Search
           allowClear
           aria-label={t("search")}
           className={styles.search}
           onSearch={(value) => {
-            setPage(1);
+            setPage(PAGINATION_CONFIG.initialPage);
             setKeyword(value.trim());
           }}
           placeholder={t("search")}
@@ -102,11 +104,11 @@ const ProfileExamsPage = () => {
               </article>
             ))}
           </div>
-          <ProfileCollectionPagination
-            label={t("pagination")}
+          <AppPagination
+            ariaLabel={t("pagination")}
+            current={page}
             onChange={setPage}
-            page={page}
-            pageSize={pageSize}
+            pageSize={PAGE_SIZE}
             total={data?.totalRecords ?? 0}
           />
         </>

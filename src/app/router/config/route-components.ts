@@ -9,6 +9,9 @@ export const CartPage = lazy(
 export const HelpCenterPage = lazy(
   () => import('@/features/common/help-center/pages/help-center'),
 )
+export const TypographyPage = lazy(
+  () => import('@/features/common/typography/pages/typography'),
+)
 export const InstructorsPage = lazy(
   () => import('@/features/common/instructors/pages/instructors'),
 )
@@ -97,6 +100,15 @@ export const AdminVoucherTypesPage = lazy(() => import('@/features/admin/catalog
 export const TeachingDashboardPage = lazy(
   () => import('@/features/instructor/dashboard/pages/dashboard'),
 )
+export const InstructorRevenuePage = lazy(
+  () => import('@/features/instructor/revenue/pages/revenue'),
+)
+export const InstructorCoursesPage = lazy(() => import('@/features/instructor/courses/pages/courses'))
+export const InstructorCourseCreatePage = lazy(() => import('@/features/instructor/courses/pages/course-create'))
+export const InstructorCourseBuilderPage = lazy(() => import('@/features/instructor/courses/pages/course-builder'))
+export const InstructorCourseSectionPage = lazy(() => import('@/features/instructor/courses/pages/course-section'))
+export const InstructorCourseLessonPage = lazy(() => import('@/features/instructor/courses/pages/course-lesson'))
+export const AdminCoursesPage = lazy(() => import('@/features/admin/courses/pages/courses'))
 export const NotFoundPage = lazy(
   () => import('@/features/common/not-found/pages/not-found'),
 )

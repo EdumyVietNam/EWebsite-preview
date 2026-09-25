@@ -27,4 +27,14 @@ export const userMutationOptions = {
       authQueryKeys.profiles(),
     ),
   }),
+  hardDelete: (queryClient: QueryClient) => mutationOptions({
+    mutationKey: authMutationKeys.hardDeleteUser(),
+    mutationFn: (userId: string) => userApi.hardDelete(userId),
+    meta: { showErrorToast: true },
+    onSuccess: () => invalidateKeys(
+      queryClient,
+      authQueryKeys.users(),
+      authQueryKeys.profiles(),
+    ),
+  }),
 } as const

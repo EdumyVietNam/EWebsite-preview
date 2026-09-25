@@ -38,8 +38,9 @@ runtime, pull request phải cập nhật tài liệu liên quan trong cùng tha
 4. [Styling và UI](./styling-and-ui.md)
 5. [Design tokens](./design-tokens.md)
 6. [Button dùng chung](./buttons/README.md)
-7. [Configuration và deployment](./configuration-and-deployment.md)
-8. [Troubleshooting](./troubleshooting.md)
+7. [Trang preview Design System](./component-preview.md)
+8. [Configuration và deployment](./configuration-and-deployment.md)
+9. [Troubleshooting](./troubleshooting.md)
 
 ## Bản đồ tài liệu
 
@@ -63,6 +64,7 @@ runtime, pull request phải cập nhật tài liệu liên quan trong cùng tha
 | [Styling và UI](./styling-and-ui.md) | Tailwind, Ant Design và SCSS |
 | [Design tokens](./design-tokens.md) | Sử dụng typography và màu trong Tailwind, SCSS, TypeScript, Ant Design |
 | [Button dùng chung](./buttons/README.md) | Chọn variant, dùng icon/badge và các props kế thừa Ant Design |
+| [Trang preview Design System](./component-preview.md) | Preview token/component và checklist bắt buộc khi thêm shared UI |
 | [Configuration và deployment](./configuration-and-deployment.md) | Env, build, reverse proxy và release |
 | [Security](./security.md) | Threat boundaries và checklist bảo mật |
 | [Troubleshooting](./troubleshooting.md) | Chẩn đoán lỗi thường gặp |
@@ -83,7 +85,7 @@ runtime, pull request phải cập nhật tài liệu liên quan trong cùng tha
 ## Trạng thái hiện tại
 
 - 4 Axios clients: Authentication, Course, Payment và System.
-- 32 API object, 176 API methods và query/mutation options tương ứng.
+- 39 API object, 222 API methods và query/mutation options tương ứng.
 - JWT lưu bằng Zustand persistence; access token được decode để phục vụ UI.
 - Refresh token sử dụng single-flight và mỗi request chỉ retry tối đa một lần.
 - Router được sinh từ route config, hỗ trợ User, Admin/Maintainer, Instructor và

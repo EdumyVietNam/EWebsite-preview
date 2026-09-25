@@ -147,6 +147,13 @@ Khi một màn hình compose feature khác, import trực tiếp file cần dùn
 Đưa logic dùng chung xuống `entities`/`shared` nếu thật sự
 domain-agnostic.
 
+## Quy trình thêm shared UI component
+
+Shared UI mới phải kế thừa token hiện có, có tài liệu API ngắn trong
+`docs/shared-components.md` và có preview chạy thật tại `/typography`. Preview
+phải được thêm trong cùng pull request; xem checklist đầy đủ tại
+[Trang preview Design System](./component-preview.md).
+
 ## Naming
 
 | Thành phần               | Quy tắc                                   | Ví dụ                                    |

@@ -21,15 +21,19 @@
 .sortPopup {
   :global(.ant-select-item-option-content) { font-weight: 400; }
 }
-.bottomRow { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; padding: 1rem 1.25rem; }
+.bottomRow { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .75rem; padding: 1rem 1.25rem; }
 .contentDivider { margin: 0 1.25rem; border-top: 1px dashed $color-border-divider; }
-.categoryLabel { color: $color-text-secondary; font-size: .8rem; font-weight: 650; }
+.categoryLabel { flex-shrink: 0; padding-top: .45rem; color: $color-text-secondary; font-size: .8rem; font-weight: 650; }
 .activeLabel { display: inline-flex; align-items: center; gap: .35rem; color: $color-text-secondary; font-size: .8rem; font-weight: 650; svg { width: .9rem; height: .9rem; } }
 .activeCount { display: inline-grid; min-width: 1.25rem; height: 1.25rem; flex-shrink: 0; place-items: center; padding: 0 .3rem; border-radius: 99px; background: $color-secondary-500; color: $color-neutral-0; font-size: .72rem; font-weight: 700; }
-.chips { display: flex; flex: 1; flex-wrap: wrap; gap: .5rem; }
+.chipsFlow { display: flex; flex: 1 1 0; flex-wrap: wrap; align-content: flex-start; gap: .5rem; min-width: min(100%, 20rem); overflow: hidden; position: relative; max-height: 5rem; }
+.chipsFlowExpanded { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.chipsFlowGutter { scrollbar-gutter: stable; }
+.chipsFlowExpanded::-webkit-scrollbar { width: 6px; }
+.chipsFlowExpanded::-webkit-scrollbar-thumb { background: $color-neutral-300; border-radius: 99px; }
 .chip { display: inline-flex; align-items: center; gap: .35rem; padding: .4rem .85rem; border: 1px solid $color-border-default; border-radius: 99px; background: $color-neutral-0; color: $color-text-secondary; font-size: .8rem; font-weight: 600; cursor: pointer; transition: border-color .15s ease, background .15s ease, color .15s ease; svg { width: .9rem; height: .9rem; } &:hover { border-color: $color-primary-300; color: $color-primary-600; } &:focus-visible { outline: 2px solid $color-primary-400; outline-offset: 2px; } }
 .chipActive { border-color: $color-primary-600; background: $color-primary-50; color: $color-primary-700; }
-.expandToggle { display: inline-grid; width: 1.5rem; height: 1.5rem; flex-shrink: 0; place-items: center; padding: 0; border: 1px solid $color-primary-200; border-radius: 50%; background: $color-neutral-0; color: $color-primary-600; cursor: pointer; transition: border-color .15s ease, background .15s ease, opacity .15s ease; svg { width: .9rem; height: .9rem; path { stroke: $color-primary-600; } } &:hover:not(:disabled) { border-color: $color-primary-400; background: $color-primary-50; } &:focus-visible { outline: 2px solid $color-primary-400; outline-offset: 2px; } &:disabled { opacity: .35; cursor: not-allowed; } }
+.expandToggle { display: inline-grid; width: 1.5rem; height: 1.5rem; flex-shrink: 0; place-items: center; margin-top: .35rem; padding: 0; border: 1px solid $color-primary-200; border-radius: 50%; background: $color-neutral-0; color: $color-primary-600; cursor: pointer; transition: border-color .15s ease, background .15s ease, opacity .15s ease; svg { width: .9rem; height: .9rem; path { stroke: $color-primary-600; } } &:hover:not(:disabled) { border-color: $color-primary-400; background: $color-primary-50; } &:focus-visible { outline: 2px solid $color-primary-400; outline-offset: 2px; } &:disabled { opacity: .35; cursor: not-allowed; } }
 .reset { display: inline-flex; align-items: center; gap: .35rem; margin-left: auto; padding: .4rem .2rem; border: none; background: none; color: $color-primary-600; font-size: .8rem; font-weight: 700; cursor: pointer; svg { width: .9rem; height: .9rem; } &:hover { color: $color-error-500; } &:focus-visible { outline: 2px solid $color-primary-400; outline-offset: 2px; border-radius: .25rem; } }
 .activeFilters { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: 1rem 1.25rem; }
 .activeChip { display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .4rem .3rem .75rem; border: 1px solid $color-primary-200; border-radius: 99px; background: $color-primary-50; color: $color-primary-700; font-size: .78rem; font-weight: 650; button { display: grid; width: 1.125rem; height: 1.125rem; place-items: center; padding: 0; border: none; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; svg { width: .7rem; height: .7rem; } &:hover { background: $color-primary-100; } &:focus-visible { outline: 2px solid $color-primary-400; outline-offset: 1px; } } }

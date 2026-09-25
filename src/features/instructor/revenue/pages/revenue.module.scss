@@ -1,0 +1,375 @@
+@use '@/app/styles/variables' as *;
+
+.page {
+  display: grid;
+  max-width: 96rem;
+  margin: 0 auto;
+  gap: 1.25rem;
+  color: $color-text-primary;
+}
+
+.pageHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+
+  h1 {
+    margin: 0.2rem 0 0.45rem;
+    font-size: clamp(1.7rem, 3vw, 2.35rem);
+    line-height: 1.15;
+  }
+
+  > div > p:last-child {
+    max-width: 48rem;
+    margin: 0;
+    color: $color-text-secondary;
+    line-height: 1.55;
+  }
+}
+
+.eyebrow {
+  margin: 0;
+  color: $color-primary-600;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: minmax(10rem, 0.8fr) minmax(18rem, 1.5fr) minmax(10rem, 0.8fr) auto;
+  align-items: end;
+  gap: 0.85rem;
+  padding: 1rem;
+  border: 1px solid $color-border-default;
+  border-radius: 1rem;
+  background: $color-surface-card;
+  box-shadow: 0 3px 14px rgba($color-neutral-900, 0.035);
+
+  label {
+    display: grid;
+    min-width: 0;
+    gap: 0.4rem;
+
+    > span {
+      color: $color-text-secondary;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    > :last-child {
+      width: 100%;
+    }
+  }
+}
+
+.fetchStatus {
+  display: inline-flex;
+  min-height: 2rem;
+  align-items: center;
+  align-self: end;
+  gap: 0.4rem;
+  color: $color-success-700;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+
+  &::before {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: currentcolor;
+    content: '';
+  }
+}
+
+.fetching {
+  color: $color-primary-600;
+
+  &::before {
+    animation: pulse 900ms ease-in-out infinite alternate;
+  }
+}
+
+.dataNote {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid $color-warning-100;
+  border-radius: 0.8rem;
+  background: $color-warning-50;
+  color: $color-warning-700;
+
+  svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    flex: none;
+    margin-top: 0.1rem;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+
+  strong {
+    margin-right: 0.3rem;
+  }
+}
+
+.analyticsGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(19rem, 0.75fr);
+  align-items: start;
+  gap: 1.25rem;
+}
+
+.panel {
+  min-width: 0;
+  padding: 1.25rem;
+  border: 1px solid $color-border-default;
+  border-radius: 1rem;
+  background: $color-surface-card;
+  box-shadow: 0 3px 14px rgba($color-neutral-900, 0.045);
+}
+
+.panelHeader,
+.detailsHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+
+  h2 {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.35;
+  }
+
+  p {
+    margin: 0.3rem 0 0;
+    color: $color-text-tertiary;
+    font-size: 0.76rem;
+    line-height: 1.45;
+  }
+}
+
+.panelHeader > strong {
+  color: $color-primary-700;
+  font-size: 1.1rem;
+  white-space: nowrap;
+}
+
+.chartFootnote {
+  margin: 0.75rem 0 0;
+  color: $color-text-tertiary;
+  font-size: 0.7rem;
+  line-height: 1.5;
+}
+
+.topPanel {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.topCard {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1rem;
+  border: 1px solid $color-border-default;
+  border-radius: 0.85rem;
+  background: linear-gradient(135deg, $color-neutral-0, $color-primary-50);
+}
+
+.topIcon {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: none;
+  place-items: center;
+  border-radius: 0.75rem;
+  background: $color-primary-100;
+  color: $color-primary-700;
+  font-size: 1.2rem;
+}
+
+.topCopy,
+.topCardEmpty > span:last-child {
+  display: grid;
+  min-width: 0;
+  gap: 0.2rem;
+
+  small {
+    color: $color-text-tertiary;
+    font-size: 0.67rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  strong {
+    overflow: hidden;
+    font-size: 0.85rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  > span {
+    color: $color-primary-700;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+}
+
+.topCardEmpty {
+  background: $color-neutral-50;
+
+  strong {
+    color: $color-text-tertiary;
+    font-weight: 500;
+  }
+}
+
+.detailsPanel {
+  padding: 0;
+  overflow: hidden;
+
+  :global(.ant-tabs-nav) {
+    padding-inline: 1.25rem;
+  }
+}
+
+.detailsHeader {
+  padding: 1.25rem 1.25rem 0.25rem;
+}
+
+.tableTools {
+  display: grid;
+  width: min(100%, 32rem);
+  grid-template-columns: minmax(12rem, 1fr) minmax(11rem, 0.7fr);
+  gap: 0.75rem;
+}
+
+.contentCell {
+  display: flex;
+  min-width: 15rem;
+  align-items: center;
+  gap: 0.7rem;
+
+  > span:last-child {
+    display: grid;
+    min-width: 0;
+    gap: 0.15rem;
+  }
+
+  strong {
+    overflow: hidden;
+    max-width: 26rem;
+    font-size: 0.8rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  small {
+    color: $color-text-tertiary;
+    font-size: 0.67rem;
+  }
+}
+
+.contentIcon {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  place-items: center;
+  border-radius: 0.55rem;
+  background: $color-primary-50;
+  color: $color-primary-600;
+  font-size: 1rem;
+}
+
+.revenueValue {
+  color: $color-success-700;
+  white-space: nowrap;
+}
+
+.empty {
+  margin: 2.5rem 0 3rem;
+}
+
+.loadingGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.loadingCard {
+  width: 100% !important;
+  height: 10rem !important;
+}
+
+@keyframes pulse {
+  from { opacity: 0.3; }
+  to { opacity: 1; }
+}
+
+@media (width <= 70rem) {
+  .filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fetchStatus {
+    justify-self: end;
+  }
+
+  .analyticsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .topPanel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    .panelHeader {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .loadingGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width <= 48rem) {
+  .pageHeader,
+  .detailsHeader {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .pageHeader > button {
+    align-self: flex-start;
+  }
+
+  .filters,
+  .topPanel,
+  .tableTools {
+    grid-template-columns: 1fr;
+  }
+
+  .fetchStatus {
+    justify-self: start;
+  }
+
+  .panelHeader {
+    flex-direction: column;
+  }
+
+  .loadingGrid {
+    grid-template-columns: 1fr;
+  }
+}

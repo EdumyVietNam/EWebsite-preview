@@ -8,15 +8,15 @@ import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
 import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import {
-  AddPlusCircleIcon,
   BookOpenIcon,
   ChartBarVertical01Icon,
   CloseMDIcon,
+  FileCheckIcon,
   FileDocumentIcon,
   House01Icon,
+  ListChecklistIcon,
   MenuAlt01Icon,
   MoreGridBigIcon,
-  User01Icon,
 } from "@/shared/icons";
 import { useAuthStore } from "@/shared/stores/auth";
 import { INSTRUCTOR_NAVIGATION_ROUTE_IDS } from "@/app/router/route-config";
@@ -58,16 +58,42 @@ export const InstructorLayout = () => {
     : t("instructor.role");
   const overviewPath = items[0]?.path ?? buildPath("/instructor-panel");
   const overviewActive = selectedKeys.includes("teaching");
+  const revenuePath = items.find(
+    (item) => item.key === "instructor-revenue",
+  )?.path;
+  const revenueActive = selectedKeys.includes("instructor-revenue");
   const upcoming = t("public.comingSoon");
+
+  const renderCourseLink = (
+    routeId: "instructor-courses" | "instructor-draft-courses" | "instructor-published-courses",
+    label: "allCourses" | "draftCourses" | "publishedCourses",
+    Icon: typeof BookOpenIcon,
+  ) => {
+    const item = items.find((candidate) => candidate.key === routeId);
+    if (!item) return null;
+    const active = selectedKeys.includes(routeId);
+    return (
+      <Link
+        aria-current={active ? "page" : undefined}
+        className={`${styles.navLink} ${active ? styles.navLinkActive : ""}`}
+        onClick={() => setDrawerOpen(false)}
+        to={item.path}
+      >
+        <Icon aria-hidden focusable={false} />
+        <span>{t(`instructor.items.${label}`)}</span>
+      </Link>
+    );
+  };
 
   const renderUnavailable = (
     key:
-      | "myCourses"
-      | "createCourse"
-      | "courseContent"
-      | "exams"
-      | "analytics"
-      | "profile",
+      | "allCourses"
+      | "draftCourses"
+      | "publishedCourses"
+      | "allExams"
+      | "draftExams"
+      | "publishedExams"
+      | "revenueAnalytics",
     Icon: typeof BookOpenIcon,
   ) => (
     <span
@@ -77,7 +103,7 @@ export const InstructorLayout = () => {
       title={upcoming}
     >
       <Icon aria-hidden focusable={false} />
-      <span>{t(`instructor.${key}`)}</span>
+      <span>{t(`instructor.items.${key}`)}</span>
     </span>
   );
 
@@ -124,19 +150,32 @@ export const InstructorLayout = () => {
           <span>{t("instructor.overview")}</span>
         </Link>
 
-        <p className={styles.navCaption}>{t("instructor.contentManagement")}</p>
-        {renderUnavailable("myCourses", BookOpenIcon)}
-        {renderUnavailable("createCourse", AddPlusCircleIcon)}
-        {renderUnavailable("courseContent", FileDocumentIcon)}
+        <p className={styles.navCaption}>{t("instructor.groups.courses")}</p>
+        {renderCourseLink("instructor-courses", "allCourses", BookOpenIcon)}
+        {renderCourseLink("instructor-draft-courses", "draftCourses", FileDocumentIcon)}
+        {renderCourseLink("instructor-published-courses", "publishedCourses", FileCheckIcon)}
+
+        <p className={styles.navCaption}>{t("instructor.groups.exams")}</p>
+        {renderUnavailable("allExams", ListChecklistIcon)}
+        {renderUnavailable("draftExams", FileDocumentIcon)}
+        {renderUnavailable("publishedExams", FileCheckIcon)}
 
         <p className={styles.navCaption}>
-          {t("instructor.assessmentAndReports")}
+          {t("instructor.groups.assessmentAndReports")}
         </p>
-        {renderUnavailable("exams", FileDocumentIcon)}
-        {renderUnavailable("analytics", ChartBarVertical01Icon)}
-
-        <p className={styles.navCaption}>{t("instructor.account")}</p>
-        {renderUnavailable("profile", User01Icon)}
+        {revenuePath ? (
+          <Link
+            aria-current={revenueActive ? "page" : undefined}
+            className={`${styles.navLink} ${revenueActive ? styles.navLinkActive : ""}`}
+            onClick={() => setDrawerOpen(false)}
+            to={revenuePath}
+          >
+            <ChartBarVertical01Icon aria-hidden focusable={false} />
+            <span>{t("instructor.items.revenueAnalytics")}</span>
+          </Link>
+        ) : (
+          renderUnavailable("revenueAnalytics", ChartBarVertical01Icon)
+        )}
       </nav>
 
       <div className={styles.sidebarBottom}>

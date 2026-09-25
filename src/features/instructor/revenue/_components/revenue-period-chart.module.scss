@@ -1,0 +1,121 @@
+@use '@/app/styles/variables' as *;
+
+.figure {
+  margin: 0;
+}
+
+.legend {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin: 0.9rem 0 0;
+  color: $color-text-tertiary;
+  font-size: 0.72rem;
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  i {
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 0.2rem;
+  }
+}
+
+.courseLegend,
+.courseBar {
+  background: $color-primary-500;
+}
+
+.examLegend,
+.examBar {
+  background: $color-secondary-400;
+}
+
+.scroller {
+  overflow-x: auto;
+  padding-top: 0.75rem;
+  scrollbar-color: $color-neutral-300 transparent;
+  scrollbar-width: thin;
+}
+
+.plot {
+  display: flex;
+  height: 17rem;
+  min-width: max-content;
+  align-items: stretch;
+  gap: 0.4rem;
+  padding: 0 0.35rem;
+  border-bottom: 1px solid $color-border-default;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(25% - 1px),
+    $color-neutral-100 25%
+  );
+}
+
+.group {
+  display: flex;
+  width: 3.1rem;
+  flex: 1 0 3.1rem;
+  flex-direction: column;
+  justify-content: flex-end;
+
+  > b {
+    height: 1.1rem;
+    color: $color-text-secondary;
+    font-size: 0.65rem;
+    text-align: center;
+  }
+
+  > span {
+    overflow: hidden;
+    height: 1.65rem;
+    color: $color-text-tertiary;
+    font-size: 0.62rem;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.track {
+  display: flex;
+  height: calc(100% - 2.75rem);
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.2rem;
+}
+
+.bar {
+  width: 0.8rem;
+  height: var(--revenue-height);
+  min-height: 0;
+  border-radius: 0.35rem 0.35rem 0.08rem 0.08rem;
+  transition:
+    height 320ms ease,
+    filter 160ms ease;
+}
+
+.group:hover .bar {
+  filter: saturate(1.2) brightness(0.96);
+}
+
+.empty {
+  margin: 2.5rem 0 1.25rem;
+}
+
+@media (width <= 40rem) {
+  .plot {
+    height: 14rem;
+  }
+
+  .group {
+    width: 2.8rem;
+    flex-basis: 2.8rem;
+  }
+}

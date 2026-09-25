@@ -1,10 +1,13 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Alert, Pagination, Skeleton } from "antd";
+import { Alert, Skeleton } from "antd";
 import { examQueryOptions } from "@/entities/queries/course-module/exam.query";
 import { type ExamResponse } from "@/entities/viewmodels/exam-response";
 import { Button } from "@/shared/components/button/button";
+import { AppInput } from "@/shared/components/input/app-input";
+import { AppPagination } from "@/shared/components/pagination/app-pagination";
 import { ExamType } from "@/shared/constants";
+import { PAGINATION_CONFIG } from "@/shared/constants/pagination";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
 import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
@@ -20,7 +23,7 @@ import {
 import { formatCurrency, formatNumber } from "@/shared/lib/i18n/formatters";
 import styles from "./exams.module.scss";
 
-const PAGE_SIZE = 9;
+const PAGE_SIZE = PAGINATION_CONFIG.pageSize.examGrid;
 
 interface ExamPriceProps {
   exam: Pick<ExamResponse, "price" | "promotionPrice">;
@@ -66,7 +69,7 @@ const ExamsPage = () => {
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.exams,
   });
   const { language } = useLocaleRouter();
-  const [page, setPage] = useState(1);
+  const [page, setPage] = useState(PAGINATION_CONFIG.initialPage);
   const [searchInput, setSearchInput] = useState("");
   const [keyword, setKeyword] = useState("");
   const { data, isPending, isError, refetch } = useQuery(
@@ -79,14 +82,14 @@ const ExamsPage = () => {
   const exams = data?.records ?? [];
 
   const submitSearch = () => {
-    setPage(1);
+    setPage(PAGINATION_CONFIG.initialPage);
     setKeyword(searchInput.trim());
   };
 
   const clearSearch = () => {
     setSearchInput("");
     setKeyword("");
-    setPage(1);
+    setPage(PAGINATION_CONFIG.initialPage);
   };
 
   return (
@@ -162,25 +165,30 @@ const ExamsPage = () => {
             role="search"
           >
             <SearchMagnifyingGlassIcon aria-hidden focusable={false} />
-            <input
+            <AppInput
               aria-label={t("searchLabel")}
               onChange={(event) => setSearchInput(event.target.value)}
               placeholder={t("search")}
+              className="!shadow-none"
               type="search"
               value={searchInput}
             />
             {searchInput && (
-              <button
+              <Button
                 className={styles.clearInput}
                 onClick={clearSearch}
-                type="button"
+                type="text"
               >
                 {t("clearSearch")}
-              </button>
+              </Button>
             )}
-            <button className={styles.searchButton} type="submit">
+            <Button
+              appearance="primary"
+              className={styles.searchButton}
+              htmlType="submit"
+            >
               {t("searchAction")}
-            </button>
+            </Button>
           </form>
         </section>
 
@@ -359,21 +367,16 @@ const ExamsPage = () => {
               })}
             </div>
 
-            {data && data.totalRecords > PAGE_SIZE && (
-              <nav aria-label={t("pagination")} className={styles.pagination}>
-                <Pagination
-                  current={page}
-                  onChange={(nextPage) => {
-                    setPage(nextPage);
-                    window.scrollTo({ top: 360, behavior: "smooth" });
-                  }}
-                  pageSize={PAGE_SIZE}
-                  responsive
-                  showSizeChanger={false}
-                  total={data.totalRecords}
-                />
-              </nav>
-            )}
+            <AppPagination
+              ariaLabel={t("pagination")}
+              current={page}
+              onChange={(nextPage) => {
+                setPage(nextPage);
+                window.scrollTo({ top: 360, behavior: "smooth" });
+              }}
+              pageSize={PAGE_SIZE}
+              total={data?.totalRecords ?? 0}
+            />
           </>
         )}
       </main>

@@ -55,4 +55,18 @@ export const lessonApi = {
       url: buildEndpoint(`${path}/:id`, { id }),
       signal: options?.signal,
     }),
+  saveArticle: (id: number, content: string, options?: ApiCallOptions) =>
+    courseRequest<LessonResponse>({
+      method: "PUT",
+      url: buildEndpoint(`${path}/:id/Article`, { id }),
+      data: { content },
+      signal: options?.signal,
+    }),
+  saveYoutube: (id: number, url: string, options?: ApiCallOptions) =>
+    courseRequest<LessonResponse>({
+      method: "PUT",
+      url: buildEndpoint(`${path}/:id/Youtube`, { id }),
+      data: { url },
+      signal: options?.signal,
+    }),
 } as const;

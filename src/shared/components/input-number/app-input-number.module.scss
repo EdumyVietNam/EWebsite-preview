@@ -1,0 +1,6 @@
+@use "@/app/styles/variables" as *;
+
+.inputNumber.inputNumber:global(.ant-input-number) {
+  width: 100%;
+  font-family: $font-sans;
+}

@@ -14,6 +14,7 @@
     },
     "language": {
       "label": "Ngôn ngữ",
+      "placeholder": "Chọn ngôn ngữ",
       "vietnamese": "Tiếng Việt",
       "english": "English"
     },
@@ -22,6 +23,10 @@
     },
     "components": {
       "table": { "empty": "Không có dữ liệu" },
+      "pagination": {
+        "ariaLabel": "Điều hướng phân trang",
+        "total": "Hiển thị {{from}}–{{to}} trên {{total}}"
+      },
       "dialog": { "confirm": "Xác nhận", "cancel": "Hủy" },
       "metricCard": {
         "scrollLeft": "Cuộn thẻ sang trái",
@@ -103,6 +108,7 @@
         "email": "Nhập địa chỉ email của bạn",
         "password": "Tối thiểu 8 ký tự",
         "confirmPassword": "Nhập lại mật khẩu",
+        "dateOfBirth": "Chọn ngày sinh",
         "gender": "Chọn giới tính",
         "province": "Chọn tỉnh / thành phố (không bắt buộc)",
         "ward": "Chọn phường / xã (không bắt buộc)",
@@ -242,6 +248,7 @@
     "home": "Trang chủ",
     "cart": "Giỏ hàng",
     "helpCenter": "Trung tâm trợ giúp",
+    "typography": "Design system",
     "instructors": "Giảng viên",
     "courses": "Khóa học",
     "courseDetail": "Chi tiết khóa học",
@@ -277,6 +284,15 @@
     "adminTags": "Thẻ khóa học",
     "adminVoucherTypes": "Loại voucher",
     "teaching": "Giảng dạy",
+    "instructorRevenue": "Thống kê doanh thu",
+    "instructorCourses": "Tất cả khóa học",
+    "instructorDraftCourses": "Khóa học bản nháp",
+    "instructorPublishedCourses": "Khóa học đã xuất bản",
+    "instructorCourseCreate": "Tạo khóa học",
+    "instructorCourseBuilder": "Biên soạn khóa học",
+    "instructorCourseSection": "Biên soạn chương",
+    "instructorCourseLesson": "Biên soạn bài học",
+    "adminCourses": "Kiểm duyệt khóa học",
     "notFound": "Không tìm thấy trang"
   },
   "layouts": {
@@ -341,15 +357,20 @@
       "breadcrumbLabel": "Vị trí trang giảng viên",
       "workspace": "Không gian làm việc",
       "overview": "Tổng quan",
-      "contentManagement": "Quản lý nội dung",
-      "myCourses": "Khóa học của tôi",
-      "createCourse": "Tạo khóa học",
-      "courseContent": "Nội dung khóa học",
-      "assessmentAndReports": "Đánh giá & báo cáo",
-      "exams": "Đề thi",
-      "analytics": "Thống kê",
-      "account": "Tài khoản",
-      "profile": "Hồ sơ cá nhân",
+      "groups": {
+        "courses": "Khóa học",
+        "exams": "Đề thi",
+        "assessmentAndReports": "Đánh giá & báo cáo"
+      },
+      "items": {
+        "allCourses": "Tất cả",
+        "draftCourses": "Khóa học draft",
+        "publishedCourses": "Khóa học đã xuất bản",
+        "allExams": "Tất cả",
+        "draftExams": "Đề thi draft",
+        "publishedExams": "Đề thi đã xuất bản",
+        "revenueAnalytics": "Thống kê doanh thu"
+      },
       "role": "Giảng viên",
       "backToLearning": "Về trang học viên",
       "footer": {
@@ -397,6 +418,645 @@
     }
   },
   "pages": {
+    "adminDashboard": {
+      "eyebrow": "Trung tâm điều hành",
+      "fallbackAdmin": "Quản trị viên",
+      "greeting": {
+        "morning": "Chào buổi sáng, {{name}}",
+        "afternoon": "Chào buổi chiều, {{name}}",
+        "evening": "Chào buổi tối, {{name}}"
+      },
+      "description": "Theo dõi người dùng, nội dung, doanh thu và các tác vụ cần xử lý của EDUMY tại một nơi.",
+      "period": {
+        "label": "Khoảng thời gian thống kê",
+        "placeholder": "Chọn khoảng thời gian",
+        "last7Days": "7 ngày gần nhất",
+        "last30Days": "30 ngày gần nhất",
+        "currentYear": "Năm nay"
+      },
+      "dataNote": "Dữ liệu được tổng hợp trực tiếp từ tài khoản, nội dung và thanh toán của hệ thống.",
+      "updatedAt": "Cập nhật {{value}}",
+      "noComparison": "Chưa có kỳ đối chiếu",
+      "loadError": "Không thể tải dashboard",
+      "loadErrorDescription": "Dữ liệu quản trị hiện chưa sẵn sàng. Vui lòng kiểm tra kết nối và thử lại.",
+      "retry": "Thử lại",
+      "kpis": {
+        "users": {
+          "title": "Tổng tài khoản",
+          "description": "{{count}} tài khoản mới trong kỳ"
+        },
+        "content": {
+          "title": "Nội dung đang hoạt động",
+          "description": "+{{count}} khóa học và bài thi mới"
+        },
+        "revenue": {
+          "title": "Doanh thu trong kỳ",
+          "description": "so với kỳ trước"
+        },
+        "pending": {
+          "title": "Tác vụ chờ xử lý",
+          "description": "{{count}} tác vụ mới trong 24 giờ"
+        }
+      },
+      "revenue": {
+        "title": "Xu hướng doanh thu",
+        "description": "Đơn thanh toán thành công trong kỳ đã chọn",
+        "change": "{{value}} so với kỳ trước",
+        "current": "Kỳ hiện tại",
+        "comparison": "Kỳ đối chiếu",
+        "chartAria": "Biểu đồ cột so sánh doanh thu kỳ hiện tại với kỳ đối chiếu",
+        "footnote": "Đơn vị: Việt Nam đồng · Chỉ tính đơn thanh toán thành công"
+      },
+      "transactions": {
+        "title": "Giao dịch gần đây",
+        "description": "Các giao dịch ngân hàng mới nhất trong khoảng thời gian đã chọn",
+        "columns": {
+          "transaction": "Giao dịch",
+          "user": "Người dùng",
+          "time": "Thời gian",
+          "amount": "Số tiền",
+          "status": "Trạng thái"
+        },
+        "unknownGateway": "Chưa xác định ngân hàng",
+        "unmatchedUser": "Chưa khớp tài khoản",
+        "status": {
+          "pending": "Đang xử lý",
+          "matched": "Đã khớp",
+          "unmatched": "Chưa khớp",
+          "amountMismatch": "Lệch số tiền",
+          "duplicate": "Trùng lặp",
+          "ignored": "Đã bỏ qua"
+        }
+      },
+      "queue": {
+        "title": "Hàng đợi xử lý",
+        "description": "Ưu tiên các tác vụ cần quản trị viên can thiệp",
+        "instructors": {
+          "title": "Hồ sơ giảng viên",
+          "description": "Yêu cầu đang chờ phê duyệt"
+        },
+        "transactions": {
+          "title": "Giao dịch cần đối soát",
+          "description": "Chưa khớp hoặc lệch số tiền"
+        },
+        "content": {
+          "title": "Nội dung chờ xử lý",
+          "description": "Khóa học chờ duyệt và đề thi bản nháp"
+        }
+      },
+      "roles": {
+        "title": "Cơ cấu tài khoản",
+        "description": "Mỗi tài khoản được xếp theo vai trò có quyền cao nhất",
+        "accounts": "Tài khoản",
+        "ariaLabel": "Phân bổ {{count}} tài khoản theo vai trò",
+        "items": {
+          "User": "Người học",
+          "Instructor": "Giảng viên",
+          "Maintainer": "Maintainer",
+          "Admin": "Admin"
+        }
+      },
+      "quick": {
+        "title": "Truy cập nhanh",
+        "description": "Các tác vụ quản trị thường dùng",
+        "users": {
+          "title": "Quản lý tài khoản",
+          "description": "Tạo và cập nhật người dùng"
+        },
+        "catalogs": {
+          "title": "Quản lý danh mục",
+          "description": "Cấu hình nội dung hệ thống"
+        },
+        "requests": {
+          "title": "Duyệt hồ sơ",
+          "description": "Xử lý đơn giảng viên"
+        },
+        "revenue": {
+          "title": "Xem doanh thu",
+          "description": "Phân tích kỳ hiện tại"
+        }
+      },
+      "export": {
+        "action": "Xuất báo cáo",
+        "metric": "Chỉ số",
+        "value": "Giá trị",
+        "transaction": "Giao dịch",
+        "user": "Người dùng",
+        "time": "Thời gian",
+        "amount": "Số tiền",
+        "status": "Trạng thái"
+      }
+    },
+    "instructorCourses": {
+      "status": {
+        "draft": "Bản nháp",
+        "pendingReview": "Chờ duyệt",
+        "published": "Đã xuất bản",
+        "archived": "Đã lưu trữ",
+        "unknown": "Không xác định",
+        "disabled": "Đã vô hiệu hóa",
+        "adminDisabled": "Đã bị quản trị viên vô hiệu hóa",
+        "editable": "Có thể chỉnh sửa",
+        "readOnly": "Chỉ đọc"
+      },
+      "contentTypes": {
+        "video": "Video",
+        "document": "Tài liệu",
+        "article": "Bài viết",
+        "quiz": "Bài kiểm tra"
+      },
+      "common": {
+        "backToCourses": "Danh sách khóa học",
+        "retry": "Thử lại",
+        "noDescription": "Chưa có mô tả",
+        "sectionsCount": "{{count}} chương",
+        "lessonsCount": "{{count}} bài học",
+        "studentsCount": "{{count}} học viên"
+      },
+      "forms": {
+        "section": {
+          "title": "Tên chương",
+          "titlePlaceholder": "Ví dụ: Làm quen với nền tảng",
+          "titleEditPlaceholder": "Nhập tên chương",
+          "titleInvalid": "Tên chương phải có từ 1 đến 255 ký tự",
+          "order": "Thứ tự hiển thị",
+          "orderHint": "Số nhỏ hơn sẽ được hiển thị trước.",
+          "orderRequired": "Vui lòng nhập thứ tự chương",
+          "orderInvalid": "Thứ tự phải là số nguyên từ 1 đến 9999",
+          "orderPlaceholder": "Ví dụ: 1",
+          "description": "Mô tả",
+          "descriptionPlaceholder": "Mục tiêu và nội dung chính của chương"
+        },
+        "lesson": {
+          "title": "Tên bài học",
+          "titlePlaceholder": "Nhập tên bài học",
+          "titleInvalid": "Tên bài học phải có từ 1 đến 255 ký tự",
+          "type": "Loại nội dung",
+          "typeRequired": "Vui lòng chọn loại nội dung",
+          "typePlaceholder": "Chọn loại nội dung",
+          "order": "Thứ tự hiển thị",
+          "orderHint": "Số nhỏ hơn sẽ được hiển thị trước.",
+          "orderRequired": "Vui lòng nhập thứ tự bài học",
+          "orderInvalid": "Thứ tự phải là số nguyên từ 1 đến 9999",
+          "orderPlaceholder": "Ví dụ: 1",
+          "duration": "Thời lượng dự kiến (phút)",
+          "durationInvalid": "Thời lượng phải là số nguyên từ 1 đến 600 phút",
+          "durationPlaceholder": "Ví dụ: 15"
+        }
+      },
+      "list": {
+        "eyebrow": "Không gian giảng dạy",
+        "headings": {
+          "all": "Tất cả khóa học",
+          "draft": "Khóa học bản nháp",
+          "published": "Khóa học đã xuất bản"
+        },
+        "description": "Quản lý nội dung, quy trình kiểm duyệt và trạng thái vận hành của khóa học.",
+        "create": "Tạo khóa học",
+        "searchPlaceholder": "Tìm theo tên khóa học",
+        "total": "{{count}} khóa học",
+        "loadError": "Không thể tải khóa học",
+        "empty": "Chưa có khóa học phù hợp",
+        "coverAlt": "Ảnh bìa {{title}}",
+        "missingDescription": "Chưa có mô tả khóa học.",
+        "reviewNote": "Phản hồi duyệt: {{note}}",
+        "view": "Xem chi tiết",
+        "edit": "Biên soạn",
+        "delete": "Xóa",
+        "deleteTitle": "Xóa khóa học?",
+        "deleteConfirm": "Xóa khóa học",
+        "deleteDescription": "Khóa học “{{title}}” sẽ bị xóa khỏi danh sách. Thao tác này chỉ áp dụng cho bản nháp chưa có học viên.",
+        "deleted": "Đã xóa khóa học."
+      },
+      "create": {
+        "created": "Đã tạo bản nháp khóa học.",
+        "eyebrow": "Khởi tạo nội dung mới",
+        "title": "Tạo khóa học",
+        "description": "Bắt đầu từ thông tin nền tảng. Khóa học được lưu ở trạng thái bản nháp để bạn tiếp tục xây dựng chương và bài học.",
+        "basicTitle": "Thông tin cơ bản",
+        "basicDescription": "Giúp học viên hiểu nhanh nội dung và giá trị khóa học.",
+        "fields": {
+          "title": "Tên khóa học",
+          "titleRequired": "Vui lòng nhập tên khóa học",
+          "titleMin": "Tên khóa học cần ít nhất 8 ký tự",
+          "titlePlaceholder": "Ví dụ: Nền tảng React và TypeScript thực chiến",
+          "description": "Mô tả khóa học",
+          "descriptionRequired": "Vui lòng nhập mô tả",
+          "descriptionMin": "Mô tả cần ít nhất 30 ký tự",
+          "descriptionPlaceholder": "Mô tả đối tượng học, kiến thức đạt được và cấu trúc nội dung...",
+          "courseType": "Hình thức triển khai",
+          "courseTypeRequired": "Vui lòng chọn hình thức triển khai",
+          "courseTypePlaceholder": "Chọn hình thức triển khai",
+          "subject": "Danh mục chuyên môn",
+          "subjectRequired": "Vui lòng chọn danh mục chuyên môn",
+          "subjectPlaceholder": "Chọn danh mục chuyên môn",
+          "tag": "Chủ đề khóa học",
+          "tagRequired": "Vui lòng chọn chủ đề khóa học",
+          "tagPlaceholder": "Chọn chủ đề khóa học",
+          "price": "Giá niêm yết (VNĐ)",
+          "priceRequired": "Vui lòng nhập giá khóa học",
+          "priceMin": "Giá phải từ 1.000 VNĐ",
+          "pricePlaceholder": "Nhập giá khóa học",
+          "promotionPrice": "Giá khuyến mãi (VNĐ)",
+          "promotionInvalid": "Giá khuyến mãi phải nhỏ hơn giá niêm yết",
+          "promotionPlaceholder": "Không bắt buộc"
+        },
+        "cancel": "Hủy",
+        "submit": "Tạo và tiếp tục",
+        "guide": {
+          "title": "Quy trình xuất bản",
+          "information": "Thông tin khóa học",
+          "sections": "Xây dựng chương",
+          "lessons": "Biên soạn bài học",
+          "review": "Gửi kiểm duyệt",
+          "description": "Khóa học chỉ được gửi duyệt khi có ảnh bìa, ít nhất một chương và mỗi chương có tối thiểu một bài học hoàn chỉnh."
+        }
+      },
+      "builder": {
+        "toasts": {
+          "submitted": "Khóa học đã được gửi tới quản trị viên.",
+          "withdrawn": "Đã rút yêu cầu duyệt.",
+          "movedToDraft": "Khóa học đã chuyển về bản nháp.",
+          "archived": "Đã lưu trữ khóa học.",
+          "sectionAdded": "Đã thêm chương mới.",
+          "thumbnailMissingJob": "Không nhận được mã theo dõi xử lý ảnh bìa.",
+          "thumbnailQueued": "Ảnh bìa đã được tải lên và đang xử lý.",
+          "metadataUpdated": "Đã cập nhật thông tin khóa học.",
+          "thumbnailFailed": "Không thể xử lý ảnh bìa.",
+          "thumbnailUpdated": "Đã cập nhật ảnh bìa."
+        },
+        "loading": "Đang tải không gian biên soạn...",
+        "loadError": "Không thể tải khóa học",
+        "notFound": "Khóa học không tồn tại",
+        "meta": "ID #{{id}} · {{sections}} chương · {{lessons}} bài học",
+        "actions": {
+          "updatePrice": "Cập nhật giá",
+          "editInformation": "Sửa thông tin",
+          "submitReview": "Gửi kiểm duyệt",
+          "withdrawReview": "Rút yêu cầu duyệt",
+          "archive": "Lưu trữ",
+          "moveToDraft": "Chuyển về bản nháp để sửa"
+        },
+        "readOnly": {
+          "disabled": "Khóa học đang bị vô hiệu hóa",
+          "reviewing": "Khóa học đang được kiểm duyệt",
+          "default": "Nội dung khóa học đang ở chế độ chỉ đọc",
+          "description": "Bạn vẫn có thể xem cấu trúc. Các thao tác thay đổi nội dung được khóa để bảo toàn phiên bản."
+        },
+        "reviewFeedback": "Phản hồi từ quản trị viên",
+        "thumbnail": {
+          "choose": "Chọn ảnh bìa khóa học",
+          "alt": "Ảnh bìa {{title}}",
+          "add": "Thêm ảnh bìa",
+          "hint": "JPG, PNG hoặc WebP · Tỷ lệ đề xuất 16:9",
+          "processing": "Đang xử lý ảnh bìa",
+          "processingHint": "Ảnh sẽ tự động cập nhật khi hoàn tất."
+        },
+        "completion": {
+          "label": "Mức độ hoàn thiện",
+          "summary": "{{completed}}/4 hạng mục",
+          "metadata": "Thông tin và phân loại",
+          "thumbnail": "Ảnh bìa khóa học",
+          "section": "Ít nhất một chương",
+          "lesson": "Nội dung bài học"
+        },
+        "curriculum": {
+          "eyebrow": "Chương trình học",
+          "title": "Cấu trúc khóa học",
+          "addSection": "Thêm chương",
+          "emptyTitle": "Hãy tạo chương đầu tiên",
+          "emptyDescription": "Mỗi chương nhóm các bài học theo một mục tiêu kiến thức.",
+          "createSection": "Tạo chương",
+          "sectionMeta": "{{count}} bài học · {{description}}"
+        },
+        "metadataDialog": {
+          "editTitle": "Sửa thông tin khóa học",
+          "priceTitle": "Cập nhật giá bán",
+          "save": "Lưu thay đổi",
+          "title": "Tên khóa học",
+          "titlePlaceholder": "Nhập tên khóa học",
+          "description": "Mô tả",
+          "descriptionPlaceholder": "Mô tả khóa học",
+          "courseType": "Hình thức triển khai",
+          "courseTypeRequired": "Vui lòng chọn hình thức triển khai",
+          "courseTypePlaceholder": "Chọn hình thức triển khai",
+          "subject": "Danh mục chuyên môn",
+          "subjectRequired": "Vui lòng chọn danh mục chuyên môn",
+          "subjectPlaceholder": "Chọn danh mục chuyên môn",
+          "tag": "Chủ đề khóa học",
+          "tagRequired": "Vui lòng chọn chủ đề khóa học",
+          "tagPlaceholder": "Chọn chủ đề khóa học",
+          "price": "Giá niêm yết",
+          "pricePlaceholder": "Nhập giá",
+          "promotionPrice": "Giá khuyến mãi",
+          "promotionPlaceholder": "Không bắt buộc"
+        },
+        "sectionDialog": {
+          "title": "Thêm chương mới",
+          "confirm": "Tạo chương"
+        },
+        "readinessDialog": {
+          "title": "Kiểm tra trước khi gửi duyệt",
+          "confirm": "Gửi kiểm duyệt",
+          "checking": "Đang kiểm tra nội dung...",
+          "ready": "Khóa học đã sẵn sàng",
+          "readyDescription": "Sau khi gửi, nội dung sẽ được khóa trong thời gian quản trị viên kiểm duyệt.",
+          "incomplete": "Cần hoàn thiện thêm"
+        }
+      },
+      "section": {
+        "toasts": {
+          "lessonCreated": "Đã tạo bài học.",
+          "updated": "Đã cập nhật chương.",
+          "lessonDeleted": "Đã xóa bài học.",
+          "deleted": "Đã xóa chương."
+        },
+        "loading": "Đang tải chương...",
+        "loadError": "Không thể tải chương",
+        "notFound": "Chương không tồn tại trong khóa học này.",
+        "eyebrow": "Chương {{order}}",
+        "missingDescription": "Chưa có mô tả cho chương này.",
+        "deleteSection": "Xóa chương",
+        "edit": "Sửa thông tin",
+        "readOnlyTitle": "Chế độ chỉ đọc",
+        "readOnlyDescription": "Chỉ khóa học bản nháp đang hoạt động mới có thể thay đổi chương và bài học.",
+        "contentEyebrow": "Nội dung chương",
+        "lessonsTitle": "{{count}} bài học",
+        "addLesson": "Thêm bài học",
+        "emptyTitle": "Chương chưa có bài học",
+        "emptyDescription": "Thêm video, tài liệu hoặc bài viết để hoàn thiện nội dung.",
+        "lessonMeta": "{{type}} · {{duration}} phút",
+        "lessonMetaNoDuration": "{{type}}",
+        "deleteLessonAria": "Xóa {{title}}",
+        "createLessonDialog": {
+          "title": "Tạo bài học",
+          "confirm": "Tạo và biên soạn"
+        },
+        "editDialog": {
+          "title": "Sửa thông tin chương",
+          "confirm": "Lưu thay đổi"
+        },
+        "deleteLessonDialog": {
+          "title": "Xóa bài học?",
+          "confirm": "Xóa",
+          "description": "Nội dung gắn với bài học cũng sẽ không còn hiển thị."
+        },
+        "deleteDialog": {
+          "title": "Xóa chương?",
+          "confirm": "Xóa chương",
+          "description": "Chương “{{title}}” sẽ bị xóa khỏi khóa học. Hãy chắc chắn bạn không còn cần các bài học bên trong."
+        }
+      },
+      "lesson": {
+        "toasts": {
+          "articleSaved": "Đã lưu nội dung bài viết.",
+          "youtubeSaved": "Đã lưu liên kết YouTube.",
+          "uploadQueued": "Tệp đã được tải lên và đang chờ xử lý.",
+          "informationSaved": "Đã lưu thông tin bài học.",
+          "processingFailed": "Không thể xử lý tệp đã tải lên.",
+          "contentReady": "Nội dung bài học đã sẵn sàng."
+        },
+        "loading": "Đang tải bài học...",
+        "loadError": "Không thể tải bài học",
+        "backToSection": "Quay lại chương",
+        "eyebrow": "Bài học {{order}}",
+        "description": "Thiết lập thông tin và nội dung học tập cho bài học.",
+        "lockedTitle": "Nội dung đang được khóa",
+        "lockedDescription": "Hãy chuyển khóa học đã xuất bản về bản nháp trước khi chỉnh sửa.",
+        "information": {
+          "title": "Thông tin bài học",
+          "description": "Tên, loại nội dung, thứ tự và thời lượng dự kiến.",
+          "save": "Lưu thông tin"
+        },
+        "content": {
+          "title": "Nội dung bài học",
+          "description": "Nội dung chính học viên sẽ truy cập."
+        },
+        "article": {
+          "placeholder": "Viết nội dung bài học bằng Markdown...",
+          "save": "Lưu bài viết"
+        },
+        "video": {
+          "uploadTab": "Tải video lên",
+          "youtubeTab": "Liên kết YouTube",
+          "youtubePlaceholder": "https://www.youtube.com/watch?v=...",
+          "saveYoutube": "Lưu liên kết",
+          "invalidYoutube": "Liên kết YouTube không hợp lệ hoặc thiếu video ID.",
+          "previewTitle": "Xem trước {{title}}",
+          "dropTitle": "Kéo thả video vào đây",
+          "dropHint": "hoặc nhấn để chọn tệp từ thiết bị",
+          "choose": "Chọn video",
+          "formats": "MP4, WebM, MOV, AVI hoặc MKV · Tối đa 500 MB",
+          "unsupported": "Trình duyệt của bạn không hỗ trợ phát video."
+        },
+        "document": {
+          "dropTitle": "Kéo thả tài liệu vào đây",
+          "dropHint": "hoặc nhấn để chọn tệp từ thiết bị",
+          "choose": "Chọn tài liệu",
+          "formats": "PDF, Word, Excel hoặc PowerPoint · Tối đa 50 MB",
+          "current": "Tài liệu hiện tại"
+        },
+        "processing": {
+          "uploading": "Đang tải lên {{percent}}%",
+          "processing": "Đang xử lý nội dung",
+          "waiting": "Đang chờ xử lý"
+        }
+      }
+    },
+    "instructorDashboard": {
+      "eyebrow": "Không gian giảng dạy",
+      "fallbackInstructor": "Giảng viên",
+      "greeting": "Chào {{name}}, hôm nay lớp học thế nào?",
+      "description": "Theo dõi hiệu quả nội dung, học viên, doanh thu và phản hồi trong một không gian làm việc tập trung.",
+      "period": {
+        "label": "Khoảng thời gian thống kê",
+        "placeholder": "Chọn khoảng thời gian",
+        "last7Days": "7 ngày gần nhất",
+        "last30Days": "30 ngày gần nhất",
+        "currentYear": "Năm nay"
+      },
+      "dataNote": "Dữ liệu chỉ bao gồm khóa học và đề thi thuộc sở hữu của tài khoản giảng viên hiện tại.",
+      "updatedAt": "Cập nhật {{value}}",
+      "noComparison": "Chưa có kỳ đối chiếu",
+      "loadError": "Không thể tải dashboard giảng viên",
+      "loadErrorDescription": "Dữ liệu giảng dạy hiện chưa sẵn sàng. Vui lòng kiểm tra kết nối và thử lại.",
+      "retry": "Thử lại",
+      "contentType": { "course": "Khóa học", "exam": "Đề thi" },
+      "kpis": {
+        "content": {
+          "title": "Nội dung đã xuất bản",
+          "description": "{{count}} nội dung đang ở bản nháp"
+        },
+        "students": {
+          "title": "Tổng học viên",
+          "description": "{{count}} lượt ghi danh mới trong kỳ"
+        },
+        "revenue": {
+          "title": "Doanh thu trong kỳ",
+          "change": "{{value}} so với kỳ trước"
+        },
+        "rating": {
+          "title": "Điểm đánh giá",
+          "description": "{{count}} tin nhắn học viên chưa đọc"
+        }
+      },
+      "performance": {
+        "title": "Hiệu quả giảng dạy",
+        "description": "Doanh thu và lượt ghi danh theo khoảng thời gian đã chọn",
+        "current": "Kỳ hiện tại",
+        "comparison": "Kỳ đối chiếu",
+        "chartAria": "Biểu đồ doanh thu và số lượt ghi danh của giảng viên",
+        "pointTitle": "{{revenue}} · {{count}} lượt ghi danh",
+        "footnote": "Số trên mỗi cột là lượt ghi danh · Doanh thu được tính theo giá bán của từng nội dung trong đơn đã thanh toán"
+      },
+      "enrollments": {
+        "title": "Học viên mới gần đây",
+        "description": "Các lượt ghi danh mới nhất trong kỳ đã chọn",
+        "columns": {
+          "student": "Học viên",
+          "content": "Nội dung",
+          "time": "Ngày ghi danh"
+        },
+        "empty": "Chưa có lượt ghi danh mới trong kỳ này."
+      },
+      "topContent": {
+        "title": "Nội dung nổi bật",
+        "description": "Xếp hạng theo doanh thu và lượt ghi danh trong kỳ",
+        "meta": "{{count}} lượt · {{revenue}}",
+        "empty": "Bạn chưa có khóa học hoặc đề thi nào."
+      },
+      "queue": {
+        "title": "Việc cần chú ý",
+        "description": "Tóm tắt nội dung và trao đổi đang chờ xử lý",
+        "draftCourses": "Khóa học bản nháp",
+        "draftExams": "Đề thi bản nháp",
+        "unreadMessages": "Tin nhắn chưa đọc"
+      },
+      "reviews": {
+        "title": "Phản hồi mới từ học viên",
+        "description": "Đánh giá hợp lệ cho nội dung của bạn trong kỳ đã chọn",
+        "empty": "Chưa có đánh giá mới trong kỳ này."
+      },
+      "scopeNote": "Các chỉ số được giới hạn theo quyền sở hữu nội dung của giảng viên đang đăng nhập."
+    },
+    "instructorRevenue": {
+      "eyebrow": "Đánh giá & báo cáo",
+      "title": "Thống kê doanh thu",
+      "description": "Theo dõi doanh thu gộp, đơn hàng và hiệu quả bán khóa học, đề thi của riêng bạn.",
+      "retry": "Thử lại",
+      "loadError": "Không thể tải báo cáo doanh thu",
+      "loadErrorDescription": "Dữ liệu báo cáo hiện chưa sẵn sàng. Vui lòng kiểm tra kết nối và thử lại.",
+      "updating": "Đang cập nhật dữ liệu",
+      "ready": "Dữ liệu đã sẵn sàng",
+      "filters": {
+        "label": "Bộ lọc báo cáo doanh thu",
+        "preset": "Khoảng thời gian",
+        "presetPlaceholder": "Chọn khoảng thời gian",
+        "range": "Từ ngày đến ngày",
+        "fromDate": "Ngày bắt đầu",
+        "toDate": "Ngày kết thúc",
+        "period": "Mức tổng hợp",
+        "periodPlaceholder": "Chọn mức tổng hợp",
+        "presets": {
+          "last7Days": "7 ngày gần nhất",
+          "last30Days": "30 ngày gần nhất",
+          "currentYear": "Năm nay",
+          "allTime": "Toàn thời gian",
+          "custom": "Tùy chỉnh"
+        },
+        "periods": {
+          "daily": "Theo ngày",
+          "weekly": "Theo tuần",
+          "monthly": "Theo tháng"
+        }
+      },
+      "dataNote": {
+        "title": "Phạm vi số liệu:",
+        "description": "Doanh thu được tính theo giá hiện tại của nội dung trong các đơn đã thanh toán và thuộc giảng viên đang đăng nhập. Số liệu này chưa phải thu nhập quyết toán và chưa phân bổ giảm giá voucher."
+      },
+      "kpis": {
+        "revenue": {
+          "title": "Tổng doanh thu gộp",
+          "description": "Khóa học và đề thi trong kỳ"
+        },
+        "orders": {
+          "title": "Đơn đã thanh toán",
+          "description": "Số đơn hàng riêng biệt"
+        },
+        "enrollments": {
+          "title": "Tổng lượt ghi danh",
+          "description": "{{courses}} khóa học · {{exams}} đề thi"
+        },
+        "average": {
+          "title": "Trung bình mỗi đơn",
+          "description": "Doanh thu gộp trên đơn đã thanh toán"
+        }
+      },
+      "chart": {
+        "title": "Xu hướng doanh thu",
+        "description": "So sánh đóng góp từ khóa học và đề thi theo kỳ",
+        "ariaLabel": "Biểu đồ doanh thu khóa học và đề thi của giảng viên",
+        "course": "Khóa học",
+        "exam": "Đề thi",
+        "orders": "Đơn hàng",
+        "week": "T{{week}}/{{year}}",
+        "empty": "Chưa phát sinh doanh thu trong khoảng thời gian này.",
+        "footnote": "Số bên dưới mỗi cột là số đơn đã thanh toán trong kỳ tương ứng."
+      },
+      "top": {
+        "title": "Nội dung dẫn đầu",
+        "description": "Xếp hạng theo doanh thu trong khoảng thời gian đã chọn",
+        "course": "Khóa học nổi bật",
+        "exam": "Đề thi nổi bật",
+        "courseEmpty": "Chưa có doanh thu khóa học",
+        "examEmpty": "Chưa có doanh thu đề thi"
+      },
+      "details": {
+        "title": "Hiệu quả theo nội dung",
+        "description": "Phân tích lượt ghi danh và doanh thu của từng sản phẩm",
+        "searchLabel": "Tìm kiếm nội dung",
+        "searchPlaceholder": "Tìm theo tên nội dung",
+        "empty": "Chưa có dữ liệu doanh thu cho loại nội dung này.",
+        "noResults": "Không tìm thấy nội dung phù hợp.",
+        "tabs": {
+          "courses": "Khóa học",
+          "exams": "Đề thi",
+          "coursesCount": "Khóa học ({{count}})",
+          "examsCount": "Đề thi ({{count}})"
+        },
+        "sort": {
+          "label": "Sắp xếp nội dung",
+          "placeholder": "Chọn cách sắp xếp",
+          "revenue": "Doanh thu cao nhất",
+          "enrollments": "Ghi danh nhiều nhất",
+          "title": "Tên A–Z"
+        },
+        "columns": {
+          "content": "Nội dung",
+          "price": "Giá hiện tại",
+          "enrollments": "Lượt ghi danh",
+          "average": "Trung bình/lượt",
+          "revenue": "Doanh thu"
+        }
+      },
+      "export": {
+        "action": "Xuất CSV",
+        "section": "Nhóm dữ liệu",
+        "summary": "Tổng quan",
+        "metric": "Chỉ số",
+        "value": "Giá trị",
+        "period": "Kỳ",
+        "courseRevenue": "Doanh thu khóa học",
+        "examRevenue": "Doanh thu đề thi",
+        "totalRevenue": "Tổng doanh thu",
+        "orders": "Đơn hàng",
+        "type": "Loại nội dung",
+        "id": "Mã",
+        "content": "Tên nội dung",
+        "price": "Giá hiện tại",
+        "enrollments": "Lượt ghi danh"
+      }
+    },
     "adminUsers": {
       "title": "Quản lý người dùng",
       "description": "Theo dõi tài khoản, xem vai trò và cập nhật thông tin hoặc trạng thái người dùng trong hệ thống.",
@@ -453,6 +1113,7 @@
         "firstName": "Nhập tên",
         "lastName": "Nhập họ",
         "email": "Nhập địa chỉ email",
+        "dateOfBirth": "Chọn ngày sinh",
         "address": "Nhập địa chỉ (không bắt buộc)",
         "password": "Nhập mật khẩu",
         "newPassword": "Nhập mật khẩu mới (không bắt buộc)",
@@ -621,6 +1282,14 @@
       },
       "add": "Thêm mới",
       "searchPlaceholder": "Tìm danh mục",
+      "placeholders": {
+        "code": "Nhập mã danh mục",
+        "name": "Nhập tên danh mục",
+        "description": "Nhập mô tả (không bắt buộc)",
+        "sortOrder": "Nhập thứ tự hiển thị",
+        "icon": "Nhập tên hoặc mã biểu tượng",
+        "color": "Nhập mã màu, ví dụ #7c3aed"
+      },
       "total": "{{total}} bản ghi",
       "loadError": "Không thể tải danh sách danh mục.",
       "detailError": "Không thể tải chi tiết danh mục.",
@@ -665,6 +1334,51 @@
         "nameRequired": "Vui lòng nhập tên.",
         "nameTooLong": "Tên không được quá 255 ký tự.",
         "sortOrder": "Thứ tự phải là số nguyên không âm."
+      }
+    },
+    "adminCourses": {
+      "status": {
+        "pendingReview": "Chờ duyệt",
+        "published": "Đã xuất bản",
+        "draft": "Bản nháp",
+        "archived": "Đã lưu trữ",
+        "disabled": "Vô hiệu hóa"
+      },
+      "toasts": {
+        "approved": "Khóa học đã được phê duyệt và xuất bản.",
+        "rejected": "Đã trả khóa học về bản nháp.",
+        "activated": "Đã kích hoạt khóa học.",
+        "deactivated": "Đã vô hiệu hóa khóa học."
+      },
+      "eyebrow": "Kiểm soát chất lượng nội dung",
+      "title": "Quản lý khóa học",
+      "description": "Duyệt nội dung trước khi xuất bản và kiểm soát trạng thái hoạt động trên toàn hệ thống.",
+      "searchPlaceholder": "Tìm theo tên khóa học",
+      "loadError": "Không thể tải danh sách kiểm duyệt",
+      "empty": "Không có khóa học trong trạng thái này",
+      "missingDescription": "Chưa có mô tả",
+      "counts": {
+        "sections": "{{count}} chương",
+        "lessons": "{{count}} bài học"
+      },
+      "review": {
+        "title": "Hồ sơ kiểm duyệt khóa học",
+        "instructor": "Giảng viên",
+        "price": "Giá",
+        "structure": "Cấu trúc",
+        "structureValue": "{{sections}} chương / {{lessons}} bài",
+        "submittedAt": "Gửi duyệt"
+      },
+      "rejection": {
+        "label": "Lý do từ chối",
+        "required": "Vui lòng nêu lý do cụ thể",
+        "placeholder": "Nêu rõ nội dung cần giảng viên điều chỉnh..."
+      },
+      "actions": {
+        "activate": "Kích hoạt",
+        "deactivate": "Vô hiệu hóa",
+        "reject": "Từ chối",
+        "approve": "Phê duyệt & xuất bản"
       }
     },
     "adminCourseTypes": {
@@ -729,13 +1443,16 @@
       "formTitle": "Hồ sơ cơ bản",
       "formDescription": "Những thông tin này được lưu trong hồ sơ cá nhân của bạn.",
       "fullName": "Họ và tên",
+      "fullNamePlaceholder": "Nhập họ và tên",
       "dateOfBirth": "Ngày sinh",
+      "dateOfBirthPlaceholder": "Chọn ngày sinh",
       "gender": "Giới tính",
       "genderPlaceholder": "Chọn giới tính",
       "genderMale": "Nam",
       "genderFemale": "Nữ",
       "genderOther": "Khác",
       "address": "Địa chỉ",
+      "addressPlaceholder": "Nhập địa chỉ",
       "province": "Tỉnh / Thành phố",
       "provincePlaceholder": "Chọn tỉnh / thành phố",
       "ward": "Phường / Xã",
@@ -923,7 +1640,10 @@
         "label": "EDUMY qua những con số",
         "courses": { "value": "24/7", "label": "Chủ động thời gian học" },
         "learners": { "value": "3 bước", "label": "Bắt đầu thật đơn giản" },
-        "instructors": { "value": "Mọi nơi", "label": "Học tập không giới hạn" },
+        "instructors": {
+          "value": "Mọi nơi",
+          "label": "Học tập không giới hạn"
+        },
         "satisfaction": { "value": "Một nơi", "label": "Học và phát triển" }
       },
       "benefits": {
@@ -1047,7 +1767,9 @@
         "examMeta": "{{duration}} phút · {{questions}} câu hỏi",
         "removeCourse": "Xóa khóa học {{title}} khỏi giỏ hàng",
         "removeExam": "Xóa đề thi {{title}} khỏi giỏ hàng",
-        "removeUnavailable": "Tính năng xóa khỏi giỏ hàng sẽ sớm được cập nhật"
+        "removing": "Đang xóa khỏi giỏ hàng...",
+        "removed": "Đã xóa {{title}} khỏi giỏ hàng",
+        "removePendingPayment": "Không thể thay đổi giỏ hàng khi đơn thanh toán đang chờ xử lý"
       },
       "summary": {
         "label": "Tóm tắt đơn hàng",
@@ -1427,6 +2149,7 @@
       },
       "search": "Tìm kiếm khóa học, kỹ năng...",
       "sort": "Sắp xếp",
+      "sortPlaceholder": "Chọn cách sắp xếp",
       "sortNewest": "Mới nhất",
       "sortOldest": "Cũ nhất",
       "sortPriceAsc": "Giá tăng dần",
@@ -1438,6 +2161,7 @@
       "subjects": "Môn học",
       "allSubjects": "Tất cả",
       "priceLevel": "Mức giá",
+      "pricePlaceholder": "Chọn mức giá",
       "allPrices": "Tất cả mức giá",
       "priceLt500": "Dưới 500K",
       "price500To1m": "500K - 1 triệu",
@@ -1485,6 +2209,90 @@
         "ratingValue": "{{value}} ({{count}} đánh giá)",
         "durationValue": "{{value}} phút",
         "curriculum": "Nội dung khóa học"
+      }
+    },
+    "typography": {
+      "eyebrow": "EDUMY DESIGN SYSTEM",
+      "title": "Nền tảng giao diện dùng chung",
+      "description": "Trang tham chiếu trực quan cho màu sắc, typography, form control và component dùng chung. Mọi trạng thái tại đây đều chạy bằng component thật của dự án.",
+      "navigation": "Điều hướng design system",
+      "sections": {
+        "colors": {
+          "title": "Màu sắc",
+          "description": "Primitive palette và semantic token được đọc trực tiếp từ design token TypeScript. Ưu tiên semantic token trong feature code."
+        },
+        "typography": {
+          "title": "Typography",
+          "description": "Font Inter, thang heading và body chính thức của EDUMY với size, line-height và weight tương ứng."
+        },
+        "buttons": {
+          "title": "Button",
+          "description": "Các appearance, trạng thái và cách dùng icon/badge của Button dùng chung."
+        },
+        "forms": {
+          "title": "Form controls",
+          "description": "Wrapper Ant Design giữ nguyên props, behavior và accessibility, đồng thời nhận token giao diện từ ConfigProvider."
+        },
+        "components": {
+          "title": "Shared components",
+          "description": "Các thành phần điều hướng và hiển thị dữ liệu có thể tái sử dụng giữa nhiều feature."
+        },
+        "feedback": {
+          "title": "Overlay và feedback",
+          "description": "Mở component thật để kiểm tra focus, keyboard, overlay, animation và trạng thái thông báo."
+        }
+      },
+      "demo": {
+        "component": "Component",
+        "source": "Nguồn",
+        "status": "Trạng thái",
+        "ready": "Sẵn sàng",
+        "primary": "Chính",
+        "secondary": "Phụ",
+        "outline": "Viền",
+        "native": "Mặc định antd",
+        "disabled": "Đã vô hiệu hóa",
+        "loading": "Đang tải",
+        "notifications": "Thông báo",
+        "search": "Tìm kiếm",
+        "inputPlaceholder": "Nhập nội dung",
+        "numberInput": "Nhập giá trị số",
+        "withPrefix": "Input có prefix icon",
+        "password": "Nhập mật khẩu",
+        "searchPlaceholder": "Tìm kiếm khóa học",
+        "errorState": "Trạng thái lỗi",
+        "disabledState": "Không thể chỉnh sửa",
+        "textArea": "Nội dung nhiều dòng",
+        "otp": "Mã xác thực một lần",
+        "student": "Học viên",
+        "instructor": "Giảng viên",
+        "selectPlaceholder": "Nhập để tìm và chọn vai trò",
+        "multiSelect": "Nhập để tìm và chọn nhiều kỹ năng",
+        "pickDate": "Chọn ngày",
+        "startDate": "Ngày bắt đầu",
+        "endDate": "Ngày kết thúc",
+        "checkbox": "Nhận cập nhật khóa học",
+        "appSwitch": "AppSwitch từ antd",
+        "legacySwitch": "ToggleSwitch tùy biến",
+        "breadcrumb": "Vị trí trang preview",
+        "home": "Trang chủ",
+        "overview": "Tổng quan",
+        "tabOverview": "Nội dung tổng quan của component và các trường hợp sử dụng chính.",
+        "tabApi": "Props của wrapper kế thừa trực tiếp component Ant Design tương ứng.",
+        "tabAccessibility": "Giữ nguyên keyboard interaction, focus management và ARIA behavior của antd.",
+        "courses": "Khóa học",
+        "learners": "Học viên",
+        "completion": "Hoàn thành",
+        "openDialog": "Mở dialog",
+        "openDrawer": "Mở drawer",
+        "success": "Toast thành công",
+        "error": "Toast lỗi",
+        "successToast": "Component đã hoạt động đúng.",
+        "errorToast": "Đây là trạng thái lỗi dùng để preview.",
+        "dialogTitle": "Preview dialog",
+        "dialogBody": "Dialog sử dụng typography, màu sắc và action mặc định của design system.",
+        "drawerTitle": "Preview drawer",
+        "drawerBody": "Drawer giữ nguyên focus management và thao tác đóng của Ant Design."
       }
     },
     "notFound": {

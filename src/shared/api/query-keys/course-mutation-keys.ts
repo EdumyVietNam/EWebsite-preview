@@ -27,6 +27,10 @@ export const courseMutationKeys = {
     completeSection: () =>
       [...resource('course-progress'), 'complete-section'] as const,
   },
+  enrollments: {
+    removeCartItem: () =>
+      [...resource('enrollments'), 'remove-cart-item'] as const,
+  },
   examAttempts: {
     delete: () => [...resource('exam-attempts'), 'delete'] as const,
   },

@@ -91,6 +91,7 @@ export const useRegister = (
   })
 
   return {
+    control,
     errors,
     isAuthenticated: sessionStatus === 'authenticated',
     isPending: registerMutation.isPending,

@@ -5,6 +5,7 @@ import type { UpdateChatReadRequest } from '@/entities/dtos/update-chat-read-req
 import { chatApi } from '@/entities/apis/system-module/chat.api'
 import { systemMutationKeys } from '@/shared/api/query-keys/system-mutation-keys'
 import { systemQueryKeys } from '@/shared/api/query-keys/system-query-keys'
+import { PAGINATION_CONFIG } from '@/shared/constants/pagination'
 import type { PagingRequest } from '@/shared/types/paging-request'
 import { invalidateKeys, type IdPayload } from '@/entities/queries/shared'
 
@@ -26,7 +27,10 @@ export const chatQueryOptions = {
     queryFn: ({ signal }) => chatApi.getById(id, { signal }),
     enabled: id > 0,
   }),
-  getMessages: ({ conversationId, pageSize = 30 }: ChatMessagesParams) =>
+  getMessages: ({
+    conversationId,
+    pageSize = PAGINATION_CONFIG.pageSize.messages,
+  }: ChatMessagesParams) =>
     infiniteQueryOptions({
       queryKey: systemQueryKeys.chatMessages(conversationId, pageSize),
       queryFn: ({ pageParam, signal }) =>

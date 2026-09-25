@@ -26,7 +26,7 @@ src/
 │   ├── types/            # ApiResponse, PagingRequest, PagingResponse
 │   └── stores/           # Auth store (token storage)
 ├── entities/
-│   ├── apis/             # API services (31 files, theo từng module)
+│   ├── apis/             # API services (39 files, theo từng controller)
 │   ├── queries/          # React Query options (query + mutation)
 │   ├── dtos/             # Request/Response types (61 files)
 │   └── viewmodels/       # Response view model types

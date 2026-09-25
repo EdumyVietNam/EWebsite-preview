@@ -33,14 +33,14 @@ owner of the shared database schema.
 
 ## API coverage
 
-The frontend declares 171 active application endpoints across 31 controllers:
+The frontend declares 222 active application endpoints across 39 controllers:
 
 | Gateway module | Controllers | Endpoints |
 | --- | ---: | ---: |
-| `authen-module` | 3 | 13 |
-| `course-module` | 12 | 72 |
-| `payment-module` | 1 | 3 |
-| `system-module` | 15 | 83 |
+| `authen-module` | 4 | 24 |
+| `course-module` | 12 | 77 |
+| `payment-module` | 3 | 13 |
+| `system-module` | 20 | 108 |
 
 File uploads use `FormData` and leave multipart boundary generation to the
 browser. Template downloads request `Blob` payloads. Authentication API methods
@@ -65,6 +65,12 @@ authoritative.
 
 ## Confirmed backend drift
 
+- `SystemDashboardController` là endpoint tổng hợp read-only thuộc System
+  Management, dùng chung database cho Identity, Course/Exam và Payment. Endpoint
+  yêu cầu policy `AdminOrMaintainer`; doanh thu chỉ lấy đơn `Paid`, còn role
+  distribution phân loại mỗi tài khoản theo vai trò có quyền cao nhất để tránh
+  đếm trùng.
+
 - System `MediaType.Other` is `3`; Course adds `Image = 3` and moves `Other` to
   `4`. Database models use the System value set.
 - System `JobType` contains Email, AvatarUpload, and DocumentUpload. Course has
@@ -82,20 +88,22 @@ authoritative.
   Their response types intentionally preserve this nested shape.
 - Authentication `GoogleController` now uses `[Route("[controller]")]`; its
   web login action is exposed as `POST /Google/web/Login`.
-- `CourseController.Disable` uses the absolute template
-  `[HttpDelete("/[action]/{id}")]`, bypassing the module/controller prefix. It is
-  intentionally not exposed until the backend route is corrected.
+- `CourseController.Disable` now uses the module-relative route
+  `DELETE /api/v2/Course/Disable/:id` and is exposed by `courseApi.disable`.
+- The grading-rule controller route is `/api/v2/GradingRule`, not
+  `/api/v2/CatGradingRule`; the frontend keeps the domain-facing
+  `catGradingRuleApi` name but uses the controller route on the wire.
 
 ## Excluded backend-only contracts
 
 - Internal `PushNotificationRequest` copies used for service-to-service calls.
-- `SePayWebhookResp` and webhook-only anonymous responses.
+- `SePayWebhookResp` and webhook-only anonymous responses/actions.
 - Payment `VoucherValidateResult`, which is only used by a private controller
   helper.
 - Authentication instructor-request/user-document contracts that currently have
   no public controller action, plus internal `JwtVM` and `TokenResult`.
 - DbContext, migrations, initialization classes, weather/test controllers, and
-  commented-out video endpoints.
+  the fully commented-out video controller.
 
 ## Security finding
 

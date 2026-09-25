@@ -51,7 +51,7 @@ Có thể dùng token trực tiếp qua Tailwind, ví dụ `bg-primary-500`,
 `text-neutral-600`, `border-border-default`, hoặc qua TypeScript:
 
 ```ts
-import { ColorTokens, TypographyTokens } from "@/shared/constants";
+import { ColorTokens, TypographyTokens } from "@/shared/constants/design-tokens";
 ```
 
 Font Inter được tải từ Google Fonts trong `index.html`, với weight 400 và 700.

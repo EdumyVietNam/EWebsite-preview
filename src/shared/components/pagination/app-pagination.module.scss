@@ -1,0 +1,36 @@
+@use "@/app/styles/variables" as *;
+
+.container {
+  display: flex;
+  min-width: 0;
+  flex: none;
+  justify-content: center;
+  margin-top: 1.25rem;
+}
+
+.pagination {
+  max-width: 100%;
+  font-family: $font-sans;
+  font-size: $font-size-body-small;
+
+  :global(.ant-pagination-total-text) {
+    margin-inline-end: auto;
+    color: $color-text-secondary;
+  }
+
+  :global(.ant-pagination-item),
+  :global(.ant-pagination-prev),
+  :global(.ant-pagination-next) {
+    border-radius: 0.5rem;
+  }
+
+  :global(.ant-pagination-item-active) {
+    border-color: $color-primary-500;
+    background: $color-primary-50;
+  }
+}
+
+@media (max-width: $breakpoint-sm) {
+  .container { overflow-x: auto; justify-content: flex-start; padding-bottom: 0.25rem; }
+  .pagination :global(.ant-pagination-total-text) { display: none; }
+}

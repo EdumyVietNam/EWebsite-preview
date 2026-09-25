@@ -1,9 +1,11 @@
-import type { ChangeEvent, FC } from 'react'
+import { useId, type FC } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
+import { AppSelect } from '@/shared/components/select/app-select'
 import { SP_CONSTANT } from '@/shared/constants/localize'
 import { useTranslationCustom } from '@/shared/hooks/use-translation-custom'
 import { buildLocalizedPath, getUrlLanguage } from '@/shared/lib/i18n/locale-path'
 import { SupportedLanguage, type SupportedLanguage as Language } from '@/shared/lib/i18n/languages'
+import styles from './language-switcher.module.scss'
 
 export const LanguageSwitcher: FC = () => {
   const { t } = useTranslationCustom({
@@ -12,29 +14,34 @@ export const LanguageSwitcher: FC = () => {
   const location = useLocation()
   const navigate = useNavigate()
   const language = getUrlLanguage(location.pathname)
+  const labelId = useId()
 
-  const handleChange = (event: ChangeEvent<HTMLSelectElement>) => {
-    const nextLanguage = event.target.value as Language
+  const handleChange = (nextLanguage: Language) => {
     const pathname = buildLocalizedPath(nextLanguage, location.pathname)
     navigate(`${pathname}${location.search}${location.hash}`)
   }
 
   return (
-    <label className="flex items-center gap-2 text-sm text-text-secondary">
-      <span>{t('label')}</span>
-      <select
-        aria-label={t('label')}
-        className="rounded-md border border-border-default bg-surface-default px-2 py-1 outline-none focus:border-border-focus"
+    <div className={styles.root}>
+      <span id={labelId}>{t('label')}</span>
+      <AppSelect<Language>
+        aria-labelledby={labelId}
+        className={styles.select}
         onChange={handleChange}
+        options={[
+          {
+            label: t('vietnamese'),
+            value: SupportedLanguage.Vietnamese,
+          },
+          {
+            label: t('english'),
+            value: SupportedLanguage.English,
+          },
+        ]}
+        placeholder={t('placeholder')}
+        showSearch={false}
         value={language ?? SupportedLanguage.Vietnamese}
-      >
-        <option value={SupportedLanguage.Vietnamese}>
-          {t('vietnamese')}
-        </option>
-        <option value={SupportedLanguage.English}>
-          {t('english')}
-        </option>
-      </select>
-    </label>
+      />
+    </div>
   )
 }

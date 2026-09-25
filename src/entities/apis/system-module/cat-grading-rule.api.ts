@@ -8,7 +8,7 @@ import type { PagingRequest } from "@/shared/types/paging-request";
 import type { PagingResponse } from "@/shared/types/paging-response";
 
 const request = createApiRequester(systemApiClient);
-const path = "/api/v2/CatGradingRule";
+const path = "/api/v2/GradingRule";
 
 export const catGradingRuleApi = {
   getActive: (options?: ApiCallOptions) =>

@@ -14,6 +14,7 @@ export const RouteTitleKey = {
   Home: "home",
   Cart: "cart",
   HelpCenter: "helpCenter",
+  Typography: "typography",
   Instructors: "instructors",
   Courses: "courses",
   CourseDetail: "courseDetail",
@@ -49,6 +50,15 @@ export const RouteTitleKey = {
   AdminTags: "adminTags",
   AdminVoucherTypes: "adminVoucherTypes",
   Teaching: "teaching",
+  InstructorRevenue: "instructorRevenue",
+  InstructorCourses: "instructorCourses",
+  InstructorDraftCourses: "instructorDraftCourses",
+  InstructorPublishedCourses: "instructorPublishedCourses",
+  InstructorCourseCreate: "instructorCourseCreate",
+  InstructorCourseBuilder: "instructorCourseBuilder",
+  InstructorCourseSection: "instructorCourseSection",
+  InstructorCourseLesson: "instructorCourseLesson",
+  AdminCourses: "adminCourses",
   NotFound: "notFound",
 } as const;
 

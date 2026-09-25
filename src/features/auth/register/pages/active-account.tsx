@@ -3,6 +3,7 @@ import { useMutation } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
 import { authMutationOptions } from '@/entities/queries/authen-module/auth.query'
 import { getApiError } from '@/shared/api/api-error'
+import { Button } from '@/shared/components/button/button'
 import { SP_CONSTANT } from '@/shared/constants/localize'
 import { useLocaleRouter } from '@/shared/hooks/use-locale-router'
 import { useTranslationCustom } from '@/shared/hooks/use-translation-custom'
@@ -65,9 +66,9 @@ const ActiveAccountPage = () => {
             <h1>{t('errorTitle')}</h1>
             <p>{errorMessage}</p>
             {!isMissingToken && (
-              <button className={styles.outlineButton} type="button" onClick={retry}>
+              <Button appearance="outline" className={styles.outlineButton} onClick={retry}>
                 {t('retry')}
-              </button>
+              </Button>
             )}
             <p className={styles.backHint}>
               <Link to={buildPath('/login')}>{t('backToLogin')}</Link>

@@ -1,0 +1,11 @@
+@use '@/app/styles/variables' as *;
+
+.optionCheckbox {
+  margin: 0;
+  pointer-events: none;
+
+  :global(.ant-checkbox-checked .ant-checkbox-inner) {
+    border-color: $color-primary-400;
+    background: $color-primary-400;
+  }
+}

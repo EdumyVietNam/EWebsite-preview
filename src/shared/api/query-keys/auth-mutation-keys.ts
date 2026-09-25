@@ -14,6 +14,7 @@ export const authMutationKeys = {
   logout: () => [...root, 'logout'] as const,
   changePassword: () => [...root, 'change-password'] as const,
   updateUser: () => [...root, 'users', 'update'] as const,
+  hardDeleteUser: () => [...root, 'users', 'hard-delete'] as const,
   createRole: () => [...root, 'roles', 'create'] as const,
   updateRole: () => [...root, 'roles', 'update'] as const,
   deleteRole: () => [...root, 'roles', 'delete'] as const,

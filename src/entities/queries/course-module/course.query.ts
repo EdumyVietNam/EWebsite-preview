@@ -47,6 +47,18 @@ export const courseQueryOptions = {
       queryFn: ({ signal }) => courseApi.getById(id, { signal }),
       enabled: id > 0,
     }),
+  getInstructorById: (id: number) =>
+    queryOptions({
+      queryKey: courseQueryKeys.instructorCourseDetail(id),
+      queryFn: ({ signal }) => courseApi.getInstructorById(id, { signal }),
+      enabled: id > 0,
+    }),
+  getReadiness: (id: number, enabled = true) =>
+    queryOptions({
+      queryKey: courseQueryKeys.courseReadiness(id),
+      queryFn: ({ signal }) => courseApi.getReadiness(id, { signal }),
+      enabled: enabled && id > 0,
+    }),
 } as const
 
 export const courseMutationOptions = {
@@ -124,7 +136,7 @@ export const courseMutationOptions = {
         invalidateKeys(
           queryClient,
           courseQueryKeys.courses(),
-          courseQueryKeys.courseDetail(input.courseId),
+          courseQueryKeys.courseDetail(input.id),
         ),
     }),
   uploadDocument: (queryClient: QueryClient) =>

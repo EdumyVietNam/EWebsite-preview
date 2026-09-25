@@ -57,6 +57,7 @@ const RegisterPage = () => {
     [t, today],
   )
   const {
+    control,
     errors,
     isAuthenticated,
     isPending,
@@ -79,6 +80,7 @@ const RegisterPage = () => {
     <main className={styles.page}>
       <AuthPageHeader />
       <RegisterForm
+        control={control}
         errors={errors}
         isPending={isPending}
         isProvinceError={provinceQuery.isError}

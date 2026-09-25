@@ -8,7 +8,6 @@
 .skeletonCard { padding: 1rem; border: 1px solid $color-border-default; border-radius: 1rem; background: $color-surface-card; }
 .skeletonImage { width: 100% !important; height: 10rem !important; }
 .state { display: grid; justify-items: center; gap: 1rem; padding: 3rem 1rem; border: 1px solid $color-border-default; border-radius: 1rem; background: $color-surface-card; text-align: center; }
-.pagination { display: flex; justify-content: center; margin-top: 1.75rem; }
 @media (max-width: 1280px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 960px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .grid { grid-template-columns: minmax(0, 1fr); } .stats { width: 100%; div { flex: 1; } } }

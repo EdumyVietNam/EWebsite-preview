@@ -1,0 +1,231 @@
+@use "@/app/styles/variables" as *;
+
+.page {
+  display: grid;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 76rem;
+  margin: 0 auto;
+}
+
+.header,
+.lessonHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.headerActions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+.header {
+  padding: 1.5rem;
+  border: 1px solid $color-border-default;
+  border-radius: 1rem;
+  background: $color-surface-card;
+  box-shadow: 0 0.5rem 1.5rem rgba($color-neutral-900, 0.04);
+
+  > div > span {
+    color: $color-primary-600;
+    font-size: 0.75rem;
+    font-weight: $font-weight-bold;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    margin: 0.35rem 0;
+    color: $color-text-primary;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    line-height: 1.2;
+  }
+
+  p {
+    margin: 0;
+    color: $color-text-secondary;
+    font-size: $font-size-body-small;
+  }
+}
+
+.addButton.addButton:global(.ant-btn) {
+  min-width: 9.5rem;
+  border-color: $color-primary-700;
+  background: $color-primary-700;
+  box-shadow: 0 0.35rem 0.875rem rgba($color-primary-700, 0.24);
+  color: $color-neutral-0;
+
+  svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    color: $color-neutral-0;
+  }
+
+  &:hover:not(:disabled):not(:global(.ant-btn-disabled)) {
+    border-color: $color-primary-800;
+    background: $color-primary-800;
+    box-shadow: 0 0.5rem 1rem rgba($color-primary-700, 0.3);
+    color: $color-neutral-0;
+  }
+}
+
+.lessonHeader {
+  align-items: end;
+
+  h2 {
+    margin: 0.25rem 0 0;
+    color: $color-text-primary;
+    font-size: $font-size-heading-5;
+  }
+
+  span {
+    color: $color-primary-600;
+    font-size: 0.75rem;
+    font-weight: $font-weight-bold;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+}
+
+.lessons {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.lesson {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid $color-border-default;
+  border-radius: 0.875rem;
+  background: $color-surface-card;
+  box-shadow: 0 0.25rem 0.75rem rgba($color-neutral-900, 0.025);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    transform 0.2s;
+
+  &:hover {
+    border-color: $color-primary-300;
+    box-shadow: 0 0.5rem 1rem rgba($color-neutral-900, 0.06);
+    transform: translateY(-1px);
+  }
+
+  > button:first-child {
+    display: grid;
+    min-width: 0;
+    flex: 1;
+    grid-template-columns: 2.5rem minmax(0, 1fr) auto 1.25rem;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 1rem;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    font: inherit;
+    text-align: left;
+
+    &:focus-visible {
+      outline: 2px solid $color-border-focus;
+      outline-offset: -2px;
+    }
+
+    > span {
+      display: grid;
+      width: 2.35rem;
+      height: 2.35rem;
+      place-items: center;
+      border-radius: 0.65rem;
+      background: $color-primary-50;
+      color: $color-primary-700;
+      font-size: $font-size-body-small;
+      font-weight: $font-weight-bold;
+    }
+
+    > div {
+      display: grid;
+      min-width: 0;
+      gap: 0.2rem;
+    }
+
+    strong,
+    small {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    strong {
+      color: $color-text-primary;
+    }
+
+    small {
+      color: $color-text-secondary;
+      font-size: 0.8125rem;
+    }
+
+    > svg {
+      width: 1rem;
+      color: $color-primary-500;
+    }
+  }
+
+  > :global(.ant-btn) {
+    flex: 0 0 auto;
+    margin-right: 0.625rem;
+  }
+}
+
+.statusTag {
+  justify-self: end;
+}
+
+.state {
+  padding: 4rem 1rem;
+  border: 1px dashed $color-border-default;
+  border-radius: 1rem;
+  background: $color-surface-card;
+  color: $color-text-secondary;
+  text-align: center;
+
+  p {
+    color: $color-text-secondary;
+  }
+}
+
+@media (max-width: 700px) {
+  .header,
+  .lessonHeader {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .header {
+    padding: 1.25rem;
+  }
+
+  .headerActions {
+    justify-content: flex-start;
+  }
+
+  .lessonHeader :global(.ant-btn) {
+    width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  .lesson > button:first-child {
+    grid-template-columns: 2.5rem minmax(0, 1fr) 1rem;
+    gap: 0.65rem;
+    padding: 0.875rem;
+
+    > :global(.ant-tag) {
+      display: none;
+    }
+  }
+}

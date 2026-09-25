@@ -1,7 +1,8 @@
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { Button, Grid, Layout, Menu, Typography } from "antd";
+import { Grid, Layout, Menu, Typography } from "antd";
 import { AppBreadcrumb } from "@/shared/components/breadcrumb/app-breadcrumb";
+import { Button } from "@/shared/components/button/button";
 import { Drawer } from "@/shared/components/drawer/drawer";
 import { LanguageSwitcher } from "@/shared/components/language/change-language/ui/language-switcher";
 import { SP_CONSTANT } from "@/shared/constants/localize";
@@ -86,10 +87,10 @@ export const DashboardShell = ({
         <Layout.Header className={styles.header}>
           <div className={styles.headerStart}>
             <Button
+              appearance="icon"
               aria-label={
                 isDesktop && !collapsed ? t("closeMenu") : t("openMenu")
               }
-              type="text"
               onClick={() =>
                 isDesktop
                   ? setCollapsed((value) => !value)

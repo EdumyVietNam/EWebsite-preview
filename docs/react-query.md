@@ -140,9 +140,11 @@ Với string identifier dùng `value.length > 0` sau khi normalization nếu c�
 ## Pagination
 
 ```tsx
+import { PAGINATION_CONFIG } from '@/shared/constants/pagination'
+
 const filters = {
   pageNumber,
-  pageSize: 20,
+  pageSize: PAGINATION_CONFIG.pageSize.default,
   keyword: keyword || null,
 }
 
@@ -159,8 +161,13 @@ params nếu trạng thái cần bookmark/share/back-forward.
 ## Infinite query cho chat
 
 ```tsx
+import { PAGINATION_CONFIG } from '@/shared/constants/pagination'
+
 const messages = useInfiniteQuery(
-  chatQueryOptions.getMessages({ conversationId, pageSize: 30 }),
+  chatQueryOptions.getMessages({
+    conversationId,
+    pageSize: PAGINATION_CONFIG.pageSize.messages,
+  }),
 )
 
 const pages = messages.data?.pages ?? []

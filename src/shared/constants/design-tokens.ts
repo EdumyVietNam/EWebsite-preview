@@ -143,3 +143,22 @@ export const TypographyTokens = {
 } as const
 
 export type TypographyTokens = typeof TypographyTokens
+
+export const ControlTokens = {
+  height: {
+    small: 34,
+    medium: 42,
+    large: 48,
+  },
+  borderRadius: 12,
+  focusRingWidth: 3,
+  paddingInline: 14,
+  switch: {
+    height: 24,
+    heightSmall: 20,
+    minWidth: 44,
+    minWidthSmall: 36,
+  },
+} as const
+
+export type ControlTokens = typeof ControlTokens

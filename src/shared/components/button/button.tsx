@@ -44,7 +44,9 @@ export const Button = forwardRef<
       {...props}
       ref={ref}
       htmlType={htmlType}
-      className={[appearanceClass, className].filter(Boolean).join(' ')}
+      className={[styles.button, appearanceClass, className]
+        .filter(Boolean)
+        .join(' ')}
     >
       {children}
       {showBadge && (

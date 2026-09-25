@@ -1,0 +1,20 @@
+@use "@/app/styles/variables" as *;
+
+.button.button:global(.ant-btn) {
+  width: fit-content;
+  height: auto;
+  min-height: 0;
+  padding: 0.35rem 0.25rem;
+  color: $color-primary-600;
+  font-size: $font-size-body-small;
+  font-weight: $font-weight-bold;
+
+  svg {
+    width: 1rem;
+  }
+
+  &:hover:not(:disabled):not(:global(.ant-btn-disabled)) {
+    background: $color-primary-50;
+    color: $color-primary-700;
+  }
+}
