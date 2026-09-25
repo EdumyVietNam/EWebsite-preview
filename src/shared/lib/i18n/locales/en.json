@@ -1898,6 +1898,7 @@
         "notifications": "Notifications",
         "search": "Search",
         "inputPlaceholder": "Enter content",
+        "numberInput": "Enter a numeric value",
         "withPrefix": "Input with prefix icon",
         "password": "Enter password",
         "searchPlaceholder": "Search courses",

@@ -6,6 +6,7 @@ import { AppDatePicker } from "@/shared/components/date-picker/app-date-picker";
 import { Dialog } from "@/shared/components/dialog/dialog";
 import { Drawer } from "@/shared/components/drawer/drawer";
 import { AppInput } from "@/shared/components/input/app-input";
+import { AppInputNumber } from "@/shared/components/input-number/app-input-number";
 import { MetricCard } from "@/shared/components/metric-card/metric-card";
 import { AppPagination } from "@/shared/components/pagination/app-pagination";
 import { AppRadio } from "@/shared/components/radio/app-radio";
@@ -81,9 +82,15 @@ interface PreviewRow {
 
 const previewRows: PreviewRow[] = [
   { key: "1", component: "AppInput", source: "antd/Input", status: "" },
-  { key: "2", component: "AppSelect", source: "antd/Select", status: "" },
   {
-    key: "3",
+    key: "2",
+    component: "AppInputNumber",
+    source: "antd/InputNumber",
+    status: "",
+  },
+  { key: "3", component: "AppSelect", source: "antd/Select", status: "" },
+  {
+    key: "4",
     component: "AppDatePicker",
     source: "antd/DatePicker",
     status: "",
@@ -287,6 +294,11 @@ const TypographyPage = () => {
                 <AppInput disabled placeholder={t("demo.disabledState")} />
                 <AppInput.TextArea placeholder={t("demo.textArea")} rows={3} />
                 <AppInput.OTP aria-label={t("demo.otp")} length={4} />
+                <AppInputNumber
+                  aria-label={t("demo.numberInput")}
+                  min={0}
+                  placeholder={t("demo.numberInput")}
+                />
               </div>
             </article>
 

@@ -13,12 +13,14 @@ nhưng nhận typography, màu, kích thước và trạng thái từ `ThemeProv
 import { AppCheckbox } from '@/shared/components/checkbox/app-checkbox'
 import { AppDatePicker } from '@/shared/components/date-picker/app-date-picker'
 import { AppInput } from '@/shared/components/input/app-input'
+import { AppInputNumber } from '@/shared/components/input-number/app-input-number'
 import { AppPagination } from '@/shared/components/pagination/app-pagination'
 import { AppRadio } from '@/shared/components/radio/app-radio'
 import { AppSelect } from '@/shared/components/select/app-select'
 import { AppSwitch } from '@/shared/components/switch/app-switch'
 
 <AppInput.Search allowClear onSearch={setKeyword} />
+<AppInputNumber min={0} precision={0} placeholder="Nhập số lượng" />
 <AppSelect<string> options={options} onChange={setValue} />
 <AppDatePicker.RangePicker />
 <AppCheckbox.Group options={permissions} />
@@ -35,6 +37,9 @@ Khi dùng `mode="multiple"` hoặc `mode="tags"`, mỗi option hiển thị chec
 cuối hàng và đồng bộ với trạng thái được chọn. Checkbox này chỉ biểu diễn trạng
 thái; keyboard và ARIA selection vẫn do Select quản lý. Truyền
 `menuItemSelectedIcon` nếu màn hình cần icon trạng thái khác.
+
+`AppInputNumber` kế thừa `InputNumberProps`, ref và keyboard behavior của antd;
+wrapper chỉ đồng bộ font và mặc định chiếm toàn bộ chiều rộng của form field.
 
 Không sửa source antd và không copy component chỉ để đổi style. Nếu design có
 thể biểu diễn bằng token, cập nhật `ControlTokens` và cấu hình component trong
