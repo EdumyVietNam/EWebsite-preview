@@ -1,35 +1,41 @@
 import { useEffect, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Alert, Form, InputNumber, Progress, Spin, Tag } from "antd";
+import { Alert, Form, Progress, Spin, Tag } from "antd";
 import { useParams } from "react-router-dom";
 import { courseApi } from "@/entities/apis/course-module/course.api";
-import { sectionApi } from "@/entities/apis/course-module/section.api";
+import {
+  courseMutationOptions,
+  courseQueryOptions,
+} from "@/entities/queries/course-module/course.query";
 import { jobQueryOptions } from "@/entities/queries/course-module/job.query";
+import { sectionMutationOptions } from "@/entities/queries/course-module/section.query";
 import { catCourseTypeQueryOptions } from "@/entities/queries/system-module/cat-course-type.query";
 import { catSubjectCategoryQueryOptions } from "@/entities/queries/system-module/cat-subject-category.query";
 import { catTagQueryOptions } from "@/entities/queries/system-module/cat-tag.query";
 import { getApiError } from "@/shared/api/api-error";
+import { courseQueryKeys } from "@/shared/api/query-keys/course-query-keys";
 import { Button } from "@/shared/components/button/button";
 import { Dialog } from "@/shared/components/dialog/dialog";
 import { AppInput } from "@/shared/components/input/app-input";
+import { AppInputNumber } from "@/shared/components/input-number/app-input-number";
 import { AppSelect } from "@/shared/components/select/app-select";
 import { BusinessStatus, GeneralStatus } from "@/shared/constants";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
 import {
   AddPlusIcon,
-  ArrowLeftMDIcon,
   ChevronRightMDIcon,
   Image01Icon,
 } from "@/shared/icons";
 import { toast } from "@/shared/ui/toast/toast-store";
+import { CourseBackButton } from "../_components/course-back-button";
+import {
+  SectionFormFields,
+  type SectionFormValues,
+} from "../_components/course-form-fields";
+import { CourseStatusTag } from "../_components/course-status-tag";
 import { buildSubjectCategoryOptions } from "../lib/course-catalog-options";
 import styles from "./course-builder.module.scss";
 
-interface SectionForm {
-  title: string;
-  description?: string;
-  order: number;
-}
 interface MetadataForm {
   title: string;
   description?: string;
@@ -49,56 +55,28 @@ const InstructorCourseBuilderPage = () => {
   const [readinessOpen, setReadinessOpen] = useState(false);
   const [metadataOpen, setMetadataOpen] = useState(false);
   const [thumbnailJobId, setThumbnailJobId] = useState("");
-  const [sectionForm] = Form.useForm<SectionForm>();
+  const [sectionForm] = Form.useForm<SectionFormValues>();
   const [metadataForm] = Form.useForm<MetadataForm>();
   const courseTypes = useQuery(catCourseTypeQueryOptions.getActive());
   const subjectCategories = useQuery(
     catSubjectCategoryQueryOptions.getActive(),
   );
   const tags = useQuery(catTagQueryOptions.getActive());
-  const query = useQuery({
-    queryKey: ["instructor-course", id],
-    queryFn: ({ signal }) => courseApi.getInstructorById(id, { signal }),
-    enabled: id > 0,
-  });
-  const readiness = useQuery({
-    queryKey: ["course-readiness", id],
-    queryFn: ({ signal }) => courseApi.getReadiness(id, { signal }),
-    enabled: readinessOpen && id > 0,
-  });
+  const query = useQuery(courseQueryOptions.getInstructorById(id));
+  const readiness = useQuery(
+    courseQueryOptions.getReadiness(id, readinessOpen),
+  );
   const thumbnailJob = useQuery(
     jobQueryOptions.trackingProgress(thumbnailJobId),
   );
   const refresh = () =>
-    queryClient.invalidateQueries({ queryKey: ["instructor-course", id] });
-  const addSection = useMutation({
-    mutationFn: (values: SectionForm) =>
-      sectionApi.create({
-        courseId: id,
-        title: values.title,
-        description: values.description,
-        order: values.order,
-      }),
-    onSuccess: async () => {
-      await refresh();
-      setSectionOpen(false);
-      sectionForm.resetFields();
-      toast.success("Đã thêm chương mới.");
-    },
-    onError: (error) => toast.error(getApiError(error).message),
-  });
-  const upload = useMutation({
-    mutationFn: (file: File) => courseApi.uploadThumbnail({ id, file }),
-    onSuccess: (response) => {
-      if (!response.jobId?.trim()) {
-        toast.error("Không nhận được mã theo dõi xử lý ảnh bìa.");
-        return;
-      }
-      setThumbnailJobId(response.jobId);
-      toast.success("Ảnh bìa đã được tải lên và đang xử lý.");
-    },
-    onError: (error) => toast.error(getApiError(error).message),
-  });
+    queryClient.invalidateQueries({
+      queryKey: courseQueryKeys.instructorCourseDetail(id),
+    });
+  const addSection = useMutation(sectionMutationOptions.create(queryClient));
+  const upload = useMutation(
+    courseMutationOptions.uploadThumbnail(queryClient),
+  );
   const submit = useMutation({
     mutationFn: () => courseApi.submitForReview(id),
     onSuccess: async () => {
@@ -132,40 +110,70 @@ const InstructorCourseBuilderPage = () => {
     },
     onError: (error) => toast.error(getApiError(error).message),
   });
-  const updateMetadata = useMutation({
-    mutationFn: (values: MetadataForm) =>
-      courseApi.update({
+  const updateMetadata = useMutation(
+    courseMutationOptions.update(queryClient),
+  );
+
+  const handleAddSection = (values: SectionFormValues) => {
+    addSection.mutate(
+      {
+        courseId: id,
+        title: values.title.trim(),
+        description: values.description,
+        order: values.order,
+      },
+      {
+        onSuccess: async () => {
+          await refresh();
+          setSectionOpen(false);
+          sectionForm.resetFields();
+          toast.success("Đã thêm chương mới.");
+        },
+        onError: (error) => toast.error(getApiError(error).message),
+      },
+    );
+  };
+
+  const handleThumbnailUpload = (file: File) => {
+    upload.mutate(
+      { id, file },
+      {
+        onSuccess: (response) => {
+          if (!response.jobId?.trim()) {
+            toast.error("Không nhận được mã theo dõi xử lý ảnh bìa.");
+            return;
+          }
+          setThumbnailJobId(response.jobId);
+          toast.success("Ảnh bìa đã được tải lên và đang xử lý.");
+        },
+        onError: (error) => toast.error(getApiError(error).message),
+      },
+    );
+  };
+
+  const handleUpdateMetadata = (values: MetadataForm) => {
+    const isDraft = query.data?.businessStatus === BusinessStatus.Draft;
+    updateMetadata.mutate(
+      {
         id,
-        title:
-          query.data?.businessStatus === BusinessStatus.Draft
-            ? values.title
-            : "",
-        description:
-          query.data?.businessStatus === BusinessStatus.Draft
-            ? values.description
-            : undefined,
-        courseTypeId:
-          query.data?.businessStatus === BusinessStatus.Draft
-            ? values.courseTypeId
-            : undefined,
-        subjectCategoryId:
-          query.data?.businessStatus === BusinessStatus.Draft
-            ? values.subjectCategoryId
-            : undefined,
-        tagId:
-          query.data?.businessStatus === BusinessStatus.Draft
-            ? values.tagId
-            : undefined,
+        title: isDraft ? values.title.trim() : "",
+        description: isDraft ? values.description : undefined,
+        courseTypeId: isDraft ? values.courseTypeId : undefined,
+        subjectCategoryId: isDraft ? values.subjectCategoryId : undefined,
+        tagId: isDraft ? values.tagId : undefined,
         price: values.price,
         promotionPrice: values.promotionPrice,
-      }),
-    onSuccess: async () => {
-      await refresh();
-      setMetadataOpen(false);
-      toast.success("Đã cập nhật thông tin khóa học.");
-    },
-    onError: (error) => toast.error(getApiError(error).message),
-  });
+      },
+      {
+        onSuccess: async () => {
+          await refresh();
+          setMetadataOpen(false);
+          toast.success("Đã cập nhật thông tin khóa học.");
+        },
+        onError: (error) => toast.error(getApiError(error).message),
+      },
+    );
+  };
 
   useEffect(() => {
     if (!thumbnailJobId) return;
@@ -189,7 +197,9 @@ const InstructorCourseBuilderPage = () => {
         return;
       }
       void queryClient
-        .invalidateQueries({ queryKey: ["instructor-course", id] })
+        .invalidateQueries({
+          queryKey: courseQueryKeys.instructorCourseDetail(id),
+        })
         .then(() => toast.success("Đã cập nhật ảnh bìa."));
     }, 0);
     return () => window.clearTimeout(timeout);
@@ -244,33 +254,15 @@ const InstructorCourseBuilderPage = () => {
 
   return (
     <section className={styles.page}>
-      <button
-        className={styles.back}
-        type="button"
+      <CourseBackButton
         onClick={() => navigate(buildPath("/instructor-panel/courses"))}
       >
-        <ArrowLeftMDIcon /> Danh sách khóa học
-      </button>
+        Danh sách khóa học
+      </CourseBackButton>
       <header className={styles.header}>
         <div>
           <div className={styles.tags}>
-            <Tag
-              color={
-                course.businessStatus === BusinessStatus.Published
-                  ? "success"
-                  : course.businessStatus === BusinessStatus.PendingReview
-                    ? "processing"
-                    : "default"
-              }
-            >
-              {course.businessStatus === BusinessStatus.Published
-                ? "Đã xuất bản"
-                : course.businessStatus === BusinessStatus.PendingReview
-                  ? "Chờ duyệt"
-                  : course.businessStatus === BusinessStatus.Archived
-                    ? "Đã lưu trữ"
-                    : "Bản nháp"}
-            </Tag>
+            <CourseStatusTag status={course.businessStatus} />
             {course.status !== GeneralStatus.Active && (
               <Tag color="error">Đã vô hiệu hóa</Tag>
             )}
@@ -410,7 +402,7 @@ const InstructorCourseBuilderPage = () => {
           type="file"
           onChange={(event) => {
             const file = event.target.files?.[0];
-            if (file) upload.mutate(file);
+            if (file) handleThumbnailUpload(file);
             event.target.value = "";
           }}
         />
@@ -509,7 +501,7 @@ const InstructorCourseBuilderPage = () => {
         <Form<MetadataForm>
           form={metadataForm}
           layout="vertical"
-          onFinish={(values) => updateMetadata.mutate(values)}
+          onFinish={handleUpdateMetadata}
         >
           {course.businessStatus === BusinessStatus.Draft && (
             <>
@@ -593,19 +585,17 @@ const InstructorCourseBuilderPage = () => {
               name="price"
               rules={[{ required: true }, { type: "number", min: 1000 }]}
             >
-              <InputNumber
+              <AppInputNumber
                 min={1000}
                 step={1000}
                 placeholder="Nhập giá"
-                style={{ width: "100%" }}
               />
             </Form.Item>
             <Form.Item label="Giá khuyến mãi" name="promotionPrice">
-              <InputNumber
+              <AppInputNumber
                 min={0}
                 step={1000}
                 placeholder="Không bắt buộc"
-                style={{ width: "100%" }}
               />
             </Form.Item>
           </div>
@@ -620,46 +610,12 @@ const InstructorCourseBuilderPage = () => {
         onCancel={() => setSectionOpen(false)}
         onOk={() => sectionForm.submit()}
       >
-        <Form<SectionForm>
+        <Form<SectionFormValues>
           form={sectionForm}
           layout="vertical"
-          onFinish={(values) => addSection.mutate(values)}
+          onFinish={handleAddSection}
         >
-          <Form.Item
-            label="Tên chương"
-            name="title"
-            rules={[{ required: true, message: "Vui lòng nhập tên chương" }]}
-          >
-            <AppInput placeholder="Ví dụ: Làm quen với nền tảng" />
-          </Form.Item>
-          <Form.Item
-            extra="Số nhỏ hơn sẽ được hiển thị trước."
-            label="Thứ tự hiển thị"
-            name="order"
-            rules={[
-              { required: true, message: "Vui lòng nhập thứ tự chương" },
-              {
-                type: "integer",
-                min: 1,
-                max: 9999,
-                message: "Thứ tự phải là số nguyên từ 1 đến 9999",
-              },
-            ]}
-          >
-            <InputNumber
-              min={1}
-              max={9999}
-              precision={0}
-              placeholder="Ví dụ: 1"
-              style={{ width: "100%" }}
-            />
-          </Form.Item>
-          <Form.Item label="Mô tả" name="description">
-            <AppInput.TextArea
-              rows={3}
-              placeholder="Mục tiêu và nội dung chính của chương"
-            />
-          </Form.Item>
+          <SectionFormFields />
         </Form>
       </Dialog>
       <Dialog

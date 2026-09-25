@@ -1,44 +1,33 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Alert, Form, InputNumber, Tag } from "antd";
+import { Alert, Form } from "antd";
 import { useParams } from "react-router-dom";
-import { courseApi } from "@/entities/apis/course-module/course.api";
-import { lessonApi } from "@/entities/apis/course-module/lesson.api";
-import { sectionApi } from "@/entities/apis/course-module/section.api";
+import { courseQueryOptions } from "@/entities/queries/course-module/course.query";
+import { lessonMutationOptions } from "@/entities/queries/course-module/lesson.query";
+import { sectionMutationOptions } from "@/entities/queries/course-module/section.query";
 import { getApiError } from "@/shared/api/api-error";
+import { courseQueryKeys } from "@/shared/api/query-keys/course-query-keys";
 import { Button } from "@/shared/components/button/button";
 import { Dialog } from "@/shared/components/dialog/dialog";
-import { AppInput } from "@/shared/components/input/app-input";
-import { AppSelect } from "@/shared/components/select/app-select";
 import { BusinessStatus, GeneralStatus, LessonType } from "@/shared/constants";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
 import {
   AddPlusIcon,
-  ArrowLeftMDIcon,
   ChevronRightMDIcon,
   EditPencil01Icon,
   TrashEmptyIcon,
 } from "@/shared/icons";
 import { toast } from "@/shared/ui/toast/toast-store";
+import { CourseBackButton } from "../_components/course-back-button";
+import {
+  LessonFormFields,
+  SectionFormFields,
+  type LessonFormValues,
+  type SectionFormValues,
+} from "../_components/course-form-fields";
+import { CourseStatusTag } from "../_components/course-status-tag";
+import { LESSON_TYPE_LABELS } from "../lib/course-content-options";
 import styles from "./course-section.module.scss";
-
-interface LessonForm {
-  title: string;
-  type: LessonType;
-  duration?: number | null;
-  order: number;
-}
-interface SectionForm {
-  title: string;
-  description?: string;
-  order: number;
-}
-const lessonLabels = {
-  [LessonType.Video]: "Video",
-  [LessonType.Document]: "Tài liệu",
-  [LessonType.Article]: "Bài viết",
-  [LessonType.Quiz]: "Bài kiểm tra",
-};
 
 const InstructorCourseSectionPage = () => {
   const { id: idParam, sectionId: sectionParam } = useParams();
@@ -50,75 +39,92 @@ const InstructorCourseSectionPage = () => {
   const [editOpen, setEditOpen] = useState(false);
   const [deleteId, setDeleteId] = useState<number | null>(null);
   const [deleteSectionOpen, setDeleteSectionOpen] = useState(false);
-  const [lessonForm] = Form.useForm<LessonForm>();
-  const [sectionForm] = Form.useForm<SectionForm>();
-  const query = useQuery({
-    queryKey: ["instructor-course", courseId],
-    queryFn: ({ signal }) => courseApi.getInstructorById(courseId, { signal }),
-    enabled: courseId > 0,
-  });
+  const [lessonForm] = Form.useForm<LessonFormValues>();
+  const [sectionForm] = Form.useForm<SectionFormValues>();
+  const query = useQuery(courseQueryOptions.getInstructorById(courseId));
   const refresh = () =>
-    client.invalidateQueries({ queryKey: ["instructor-course", courseId] });
+    client.invalidateQueries({
+      queryKey: courseQueryKeys.instructorCourseDetail(courseId),
+    });
   const section = query.data?.sections.find((item) => item.id === sectionId);
   const editable =
     query.data?.status === GeneralStatus.Active &&
     query.data.businessStatus === BusinessStatus.Draft;
-  const addLesson = useMutation({
-    mutationFn: (values: LessonForm) =>
-      lessonApi.create({
+  const addLesson = useMutation(lessonMutationOptions.create(client));
+  const updateSection = useMutation(sectionMutationOptions.update(client));
+  const removeLesson = useMutation(lessonMutationOptions.delete(client));
+  const removeSection = useMutation(sectionMutationOptions.delete(client));
+
+  const handleAddLesson = (values: LessonFormValues) => {
+    addLesson.mutate(
+      {
         sectionId,
         title: values.title.trim(),
         type: values.type,
         duration: values.duration,
         order: values.order,
-      }),
-    onSuccess: async (lesson) => {
-      await refresh();
-      setLessonOpen(false);
-      lessonForm.resetFields();
-      toast.success("Đã tạo bài học.");
-      navigate(
-        buildPath(
-          `/instructor-panel/courses/${courseId}/sections/${sectionId}/lessons/${lesson.id}`,
-        ),
-      );
-    },
-    onError: (error) => toast.error(getApiError(error).message),
-  });
-  const updateSection = useMutation({
-    mutationFn: (values: SectionForm) =>
-      sectionApi.update(sectionId, {
+      },
+      {
+        onSuccess: async (lesson) => {
+          await refresh();
+          setLessonOpen(false);
+          lessonForm.resetFields();
+          toast.success("Đã tạo bài học.");
+          navigate(
+            buildPath(
+              `/instructor-panel/courses/${courseId}/sections/${sectionId}/lessons/${lesson.id}`,
+            ),
+          );
+        },
+        onError: (error) => toast.error(getApiError(error).message),
+      },
+    );
+  };
+
+  const handleUpdateSection = (values: SectionFormValues) => {
+    updateSection.mutate(
+      {
         id: sectionId,
-        title: values.title,
-        description: values.description,
-        courseId,
-        order: values.order,
-      }),
-    onSuccess: async () => {
-      await refresh();
-      setEditOpen(false);
-      toast.success("Đã cập nhật chương.");
-    },
-    onError: (error) => toast.error(getApiError(error).message),
-  });
-  const removeLesson = useMutation({
-    mutationFn: (lessonId: number) => lessonApi.delete(lessonId),
-    onSuccess: async () => {
-      await refresh();
-      setDeleteId(null);
-      toast.success("Đã xóa bài học.");
-    },
-    onError: (error) => toast.error(getApiError(error).message),
-  });
-  const removeSection = useMutation({
-    mutationFn: () => sectionApi.delete(sectionId),
-    onSuccess: async () => {
-      await refresh();
-      toast.success("Đã xóa chương.");
-      navigate(buildPath(`/instructor-panel/courses/${courseId}`));
-    },
-    onError: (error) => toast.error(getApiError(error).message),
-  });
+        payload: {
+          id: sectionId,
+          title: values.title.trim(),
+          description: values.description,
+          courseId,
+          order: values.order,
+        },
+      },
+      {
+        onSuccess: async () => {
+          await refresh();
+          setEditOpen(false);
+          toast.success("Đã cập nhật chương.");
+        },
+        onError: (error) => toast.error(getApiError(error).message),
+      },
+    );
+  };
+
+  const handleRemoveLesson = (lessonId: number) => {
+    removeLesson.mutate(lessonId, {
+      onSuccess: async () => {
+        await refresh();
+        setDeleteId(null);
+        toast.success("Đã xóa bài học.");
+      },
+      onError: (error) => toast.error(getApiError(error).message),
+    });
+  };
+
+  const handleRemoveSection = () => {
+    removeSection.mutate(sectionId, {
+      onSuccess: async () => {
+        await refresh();
+        toast.success("Đã xóa chương.");
+        navigate(buildPath(`/instructor-panel/courses/${courseId}`));
+      },
+      onError: (error) => toast.error(getApiError(error).message),
+    });
+  };
 
   if (query.isLoading)
     return <div className={styles.state}>Đang tải chương...</div>;
@@ -139,15 +145,13 @@ const InstructorCourseSectionPage = () => {
   const nextLessonOrder = Math.max(0, ...lessons.map((item) => item.order)) + 1;
   return (
     <section className={styles.page}>
-      <button
-        className={styles.back}
-        type="button"
+      <CourseBackButton
         onClick={() =>
           navigate(buildPath(`/instructor-panel/courses/${courseId}`))
         }
       >
-        <ArrowLeftMDIcon /> {query.data.title}
-      </button>
+        {query.data.title}
+      </CourseBackButton>
       <header className={styles.header}>
         <div>
           <span>Chương {section.order}</span>
@@ -233,22 +237,14 @@ const InstructorCourseSectionPage = () => {
                 <div>
                   <strong>{lesson.title}</strong>
                   <small>
-                    {lessonLabels[lesson.type]}
+                    {LESSON_TYPE_LABELS[lesson.type]}
                     {lesson.duration ? ` · ${lesson.duration} phút` : ""}
                   </small>
                 </div>
-                <Tag
+                <CourseStatusTag
                   className={styles.statusTag}
-                  color={
-                    lesson.businessStatus === BusinessStatus.Published
-                      ? "success"
-                      : "default"
-                  }
-                >
-                  {lesson.businessStatus === BusinessStatus.Published
-                    ? "Đã xuất bản"
-                    : "Bản nháp"}
-                </Tag>
+                  status={lesson.businessStatus}
+                />
                 <ChevronRightMDIcon />
               </button>
               {editable && (
@@ -273,84 +269,12 @@ const InstructorCourseSectionPage = () => {
         onCancel={() => setLessonOpen(false)}
         onOk={() => lessonForm.submit()}
       >
-        <Form<LessonForm>
+        <Form<LessonFormValues>
           form={lessonForm}
           layout="vertical"
-          onFinish={(values) => addLesson.mutate(values)}
+          onFinish={handleAddLesson}
         >
-          <Form.Item
-            label="Tên bài học"
-            name="title"
-            rules={[
-              {
-                required: true,
-                whitespace: true,
-                max: 255,
-                message: "Tên bài học phải có từ 1 đến 255 ký tự",
-              },
-            ]}
-          >
-            <AppInput
-              maxLength={255}
-              placeholder="Ví dụ: Thiết lập môi trường phát triển"
-            />
-          </Form.Item>
-          <Form.Item
-            label="Loại nội dung"
-            name="type"
-            rules={[{ required: true, message: "Vui lòng chọn loại nội dung" }]}
-          >
-            <AppSelect
-              placeholder="Chọn loại nội dung"
-              options={[
-                { value: LessonType.Video, label: "Video" },
-                { value: LessonType.Document, label: "Tài liệu" },
-                { value: LessonType.Article, label: "Bài viết" },
-              ]}
-            />
-          </Form.Item>
-          <Form.Item
-            extra="Số nhỏ hơn sẽ được hiển thị trước."
-            label="Thứ tự hiển thị"
-            name="order"
-            rules={[
-              { required: true, message: "Vui lòng nhập thứ tự bài học" },
-              {
-                type: "integer",
-                min: 1,
-                max: 9999,
-                message: "Thứ tự phải là số nguyên từ 1 đến 9999",
-              },
-            ]}
-          >
-            <InputNumber
-              min={1}
-              max={9999}
-              precision={0}
-              placeholder="Ví dụ: 1"
-              style={{ width: "100%" }}
-            />
-          </Form.Item>
-          <Form.Item
-            label="Thời lượng dự kiến (phút)"
-            name="duration"
-            rules={[
-              {
-                type: "integer",
-                min: 1,
-                max: 600,
-                message: "Thời lượng phải là số nguyên từ 1 đến 600 phút",
-              },
-            ]}
-          >
-            <InputNumber
-              min={1}
-              max={600}
-              precision={0}
-              placeholder="Ví dụ: 15"
-              style={{ width: "100%" }}
-            />
-          </Form.Item>
+          <LessonFormFields />
         </Form>
       </Dialog>
       <Dialog
@@ -362,43 +286,12 @@ const InstructorCourseSectionPage = () => {
         onCancel={() => setEditOpen(false)}
         onOk={() => sectionForm.submit()}
       >
-        <Form<SectionForm>
+        <Form<SectionFormValues>
           form={sectionForm}
           layout="vertical"
-          onFinish={(values) => updateSection.mutate(values)}
+          onFinish={handleUpdateSection}
         >
-          <Form.Item
-            label="Tên chương"
-            name="title"
-            rules={[{ required: true }]}
-          >
-            <AppInput placeholder="Nhập tên chương" />
-          </Form.Item>
-          <Form.Item
-            extra="Số nhỏ hơn sẽ được hiển thị trước."
-            label="Thứ tự hiển thị"
-            name="order"
-            rules={[
-              { required: true, message: "Vui lòng nhập thứ tự chương" },
-              {
-                type: "integer",
-                min: 1,
-                max: 9999,
-                message: "Thứ tự phải là số nguyên từ 1 đến 9999",
-              },
-            ]}
-          >
-            <InputNumber
-              min={1}
-              max={9999}
-              precision={0}
-              placeholder="Ví dụ: 1"
-              style={{ width: "100%" }}
-            />
-          </Form.Item>
-          <Form.Item label="Mô tả" name="description">
-            <AppInput.TextArea rows={3} placeholder="Mục tiêu của chương" />
-          </Form.Item>
+          <SectionFormFields titlePlaceholder="Nhập tên chương" />
         </Form>
       </Dialog>
       <Dialog
@@ -408,7 +301,7 @@ const InstructorCourseSectionPage = () => {
         okButtonProps={{ danger: true }}
         confirmLoading={removeLesson.isPending}
         onCancel={() => setDeleteId(null)}
-        onOk={() => deleteId != null && removeLesson.mutate(deleteId)}
+        onOk={() => deleteId != null && handleRemoveLesson(deleteId)}
       >
         Nội dung gắn với bài học cũng sẽ không còn hiển thị.
       </Dialog>
@@ -419,7 +312,7 @@ const InstructorCourseSectionPage = () => {
         okButtonProps={{ danger: true }}
         confirmLoading={removeSection.isPending}
         onCancel={() => setDeleteSectionOpen(false)}
-        onOk={() => removeSection.mutate()}
+        onOk={handleRemoveSection}
       >
         Chương “{section.title}” sẽ bị xóa khỏi khóa học. Hãy chắc chắn bạn
         không còn cần các bài học bên trong.

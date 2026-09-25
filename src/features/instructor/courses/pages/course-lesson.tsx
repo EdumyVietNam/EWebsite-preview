@@ -1,21 +1,26 @@
 import { useCallback, useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Alert, Form, InputNumber, Progress, Radio, Tag, Upload } from "antd";
+import { Alert, Form, Progress, Tag, Upload } from "antd";
 import type { UploadProps } from "antd";
 import { useParams } from "react-router-dom";
 import { courseApi } from "@/entities/apis/course-module/course.api";
 import { lessonApi } from "@/entities/apis/course-module/lesson.api";
+import { courseQueryOptions } from "@/entities/queries/course-module/course.query";
 import { jobQueryOptions } from "@/entities/queries/course-module/job.query";
+import {
+  lessonMutationOptions,
+  lessonQueryOptions,
+} from "@/entities/queries/course-module/lesson.query";
 import type { CourseDocumentUploadResponse } from "@/entities/viewmodels/course-document-upload-response";
 import type { CourseVideoUploadResponse } from "@/entities/viewmodels/course-video-upload-response";
 import { getApiError } from "@/shared/api/api-error";
+import { courseQueryKeys } from "@/shared/api/query-keys/course-query-keys";
 import { Button } from "@/shared/components/button/button";
 import { AppInput } from "@/shared/components/input/app-input";
-import { AppSelect } from "@/shared/components/select/app-select";
+import { AppRadio } from "@/shared/components/radio/app-radio";
 import { BusinessStatus, GeneralStatus, LessonType } from "@/shared/constants";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
 import {
-  ArrowLeftMDIcon,
   CloudUploadIcon,
   ExternalLinkIcon,
   FileAddIcon,
@@ -23,14 +28,12 @@ import {
   SaveIcon,
 } from "@/shared/icons";
 import { toast } from "@/shared/ui/toast/toast-store";
+import { CourseBackButton } from "../_components/course-back-button";
+import {
+  LessonFormFields,
+  type LessonFormValues,
+} from "../_components/course-form-fields";
 import styles from "./course-lesson.module.scss";
-
-interface LessonForm {
-  title: string;
-  type: LessonType;
-  duration?: number | null;
-  order: number;
-}
 
 type ContentUploadResponse =
   | CourseVideoUploadResponse
@@ -78,74 +81,53 @@ const InstructorCourseLessonPage = () => {
   const lessonId = Number(params.lessonId);
   const { buildPath, navigate } = useLocaleRouter();
   const client = useQueryClient();
-  const [form] = Form.useForm<LessonForm>();
-  const [article, setArticle] = useState("");
-  const [youtube, setYoutube] = useState("");
-  const [videoSource, setVideoSource] = useState<"upload" | "youtube">(
-    "upload",
-  );
+  const [form] = Form.useForm<LessonFormValues>();
+  const [articleDraft, setArticleDraft] = useState<string | null>(null);
+  const [youtubeDraft, setYoutubeDraft] = useState<string | null>(null);
+  const [videoSourceOverride, setVideoSourceOverride] = useState<
+    "upload" | "youtube" | null
+  >(null);
   const [uploadPercent, setUploadPercent] = useState(0);
   const [uploadFileName, setUploadFileName] = useState("");
   const [contentJobId, setContentJobId] = useState("");
 
-  const courseQuery = useQuery({
-    queryKey: ["instructor-course", courseId],
-    queryFn: ({ signal }) => courseApi.getInstructorById(courseId, { signal }),
-    enabled: courseId > 0,
-  });
-  const lessonQuery = useQuery({
-    queryKey: ["instructor-lesson", lessonId],
-    queryFn: async ({ signal }) => {
-      const data = await lessonApi.getById(lessonId, { signal });
-      form.setFieldsValue({
-        title: data.title,
-        type: data.type,
-        duration: data.duration,
-        order: data.order,
-      });
-      setArticle(data.articleContent ?? "");
-      setYoutube(data.videoUrl ?? "");
-      setVideoSource(getYoutubeEmbedUrl(data.videoUrl) ? "youtube" : "upload");
-      return data;
-    },
-    enabled: lessonId > 0,
-  });
+  const courseQuery = useQuery(
+    courseQueryOptions.getInstructorById(courseId),
+  );
+  const lessonQuery = useQuery(lessonQueryOptions.getById(lessonId));
   const contentJob = useQuery(jobQueryOptions.trackingProgress(contentJobId));
   const refresh = useCallback(async () => {
     await client.invalidateQueries({
-      queryKey: ["instructor-lesson", lessonId],
+      queryKey: courseQueryKeys.lessonDetail(lessonId),
     });
     await client.invalidateQueries({
-      queryKey: ["instructor-course", courseId],
+      queryKey: courseQueryKeys.instructorCourseDetail(courseId),
     });
   }, [client, courseId, lessonId]);
 
-  const update = useMutation({
-    mutationFn: (values: LessonForm) =>
-      lessonApi.update(lessonId, {
-        title: values.title.trim(),
-        type: values.type,
-        duration: values.duration,
-        order: values.order,
-      }),
-    onSuccess: async () => {
-      await refresh();
-      toast.success("Đã lưu thông tin bài học.");
-    },
-    onError: (error) => toast.error(getApiError(error).message),
-  });
+  const update = useMutation(lessonMutationOptions.update(client));
   const saveArticle = useMutation({
-    mutationFn: () => lessonApi.saveArticle(lessonId, article),
+    mutationFn: () =>
+      lessonApi.saveArticle(
+        lessonId,
+        articleDraft ?? lessonQuery.data?.articleContent ?? "",
+      ),
     onSuccess: async () => {
       await refresh();
+      setArticleDraft(null);
       toast.success("Đã lưu nội dung bài viết.");
     },
     onError: (error) => toast.error(getApiError(error).message),
   });
   const saveYoutube = useMutation({
-    mutationFn: () => lessonApi.saveYoutube(lessonId, youtube.trim()),
+    mutationFn: () =>
+      lessonApi.saveYoutube(
+        lessonId,
+        (youtubeDraft ?? lessonQuery.data?.videoUrl ?? "").trim(),
+      ),
     onSuccess: async () => {
       await refresh();
+      setYoutubeDraft(null);
       toast.success("Đã lưu liên kết YouTube.");
     },
     onError: (error) => toast.error(getApiError(error).message),
@@ -186,6 +168,27 @@ const InstructorCourseLessonPage = () => {
       toast.error(getApiError(error).message);
     },
   });
+
+  const handleUpdate = (values: LessonFormValues) => {
+    update.mutate(
+      {
+        id: lessonId,
+        payload: {
+          title: values.title.trim(),
+          type: values.type,
+          duration: values.duration,
+          order: values.order,
+        },
+      },
+      {
+        onSuccess: async () => {
+          await refresh();
+          toast.success("Đã lưu thông tin bài học.");
+        },
+        onError: (error) => toast.error(getApiError(error).message),
+      },
+    );
+  };
 
   useEffect(() => {
     if (!contentJobId) return;
@@ -251,6 +254,11 @@ const InstructorCourseLessonPage = () => {
   }
 
   const lesson = lessonQuery.data;
+  const article = articleDraft ?? lesson.articleContent ?? "";
+  const youtube = youtubeDraft ?? lesson.videoUrl ?? "";
+  const videoSource =
+    videoSourceOverride ??
+    (getYoutubeEmbedUrl(lesson.videoUrl) ? "youtube" : "upload");
   const youtubeEmbedUrl = getYoutubeEmbedUrl(youtube);
   const savedYoutubeEmbedUrl = getYoutubeEmbedUrl(lesson.videoUrl);
   const directVideoUrl = savedYoutubeEmbedUrl ? null : lesson.videoUrl;
@@ -276,9 +284,7 @@ const InstructorCourseLessonPage = () => {
 
   return (
     <section className={styles.page}>
-      <button
-        className={styles.back}
-        type="button"
+      <CourseBackButton
         onClick={() =>
           navigate(
             buildPath(
@@ -287,8 +293,8 @@ const InstructorCourseLessonPage = () => {
           )
         }
       >
-        <ArrowLeftMDIcon /> Quay lại chương
-      </button>
+        Quay lại chương
+      </CourseBackButton>
 
       <header className={styles.header}>
         <div>
@@ -311,12 +317,18 @@ const InstructorCourseLessonPage = () => {
       )}
 
       <div className={styles.columns}>
-        <Form<LessonForm>
+        <Form<LessonFormValues>
           className={styles.card}
           disabled={!editable}
           form={form}
+          initialValues={{
+            title: lesson.title,
+            type: lesson.type,
+            duration: lesson.duration,
+            order: lesson.order,
+          }}
           layout="vertical"
-          onFinish={(values) => update.mutate(values)}
+          onFinish={handleUpdate}
         >
           <div className={styles.cardHeading}>
             <span>01</span>
@@ -325,75 +337,7 @@ const InstructorCourseLessonPage = () => {
               <p>Tên, loại nội dung, thứ tự và thời lượng dự kiến.</p>
             </div>
           </div>
-          <Form.Item
-            label="Tên bài học"
-            name="title"
-            rules={[
-              {
-                required: true,
-                whitespace: true,
-                max: 255,
-                message: "Tên bài học phải có từ 1 đến 255 ký tự",
-              },
-            ]}
-          >
-            <AppInput maxLength={255} placeholder="Nhập tên bài học" />
-          </Form.Item>
-          <Form.Item
-            label="Loại nội dung"
-            name="type"
-            rules={[{ required: true, message: "Vui lòng chọn loại nội dung" }]}
-          >
-            <AppSelect
-              placeholder="Chọn loại nội dung"
-              options={[
-                { value: LessonType.Video, label: "Video" },
-                { value: LessonType.Document, label: "Tài liệu" },
-                { value: LessonType.Article, label: "Bài viết" },
-              ]}
-            />
-          </Form.Item>
-          <div className={styles.formRow}>
-            <Form.Item
-              label="Thứ tự hiển thị"
-              name="order"
-              rules={[
-                { required: true, message: "Vui lòng nhập thứ tự bài học" },
-                {
-                  type: "integer",
-                  min: 1,
-                  max: 9999,
-                  message: "Thứ tự phải từ 1 đến 9999",
-                },
-              ]}
-            >
-              <InputNumber
-                min={1}
-                max={9999}
-                precision={0}
-                placeholder="Ví dụ: 1"
-              />
-            </Form.Item>
-            <Form.Item
-              label="Thời lượng (phút)"
-              name="duration"
-              rules={[
-                {
-                  type: "integer",
-                  min: 1,
-                  max: 600,
-                  message: "Thời lượng phải từ 1 đến 600 phút",
-                },
-              ]}
-            >
-              <InputNumber
-                min={1}
-                max={600}
-                precision={0}
-                placeholder="Ví dụ: 15"
-              />
-            </Form.Item>
-          </div>
+          <LessonFormFields compact />
           {editable && (
             <Button
               block
@@ -423,7 +367,7 @@ const InstructorCourseLessonPage = () => {
                 autoSize={{ minRows: 14 }}
                 placeholder="Viết nội dung bài học bằng Markdown..."
                 value={article}
-                onChange={(event) => setArticle(event.target.value)}
+                onChange={(event) => setArticleDraft(event.target.value)}
               />
               {editable && (
                 <Button
@@ -440,17 +384,21 @@ const InstructorCourseLessonPage = () => {
 
           {lesson.type === LessonType.Video && (
             <div className={styles.videoEditor}>
-              <Radio.Group
+              <AppRadio.Group
                 block
                 className={styles.sourceTabs}
                 disabled={!editable || contentProcessing}
                 optionType="button"
                 value={videoSource}
-                onChange={(event) => setVideoSource(event.target.value)}
+                onChange={(event) =>
+                  setVideoSourceOverride(event.target.value)
+                }
               >
-                <Radio.Button value="upload">Tải video lên</Radio.Button>
-                <Radio.Button value="youtube">Liên kết YouTube</Radio.Button>
-              </Radio.Group>
+                <AppRadio.Button value="upload">Tải video lên</AppRadio.Button>
+                <AppRadio.Button value="youtube">
+                  Liên kết YouTube
+                </AppRadio.Button>
+              </AppRadio.Group>
 
               {videoSource === "youtube" ? (
                 <div className={styles.youtubePanel}>
@@ -460,7 +408,7 @@ const InstructorCourseLessonPage = () => {
                       placeholder="https://www.youtube.com/watch?v=..."
                       status={youtube && !youtubeEmbedUrl ? "error" : undefined}
                       value={youtube}
-                      onChange={(event) => setYoutube(event.target.value)}
+                      onChange={(event) => setYoutubeDraft(event.target.value)}
                     />
                     {editable && (
                       <Button
