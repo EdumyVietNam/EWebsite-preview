@@ -348,15 +348,20 @@
       "breadcrumbLabel": "Instructor page location",
       "workspace": "Workspace",
       "overview": "Overview",
-      "contentManagement": "Content management",
-      "myCourses": "My courses",
-      "createCourse": "Create course",
-      "courseContent": "Course content",
-      "assessmentAndReports": "Assessments & reports",
-      "exams": "Exams",
-      "analytics": "Analytics",
-      "account": "Account",
-      "profile": "My profile",
+      "groups": {
+        "courses": "Courses",
+        "exams": "Exams",
+        "assessmentAndReports": "Reviews & reports"
+      },
+      "items": {
+        "allCourses": "All",
+        "draftCourses": "Draft courses",
+        "publishedCourses": "Published courses",
+        "allExams": "All",
+        "draftExams": "Draft exams",
+        "publishedExams": "Published exams",
+        "revenueAnalytics": "Revenue analytics"
+      },
       "role": "Instructor",
       "backToLearning": "Back to learning",
       "footer": {

@@ -348,15 +348,20 @@
       "breadcrumbLabel": "Vị trí trang giảng viên",
       "workspace": "Không gian làm việc",
       "overview": "Tổng quan",
-      "contentManagement": "Quản lý nội dung",
-      "myCourses": "Khóa học của tôi",
-      "createCourse": "Tạo khóa học",
-      "courseContent": "Nội dung khóa học",
-      "assessmentAndReports": "Đánh giá & báo cáo",
-      "exams": "Đề thi",
-      "analytics": "Thống kê",
-      "account": "Tài khoản",
-      "profile": "Hồ sơ cá nhân",
+      "groups": {
+        "courses": "Khóa học",
+        "exams": "Đề thi",
+        "assessmentAndReports": "Đánh giá & báo cáo"
+      },
+      "items": {
+        "allCourses": "Tất cả",
+        "draftCourses": "Khóa học draft",
+        "publishedCourses": "Khóa học đã xuất bản",
+        "allExams": "Tất cả",
+        "draftExams": "Đề thi draft",
+        "publishedExams": "Đề thi đã xuất bản",
+        "revenueAnalytics": "Thống kê doanh thu"
+      },
       "role": "Giảng viên",
       "backToLearning": "Về trang học viên",
       "footer": {

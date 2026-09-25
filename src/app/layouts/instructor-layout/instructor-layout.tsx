@@ -8,15 +8,15 @@ import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
 import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import {
-  AddPlusCircleIcon,
   BookOpenIcon,
   ChartBarVertical01Icon,
   CloseMDIcon,
+  FileCheckIcon,
   FileDocumentIcon,
   House01Icon,
+  ListChecklistIcon,
   MenuAlt01Icon,
   MoreGridBigIcon,
-  User01Icon,
 } from "@/shared/icons";
 import { useAuthStore } from "@/shared/stores/auth";
 import { INSTRUCTOR_NAVIGATION_ROUTE_IDS } from "@/app/router/route-config";
@@ -62,12 +62,13 @@ export const InstructorLayout = () => {
 
   const renderUnavailable = (
     key:
-      | "myCourses"
-      | "createCourse"
-      | "courseContent"
-      | "exams"
-      | "analytics"
-      | "profile",
+      | "allCourses"
+      | "draftCourses"
+      | "publishedCourses"
+      | "allExams"
+      | "draftExams"
+      | "publishedExams"
+      | "revenueAnalytics",
     Icon: typeof BookOpenIcon,
   ) => (
     <span
@@ -77,7 +78,7 @@ export const InstructorLayout = () => {
       title={upcoming}
     >
       <Icon aria-hidden focusable={false} />
-      <span>{t(`instructor.${key}`)}</span>
+      <span>{t(`instructor.items.${key}`)}</span>
     </span>
   );
 
@@ -124,19 +125,20 @@ export const InstructorLayout = () => {
           <span>{t("instructor.overview")}</span>
         </Link>
 
-        <p className={styles.navCaption}>{t("instructor.contentManagement")}</p>
-        {renderUnavailable("myCourses", BookOpenIcon)}
-        {renderUnavailable("createCourse", AddPlusCircleIcon)}
-        {renderUnavailable("courseContent", FileDocumentIcon)}
+        <p className={styles.navCaption}>{t("instructor.groups.courses")}</p>
+        {renderUnavailable("allCourses", BookOpenIcon)}
+        {renderUnavailable("draftCourses", FileDocumentIcon)}
+        {renderUnavailable("publishedCourses", FileCheckIcon)}
+
+        <p className={styles.navCaption}>{t("instructor.groups.exams")}</p>
+        {renderUnavailable("allExams", ListChecklistIcon)}
+        {renderUnavailable("draftExams", FileDocumentIcon)}
+        {renderUnavailable("publishedExams", FileCheckIcon)}
 
         <p className={styles.navCaption}>
-          {t("instructor.assessmentAndReports")}
+          {t("instructor.groups.assessmentAndReports")}
         </p>
-        {renderUnavailable("exams", FileDocumentIcon)}
-        {renderUnavailable("analytics", ChartBarVertical01Icon)}
-
-        <p className={styles.navCaption}>{t("instructor.account")}</p>
-        {renderUnavailable("profile", User01Icon)}
+        {renderUnavailable("revenueAnalytics", ChartBarVertical01Icon)}
       </nav>
 
       <div className={styles.sidebarBottom}>
