@@ -19,4 +19,7 @@ export interface LessonResponse {
   createdAt: ISODateString
   updatedAt: ISODateString | null
   resources: ResourceResponse[]
+  articleContent: string | null
+  videoUrl: string | null
+  videoStatus: number | null
 }

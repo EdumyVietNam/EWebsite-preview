@@ -17,6 +17,10 @@ export interface CourseResponse {
   businessStatus: BusinessStatus
   createdAt: ISODateString
   updatedAt: ISODateString | null
+  submittedAt: ISODateString | null
+  reviewedAt: ISODateString | null
+  reviewedBy: string | null
+  reviewNote: string | null
   totalExams: number
   averageRating: number | null
   totalReviews: number

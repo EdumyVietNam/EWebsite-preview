@@ -34,6 +34,11 @@ export interface UploadCourseDocumentInput {
   documentTypeId?: number | null;
 }
 
+export interface CourseReadinessResponse {
+  isReady: boolean;
+  violations: string[];
+}
+
 const fileForm = (file: File) => {
   const formData = new FormData();
   formData.append("file", file);
@@ -90,6 +95,40 @@ export const courseApi = {
       url: buildEndpoint(`${path}/:id`, { id }),
       signal: options?.signal,
     }),
+  getInstructorById: (id: number, options?: ApiCallOptions) =>
+    courseRequest<CourseResponse>({
+      method: "GET",
+      url: buildEndpoint(`${path}/Instructor/:id`, { id }),
+      signal: options?.signal,
+    }),
+  getReviewById: (id: number, options?: ApiCallOptions) =>
+    courseRequest<CourseResponse>({
+      method: "GET",
+      url: buildEndpoint(`${path}/Review/:id`, { id }),
+      signal: options?.signal,
+    }),
+  getReadiness: (id: number, options?: ApiCallOptions) =>
+    courseRequest<CourseReadinessResponse>({
+      method: "GET",
+      url: buildEndpoint(`${path}/Readiness/:id`, { id }),
+      signal: options?.signal,
+    }),
+  submitForReview: (id: number, options?: ApiCallOptions) =>
+    courseRequest<CourseResponse>({ method: "POST", url: buildEndpoint(`${path}/SubmitForReview/:id`, { id }), signal: options?.signal }),
+  withdrawReview: (id: number, options?: ApiCallOptions) =>
+    courseRequest<CourseResponse>({ method: "POST", url: buildEndpoint(`${path}/WithdrawReview/:id`, { id }), signal: options?.signal }),
+  moveToDraft: (id: number, options?: ApiCallOptions) =>
+    courseRequest<CourseResponse>({ method: "POST", url: buildEndpoint(`${path}/MoveToDraft/:id`, { id }), signal: options?.signal }),
+  archive: (id: number, options?: ApiCallOptions) =>
+    courseRequest<CourseResponse>({ method: "POST", url: buildEndpoint(`${path}/Archive/:id`, { id }), signal: options?.signal }),
+  reviewPagination: (payload: CoursePagingRequest, options?: ApiCallOptions) =>
+    courseRequest<PagingResponse<CourseResponse>>({ method: "POST", url: `${path}/ReviewPagination`, data: payload, signal: options?.signal }),
+  approve: (id: number, options?: ApiCallOptions) =>
+    courseRequest<CourseResponse>({ method: "POST", url: buildEndpoint(`${path}/Approve/:id`, { id }), signal: options?.signal }),
+  reject: (id: number, note: string, options?: ApiCallOptions) =>
+    courseRequest<CourseResponse>({ method: "POST", url: buildEndpoint(`${path}/Reject/:id`, { id }), data: { note }, signal: options?.signal }),
+  setActivation: (id: number, isActive: boolean, options?: ApiCallOptions) =>
+    courseRequest<CourseResponse>({ method: "PUT", url: buildEndpoint(`${path}/Activation/:id`, { id }), data: { isActive }, signal: options?.signal }),
   delete: (id: number, options?: ApiCallOptions) =>
     courseRequest<void>({
       method: "DELETE",

@@ -4,7 +4,12 @@ export type Gender = (typeof Gender)[keyof typeof Gender];
 export const GeneralStatus = { Deleted: -1, InActive: 0, Active: 1 } as const;
 export type GeneralStatus = (typeof GeneralStatus)[keyof typeof GeneralStatus];
 
-export const BusinessStatus = { Draft: 0, Published: 1, Archived: 2 } as const;
+export const BusinessStatus = {
+  Draft: 0,
+  Published: 1,
+  Archived: 2,
+  PendingReview: 3,
+} as const;
 export type BusinessStatus =
   (typeof BusinessStatus)[keyof typeof BusinessStatus];
 
