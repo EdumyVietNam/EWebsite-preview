@@ -1282,7 +1282,9 @@
         "examMeta": "{{duration}} minutes · {{questions}} questions",
         "removeCourse": "Remove course {{title}} from cart",
         "removeExam": "Remove exam {{title}} from cart",
-        "removeUnavailable": "Remove from cart will be available soon"
+        "removing": "Removing from cart...",
+        "removed": "Removed {{title}} from your cart",
+        "removePendingPayment": "The cart cannot be changed while a payment is pending"
       },
       "summary": {
         "label": "Order summary",

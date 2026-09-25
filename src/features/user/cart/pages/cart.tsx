@@ -2,7 +2,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Alert, Skeleton } from "antd";
 import { Link, useSearchParams } from "react-router-dom";
-import { enrollmentQueryOptions } from "@/entities/queries/course-module/enrollment.query";
+import {
+  enrollmentMutationOptions,
+  enrollmentQueryOptions,
+} from "@/entities/queries/course-module/enrollment.query";
 import { paymentOrderMutationOptions, paymentOrderQueryOptions } from "@/entities/queries/payment-module/payment-order.query";
 import { type EnrollmentCourseResponse } from "@/entities/viewmodels/enrollment-course-response";
 import { type EnrollmentExamResponse } from "@/entities/viewmodels/enrollment-exam-response";
@@ -154,6 +157,9 @@ const CartPage = () => {
   const createOrderMutation = useMutation(
     paymentOrderMutationOptions.create(queryClient),
   );
+  const removeCartItemMutation = useMutation(
+    enrollmentMutationOptions.removeCartItem(queryClient),
+  );
 
   const toggleItem = (key: string) => {
     setSelectedItems((current) => {
@@ -217,6 +223,29 @@ const CartPage = () => {
     setAppliedVoucher(null);
     setVoucherDraft("");
     setVoucherError(null);
+  };
+
+  const removeCartItem = async (
+    itemType: (typeof OrderItemType)[keyof typeof OrderItemType],
+    itemId: number,
+    title: string,
+  ) => {
+    if (paymentIsPending || removeCartItemMutation.isPending) return;
+
+    try {
+      await removeCartItemMutation.mutateAsync({ itemType, itemId });
+      const key = itemType === OrderItemType.Course
+        ? courseKey(itemId)
+        : examKey(itemId);
+      setSelectedItems((current) => {
+        const next = new Set(current);
+        next.delete(key);
+        return next;
+      });
+      toast.success(t("items.removed", { title }));
+    } catch {
+      // The shared mutation error handler presents the API error to the user.
+    }
   };
 
   const createOrder = async () => {
@@ -331,10 +360,27 @@ const CartPage = () => {
           promotionPrice={course.promotionPrice}
         />
         <button
-          aria-label={t("items.removeCourse", { title: course.title })}
+          aria-label={
+            removeCartItemMutation.isPending
+              ? t("items.removing")
+              : t("items.removeCourse", { title: course.title })
+          }
           className={styles.removeButton}
-          disabled
-          title={t("items.removeUnavailable")}
+          disabled={paymentIsPending || removeCartItemMutation.isPending}
+          onClick={() =>
+            void removeCartItem(
+              OrderItemType.Course,
+              course.courseId,
+              course.title,
+            )
+          }
+          title={
+            paymentIsPending
+              ? t("items.removePendingPayment")
+              : removeCartItemMutation.isPending
+                ? t("items.removing")
+                : t("items.removeCourse", { title: course.title })
+          }
           type="button"
         >
           <TrashEmptyIcon aria-hidden focusable={false} />
@@ -392,10 +438,23 @@ const CartPage = () => {
           promotionPrice={exam.promotionPrice}
         />
         <button
-          aria-label={t("items.removeExam", { title: exam.title })}
+          aria-label={
+            removeCartItemMutation.isPending
+              ? t("items.removing")
+              : t("items.removeExam", { title: exam.title })
+          }
           className={styles.removeButton}
-          disabled
-          title={t("items.removeUnavailable")}
+          disabled={paymentIsPending || removeCartItemMutation.isPending}
+          onClick={() =>
+            void removeCartItem(OrderItemType.Exam, exam.examId, exam.title)
+          }
+          title={
+            paymentIsPending
+              ? t("items.removePendingPayment")
+              : removeCartItemMutation.isPending
+                ? t("items.removing")
+                : t("items.removeExam", { title: exam.title })
+          }
           type="button"
         >
           <TrashEmptyIcon aria-hidden focusable={false} />

@@ -1279,7 +1279,9 @@
         "examMeta": "{{duration}} phút · {{questions}} câu hỏi",
         "removeCourse": "Xóa khóa học {{title}} khỏi giỏ hàng",
         "removeExam": "Xóa đề thi {{title}} khỏi giỏ hàng",
-        "removeUnavailable": "Tính năng xóa khỏi giỏ hàng sẽ sớm được cập nhật"
+        "removing": "Đang xóa khỏi giỏ hàng...",
+        "removed": "Đã xóa {{title}} khỏi giỏ hàng",
+        "removePendingPayment": "Không thể thay đổi giỏ hàng khi đơn thanh toán đang chờ xử lý"
       },
       "summary": {
         "label": "Tóm tắt đơn hàng",
