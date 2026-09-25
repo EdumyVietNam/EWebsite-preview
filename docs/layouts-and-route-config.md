@@ -118,6 +118,9 @@ các nhóm quyền, 12 danh mục `CAT_` từ SystemManagementModule, khóa họ
 và doanh thu. Có thể nhấn tiêu đề nhóm để mở/đóng các nav item; mục chưa có
 màn hình nghiệp vụ được hiển thị disabled và không có route. Trạng thái drawer
 và nhóm menu là local UI state, không lưu trong auth store.
+Instructor sidebar liên kết mục thống kê doanh thu tới
+`/instructor-panel/revenue`; route này dùng `InstructorOnly` và lấy báo cáo từ
+Payment module. Các mục khóa học/đề thi chưa có page vẫn ở trạng thái disabled.
 
 ## Contract của một route
 
