@@ -1,0 +1,16 @@
+@use "@/app/styles/variables" as *;
+.page { display: grid; gap: 1.25rem; max-width: 78rem; margin: 0 auto; }
+.back { display: inline-flex; width: fit-content; align-items: center; gap: .4rem; border: 0; background: transparent; color: $color-primary-600; cursor: pointer; font: inherit; font-weight: 700; svg { width: 1rem; } }
+.header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; h1 { max-width: 48rem; margin: .45rem 0; font-size: clamp(1.7rem, 3vw, 2.35rem); } p { margin: 0; color: $color-text-secondary; } }
+.tags, .headerActions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.priceFields { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+.overview { display: grid; grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr); gap: 1rem; }
+.thumbnail, .progressCard { border: 1px solid $color-border-light; border-radius: 1rem; background: $color-surface-card; }
+.thumbnail { display: grid; min-height: 17rem; place-items: center; overflow: hidden; background: linear-gradient(145deg, $color-primary-50, $color-neutral-100); color: $color-primary-600; cursor: pointer; text-align: center; svg { width: 2rem; } span { color: $color-text-tertiary; font-size: .8rem; } img { width: 100%; height: 100%; object-fit: cover; } }
+.progressCard { padding: 1.25rem; > span { color: $color-text-secondary; font-size: .8rem; } > strong { display: block; margin: .25rem 0 .8rem; font-size: 1.2rem; } ul { display: grid; gap: .5rem; margin: .8rem 0 0; padding-left: 1.2rem; color: $color-text-secondary; font-size: .85rem; } }
+.curriculumHeader { display: flex; align-items: end; justify-content: space-between; gap: 1rem; span { color: $color-primary-600; font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; } h2 { margin: .25rem 0 0; } }
+.sections { display: grid; gap: .75rem; }
+.section { display: grid; grid-template-columns: 3rem minmax(0,1fr) 1.5rem; align-items: center; gap: 1rem; padding: 1rem; border: 1px solid $color-border-light; border-radius: .85rem; background: $color-surface-card; cursor: pointer; text-align: left; transition: border-color .2s, transform .2s; &:hover { border-color: $color-primary-300; transform: translateY(-1px); } > div { display: grid; gap: .25rem; } small { overflow: hidden; color: $color-text-secondary; text-overflow: ellipsis; white-space: nowrap; } > svg { color: $color-primary-500; } }
+.order { display: grid; width: 2.5rem; height: 2.5rem; place-items: center; border-radius: .7rem; background: $color-primary-50; color: $color-primary-700; font-weight: 800; }
+.empty, .loading { padding: 4rem 1rem; border: 1px dashed $color-border-default; border-radius: 1rem; background: $color-surface-card; text-align: center; p { color: $color-text-secondary; } }
+@media (max-width: 760px) { .header, .curriculumHeader { align-items: stretch; flex-direction: column; } .overview, .priceFields { grid-template-columns: 1fr; } }
