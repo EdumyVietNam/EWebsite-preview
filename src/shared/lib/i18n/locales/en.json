@@ -547,6 +547,322 @@
         "status": "Status"
       }
     },
+    "instructorCourses": {
+      "status": {
+        "draft": "Draft",
+        "pendingReview": "Pending review",
+        "published": "Published",
+        "archived": "Archived",
+        "unknown": "Unknown",
+        "disabled": "Disabled",
+        "adminDisabled": "Disabled by an administrator",
+        "editable": "Editable",
+        "readOnly": "Read only"
+      },
+      "contentTypes": {
+        "video": "Video",
+        "document": "Document",
+        "article": "Article",
+        "quiz": "Quiz"
+      },
+      "common": {
+        "backToCourses": "Course list",
+        "retry": "Try again",
+        "noDescription": "No description",
+        "sectionsCount": "{{count}} sections",
+        "lessonsCount": "{{count}} lessons",
+        "studentsCount": "{{count}} learners"
+      },
+      "forms": {
+        "section": {
+          "title": "Section title",
+          "titlePlaceholder": "Example: Getting started",
+          "titleEditPlaceholder": "Enter a section title",
+          "titleInvalid": "Section title must contain between 1 and 255 characters",
+          "order": "Display order",
+          "orderHint": "Smaller numbers appear first.",
+          "orderRequired": "Enter the section order",
+          "orderInvalid": "Order must be an integer between 1 and 9999",
+          "orderPlaceholder": "Example: 1",
+          "description": "Description",
+          "descriptionPlaceholder": "Section goals and key content"
+        },
+        "lesson": {
+          "title": "Lesson title",
+          "titlePlaceholder": "Enter a lesson title",
+          "titleInvalid": "Lesson title must contain between 1 and 255 characters",
+          "type": "Content type",
+          "typeRequired": "Select a content type",
+          "typePlaceholder": "Select a content type",
+          "order": "Display order",
+          "orderHint": "Smaller numbers appear first.",
+          "orderRequired": "Enter the lesson order",
+          "orderInvalid": "Order must be an integer between 1 and 9999",
+          "orderPlaceholder": "Example: 1",
+          "duration": "Estimated duration (minutes)",
+          "durationInvalid": "Duration must be an integer between 1 and 600 minutes",
+          "durationPlaceholder": "Example: 15"
+        }
+      },
+      "list": {
+        "eyebrow": "Teaching workspace",
+        "headings": {
+          "all": "All courses",
+          "draft": "Draft courses",
+          "published": "Published courses"
+        },
+        "description": "Manage course content, review workflows, and operational status.",
+        "create": "Create course",
+        "searchPlaceholder": "Search by course title",
+        "total": "{{count}} courses",
+        "loadError": "Could not load courses",
+        "empty": "No matching courses",
+        "coverAlt": "{{title}} cover",
+        "missingDescription": "No course description yet.",
+        "reviewNote": "Review feedback: {{note}}",
+        "view": "View details",
+        "edit": "Edit",
+        "delete": "Delete",
+        "deleteTitle": "Delete course?",
+        "deleteConfirm": "Delete course",
+        "deleteDescription": "“{{title}}” will be removed from the list. This action is only available for drafts without learners.",
+        "deleted": "Course deleted."
+      },
+      "create": {
+        "created": "Course draft created.",
+        "eyebrow": "Create new content",
+        "title": "Create course",
+        "description": "Start with the essentials. The course is saved as a draft so you can continue building sections and lessons.",
+        "basicTitle": "Basic information",
+        "basicDescription": "Help learners quickly understand the course and its value.",
+        "fields": {
+          "title": "Course title",
+          "titleRequired": "Enter a course title",
+          "titleMin": "Course title must contain at least 8 characters",
+          "titlePlaceholder": "Example: Practical React and TypeScript foundations",
+          "description": "Course description",
+          "descriptionRequired": "Enter a description",
+          "descriptionMin": "Description must contain at least 30 characters",
+          "descriptionPlaceholder": "Describe the audience, learning outcomes, and course structure...",
+          "courseType": "Delivery format",
+          "courseTypeRequired": "Select a delivery format",
+          "courseTypePlaceholder": "Select a delivery format",
+          "subject": "Subject category",
+          "subjectRequired": "Select a subject category",
+          "subjectPlaceholder": "Select a subject category",
+          "tag": "Course topic",
+          "tagRequired": "Select a course topic",
+          "tagPlaceholder": "Select a course topic",
+          "price": "List price (VND)",
+          "priceRequired": "Enter the course price",
+          "priceMin": "Price must be at least VND 1,000",
+          "pricePlaceholder": "Enter the course price",
+          "promotionPrice": "Promotional price (VND)",
+          "promotionInvalid": "Promotional price must be lower than the list price",
+          "promotionPlaceholder": "Optional"
+        },
+        "cancel": "Cancel",
+        "submit": "Create and continue",
+        "guide": {
+          "title": "Publishing workflow",
+          "information": "Course information",
+          "sections": "Build sections",
+          "lessons": "Author lessons",
+          "review": "Submit for review",
+          "description": "A course can be submitted after it has a cover, at least one section, and at least one complete lesson in every section."
+        }
+      },
+      "builder": {
+        "toasts": {
+          "submitted": "Course submitted to an administrator.",
+          "withdrawn": "Review request withdrawn.",
+          "movedToDraft": "Course moved back to draft.",
+          "archived": "Course archived.",
+          "sectionAdded": "Section added.",
+          "thumbnailMissingJob": "The thumbnail processing job ID was not returned.",
+          "thumbnailQueued": "Thumbnail uploaded and queued for processing.",
+          "metadataUpdated": "Course information updated.",
+          "thumbnailFailed": "Could not process the thumbnail.",
+          "thumbnailUpdated": "Thumbnail updated."
+        },
+        "loading": "Loading the course builder...",
+        "loadError": "Could not load the course",
+        "notFound": "Course not found",
+        "meta": "ID #{{id}} · {{sections}} sections · {{lessons}} lessons",
+        "actions": {
+          "updatePrice": "Update price",
+          "editInformation": "Edit information",
+          "submitReview": "Submit for review",
+          "withdrawReview": "Withdraw review request",
+          "archive": "Archive",
+          "moveToDraft": "Move to draft to edit"
+        },
+        "readOnly": {
+          "disabled": "Course is disabled",
+          "reviewing": "Course is being reviewed",
+          "default": "Course content is read only",
+          "description": "You can still view the structure. Editing is locked to preserve this version."
+        },
+        "reviewFeedback": "Administrator feedback",
+        "thumbnail": {
+          "choose": "Choose course thumbnail",
+          "alt": "{{title}} cover",
+          "add": "Add thumbnail",
+          "hint": "JPG, PNG, or WebP · Recommended ratio 16:9",
+          "processing": "Processing thumbnail",
+          "processingHint": "The image will update automatically when processing completes."
+        },
+        "completion": {
+          "label": "Completion",
+          "summary": "{{completed}}/4 items",
+          "metadata": "Information and classification",
+          "thumbnail": "Course thumbnail",
+          "section": "At least one section",
+          "lesson": "Lesson content"
+        },
+        "curriculum": {
+          "eyebrow": "Curriculum",
+          "title": "Course structure",
+          "addSection": "Add section",
+          "emptyTitle": "Create the first section",
+          "emptyDescription": "Each section groups lessons around one learning goal.",
+          "createSection": "Create section",
+          "sectionMeta": "{{count}} lessons · {{description}}"
+        },
+        "metadataDialog": {
+          "editTitle": "Edit course information",
+          "priceTitle": "Update price",
+          "save": "Save changes",
+          "title": "Course title",
+          "titlePlaceholder": "Enter a course title",
+          "description": "Description",
+          "descriptionPlaceholder": "Describe the course",
+          "courseType": "Delivery format",
+          "courseTypeRequired": "Select a delivery format",
+          "courseTypePlaceholder": "Select a delivery format",
+          "subject": "Subject category",
+          "subjectRequired": "Select a subject category",
+          "subjectPlaceholder": "Select a subject category",
+          "tag": "Course topic",
+          "tagRequired": "Select a course topic",
+          "tagPlaceholder": "Select a course topic",
+          "price": "List price",
+          "pricePlaceholder": "Enter a price",
+          "promotionPrice": "Promotional price",
+          "promotionPlaceholder": "Optional"
+        },
+        "sectionDialog": {
+          "title": "Add section",
+          "confirm": "Create section"
+        },
+        "readinessDialog": {
+          "title": "Check before submitting",
+          "confirm": "Submit for review",
+          "checking": "Checking course content...",
+          "ready": "Course is ready",
+          "readyDescription": "After submission, content is locked while an administrator reviews it.",
+          "incomplete": "More work is required"
+        }
+      },
+      "section": {
+        "toasts": {
+          "lessonCreated": "Lesson created.",
+          "updated": "Section updated.",
+          "lessonDeleted": "Lesson deleted.",
+          "deleted": "Section deleted."
+        },
+        "loading": "Loading section...",
+        "loadError": "Could not load the section",
+        "notFound": "This section does not exist in the course.",
+        "eyebrow": "Section {{order}}",
+        "missingDescription": "No description for this section yet.",
+        "deleteSection": "Delete section",
+        "edit": "Edit information",
+        "readOnlyTitle": "Read-only mode",
+        "readOnlyDescription": "Only active draft courses can change sections and lessons.",
+        "contentEyebrow": "Section content",
+        "lessonsTitle": "{{count}} lessons",
+        "addLesson": "Add lesson",
+        "emptyTitle": "This section has no lessons",
+        "emptyDescription": "Add a video, document, or article to complete the content.",
+        "lessonMeta": "{{type}} · {{duration}} minutes",
+        "lessonMetaNoDuration": "{{type}}",
+        "deleteLessonAria": "Delete {{title}}",
+        "createLessonDialog": {
+          "title": "Create lesson",
+          "confirm": "Create and author"
+        },
+        "editDialog": {
+          "title": "Edit section",
+          "confirm": "Save changes"
+        },
+        "deleteLessonDialog": {
+          "title": "Delete lesson?",
+          "confirm": "Delete",
+          "description": "Content linked to this lesson will no longer be displayed."
+        },
+        "deleteDialog": {
+          "title": "Delete section?",
+          "confirm": "Delete section",
+          "description": "Section “{{title}}” will be removed from the course. Make sure you no longer need its lessons."
+        }
+      },
+      "lesson": {
+        "toasts": {
+          "articleSaved": "Article saved.",
+          "youtubeSaved": "YouTube link saved.",
+          "uploadQueued": "File uploaded and queued for processing.",
+          "informationSaved": "Lesson information saved.",
+          "processingFailed": "Could not process the uploaded file.",
+          "contentReady": "Lesson content is ready."
+        },
+        "loading": "Loading lesson...",
+        "loadError": "Could not load the lesson",
+        "backToSection": "Back to section",
+        "eyebrow": "Lesson {{order}}",
+        "description": "Configure the lesson information and learning content.",
+        "lockedTitle": "Content is locked",
+        "lockedDescription": "Move the published course back to draft before editing.",
+        "information": {
+          "title": "Lesson information",
+          "description": "Title, content type, display order, and estimated duration.",
+          "save": "Save information"
+        },
+        "content": {
+          "title": "Lesson content",
+          "description": "The primary content learners will access."
+        },
+        "article": {
+          "placeholder": "Write the lesson content in Markdown...",
+          "save": "Save article"
+        },
+        "video": {
+          "uploadTab": "Upload video",
+          "youtubeTab": "YouTube link",
+          "youtubePlaceholder": "https://www.youtube.com/watch?v=...",
+          "saveYoutube": "Save link",
+          "invalidYoutube": "The YouTube link is invalid or missing a video ID.",
+          "previewTitle": "Preview {{title}}",
+          "dropTitle": "Drop a video here",
+          "dropHint": "or select a file from your device",
+          "choose": "Choose video",
+          "formats": "MP4, WebM, MOV, AVI, or MKV · Up to 500 MB",
+          "unsupported": "Your browser does not support video playback."
+        },
+        "document": {
+          "dropTitle": "Drop a document here",
+          "dropHint": "or select a file from your device",
+          "choose": "Choose document",
+          "formats": "PDF, Word, Excel, or PowerPoint · Up to 50 MB",
+          "current": "Current documents"
+        },
+        "processing": {
+          "uploading": "Uploading {{percent}}%",
+          "processing": "Processing content",
+          "waiting": "Waiting for processing"
+        }
+      }
+    },
     "instructorDashboard": {
       "eyebrow": "Teaching workspace",
       "fallbackInstructor": "Instructor",

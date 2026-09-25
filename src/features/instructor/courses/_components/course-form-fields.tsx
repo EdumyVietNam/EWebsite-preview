@@ -3,7 +3,12 @@ import { AppInput } from "@/shared/components/input/app-input";
 import { AppInputNumber } from "@/shared/components/input-number/app-input-number";
 import { AppSelect } from "@/shared/components/select/app-select";
 import { LessonType } from "@/shared/constants";
-import { LESSON_TYPE_OPTIONS } from "../lib/course-content-options";
+import { SP_CONSTANT } from "@/shared/constants/localize";
+import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
+import {
+  EDITABLE_LESSON_TYPES,
+  LESSON_TYPE_KEYS,
+} from "../lib/course-content-options";
 import styles from "./course-form-fields.module.scss";
 
 export interface SectionFormValues {
@@ -20,38 +25,49 @@ export interface LessonFormValues {
 }
 
 interface SectionFormFieldsProps {
-  titlePlaceholder?: string;
+  mode?: "create" | "edit";
 }
 
 export const SectionFormFields = ({
-  titlePlaceholder = "Ví dụ: Làm quen với nền tảng",
-}: SectionFormFieldsProps) => (
-  <>
+  mode = "create",
+}: SectionFormFieldsProps) => {
+  const { t } = useTranslationCustom({
+    keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.instructorCourses,
+  });
+
+  return <>
     <Form.Item
-      label="Tên chương"
+      label={t("forms.section.title")}
       name="title"
       rules={[
         {
           required: true,
           whitespace: true,
           max: 255,
-          message: "Tên chương phải có từ 1 đến 255 ký tự",
+          message: t("forms.section.titleInvalid"),
         },
       ]}
     >
-      <AppInput maxLength={255} placeholder={titlePlaceholder} />
+      <AppInput
+        maxLength={255}
+        placeholder={t(
+          mode === "edit"
+            ? "forms.section.titleEditPlaceholder"
+            : "forms.section.titlePlaceholder",
+        )}
+      />
     </Form.Item>
     <Form.Item
-      extra="Số nhỏ hơn sẽ được hiển thị trước."
-      label="Thứ tự hiển thị"
+      extra={t("forms.section.orderHint")}
+      label={t("forms.section.order")}
       name="order"
       rules={[
-        { required: true, message: "Vui lòng nhập thứ tự chương" },
+        { required: true, message: t("forms.section.orderRequired") },
         {
           type: "integer",
           min: 1,
           max: 9999,
-          message: "Thứ tự phải là số nguyên từ 1 đến 9999",
+          message: t("forms.section.orderInvalid"),
         },
       ]}
     >
@@ -59,36 +75,39 @@ export const SectionFormFields = ({
         min={1}
         max={9999}
         precision={0}
-        placeholder="Ví dụ: 1"
+        placeholder={t("forms.section.orderPlaceholder")}
       />
     </Form.Item>
-    <Form.Item label="Mô tả" name="description">
+    <Form.Item label={t("forms.section.description")} name="description">
       <AppInput.TextArea
         rows={3}
-        placeholder="Mục tiêu và nội dung chính của chương"
+        placeholder={t("forms.section.descriptionPlaceholder")}
       />
     </Form.Item>
-  </>
-);
+  </>;
+};
 
 interface LessonFormFieldsProps {
   compact?: boolean;
 }
 
 export const LessonFormFields = ({ compact = false }: LessonFormFieldsProps) => {
+  const { t } = useTranslationCustom({
+    keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.instructorCourses,
+  });
   const orderAndDuration = (
     <>
       <Form.Item
-        extra={compact ? undefined : "Số nhỏ hơn sẽ được hiển thị trước."}
-        label="Thứ tự hiển thị"
+        extra={compact ? undefined : t("forms.lesson.orderHint")}
+        label={t("forms.lesson.order")}
         name="order"
         rules={[
-          { required: true, message: "Vui lòng nhập thứ tự bài học" },
+          { required: true, message: t("forms.lesson.orderRequired") },
           {
             type: "integer",
             min: 1,
             max: 9999,
-            message: "Thứ tự phải là số nguyên từ 1 đến 9999",
+            message: t("forms.lesson.orderInvalid"),
           },
         ]}
       >
@@ -96,18 +115,18 @@ export const LessonFormFields = ({ compact = false }: LessonFormFieldsProps) => 
           min={1}
           max={9999}
           precision={0}
-          placeholder="Ví dụ: 1"
+          placeholder={t("forms.lesson.orderPlaceholder")}
         />
       </Form.Item>
       <Form.Item
-        label="Thời lượng dự kiến (phút)"
+        label={t("forms.lesson.duration")}
         name="duration"
         rules={[
           {
             type: "integer",
             min: 1,
             max: 600,
-            message: "Thời lượng phải là số nguyên từ 1 đến 600 phút",
+            message: t("forms.lesson.durationInvalid"),
           },
         ]}
       >
@@ -115,7 +134,7 @@ export const LessonFormFields = ({ compact = false }: LessonFormFieldsProps) => 
           min={1}
           max={600}
           precision={0}
-          placeholder="Ví dụ: 15"
+          placeholder={t("forms.lesson.durationPlaceholder")}
         />
       </Form.Item>
     </>
@@ -124,27 +143,33 @@ export const LessonFormFields = ({ compact = false }: LessonFormFieldsProps) => 
   return (
     <>
       <Form.Item
-        label="Tên bài học"
+        label={t("forms.lesson.title")}
         name="title"
         rules={[
           {
             required: true,
             whitespace: true,
             max: 255,
-            message: "Tên bài học phải có từ 1 đến 255 ký tự",
+            message: t("forms.lesson.titleInvalid"),
           },
         ]}
       >
-        <AppInput maxLength={255} placeholder="Nhập tên bài học" />
+        <AppInput
+          maxLength={255}
+          placeholder={t("forms.lesson.titlePlaceholder")}
+        />
       </Form.Item>
       <Form.Item
-        label="Loại nội dung"
+        label={t("forms.lesson.type")}
         name="type"
-        rules={[{ required: true, message: "Vui lòng chọn loại nội dung" }]}
+        rules={[{ required: true, message: t("forms.lesson.typeRequired") }]}
       >
         <AppSelect
-          placeholder="Chọn loại nội dung"
-          options={[...LESSON_TYPE_OPTIONS]}
+          placeholder={t("forms.lesson.typePlaceholder")}
+          options={EDITABLE_LESSON_TYPES.map((value) => ({
+            value,
+            label: t(`contentTypes.${LESSON_TYPE_KEYS[value]}`),
+          }))}
         />
       </Form.Item>
       {compact ? (

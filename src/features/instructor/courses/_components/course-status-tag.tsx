@@ -1,15 +1,17 @@
 import { Tag, type TagProps } from "antd";
 import { BusinessStatus } from "@/shared/constants";
+import { SP_CONSTANT } from "@/shared/constants/localize";
+import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import styles from "./course-status-tag.module.scss";
 
 const STATUS_META = {
-  [BusinessStatus.Draft]: { color: "default", label: "Bản nháp" },
+  [BusinessStatus.Draft]: { color: "default", key: "draft" },
   [BusinessStatus.PendingReview]: {
     color: "processing",
-    label: "Chờ duyệt",
+    key: "pendingReview",
   },
-  [BusinessStatus.Published]: { color: "success", label: "Đã xuất bản" },
-  [BusinessStatus.Archived]: { color: "warning", label: "Đã lưu trữ" },
+  [BusinessStatus.Published]: { color: "success", key: "published" },
+  [BusinessStatus.Archived]: { color: "warning", key: "archived" },
 } as const;
 
 interface CourseStatusTagProps extends Omit<TagProps, "children" | "color"> {
@@ -21,9 +23,12 @@ export const CourseStatusTag = ({
   status,
   ...props
 }: CourseStatusTagProps) => {
+  const { t } = useTranslationCustom({
+    keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.instructorCourses,
+  });
   const meta = STATUS_META[status] ?? {
     color: "default",
-    label: "Không xác định",
+    key: "unknown",
   };
 
   return (
@@ -32,7 +37,7 @@ export const CourseStatusTag = ({
       className={[styles.tag, className].filter(Boolean).join(" ")}
       color={meta.color}
     >
-      {meta.label}
+      {t(`status.${meta.key}`)}
     </Tag>
   );
 };

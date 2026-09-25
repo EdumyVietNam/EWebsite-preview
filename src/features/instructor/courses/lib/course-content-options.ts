@@ -1,14 +1,14 @@
 import { LessonType } from "@/shared/constants";
 
-export const LESSON_TYPE_OPTIONS = [
-  { value: LessonType.Video, label: "Video" },
-  { value: LessonType.Document, label: "Tài liệu" },
-  { value: LessonType.Article, label: "Bài viết" },
+export const EDITABLE_LESSON_TYPES = [
+  LessonType.Video,
+  LessonType.Document,
+  LessonType.Article,
 ] as const;
 
-export const LESSON_TYPE_LABELS: Record<LessonType, string> = {
-  [LessonType.Video]: "Video",
-  [LessonType.Document]: "Tài liệu",
-  [LessonType.Article]: "Bài viết",
-  [LessonType.Quiz]: "Bài kiểm tra",
-};
+export const LESSON_TYPE_KEYS = {
+  [LessonType.Video]: "video",
+  [LessonType.Document]: "document",
+  [LessonType.Article]: "article",
+  [LessonType.Quiz]: "quiz",
+} as const;
