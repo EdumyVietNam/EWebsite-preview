@@ -64,6 +64,27 @@ export const InstructorLayout = () => {
   const revenueActive = selectedKeys.includes("instructor-revenue");
   const upcoming = t("public.comingSoon");
 
+  const renderCourseLink = (
+    routeId: "instructor-courses" | "instructor-draft-courses" | "instructor-published-courses",
+    label: "allCourses" | "draftCourses" | "publishedCourses",
+    Icon: typeof BookOpenIcon,
+  ) => {
+    const item = items.find((candidate) => candidate.key === routeId);
+    if (!item) return null;
+    const active = selectedKeys.includes(routeId);
+    return (
+      <Link
+        aria-current={active ? "page" : undefined}
+        className={`${styles.navLink} ${active ? styles.navLinkActive : ""}`}
+        onClick={() => setDrawerOpen(false)}
+        to={item.path}
+      >
+        <Icon aria-hidden focusable={false} />
+        <span>{t(`instructor.items.${label}`)}</span>
+      </Link>
+    );
+  };
+
   const renderUnavailable = (
     key:
       | "allCourses"
@@ -130,9 +151,9 @@ export const InstructorLayout = () => {
         </Link>
 
         <p className={styles.navCaption}>{t("instructor.groups.courses")}</p>
-        {renderUnavailable("allCourses", BookOpenIcon)}
-        {renderUnavailable("draftCourses", FileDocumentIcon)}
-        {renderUnavailable("publishedCourses", FileCheckIcon)}
+        {renderCourseLink("instructor-courses", "allCourses", BookOpenIcon)}
+        {renderCourseLink("instructor-draft-courses", "draftCourses", FileDocumentIcon)}
+        {renderCourseLink("instructor-published-courses", "publishedCourses", FileCheckIcon)}
 
         <p className={styles.navCaption}>{t("instructor.groups.exams")}</p>
         {renderUnavailable("allExams", ListChecklistIcon)}

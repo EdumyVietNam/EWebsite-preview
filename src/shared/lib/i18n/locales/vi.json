@@ -285,6 +285,14 @@
     "adminVoucherTypes": "Loại voucher",
     "teaching": "Giảng dạy",
     "instructorRevenue": "Thống kê doanh thu",
+    "instructorCourses": "Tất cả khóa học",
+    "instructorDraftCourses": "Khóa học bản nháp",
+    "instructorPublishedCourses": "Khóa học đã xuất bản",
+    "instructorCourseCreate": "Tạo khóa học",
+    "instructorCourseBuilder": "Biên soạn khóa học",
+    "instructorCourseSection": "Biên soạn chương",
+    "instructorCourseLesson": "Biên soạn bài học",
+    "adminCourses": "Kiểm duyệt khóa học",
     "notFound": "Không tìm thấy trang"
   },
   "layouts": {
@@ -492,8 +500,8 @@
           "description": "Chưa khớp hoặc lệch số tiền"
         },
         "content": {
-          "title": "Nội dung bản nháp",
-          "description": "Khóa học và bài thi chờ xuất bản"
+          "title": "Nội dung chờ xử lý",
+          "description": "Khóa học chờ duyệt và đề thi bản nháp"
         }
       },
       "roles": {

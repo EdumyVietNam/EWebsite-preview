@@ -51,6 +51,14 @@ export const RouteTitleKey = {
   AdminVoucherTypes: "adminVoucherTypes",
   Teaching: "teaching",
   InstructorRevenue: "instructorRevenue",
+  InstructorCourses: "instructorCourses",
+  InstructorDraftCourses: "instructorDraftCourses",
+  InstructorPublishedCourses: "instructorPublishedCourses",
+  InstructorCourseCreate: "instructorCourseCreate",
+  InstructorCourseBuilder: "instructorCourseBuilder",
+  InstructorCourseSection: "instructorCourseSection",
+  InstructorCourseLesson: "instructorCourseLesson",
+  AdminCourses: "adminCourses",
   NotFound: "notFound",
 } as const;
 

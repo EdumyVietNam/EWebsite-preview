@@ -285,6 +285,14 @@
     "adminVoucherTypes": "Voucher types",
     "teaching": "Teaching",
     "instructorRevenue": "Revenue analytics",
+    "instructorCourses": "All courses",
+    "instructorDraftCourses": "Draft courses",
+    "instructorPublishedCourses": "Published courses",
+    "instructorCourseCreate": "Create course",
+    "instructorCourseBuilder": "Course builder",
+    "instructorCourseSection": "Section builder",
+    "instructorCourseLesson": "Lesson editor",
+    "adminCourses": "Course review",
     "notFound": "Page not found"
   },
   "layouts": {
@@ -492,8 +500,8 @@
           "description": "Unmatched transactions or amount mismatch"
         },
         "content": {
-          "title": "Draft content",
-          "description": "Courses and exams awaiting publication"
+          "title": "Content queue",
+          "description": "Courses awaiting review and draft exams"
         }
       },
       "roles": {

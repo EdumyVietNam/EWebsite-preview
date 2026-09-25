@@ -103,6 +103,12 @@ export const TeachingDashboardPage = lazy(
 export const InstructorRevenuePage = lazy(
   () => import('@/features/instructor/revenue/pages/revenue'),
 )
+export const InstructorCoursesPage = lazy(() => import('@/features/instructor/courses/pages/courses'))
+export const InstructorCourseCreatePage = lazy(() => import('@/features/instructor/courses/pages/course-create'))
+export const InstructorCourseBuilderPage = lazy(() => import('@/features/instructor/courses/pages/course-builder'))
+export const InstructorCourseSectionPage = lazy(() => import('@/features/instructor/courses/pages/course-section'))
+export const InstructorCourseLessonPage = lazy(() => import('@/features/instructor/courses/pages/course-lesson'))
+export const AdminCoursesPage = lazy(() => import('@/features/admin/courses/pages/courses'))
 export const NotFoundPage = lazy(
   () => import('@/features/common/not-found/pages/not-found'),
 )

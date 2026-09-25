@@ -95,7 +95,7 @@ export const ADMIN_NAVIGATION_GROUPS: readonly AdminNavigationGroup[] = [
   {
     key: "courses",
     items: [
-      { key: "courses", icon: <BookOpenIcon aria-hidden focusable={false} /> },
+      { key: "courses", icon: <BookOpenIcon aria-hidden focusable={false} />, routeId: "admin-courses" },
     ],
   },
   {
