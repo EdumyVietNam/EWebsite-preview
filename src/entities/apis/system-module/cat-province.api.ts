@@ -1,6 +1,7 @@
 import type { CreateProvinceRequest } from "@/entities/dtos/create-province-request";
 import type { UpdateProvinceRequest } from "@/entities/dtos/update-province-request";
 import type { ProvinceResponse } from "@/entities/viewmodels/province-response";
+import type { ProvinceSeedResponse } from "@/entities/viewmodels/province-seed-response";
 import { buildEndpoint } from "@/shared/api/endpoints";
 import { createApiRequester } from "@/shared/api/request";
 import { systemApiClient } from "@/shared/api/axios";
@@ -12,6 +13,12 @@ const request = createApiRequester(systemApiClient);
 const path = "/api/v2/CatProvince";
 
 export const catProvinceApi = {
+  seed: (options?: ApiCallOptions) =>
+    request<ProvinceSeedResponse>({
+      method: "POST",
+      url: `${path}/Seed`,
+      signal: options?.signal,
+    }),
   getActive: (options?: ApiCallOptions) =>
     request<ProvinceResponse[]>({
       method: "GET",

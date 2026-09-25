@@ -24,7 +24,10 @@ export const systemMutationKeys = {
     ),
     notificationTypes: createCatalogMutationKeys('notification-types'),
     occupations: createCatalogMutationKeys('occupations'),
-    provinces: createCatalogMutationKeys('provinces'),
+    provinces: {
+      ...createCatalogMutationKeys('provinces'),
+      seed: () => [...resource('provinces'), 'seed'] as const,
+    },
     subjectCategories: createCatalogMutationKeys('subject-categories'),
     tags: createCatalogMutationKeys('tags'),
     voucherTypes: createCatalogMutationKeys('voucher-types'),
