@@ -1336,6 +1336,51 @@
         "sortOrder": "Sort order must be a non-negative integer."
       }
     },
+    "adminCourses": {
+      "status": {
+        "pendingReview": "Pending review",
+        "published": "Published",
+        "draft": "Draft",
+        "archived": "Archived",
+        "disabled": "Disabled"
+      },
+      "toasts": {
+        "approved": "The course has been approved and published.",
+        "rejected": "The course has been returned to draft.",
+        "activated": "The course has been activated.",
+        "deactivated": "The course has been disabled."
+      },
+      "eyebrow": "Content quality control",
+      "title": "Course management",
+      "description": "Review content before publication and control course availability across the platform.",
+      "searchPlaceholder": "Search by course name",
+      "loadError": "Could not load the review queue",
+      "empty": "No courses have this status",
+      "missingDescription": "No description available",
+      "counts": {
+        "sections": "{{count}} sections",
+        "lessons": "{{count}} lessons"
+      },
+      "review": {
+        "title": "Course review details",
+        "instructor": "Instructor",
+        "price": "Price",
+        "structure": "Structure",
+        "structureValue": "{{sections}} sections / {{lessons}} lessons",
+        "submittedAt": "Submitted for review"
+      },
+      "rejection": {
+        "label": "Rejection reason",
+        "required": "Please provide a specific reason",
+        "placeholder": "Describe what the instructor needs to revise..."
+      },
+      "actions": {
+        "activate": "Activate",
+        "deactivate": "Disable",
+        "reject": "Reject",
+        "approve": "Approve & publish"
+      }
+    },
     "adminCourseTypes": {
       "title": "Course formats",
       "description": "Manage the formats used to classify courses. Only active entries should be used when creating new content.",

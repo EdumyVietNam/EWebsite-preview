@@ -1336,6 +1336,51 @@
         "sortOrder": "Thứ tự phải là số nguyên không âm."
       }
     },
+    "adminCourses": {
+      "status": {
+        "pendingReview": "Chờ duyệt",
+        "published": "Đã xuất bản",
+        "draft": "Bản nháp",
+        "archived": "Đã lưu trữ",
+        "disabled": "Vô hiệu hóa"
+      },
+      "toasts": {
+        "approved": "Khóa học đã được phê duyệt và xuất bản.",
+        "rejected": "Đã trả khóa học về bản nháp.",
+        "activated": "Đã kích hoạt khóa học.",
+        "deactivated": "Đã vô hiệu hóa khóa học."
+      },
+      "eyebrow": "Kiểm soát chất lượng nội dung",
+      "title": "Quản lý khóa học",
+      "description": "Duyệt nội dung trước khi xuất bản và kiểm soát trạng thái hoạt động trên toàn hệ thống.",
+      "searchPlaceholder": "Tìm theo tên khóa học",
+      "loadError": "Không thể tải danh sách kiểm duyệt",
+      "empty": "Không có khóa học trong trạng thái này",
+      "missingDescription": "Chưa có mô tả",
+      "counts": {
+        "sections": "{{count}} chương",
+        "lessons": "{{count}} bài học"
+      },
+      "review": {
+        "title": "Hồ sơ kiểm duyệt khóa học",
+        "instructor": "Giảng viên",
+        "price": "Giá",
+        "structure": "Cấu trúc",
+        "structureValue": "{{sections}} chương / {{lessons}} bài",
+        "submittedAt": "Gửi duyệt"
+      },
+      "rejection": {
+        "label": "Lý do từ chối",
+        "required": "Vui lòng nêu lý do cụ thể",
+        "placeholder": "Nêu rõ nội dung cần giảng viên điều chỉnh..."
+      },
+      "actions": {
+        "activate": "Kích hoạt",
+        "deactivate": "Vô hiệu hóa",
+        "reject": "Từ chối",
+        "approve": "Phê duyệt & xuất bản"
+      }
+    },
     "adminCourseTypes": {
       "title": "Hình thức khóa học",
       "description": "Quản lý các hình thức dùng để phân loại khóa học. Chỉ mục đang hoạt động mới nên được sử dụng khi tạo nội dung mới.",
