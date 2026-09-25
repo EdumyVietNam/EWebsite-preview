@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.13.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.12.0...v1.13.0) (2026-09-22)
+
+
+### Features
+
+* add mentor and student story sections to home page ([b63e518](https://github.com/EdumyVietNam/EWebsite/commit/b63e51895de1841fd3a69105643abadd59cf3db0))
+* add scroll reveal animations to home page ([89fc992](https://github.com/EdumyVietNam/EWebsite/commit/89fc992dbb02e105a1d550209b7425de5839e30e))
+* add shared AppBreadcrumb component ([b5fa2b9](https://github.com/EdumyVietNam/EWebsite/commit/b5fa2b9f935cfa31f86e8d6bc19ff49c4e4b8e15))
+* render shared breadcrumb in all layouts ([f933335](https://github.com/EdumyVietNam/EWebsite/commit/f9333350195ea35fdc56dba5ed44c9114f0f0bc6))
+
 ## [1.12.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.11.0...v1.12.0) (2026-09-22)
 
 
