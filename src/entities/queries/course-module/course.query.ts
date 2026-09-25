@@ -124,7 +124,7 @@ export const courseMutationOptions = {
         invalidateKeys(
           queryClient,
           courseQueryKeys.courses(),
-          courseQueryKeys.courseDetail(input.courseId),
+          courseQueryKeys.courseDetail(input.id),
         ),
     }),
   uploadDocument: (queryClient: QueryClient) =>

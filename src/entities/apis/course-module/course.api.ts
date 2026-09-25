@@ -24,7 +24,7 @@ export interface UploadCourseVideoInput {
 }
 
 export interface UploadCourseThumbnailInput {
-  courseId: number;
+  id: number;
   file: File;
 }
 
@@ -176,8 +176,8 @@ export const courseApi = {
   ) =>
     courseRequest<CourseThumbnailUploadResponse>({
       method: "POST",
-      url: buildEndpoint(`${path}/UploadThumbnail/:courseId`, {
-        courseId: input.courseId,
+      url: buildEndpoint(`${path}/UploadThumbnail/:id`, {
+        id: input.id,
       }),
       data: fileForm(input.file),
       signal: options?.signal,
