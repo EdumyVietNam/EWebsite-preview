@@ -1,5 +1,55 @@
 # Changelog
 
+## [1.14.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.13.0...v1.14.0) (2026-09-25)
+
+
+### Features
+
+* add admin and instructor report APIs ([5af0a52](https://github.com/EdumyVietNam/EWebsite/commit/5af0a5297dfdf3eee45493881013edec1af271f6))
+* add admin course review page ([746687e](https://github.com/EdumyVietNam/EWebsite/commit/746687eba04eb46058aaa0866963c940e5aa8fa7))
+* add admin dashboard page ([f0d21fa](https://github.com/EdumyVietNam/EWebsite/commit/f0d21fa24a811c849d456d85d47f7380747f224d))
+* add admin dashboard translations ([072cd6a](https://github.com/EdumyVietNam/EWebsite/commit/072cd6a63ad4631d3236a717617540289b10633c))
+* add catalog editor placeholders ([efc818f](https://github.com/EdumyVietNam/EWebsite/commit/efc818f1b984f84b7c31fb20cc8b4b216258ebc9))
+* add checkbox to multi-select options ([3fec673](https://github.com/EdumyVietNam/EWebsite/commit/3fec6738899e2712d37b1ad3cf084d3750a08219))
+* add course catalog selection and thumbnail tracking ([fb91907](https://github.com/EdumyVietNam/EWebsite/commit/fb9190795a92b712353c8b851ddddae4f88b78eb))
+* add course review workflow APIs ([223d304](https://github.com/EdumyVietNam/EWebsite/commit/223d3042d5684aa961a54e2037066f7c3414b4a7))
+* add design system preview page ([acc3913](https://github.com/EdumyVietNam/EWebsite/commit/acc39134ccd57ed705974c496ec6fbaf26543f81))
+* add form input placeholders ([3f73eb2](https://github.com/EdumyVietNam/EWebsite/commit/3f73eb23e21a376ab222633ec6125bc97dd65a31))
+* add instructor and admin course routes ([3dab381](https://github.com/EdumyVietNam/EWebsite/commit/3dab38166f2d679d97e4dce90bb2129983a5dd0f))
+* add instructor course management pages ([4a4a418](https://github.com/EdumyVietNam/EWebsite/commit/4a4a418a4ef4443cf3b69561dafd29545c4af6a7))
+* add instructor course query options ([3f34e1b](https://github.com/EdumyVietNam/EWebsite/commit/3f34e1b415270a017cf48ac36a8b96791c7e78ab))
+* add instructor courses spotlight key ([3ea212f](https://github.com/EdumyVietNam/EWebsite/commit/3ea212f98cbb68416c679fd6b686892711cc2e8b))
+* add instructor dashboard data layer ([21f2910](https://github.com/EdumyVietNam/EWebsite/commit/21f291070e1329a68b72a10044941b41e8970340))
+* add instructor dashboard page ([22f5b65](https://github.com/EdumyVietNam/EWebsite/commit/22f5b65a1cf2dae5353041aa6b91bb8bb6e57c7b))
+* add instructor revenue page ([b348745](https://github.com/EdumyVietNam/EWebsite/commit/b34874584890fb7ec766e5f7d79db54cfc1ae124))
+* add placeholder translations ([f646be5](https://github.com/EdumyVietNam/EWebsite/commit/f646be57511be99d523d6b0a7dce75ec846f23d8))
+* add province seed API ([fb042a5](https://github.com/EdumyVietNam/EWebsite/commit/fb042a5c5566d1e3927e4a38a06e309b2c218ed1))
+* add select placeholders ([59f3e73](https://github.com/EdumyVietNam/EWebsite/commit/59f3e738a5e450c849f74aab3c318190ba06c30e))
+* add shared form control components ([24321ef](https://github.com/EdumyVietNam/EWebsite/commit/24321efba2a7ee89de2cc8aef6e668955816dc22))
+* add shared input number component ([6bcc42d](https://github.com/EdumyVietNam/EWebsite/commit/6bcc42deef2a4f487ab3ed8f1b2b952d9f520759))
+* add shared pagination component ([7195cd0](https://github.com/EdumyVietNam/EWebsite/commit/7195cd0f903f1c2a9fce3f9ffc6fc7dd65a9c017))
+* add system dashboard data layer ([f9308b1](https://github.com/EdumyVietNam/EWebsite/commit/f9308b15b1a9595393fa0afd8bea0bcc76caed99))
+* add timeout progress border to toast ([6631d9b](https://github.com/EdumyVietNam/EWebsite/commit/6631d9b38e142cada65ec457faee4c8f2fe65106))
+* add user hard delete ([f84327e](https://github.com/EdumyVietNam/EWebsite/commit/f84327e2e9576d4654fd0daf17359d6f0f6712a9))
+* center dialog by default ([dec4f65](https://github.com/EdumyVietNam/EWebsite/commit/dec4f65c154f973969594133ae30166801931e53))
+* enable cart item removal ([84d22c4](https://github.com/EdumyVietNam/EWebsite/commit/84d22c47e2f3c2efb4584f3027785ca5bbf4c876))
+* localize admin course review ([68d824d](https://github.com/EdumyVietNam/EWebsite/commit/68d824d409a88c7211b20ffff936cb7af1d9d62f))
+* localize instructor course forms and status ([19c389f](https://github.com/EdumyVietNam/EWebsite/commit/19c389f745b9476b1aa806cedbc430f631748b85))
+* make AppSelect searchable by default ([e27fe2e](https://github.com/EdumyVietNam/EWebsite/commit/e27fe2edf739a791f964aca4325fedd37ac74f87))
+* restrict dashboard to admin ([cd74095](https://github.com/EdumyVietNam/EWebsite/commit/cd7409548433925289f308a4bba4a2c0c00f60a8))
+* restrict dashboard to instructor ([4ab84cc](https://github.com/EdumyVietNam/EWebsite/commit/4ab84ccc882846590db23b2cc594b260e71fb08a))
+* restructure instructor sidebar navigation ([2bac563](https://github.com/EdumyVietNam/EWebsite/commit/2bac5631a26cab9db66edafe8861c2411efd7f9b))
+* show lesson duration on course detail ([b35b5e0](https://github.com/EdumyVietNam/EWebsite/commit/b35b5e05e1d05ce9298778a8e7e76ee4c3fb5114))
+* support manual ordering for sections and lessons ([4bf2b0f](https://github.com/EdumyVietNam/EWebsite/commit/4bf2b0fe13b1538840a1da852f81f53367a1683e))
+* theme form controls with design tokens ([4e68eea](https://github.com/EdumyVietNam/EWebsite/commit/4e68eea129a344647b0a17ac0929512a565bb9bb))
+
+
+### Bug Fixes
+
+* align thumbnail upload contract ([7f31216](https://github.com/EdumyVietNam/EWebsite/commit/7f31216b61b251212332a579cc4bf5fffd743d6b))
+* correct grading rule API route ([2ab8880](https://github.com/EdumyVietNam/EWebsite/commit/2ab88808df3ee627f5c421a17969f40d3a125c6f))
+* require order in create section and lesson requests ([081e3de](https://github.com/EdumyVietNam/EWebsite/commit/081e3deabe1c6fe753fdc1431196b64de384548c))
+
 ## [1.13.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.12.0...v1.13.0) (2026-09-22)
 
 
