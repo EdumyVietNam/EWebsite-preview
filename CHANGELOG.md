@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.12.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.11.0...v1.12.0) (2026-09-22)
+
+
+### Features
+
+* add course list and detail pages with catalog filters ([4cade0c](https://github.com/EdumyVietNam/EWebsite/commit/4cade0c2ad0102e93fb2903e7dcfcae569b7f7b0))
+
 ## [1.11.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.10.0...v1.11.0) (2026-09-21)
 
 
