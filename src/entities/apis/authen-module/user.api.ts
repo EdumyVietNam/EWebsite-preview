@@ -24,4 +24,11 @@ export const userApi = {
       data: payload,
       signal: options?.signal,
     }),
+  /** Admin-only hard delete; backend responds with 204 NoContent. */
+  hardDelete: (userId: string, options?: ApiCallOptions) =>
+    userRequest<void>({
+      method: "DELETE",
+      url: buildEndpoint("/api/v2/User/:userId", { userId }),
+      signal: options?.signal,
+    }),
 } as const;
