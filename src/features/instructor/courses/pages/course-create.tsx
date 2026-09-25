@@ -3,6 +3,8 @@ import { Form, InputNumber } from "antd";
 import { courseApi } from "@/entities/apis/course-module/course.api";
 import type { CreateCourseRequest } from "@/entities/dtos/create-course-request";
 import { catCourseTypeQueryOptions } from "@/entities/queries/system-module/cat-course-type.query";
+import { catSubjectCategoryQueryOptions } from "@/entities/queries/system-module/cat-subject-category.query";
+import { catTagQueryOptions } from "@/entities/queries/system-module/cat-tag.query";
 import { getApiError } from "@/shared/api/api-error";
 import { Button } from "@/shared/components/button/button";
 import { AppInput } from "@/shared/components/input/app-input";
@@ -10,12 +12,15 @@ import { AppSelect } from "@/shared/components/select/app-select";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
 import { ArrowLeftMDIcon, ArrowRightMDIcon } from "@/shared/icons";
 import { toast } from "@/shared/ui/toast/toast-store";
+import { buildSubjectCategoryOptions } from "../lib/course-catalog-options";
 import styles from "./course-editor.module.scss";
 
 const InstructorCourseCreatePage = () => {
   const [form] = Form.useForm<CreateCourseRequest>();
   const { buildPath, navigate } = useLocaleRouter();
   const courseTypes = useQuery(catCourseTypeQueryOptions.getActive());
+  const subjectCategories = useQuery(catSubjectCategoryQueryOptions.getActive());
+  const tags = useQuery(catTagQueryOptions.getActive());
   const create = useMutation({
     mutationFn: (payload: CreateCourseRequest) => courseApi.create(payload),
     onSuccess: (course) => { toast.success("Đã tạo bản nháp khóa học."); navigate(buildPath(`/instructor-panel/courses/${course.id}`)); },
@@ -30,7 +35,11 @@ const InstructorCourseCreatePage = () => {
         <div className={styles.sectionTitle}><span>01</span><div><h2>Thông tin cơ bản</h2><p>Giúp học viên hiểu nhanh nội dung và giá trị khóa học.</p></div></div>
         <Form.Item label="Tên khóa học" name="title" rules={[{ required: true, message: "Vui lòng nhập tên khóa học" }, { min: 8, message: "Tên khóa học cần ít nhất 8 ký tự" }]}><AppInput maxLength={160} placeholder="Ví dụ: Nền tảng React và TypeScript thực chiến" showCount /></Form.Item>
         <Form.Item label="Mô tả khóa học" name="description" rules={[{ required: true, message: "Vui lòng nhập mô tả" }, { min: 30, message: "Mô tả cần ít nhất 30 ký tự" }]}><AppInput.TextArea autoSize={{ minRows: 5, maxRows: 10 }} maxLength={2000} placeholder="Mô tả đối tượng học, kiến thức đạt được và cấu trúc nội dung..." showCount /></Form.Item>
-        <Form.Item label="Hình thức khóa học" name="courseTypeId" rules={[{ required: true, message: "Vui lòng chọn hình thức khóa học" }]}><AppSelect loading={courseTypes.isLoading} placeholder="Chọn hình thức khóa học" options={(courseTypes.data ?? []).map((item) => ({ label: item.name, value: item.id }))} /></Form.Item>
+        <Form.Item label="Hình thức triển khai" name="courseTypeId" rules={[{ required: true, message: "Vui lòng chọn hình thức triển khai" }]}><AppSelect loading={courseTypes.isLoading} placeholder="Chọn hình thức triển khai" options={(courseTypes.data ?? []).map((item) => ({ label: item.name, value: item.id }))} /></Form.Item>
+        <div className={styles.twoColumns}>
+          <Form.Item label="Danh mục chuyên môn" name="subjectCategoryId" rules={[{ required: true, message: "Vui lòng chọn danh mục chuyên môn" }]}><AppSelect loading={subjectCategories.isLoading} placeholder="Chọn danh mục chuyên môn" options={buildSubjectCategoryOptions(subjectCategories.data ?? [])} /></Form.Item>
+          <Form.Item label="Chủ đề khóa học" name="tagId" rules={[{ required: true, message: "Vui lòng chọn chủ đề khóa học" }]}><AppSelect loading={tags.isLoading} placeholder="Chọn chủ đề khóa học" options={(tags.data ?? []).map((item) => ({ label: item.name, value: item.id }))} /></Form.Item>
+        </div>
         <div className={styles.twoColumns}>
           <Form.Item label="Giá niêm yết (VNĐ)" name="price" rules={[{ required: true }, { type: "number", min: 1000, message: "Giá phải từ 1.000 VNĐ" }]}><InputNumber min={1000} step={1000} placeholder="Nhập giá khóa học" style={{ width: "100%" }} /></Form.Item>
           <Form.Item label="Giá khuyến mãi (VNĐ)" name="promotionPrice" dependencies={["price"]} rules={[({ getFieldValue }) => ({ validator(_, value) { if (value == null || (value >= 0 && value < Number(getFieldValue("price")))) return Promise.resolve(); return Promise.reject(new Error("Giá khuyến mãi phải nhỏ hơn giá niêm yết")); } })]}><InputNumber min={0} step={1000} placeholder="Không bắt buộc" style={{ width: "100%" }} /></Form.Item>

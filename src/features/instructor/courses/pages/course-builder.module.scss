@@ -6,7 +6,9 @@
 .priceFields { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
 .overview { display: grid; grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr); gap: 1rem; }
 .thumbnail, .progressCard { border: 1px solid $color-border-light; border-radius: 1rem; background: $color-surface-card; }
-.thumbnail { display: grid; min-height: 17rem; place-items: center; overflow: hidden; background: linear-gradient(145deg, $color-primary-50, $color-neutral-100); color: $color-primary-600; cursor: pointer; text-align: center; svg { width: 2rem; } span { color: $color-text-tertiary; font-size: .8rem; } img { width: 100%; height: 100%; object-fit: cover; } }
+.thumbnail { position: relative; display: grid; min-height: 17rem; place-items: center; overflow: hidden; background: linear-gradient(145deg, $color-primary-50, $color-neutral-100); color: $color-primary-600; cursor: pointer; text-align: center; svg { width: 2rem; } span { color: $color-text-tertiary; font-size: .8rem; } img { width: 100%; height: 100%; object-fit: cover; } }
+.thumbnailBusy { cursor: wait; }
+.thumbnailStatus { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: .5rem; padding: 1rem; background: rgba($color-neutral-0, .9); color: $color-text-primary; span { color: $color-text-secondary; } }
 .progressCard { padding: 1.25rem; > span { color: $color-text-secondary; font-size: .8rem; } > strong { display: block; margin: .25rem 0 .8rem; font-size: 1.2rem; } ul { display: grid; gap: .5rem; margin: .8rem 0 0; padding-left: 1.2rem; color: $color-text-secondary; font-size: .85rem; } }
 .curriculumHeader { display: flex; align-items: end; justify-content: space-between; gap: 1rem; span { color: $color-primary-600; font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; } h2 { margin: .25rem 0 0; } }
 .sections { display: grid; gap: .75rem; }
