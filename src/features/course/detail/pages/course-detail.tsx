@@ -177,7 +177,16 @@ const CourseDetailPage = () => {
                 {section.lessons.length > 0 && (
                   <ul>
                     {section.lessons.map((lesson) => (
-                      <li key={lesson.id}>{lesson.title}</li>
+                      <li key={lesson.id}>
+                        <span>{lesson.title}</span>
+                        {lesson.duration !== null && lesson.duration > 0 && (
+                          <small>
+                            {t("detail.durationValue", {
+                              value: formatNumber(lesson.duration, language),
+                            })}
+                          </small>
+                        )}
+                      </li>
                     ))}
                   </ul>
                 )}

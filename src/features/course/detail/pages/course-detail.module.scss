@@ -11,4 +11,15 @@
 .price { display: flex; align-items: baseline; gap: .6rem; margin: 0; strong { color: $color-primary-600; font-size: 1.5rem; font-weight: 800; } s { color: $color-text-tertiary; font-size: .9rem; } }
 .free { color: $color-success-600 !important; }
 .sections { margin-top: 1.5rem; border: 1px solid $color-border-default; border-radius: 1rem; background: $color-surface-card; padding: 1.5rem; h2 { margin: 0 0 1rem; font-size: 1.1rem; font-weight: 750; } ol { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; } h3 { margin: 0 0 .35rem; font-size: .95rem; font-weight: 700; } ul { display: grid; gap: .3rem; margin: 0; padding-left: 1.1rem; color: $color-text-secondary; font-size: .85rem; } }
+
+.sections ul li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+
+  small {
+    flex: none;
+    color: $color-text-tertiary;
+  }
+}
 .state { display: grid; justify-items: center; gap: 1rem; padding: 3rem 1rem; border: 1px solid $color-border-default; border-radius: 1rem; background: $color-surface-card; text-align: center; }
