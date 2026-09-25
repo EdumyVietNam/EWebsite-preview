@@ -10,7 +10,9 @@ import { Button } from "@/shared/components/button/button";
 import { AppInput } from "@/shared/components/input/app-input";
 import { AppInputNumber } from "@/shared/components/input-number/app-input-number";
 import { AppSelect } from "@/shared/components/select/app-select";
+import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
+import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import { ArrowRightMDIcon } from "@/shared/icons";
 import { toast } from "@/shared/ui/toast/toast-store";
 import { CourseBackButton } from "../_components/course-back-button";
@@ -20,6 +22,9 @@ import styles from "./course-editor.module.scss";
 const InstructorCourseCreatePage = () => {
   const [form] = Form.useForm<CreateCourseRequest>();
   const { buildPath, navigate } = useLocaleRouter();
+  const { t } = useTranslationCustom({
+    keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.instructorCourses,
+  });
   const queryClient = useQueryClient();
   const courseTypes = useQuery(catCourseTypeQueryOptions.getActive());
   const subjectCategories = useQuery(
@@ -31,7 +36,7 @@ const InstructorCourseCreatePage = () => {
   const handleSubmit = (values: CreateCourseRequest) => {
     create.mutate(values, {
       onSuccess: (course) => {
-        toast.success("Đã tạo bản nháp khóa học.");
+        toast.success(t("create.created"));
         navigate(buildPath(`/instructor-panel/courses/${course.id}`));
       },
       onError: (error) => toast.error(getApiError(error).message),
@@ -43,15 +48,12 @@ const InstructorCourseCreatePage = () => {
       <CourseBackButton
         onClick={() => navigate(buildPath("/instructor-panel/courses"))}
       >
-        Danh sách khóa học
+        {t("common.backToCourses")}
       </CourseBackButton>
       <div className={styles.heading}>
-        <span>Khởi tạo nội dung mới</span>
-        <h1>Tạo khóa học</h1>
-        <p>
-          Bắt đầu từ thông tin nền tảng. Khóa học được lưu ở trạng thái bản
-          nháp để bạn tiếp tục xây dựng chương và bài học.
-        </p>
+        <span>{t("create.eyebrow")}</span>
+        <h1>{t("create.title")}</h1>
+        <p>{t("create.description")}</p>
       </div>
       <div className={styles.editorGrid}>
         <Form<CreateCourseRequest>
@@ -64,52 +66,55 @@ const InstructorCourseCreatePage = () => {
           <div className={styles.sectionTitle}>
             <span>01</span>
             <div>
-              <h2>Thông tin cơ bản</h2>
-              <p>Giúp học viên hiểu nhanh nội dung và giá trị khóa học.</p>
+              <h2>{t("create.basicTitle")}</h2>
+              <p>{t("create.basicDescription")}</p>
             </div>
           </div>
           <Form.Item
-            label="Tên khóa học"
+            label={t("create.fields.title")}
             name="title"
             rules={[
-              { required: true, message: "Vui lòng nhập tên khóa học" },
-              { min: 8, message: "Tên khóa học cần ít nhất 8 ký tự" },
+              { required: true, message: t("create.fields.titleRequired") },
+              { min: 8, message: t("create.fields.titleMin") },
             ]}
           >
             <AppInput
               maxLength={160}
-              placeholder="Ví dụ: Nền tảng React và TypeScript thực chiến"
+              placeholder={t("create.fields.titlePlaceholder")}
               showCount
             />
           </Form.Item>
           <Form.Item
-            label="Mô tả khóa học"
+            label={t("create.fields.description")}
             name="description"
             rules={[
-              { required: true, message: "Vui lòng nhập mô tả" },
-              { min: 30, message: "Mô tả cần ít nhất 30 ký tự" },
+              {
+                required: true,
+                message: t("create.fields.descriptionRequired"),
+              },
+              { min: 30, message: t("create.fields.descriptionMin") },
             ]}
           >
             <AppInput.TextArea
               autoSize={{ minRows: 5, maxRows: 10 }}
               maxLength={2000}
-              placeholder="Mô tả đối tượng học, kiến thức đạt được và cấu trúc nội dung..."
+              placeholder={t("create.fields.descriptionPlaceholder")}
               showCount
             />
           </Form.Item>
           <Form.Item
-            label="Hình thức triển khai"
+            label={t("create.fields.courseType")}
             name="courseTypeId"
             rules={[
               {
                 required: true,
-                message: "Vui lòng chọn hình thức triển khai",
+                message: t("create.fields.courseTypeRequired"),
               },
             ]}
           >
             <AppSelect
               loading={courseTypes.isLoading}
-              placeholder="Chọn hình thức triển khai"
+              placeholder={t("create.fields.courseTypePlaceholder")}
               options={(courseTypes.data ?? []).map((item) => ({
                 label: item.name,
                 value: item.id,
@@ -118,36 +123,36 @@ const InstructorCourseCreatePage = () => {
           </Form.Item>
           <div className={styles.twoColumns}>
             <Form.Item
-              label="Danh mục chuyên môn"
+              label={t("create.fields.subject")}
               name="subjectCategoryId"
               rules={[
                 {
                   required: true,
-                  message: "Vui lòng chọn danh mục chuyên môn",
+                  message: t("create.fields.subjectRequired"),
                 },
               ]}
             >
               <AppSelect
                 loading={subjectCategories.isLoading}
-                placeholder="Chọn danh mục chuyên môn"
+                placeholder={t("create.fields.subjectPlaceholder")}
                 options={buildSubjectCategoryOptions(
                   subjectCategories.data ?? [],
                 )}
               />
             </Form.Item>
             <Form.Item
-              label="Chủ đề khóa học"
+              label={t("create.fields.tag")}
               name="tagId"
               rules={[
                 {
                   required: true,
-                  message: "Vui lòng chọn chủ đề khóa học",
+                  message: t("create.fields.tagRequired"),
                 },
               ]}
             >
               <AppSelect
                 loading={tags.isLoading}
-                placeholder="Chọn chủ đề khóa học"
+                placeholder={t("create.fields.tagPlaceholder")}
                 options={(tags.data ?? []).map((item) => ({
                   label: item.name,
                   value: item.id,
@@ -157,26 +162,26 @@ const InstructorCourseCreatePage = () => {
           </div>
           <div className={styles.twoColumns}>
             <Form.Item
-              label="Giá niêm yết (VNĐ)"
+              label={t("create.fields.price")}
               name="price"
               rules={[
-                { required: true, message: "Vui lòng nhập giá khóa học" },
+                { required: true, message: t("create.fields.priceRequired") },
                 {
                   type: "number",
                   min: 1000,
-                  message: "Giá phải từ 1.000 VNĐ",
+                  message: t("create.fields.priceMin"),
                 },
               ]}
             >
               <AppInputNumber
                 min={1000}
                 step={1000}
-                placeholder="Nhập giá khóa học"
+                placeholder={t("create.fields.pricePlaceholder")}
               />
             </Form.Item>
             <Form.Item
               dependencies={["price"]}
-              label="Giá khuyến mãi (VNĐ)"
+              label={t("create.fields.promotionPrice")}
               name="promotionPrice"
               rules={[
                 ({ getFieldValue }) => ({
@@ -189,7 +194,7 @@ const InstructorCourseCreatePage = () => {
                     }
                     return Promise.reject(
                       new Error(
-                        "Giá khuyến mãi phải nhỏ hơn giá niêm yết",
+                        t("create.fields.promotionInvalid"),
                       ),
                     );
                   },
@@ -199,7 +204,7 @@ const InstructorCourseCreatePage = () => {
               <AppInputNumber
                 min={0}
                 step={1000}
-                placeholder="Không bắt buộc"
+                placeholder={t("create.fields.promotionPlaceholder")}
               />
             </Form.Item>
           </div>
@@ -208,29 +213,28 @@ const InstructorCourseCreatePage = () => {
               appearance="outline"
               onClick={() => navigate(buildPath("/instructor-panel/courses"))}
             >
-              Hủy
+              {t("create.cancel")}
             </Button>
             <Button
               appearance="primary"
               htmlType="submit"
               loading={create.isPending}
             >
-              Tạo và tiếp tục <ArrowRightMDIcon />
+              {t("create.submit")} <ArrowRightMDIcon />
             </Button>
           </div>
         </Form>
         <aside className={styles.guide}>
-          <strong>Quy trình xuất bản</strong>
+          <strong>{t("create.guide.title")}</strong>
           <ol>
-            <li className={styles.current}>Thông tin khóa học</li>
-            <li>Xây dựng chương</li>
-            <li>Biên soạn bài học</li>
-            <li>Gửi kiểm duyệt</li>
+            <li className={styles.current}>
+              {t("create.guide.information")}
+            </li>
+            <li>{t("create.guide.sections")}</li>
+            <li>{t("create.guide.lessons")}</li>
+            <li>{t("create.guide.review")}</li>
           </ol>
-          <p>
-            Khóa học chỉ được gửi duyệt khi có ảnh bìa, ít nhất một chương và
-            mỗi chương có tối thiểu một bài học hoàn chỉnh.
-          </p>
+          <p>{t("create.guide.description")}</p>
         </aside>
       </div>
     </section>

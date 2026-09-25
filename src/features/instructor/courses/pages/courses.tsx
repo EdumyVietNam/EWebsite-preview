@@ -13,8 +13,10 @@ import { Dialog } from "@/shared/components/dialog/dialog";
 import { AppInput } from "@/shared/components/input/app-input";
 import { AppPagination } from "@/shared/components/pagination/app-pagination";
 import { BusinessStatus, GeneralStatus } from "@/shared/constants";
+import { SP_CONSTANT } from "@/shared/constants/localize";
 import { PAGINATION_CONFIG } from "@/shared/constants/pagination";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
+import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import {
   AddPlusIcon,
   EditPencil01Icon,
@@ -30,6 +32,9 @@ const PAGE_SIZE = PAGINATION_CONFIG.pageSize.default;
 const InstructorCoursesPage = () => {
   const location = useLocation();
   const { buildPath, navigate } = useLocaleRouter();
+  const { t } = useTranslationCustom({
+    keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.instructorCourses,
+  });
   const queryClient = useQueryClient();
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
@@ -42,10 +47,10 @@ const InstructorCoursesPage = () => {
       : undefined;
   const heading =
     filter === BusinessStatus.Draft
-      ? "Khóa học bản nháp"
+      ? t("list.headings.draft")
       : filter === BusinessStatus.Published
-        ? "Khóa học đã xuất bản"
-        : "Tất cả khóa học";
+        ? t("list.headings.published")
+        : t("list.headings.all");
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -74,7 +79,7 @@ const InstructorCoursesPage = () => {
     remove.mutate(deleteTarget.id, {
       onSuccess: () => {
         setDeleteTarget(null);
-        toast.success("Đã xóa khóa học.");
+        toast.success(t("list.deleted"));
       },
       onError: (error) => toast.error(getApiError(error).message),
     });
@@ -84,11 +89,10 @@ const InstructorCoursesPage = () => {
     <section className={styles.page}>
       <header className={styles.header}>
         <div>
-          <span className={styles.eyebrow}>Không gian giảng dạy</span>
+          <span className={styles.eyebrow}>{t("list.eyebrow")}</span>
           <h1>{heading}</h1>
           <p>
-            Quản lý nội dung, quy trình kiểm duyệt và trạng thái vận hành của
-            khóa học.
+            {t("list.description")}
           </p>
         </div>
         <Button
@@ -98,26 +102,30 @@ const InstructorCoursesPage = () => {
             navigate(buildPath("/instructor-panel/courses/create"))
           }
         >
-          Tạo khóa học
+          {t("list.create")}
         </Button>
       </header>
       <div className={styles.toolbar}>
         <AppInput
           allowClear
           prefix={<SearchMagnifyingGlassIcon />}
-          placeholder="Tìm theo tên khóa học"
+          placeholder={t("list.searchPlaceholder")}
           value={search}
           onChange={(event) => setSearch(event.target.value)}
         />
-        <span>{query.data?.totalRecords ?? 0} khóa học</span>
+        <span>{t("list.total", { count: query.data?.totalRecords ?? 0 })}</span>
       </div>
       {query.isError && (
         <Alert
           showIcon
           type="error"
-          action={<Button onClick={() => query.refetch()}>Thử lại</Button>}
+          action={
+            <Button onClick={() => query.refetch()}>
+              {t("common.retry")}
+            </Button>
+          }
           description={getApiError(query.error).message}
-          message="Không thể tải khóa học"
+          message={t("list.loadError")}
         />
       )}
       {query.isLoading ? (
@@ -130,7 +138,7 @@ const InstructorCoursesPage = () => {
         </div>
       ) : records.length === 0 ? (
         <div className={styles.empty}>
-          <Empty description="Chưa có khóa học phù hợp" />
+          <Empty description={t("list.empty")} />
         </div>
       ) : (
         <div className={styles.grid}>
@@ -143,7 +151,10 @@ const InstructorCoursesPage = () => {
               <article className={styles.card} key={course.id}>
                 <div className={styles.cover}>
                   {course.thumbnailUrl ? (
-                    <img alt={`Ảnh bìa ${course.title}`} src={course.thumbnailUrl} />
+                    <img
+                      alt={t("list.coverAlt", { title: course.title })}
+                      src={course.thumbnailUrl}
+                    />
                   ) : (
                     <span>EDUMY</span>
                   )}
@@ -151,19 +162,27 @@ const InstructorCoursesPage = () => {
                 </div>
                 <div className={styles.cardBody}>
                   <div className={styles.cardMeta}>
-                    <span>{course.sections?.length ?? 0} chương</span>
-                    <span>{course.totalStudents ?? 0} học viên</span>
+                    <span>
+                      {t("common.sectionsCount", {
+                        count: course.sections?.length ?? 0,
+                      })}
+                    </span>
+                    <span>
+                      {t("common.studentsCount", {
+                        count: course.totalStudents ?? 0,
+                      })}
+                    </span>
                   </div>
                   <h2>{course.title}</h2>
-                  <p>{course.description || "Chưa có mô tả khóa học."}</p>
+                  <p>{course.description || t("list.missingDescription")}</p>
                   {course.status !== GeneralStatus.Active && (
                     <Tag color="error">
-                      Đã bị quản trị viên vô hiệu hóa
+                      {t("status.adminDisabled")}
                     </Tag>
                   )}
                   {course.reviewNote && (
                     <div className={styles.reviewNote}>
-                      Phản hồi duyệt: {course.reviewNote}
+                      {t("list.reviewNote", { note: course.reviewNote })}
                     </div>
                   )}
                   <div className={styles.actions}>
@@ -176,7 +195,7 @@ const InstructorCoursesPage = () => {
                         )
                       }
                     >
-                      {readOnly ? "Xem chi tiết" : "Biên soạn"}
+                      {readOnly ? t("list.view") : t("list.edit")}
                     </Button>
                     {course.businessStatus === BusinessStatus.Draft &&
                       course.status === GeneralStatus.Active && (
@@ -185,7 +204,7 @@ const InstructorCoursesPage = () => {
                           icon={<TrashEmptyIcon />}
                           onClick={() => setDeleteTarget(course)}
                         >
-                          Xóa
+                          {t("list.delete")}
                         </Button>
                       )}
                   </div>
@@ -203,14 +222,13 @@ const InstructorCoursesPage = () => {
       />
       <Dialog
         open={Boolean(deleteTarget)}
-        title="Xóa khóa học?"
-        okText="Xóa khóa học"
+        title={t("list.deleteTitle")}
+        okText={t("list.deleteConfirm")}
         okButtonProps={{ danger: true, loading: remove.isPending }}
         onCancel={() => setDeleteTarget(null)}
         onOk={handleDelete}
       >
-        Khóa học “{deleteTarget?.title}” sẽ bị xóa khỏi danh sách. Thao tác này
-        chỉ áp dụng cho bản nháp chưa có học viên.
+        {t("list.deleteDescription", { title: deleteTarget?.title ?? "" })}
       </Dialog>
     </section>
   );

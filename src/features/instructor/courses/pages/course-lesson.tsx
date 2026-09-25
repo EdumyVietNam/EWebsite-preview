@@ -19,7 +19,9 @@ import { Button } from "@/shared/components/button/button";
 import { AppInput } from "@/shared/components/input/app-input";
 import { AppRadio } from "@/shared/components/radio/app-radio";
 import { BusinessStatus, GeneralStatus, LessonType } from "@/shared/constants";
+import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
+import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import {
   CloudUploadIcon,
   ExternalLinkIcon,
@@ -80,6 +82,9 @@ const InstructorCourseLessonPage = () => {
   const sectionId = Number(params.sectionId);
   const lessonId = Number(params.lessonId);
   const { buildPath, navigate } = useLocaleRouter();
+  const { t } = useTranslationCustom({
+    keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.instructorCourses,
+  });
   const client = useQueryClient();
   const [form] = Form.useForm<LessonFormValues>();
   const [articleDraft, setArticleDraft] = useState<string | null>(null);
@@ -115,7 +120,7 @@ const InstructorCourseLessonPage = () => {
     onSuccess: async () => {
       await refresh();
       setArticleDraft(null);
-      toast.success("Đã lưu nội dung bài viết.");
+      toast.success(t("lesson.toasts.articleSaved"));
     },
     onError: (error) => toast.error(getApiError(error).message),
   });
@@ -128,7 +133,7 @@ const InstructorCourseLessonPage = () => {
     onSuccess: async () => {
       await refresh();
       setYoutubeDraft(null);
-      toast.success("Đã lưu liên kết YouTube.");
+      toast.success(t("lesson.toasts.youtubeSaved"));
     },
     onError: (error) => toast.error(getApiError(error).message),
   });
@@ -160,7 +165,7 @@ const InstructorCourseLessonPage = () => {
     onSuccess: (response) => {
       setUploadPercent(100);
       setContentJobId(response.data.jobId);
-      toast.success("Tệp đã được tải lên và đang chờ xử lý.");
+      toast.success(t("lesson.toasts.uploadQueued"));
     },
     onError: (error) => {
       setUploadFileName("");
@@ -183,7 +188,7 @@ const InstructorCourseLessonPage = () => {
       {
         onSuccess: async () => {
           await refresh();
-          toast.success("Đã lưu thông tin bài học.");
+          toast.success(t("lesson.toasts.informationSaved"));
         },
         onError: (error) => toast.error(getApiError(error).message),
       },
@@ -213,11 +218,13 @@ const InstructorCourseLessonPage = () => {
       setUploadPercent(0);
       if (progress.status === "Failed") {
         toast.error(
-          progress.error?.trim() || "Không thể xử lý tệp đã tải lên.",
+          progress.error?.trim() || t("lesson.toasts.processingFailed"),
         );
         return;
       }
-      void refresh().then(() => toast.success("Nội dung bài học đã sẵn sàng."));
+      void refresh().then(() =>
+        toast.success(t("lesson.toasts.contentReady")),
+      );
     }, 0);
     return () => window.clearTimeout(timeout);
   }, [
@@ -226,6 +233,7 @@ const InstructorCourseLessonPage = () => {
     contentJob.isError,
     contentJobId,
     refresh,
+    t,
   ]);
 
   const editable =
@@ -238,14 +246,14 @@ const InstructorCourseLessonPage = () => {
   };
 
   if (courseQuery.isLoading || lessonQuery.isLoading) {
-    return <div className={styles.state}>Đang tải bài học...</div>;
+    return <div className={styles.state}>{t("lesson.loading")}</div>;
   }
   if (courseQuery.isError || lessonQuery.isError || !lessonQuery.data) {
     return (
       <Alert
         showIcon
         type="error"
-        message="Không thể tải bài học"
+        message={t("lesson.loadError")}
         description={
           getApiError(courseQuery.error ?? lessonQuery.error).message
         }
@@ -263,10 +271,10 @@ const InstructorCourseLessonPage = () => {
   const savedYoutubeEmbedUrl = getYoutubeEmbedUrl(lesson.videoUrl);
   const directVideoUrl = savedYoutubeEmbedUrl ? null : lesson.videoUrl;
   const processingLabel = uploadContent.isPending
-    ? `Đang tải lên ${uploadPercent}%`
+    ? t("lesson.processing.uploading", { percent: uploadPercent })
     : contentJob.data?.status === "Processing"
-      ? "Đang xử lý nội dung"
-      : "Đang chờ xử lý";
+      ? t("lesson.processing.processing")
+      : t("lesson.processing.waiting");
 
   const uploadStatus = contentProcessing && (
     <div className={styles.uploadStatus} role="status">
@@ -293,17 +301,17 @@ const InstructorCourseLessonPage = () => {
           )
         }
       >
-        Quay lại chương
+        {t("lesson.backToSection")}
       </CourseBackButton>
 
       <header className={styles.header}>
         <div>
-          <span>Bài học {lesson.order}</span>
+          <span>{t("lesson.eyebrow", { order: lesson.order })}</span>
           <h1>{lesson.title}</h1>
-          <p>Thiết lập thông tin và nội dung học tập cho bài học.</p>
+          <p>{t("lesson.description")}</p>
         </div>
         <Tag color={editable ? "blue" : "default"}>
-          {editable ? "Có thể chỉnh sửa" : "Chỉ đọc"}
+          {editable ? t("status.editable") : t("status.readOnly")}
         </Tag>
       </header>
 
@@ -311,8 +319,8 @@ const InstructorCourseLessonPage = () => {
         <Alert
           showIcon
           type="info"
-          message="Nội dung đang được khóa"
-          description="Hãy chuyển khóa học đã xuất bản về bản nháp trước khi chỉnh sửa."
+          message={t("lesson.lockedTitle")}
+          description={t("lesson.lockedDescription")}
         />
       )}
 
@@ -333,8 +341,8 @@ const InstructorCourseLessonPage = () => {
           <div className={styles.cardHeading}>
             <span>01</span>
             <div>
-              <h2>Thông tin bài học</h2>
-              <p>Tên, loại nội dung, thứ tự và thời lượng dự kiến.</p>
+              <h2>{t("lesson.information.title")}</h2>
+              <p>{t("lesson.information.description")}</p>
             </div>
           </div>
           <LessonFormFields compact />
@@ -346,7 +354,7 @@ const InstructorCourseLessonPage = () => {
               icon={<SaveIcon />}
               loading={update.isPending}
             >
-              Lưu thông tin
+              {t("lesson.information.save")}
             </Button>
           )}
         </Form>
@@ -355,8 +363,8 @@ const InstructorCourseLessonPage = () => {
           <div className={styles.cardHeading}>
             <span>02</span>
             <div>
-              <h2>Nội dung bài học</h2>
-              <p>Nội dung chính học viên sẽ truy cập.</p>
+              <h2>{t("lesson.content.title")}</h2>
+              <p>{t("lesson.content.description")}</p>
             </div>
           </div>
 
@@ -365,7 +373,7 @@ const InstructorCourseLessonPage = () => {
               <AppInput.TextArea
                 disabled={!editable}
                 autoSize={{ minRows: 14 }}
-                placeholder="Viết nội dung bài học bằng Markdown..."
+                placeholder={t("lesson.article.placeholder")}
                 value={article}
                 onChange={(event) => setArticleDraft(event.target.value)}
               />
@@ -376,7 +384,7 @@ const InstructorCourseLessonPage = () => {
                   loading={saveArticle.isPending}
                   onClick={() => saveArticle.mutate()}
                 >
-                  Lưu bài viết
+                  {t("lesson.article.save")}
                 </Button>
               )}
             </div>
@@ -394,9 +402,11 @@ const InstructorCourseLessonPage = () => {
                   setVideoSourceOverride(event.target.value)
                 }
               >
-                <AppRadio.Button value="upload">Tải video lên</AppRadio.Button>
+                <AppRadio.Button value="upload">
+                  {t("lesson.video.uploadTab")}
+                </AppRadio.Button>
                 <AppRadio.Button value="youtube">
-                  Liên kết YouTube
+                  {t("lesson.video.youtubeTab")}
                 </AppRadio.Button>
               </AppRadio.Group>
 
@@ -405,7 +415,7 @@ const InstructorCourseLessonPage = () => {
                   <div className={styles.youtubeInput}>
                     <AppInput
                       disabled={!editable}
-                      placeholder="https://www.youtube.com/watch?v=..."
+                      placeholder={t("lesson.video.youtubePlaceholder")}
                       status={youtube && !youtubeEmbedUrl ? "error" : undefined}
                       value={youtube}
                       onChange={(event) => setYoutubeDraft(event.target.value)}
@@ -417,13 +427,13 @@ const InstructorCourseLessonPage = () => {
                         loading={saveYoutube.isPending}
                         onClick={() => saveYoutube.mutate()}
                       >
-                        Lưu liên kết
+                        {t("lesson.video.saveYoutube")}
                       </Button>
                     )}
                   </div>
                   {youtube && !youtubeEmbedUrl && (
                     <span className={styles.fieldError}>
-                      Liên kết YouTube không hợp lệ hoặc thiếu video ID.
+                      {t("lesson.video.invalidYoutube")}
                     </span>
                   )}
                   {youtubeEmbedUrl && (
@@ -433,7 +443,9 @@ const InstructorCourseLessonPage = () => {
                         allowFullScreen
                         referrerPolicy="strict-origin-when-cross-origin"
                         src={youtubeEmbedUrl}
-                        title={`Xem trước ${lesson.title}`}
+                        title={t("lesson.video.previewTitle", {
+                          title: lesson.title,
+                        })}
                       />
                     </div>
                   )}
@@ -452,17 +464,19 @@ const InstructorCourseLessonPage = () => {
                       <CloudUploadIcon />
                     </span>
                     <div className={styles.uploadCopy}>
-                      <strong>Kéo thả video vào đây</strong>
-                      <span>hoặc nhấn để chọn tệp từ thiết bị</span>
+                      <strong>{t("lesson.video.dropTitle")}</strong>
+                      <span>{t("lesson.video.dropHint")}</span>
                     </div>
-                    <span className={styles.uploadAction}>Chọn video</span>
-                    <small>MP4, WebM, MOV, AVI hoặc MKV · Tối đa 500 MB</small>
+                    <span className={styles.uploadAction}>
+                      {t("lesson.video.choose")}
+                    </span>
+                    <small>{t("lesson.video.formats")}</small>
                   </Upload.Dragger>
                   {uploadStatus}
                   {directVideoUrl && !contentProcessing && (
                     <div className={styles.videoPreview}>
                       <video controls preload="metadata" src={directVideoUrl}>
-                        Trình duyệt của bạn không hỗ trợ phát video.
+                        {t("lesson.video.unsupported")}
                       </video>
                     </div>
                   )}
@@ -485,16 +499,18 @@ const InstructorCourseLessonPage = () => {
                   <FileAddIcon />
                 </span>
                 <div className={styles.uploadCopy}>
-                  <strong>Kéo thả tài liệu vào đây</strong>
-                  <span>hoặc nhấn để chọn tệp từ thiết bị</span>
+                  <strong>{t("lesson.document.dropTitle")}</strong>
+                  <span>{t("lesson.document.dropHint")}</span>
                 </div>
-                <span className={styles.uploadAction}>Chọn tài liệu</span>
-                <small>PDF, Word, Excel hoặc PowerPoint · Tối đa 50 MB</small>
+                <span className={styles.uploadAction}>
+                  {t("lesson.document.choose")}
+                </span>
+                <small>{t("lesson.document.formats")}</small>
               </Upload.Dragger>
               {uploadStatus}
               {lesson.resources.length > 0 && (
                 <div className={styles.resources}>
-                  <span>Tài liệu hiện tại</span>
+                  <span>{t("lesson.document.current")}</span>
                   {lesson.resources.map((resource) => (
                     <a
                       href={resource.url}

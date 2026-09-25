@@ -10,7 +10,9 @@ import { courseQueryKeys } from "@/shared/api/query-keys/course-query-keys";
 import { Button } from "@/shared/components/button/button";
 import { Dialog } from "@/shared/components/dialog/dialog";
 import { BusinessStatus, GeneralStatus, LessonType } from "@/shared/constants";
+import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
+import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import {
   AddPlusIcon,
   ChevronRightMDIcon,
@@ -26,7 +28,7 @@ import {
   type SectionFormValues,
 } from "../_components/course-form-fields";
 import { CourseStatusTag } from "../_components/course-status-tag";
-import { LESSON_TYPE_LABELS } from "../lib/course-content-options";
+import { LESSON_TYPE_KEYS } from "../lib/course-content-options";
 import styles from "./course-section.module.scss";
 
 const InstructorCourseSectionPage = () => {
@@ -34,6 +36,9 @@ const InstructorCourseSectionPage = () => {
   const courseId = Number(idParam);
   const sectionId = Number(sectionParam);
   const { buildPath, navigate } = useLocaleRouter();
+  const { t } = useTranslationCustom({
+    keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.instructorCourses,
+  });
   const client = useQueryClient();
   const [lessonOpen, setLessonOpen] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
@@ -69,7 +74,7 @@ const InstructorCourseSectionPage = () => {
           await refresh();
           setLessonOpen(false);
           lessonForm.resetFields();
-          toast.success("Đã tạo bài học.");
+          toast.success(t("section.toasts.lessonCreated"));
           navigate(
             buildPath(
               `/instructor-panel/courses/${courseId}/sections/${sectionId}/lessons/${lesson.id}`,
@@ -97,7 +102,7 @@ const InstructorCourseSectionPage = () => {
         onSuccess: async () => {
           await refresh();
           setEditOpen(false);
-          toast.success("Đã cập nhật chương.");
+          toast.success(t("section.toasts.updated"));
         },
         onError: (error) => toast.error(getApiError(error).message),
       },
@@ -109,7 +114,7 @@ const InstructorCourseSectionPage = () => {
       onSuccess: async () => {
         await refresh();
         setDeleteId(null);
-        toast.success("Đã xóa bài học.");
+        toast.success(t("section.toasts.lessonDeleted"));
       },
       onError: (error) => toast.error(getApiError(error).message),
     });
@@ -119,7 +124,7 @@ const InstructorCourseSectionPage = () => {
     removeSection.mutate(sectionId, {
       onSuccess: async () => {
         await refresh();
-        toast.success("Đã xóa chương.");
+        toast.success(t("section.toasts.deleted"));
         navigate(buildPath(`/instructor-panel/courses/${courseId}`));
       },
       onError: (error) => toast.error(getApiError(error).message),
@@ -127,17 +132,17 @@ const InstructorCourseSectionPage = () => {
   };
 
   if (query.isLoading)
-    return <div className={styles.state}>Đang tải chương...</div>;
+    return <div className={styles.state}>{t("section.loading")}</div>;
   if (query.isError || !query.data || !section)
     return (
       <Alert
         showIcon
         type="error"
-        message="Không thể tải chương"
+        message={t("section.loadError")}
         description={
           query.error
             ? getApiError(query.error).message
-            : "Chương không tồn tại trong khóa học này."
+            : t("section.notFound")
         }
       />
     );
@@ -154,9 +159,9 @@ const InstructorCourseSectionPage = () => {
       </CourseBackButton>
       <header className={styles.header}>
         <div>
-          <span>Chương {section.order}</span>
+          <span>{t("section.eyebrow", { order: section.order })}</span>
           <h1>{section.title}</h1>
-          <p>{section.description || "Chưa có mô tả cho chương này."}</p>
+          <p>{section.description || t("section.missingDescription")}</p>
         </div>
         {editable && (
           <div className={styles.headerActions}>
@@ -165,7 +170,7 @@ const InstructorCourseSectionPage = () => {
               icon={<TrashEmptyIcon />}
               onClick={() => setDeleteSectionOpen(true)}
             >
-              Xóa chương
+              {t("section.deleteSection")}
             </Button>
             <Button
               appearance="outline"
@@ -179,7 +184,7 @@ const InstructorCourseSectionPage = () => {
                 setEditOpen(true);
               }}
             >
-              Sửa thông tin
+              {t("section.edit")}
             </Button>
           </div>
         )}
@@ -188,14 +193,14 @@ const InstructorCourseSectionPage = () => {
         <Alert
           showIcon
           type="info"
-          message="Chế độ chỉ đọc"
-          description="Chỉ khóa học bản nháp đang hoạt động mới có thể thay đổi chương và bài học."
+          message={t("section.readOnlyTitle")}
+          description={t("section.readOnlyDescription")}
         />
       )}
       <div className={styles.lessonHeader}>
         <div>
-          <span>Nội dung chương</span>
-          <h2>{lessons.length} bài học</h2>
+          <span>{t("section.contentEyebrow")}</span>
+          <h2>{t("section.lessonsTitle", { count: lessons.length })}</h2>
         </div>
         {editable && (
           <Button
@@ -210,15 +215,15 @@ const InstructorCourseSectionPage = () => {
               setLessonOpen(true);
             }}
           >
-            Thêm bài học
+            {t("section.addLesson")}
           </Button>
         )}
       </div>
       <div className={styles.lessons}>
         {lessons.length === 0 ? (
           <div className={styles.state}>
-            <strong>Chương chưa có bài học</strong>
-            <p>Thêm video, tài liệu hoặc bài viết để hoàn thiện nội dung.</p>
+            <strong>{t("section.emptyTitle")}</strong>
+            <p>{t("section.emptyDescription")}</p>
           </div>
         ) : (
           lessons.map((lesson) => (
@@ -237,8 +242,17 @@ const InstructorCourseSectionPage = () => {
                 <div>
                   <strong>{lesson.title}</strong>
                   <small>
-                    {LESSON_TYPE_LABELS[lesson.type]}
-                    {lesson.duration ? ` · ${lesson.duration} phút` : ""}
+                    {t(
+                      lesson.duration
+                        ? "section.lessonMeta"
+                        : "section.lessonMetaNoDuration",
+                      {
+                        type: t(
+                          `contentTypes.${LESSON_TYPE_KEYS[lesson.type]}`,
+                        ),
+                        duration: lesson.duration,
+                      },
+                    )}
                   </small>
                 </div>
                 <CourseStatusTag
@@ -249,7 +263,9 @@ const InstructorCourseSectionPage = () => {
               </button>
               {editable && (
                 <Button
-                  aria-label={`Xóa ${lesson.title}`}
+                  aria-label={t("section.deleteLessonAria", {
+                    title: lesson.title,
+                  })}
                   danger
                   type="text"
                   icon={<TrashEmptyIcon />}
@@ -263,8 +279,8 @@ const InstructorCourseSectionPage = () => {
       <Dialog
         open={lessonOpen}
         width={560}
-        title="Tạo bài học"
-        okText="Tạo và biên soạn"
+        title={t("section.createLessonDialog.title")}
+        okText={t("section.createLessonDialog.confirm")}
         confirmLoading={addLesson.isPending}
         onCancel={() => setLessonOpen(false)}
         onOk={() => lessonForm.submit()}
@@ -280,8 +296,8 @@ const InstructorCourseSectionPage = () => {
       <Dialog
         open={editOpen}
         width={560}
-        title="Sửa thông tin chương"
-        okText="Lưu thay đổi"
+        title={t("section.editDialog.title")}
+        okText={t("section.editDialog.confirm")}
         confirmLoading={updateSection.isPending}
         onCancel={() => setEditOpen(false)}
         onOk={() => sectionForm.submit()}
@@ -291,31 +307,30 @@ const InstructorCourseSectionPage = () => {
           layout="vertical"
           onFinish={handleUpdateSection}
         >
-          <SectionFormFields titlePlaceholder="Nhập tên chương" />
+          <SectionFormFields mode="edit" />
         </Form>
       </Dialog>
       <Dialog
         open={deleteId != null}
-        title="Xóa bài học?"
-        okText="Xóa"
+        title={t("section.deleteLessonDialog.title")}
+        okText={t("section.deleteLessonDialog.confirm")}
         okButtonProps={{ danger: true }}
         confirmLoading={removeLesson.isPending}
         onCancel={() => setDeleteId(null)}
         onOk={() => deleteId != null && handleRemoveLesson(deleteId)}
       >
-        Nội dung gắn với bài học cũng sẽ không còn hiển thị.
+        {t("section.deleteLessonDialog.description")}
       </Dialog>
       <Dialog
         open={deleteSectionOpen}
-        title="Xóa chương?"
-        okText="Xóa chương"
+        title={t("section.deleteDialog.title")}
+        okText={t("section.deleteDialog.confirm")}
         okButtonProps={{ danger: true }}
         confirmLoading={removeSection.isPending}
         onCancel={() => setDeleteSectionOpen(false)}
         onOk={handleRemoveSection}
       >
-        Chương “{section.title}” sẽ bị xóa khỏi khóa học. Hãy chắc chắn bạn
-        không còn cần các bài học bên trong.
+        {t("section.deleteDialog.description", { title: section.title })}
       </Dialog>
     </section>
   );

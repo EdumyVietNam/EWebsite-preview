@@ -20,7 +20,9 @@ import { AppInput } from "@/shared/components/input/app-input";
 import { AppInputNumber } from "@/shared/components/input-number/app-input-number";
 import { AppSelect } from "@/shared/components/select/app-select";
 import { BusinessStatus, GeneralStatus } from "@/shared/constants";
+import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
+import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import {
   AddPlusIcon,
   ChevronRightMDIcon,
@@ -49,6 +51,9 @@ interface MetadataForm {
 const InstructorCourseBuilderPage = () => {
   const id = Number(useParams().id);
   const { buildPath, navigate } = useLocaleRouter();
+  const { t } = useTranslationCustom({
+    keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.instructorCourses,
+  });
   const queryClient = useQueryClient();
   const fileRef = useRef<HTMLInputElement>(null);
   const [sectionOpen, setSectionOpen] = useState(false);
@@ -82,7 +87,7 @@ const InstructorCourseBuilderPage = () => {
     onSuccess: async () => {
       await refresh();
       setReadinessOpen(false);
-      toast.success("Khóa học đã được gửi tới quản trị viên.");
+      toast.success(t("builder.toasts.submitted"));
     },
     onError: (error) => toast.error(getApiError(error).message),
   });
@@ -90,7 +95,7 @@ const InstructorCourseBuilderPage = () => {
     mutationFn: () => courseApi.withdrawReview(id),
     onSuccess: async () => {
       await refresh();
-      toast.success("Đã rút yêu cầu duyệt.");
+      toast.success(t("builder.toasts.withdrawn"));
     },
     onError: (error) => toast.error(getApiError(error).message),
   });
@@ -98,7 +103,7 @@ const InstructorCourseBuilderPage = () => {
     mutationFn: () => courseApi.moveToDraft(id),
     onSuccess: async () => {
       await refresh();
-      toast.success("Khóa học đã chuyển về bản nháp.");
+      toast.success(t("builder.toasts.movedToDraft"));
     },
     onError: (error) => toast.error(getApiError(error).message),
   });
@@ -106,7 +111,7 @@ const InstructorCourseBuilderPage = () => {
     mutationFn: () => courseApi.archive(id),
     onSuccess: async () => {
       await refresh();
-      toast.success("Đã lưu trữ khóa học.");
+      toast.success(t("builder.toasts.archived"));
     },
     onError: (error) => toast.error(getApiError(error).message),
   });
@@ -127,7 +132,7 @@ const InstructorCourseBuilderPage = () => {
           await refresh();
           setSectionOpen(false);
           sectionForm.resetFields();
-          toast.success("Đã thêm chương mới.");
+          toast.success(t("builder.toasts.sectionAdded"));
         },
         onError: (error) => toast.error(getApiError(error).message),
       },
@@ -140,11 +145,11 @@ const InstructorCourseBuilderPage = () => {
       {
         onSuccess: (response) => {
           if (!response.jobId?.trim()) {
-            toast.error("Không nhận được mã theo dõi xử lý ảnh bìa.");
+            toast.error(t("builder.toasts.thumbnailMissingJob"));
             return;
           }
           setThumbnailJobId(response.jobId);
-          toast.success("Ảnh bìa đã được tải lên và đang xử lý.");
+          toast.success(t("builder.toasts.thumbnailQueued"));
         },
         onError: (error) => toast.error(getApiError(error).message),
       },
@@ -168,7 +173,7 @@ const InstructorCourseBuilderPage = () => {
         onSuccess: async () => {
           await refresh();
           setMetadataOpen(false);
-          toast.success("Đã cập nhật thông tin khóa học.");
+          toast.success(t("builder.toasts.metadataUpdated"));
         },
         onError: (error) => toast.error(getApiError(error).message),
       },
@@ -193,14 +198,16 @@ const InstructorCourseBuilderPage = () => {
     const timeout = window.setTimeout(() => {
       setThumbnailJobId("");
       if (progress.status === "Failed") {
-        toast.error(progress.error?.trim() || "Không thể xử lý ảnh bìa.");
+        toast.error(
+          progress.error?.trim() || t("builder.toasts.thumbnailFailed"),
+        );
         return;
       }
       void queryClient
         .invalidateQueries({
           queryKey: courseQueryKeys.instructorCourseDetail(id),
         })
-        .then(() => toast.success("Đã cập nhật ảnh bìa."));
+        .then(() => toast.success(t("builder.toasts.thumbnailUpdated")));
     }, 0);
     return () => window.clearTimeout(timeout);
   }, [
@@ -210,22 +217,23 @@ const InstructorCourseBuilderPage = () => {
     thumbnailJob.error,
     thumbnailJob.isError,
     thumbnailJobId,
+    t,
   ]);
 
   if (query.isLoading)
     return (
-      <div className={styles.loading}>Đang tải không gian biên soạn...</div>
+      <div className={styles.loading}>{t("builder.loading")}</div>
     );
   if (query.isError || !query.data)
     return (
       <Alert
         showIcon
         type="error"
-        message="Không thể tải khóa học"
+        message={t("builder.loadError")}
         description={
           query.error
             ? getApiError(query.error).message
-            : "Khóa học không tồn tại"
+            : t("builder.notFound")
         }
       />
     );
@@ -257,20 +265,23 @@ const InstructorCourseBuilderPage = () => {
       <CourseBackButton
         onClick={() => navigate(buildPath("/instructor-panel/courses"))}
       >
-        Danh sách khóa học
+        {t("common.backToCourses")}
       </CourseBackButton>
       <header className={styles.header}>
         <div>
           <div className={styles.tags}>
             <CourseStatusTag status={course.businessStatus} />
             {course.status !== GeneralStatus.Active && (
-              <Tag color="error">Đã vô hiệu hóa</Tag>
+              <Tag color="error">{t("status.disabled")}</Tag>
             )}
           </div>
           <h1>{course.title}</h1>
           <p>
-            ID #{course.id} · {course.sections.length} chương · {lessonCount}{" "}
-            bài học
+            {t("builder.meta", {
+              id: course.id,
+              sections: course.sections.length,
+              lessons: lessonCount,
+            })}
           </p>
         </div>
         <div className={styles.headerActions}>
@@ -293,8 +304,8 @@ const InstructorCourseBuilderPage = () => {
                 }}
               >
                 {course.businessStatus === BusinessStatus.Published
-                  ? "Cập nhật giá"
-                  : "Sửa thông tin"}
+                  ? t("builder.actions.updatePrice")
+                  : t("builder.actions.editInformation")}
               </Button>
             )}
           {course.businessStatus === BusinessStatus.Draft &&
@@ -303,7 +314,7 @@ const InstructorCourseBuilderPage = () => {
                 appearance="primary"
                 onClick={() => setReadinessOpen(true)}
               >
-                Gửi kiểm duyệt
+                {t("builder.actions.submitReview")}
               </Button>
             )}
           {course.businessStatus === BusinessStatus.PendingReview && (
@@ -312,7 +323,7 @@ const InstructorCourseBuilderPage = () => {
               loading={withdraw.isPending}
               onClick={() => withdraw.mutate()}
             >
-              Rút yêu cầu duyệt
+              {t("builder.actions.withdrawReview")}
             </Button>
           )}
           {course.businessStatus === BusinessStatus.Published && (
@@ -322,14 +333,14 @@ const InstructorCourseBuilderPage = () => {
                 loading={archive.isPending}
                 onClick={() => archive.mutate()}
               >
-                Lưu trữ
+                {t("builder.actions.archive")}
               </Button>
               <Button
                 appearance="outline"
                 loading={moveDraft.isPending}
                 onClick={() => moveDraft.mutate()}
               >
-                Chuyển về bản nháp để sửa
+                {t("builder.actions.moveToDraft")}
               </Button>
             </>
           )}
@@ -341,25 +352,25 @@ const InstructorCourseBuilderPage = () => {
           type="info"
           message={
             course.status !== GeneralStatus.Active
-              ? "Khóa học đang bị vô hiệu hóa"
+              ? t("builder.readOnly.disabled")
               : course.businessStatus === BusinessStatus.PendingReview
-                ? "Khóa học đang được kiểm duyệt"
-                : "Nội dung khóa học đang ở chế độ chỉ đọc"
+                ? t("builder.readOnly.reviewing")
+                : t("builder.readOnly.default")
           }
-          description="Bạn vẫn có thể xem cấu trúc. Các thao tác thay đổi nội dung được khóa để bảo toàn phiên bản."
+          description={t("builder.readOnly.description")}
         />
       )}
       {course.reviewNote && (
         <Alert
           showIcon
           type="warning"
-          message="Phản hồi từ quản trị viên"
+          message={t("builder.reviewFeedback")}
           description={course.reviewNote}
         />
       )}
       <div className={styles.overview}>
         <div
-          aria-label={editable ? "Chọn ảnh bìa khóa học" : undefined}
+          aria-label={editable ? t("builder.thumbnail.choose") : undefined}
           className={`${styles.thumbnail} ${editable ? styles.thumbnailEditable : ""} ${thumbnailProcessing ? styles.thumbnailBusy : ""}`}
           onClick={() =>
             editable && !thumbnailProcessing && fileRef.current?.click()
@@ -378,19 +389,22 @@ const InstructorCourseBuilderPage = () => {
           tabIndex={editable && !thumbnailProcessing ? 0 : undefined}
         >
           {course.thumbnailUrl ? (
-            <img alt={`Ảnh bìa ${course.title}`} src={course.thumbnailUrl} />
+            <img
+              alt={t("builder.thumbnail.alt", { title: course.title })}
+              src={course.thumbnailUrl}
+            />
           ) : (
             <>
               <Image01Icon />
-              <strong>Thêm ảnh bìa</strong>
-              <span>JPG, PNG hoặc WebP · Tỷ lệ đề xuất 16:9</span>
+              <strong>{t("builder.thumbnail.add")}</strong>
+              <span>{t("builder.thumbnail.hint")}</span>
             </>
           )}
           {thumbnailProcessing && (
             <div className={styles.thumbnailStatus}>
               <Spin size="small" />
-              <strong>Đang xử lý ảnh bìa</strong>
-              <span>Ảnh sẽ tự động cập nhật khi hoàn tất.</span>
+              <strong>{t("builder.thumbnail.processing")}</strong>
+              <span>{t("builder.thumbnail.processingHint")}</span>
             </div>
           )}
         </div>
@@ -407,21 +421,21 @@ const InstructorCourseBuilderPage = () => {
           }}
         />
         <div className={styles.progressCard}>
-          <span>Mức độ hoàn thiện</span>
-          <strong>{completed}/4 hạng mục</strong>
+          <span>{t("builder.completion.label")}</span>
+          <strong>{t("builder.completion.summary", { completed })}</strong>
           <Progress percent={completed * 25} showInfo={false} />
           <ul>
-            <li>Thông tin và phân loại</li>
-            <li>Ảnh bìa khóa học</li>
-            <li>Ít nhất một chương</li>
-            <li>Nội dung bài học</li>
+            <li>{t("builder.completion.metadata")}</li>
+            <li>{t("builder.completion.thumbnail")}</li>
+            <li>{t("builder.completion.section")}</li>
+            <li>{t("builder.completion.lesson")}</li>
           </ul>
         </div>
       </div>
       <div className={styles.curriculumHeader}>
         <div>
-          <span>Chương trình học</span>
-          <h2>Cấu trúc khóa học</h2>
+          <span>{t("builder.curriculum.eyebrow")}</span>
+          <h2>{t("builder.curriculum.title")}</h2>
         </div>
         {editable && (
           <Button
@@ -433,15 +447,15 @@ const InstructorCourseBuilderPage = () => {
               setSectionOpen(true);
             }}
           >
-            Thêm chương
+            {t("builder.curriculum.addSection")}
           </Button>
         )}
       </div>
       <div className={styles.sections}>
         {course.sections.length === 0 ? (
           <div className={styles.empty}>
-            <strong>Hãy tạo chương đầu tiên</strong>
-            <p>Mỗi chương nhóm các bài học theo một mục tiêu kiến thức.</p>
+            <strong>{t("builder.curriculum.emptyTitle")}</strong>
+            <p>{t("builder.curriculum.emptyDescription")}</p>
             {editable && (
               <Button
                 appearance="outline"
@@ -450,7 +464,7 @@ const InstructorCourseBuilderPage = () => {
                   setSectionOpen(true);
                 }}
               >
-                Tạo chương
+                {t("builder.curriculum.createSection")}
               </Button>
             )}
           </div>
@@ -476,8 +490,11 @@ const InstructorCourseBuilderPage = () => {
                 <div>
                   <strong>{section.title}</strong>
                   <small>
-                    {section.lessons?.length ?? 0} bài học ·{" "}
-                    {section.description || "Chưa có mô tả"}
+                    {t("builder.curriculum.sectionMeta", {
+                      count: section.lessons?.length ?? 0,
+                      description:
+                        section.description || t("common.noDescription"),
+                    })}
                   </small>
                 </div>
                 <ChevronRightMDIcon />
@@ -490,10 +507,10 @@ const InstructorCourseBuilderPage = () => {
         width={720}
         title={
           course.businessStatus === BusinessStatus.Published
-            ? "Cập nhật giá bán"
-            : "Sửa thông tin khóa học"
+            ? t("builder.metadataDialog.priceTitle")
+            : t("builder.metadataDialog.editTitle")
         }
-        okText="Lưu thay đổi"
+        okText={t("builder.metadataDialog.save")}
         confirmLoading={updateMetadata.isPending}
         onCancel={() => setMetadataOpen(false)}
         onOk={() => metadataForm.submit()}
@@ -506,32 +523,41 @@ const InstructorCourseBuilderPage = () => {
           {course.businessStatus === BusinessStatus.Draft && (
             <>
               <Form.Item
-                label="Tên khóa học"
+                label={t("builder.metadataDialog.title")}
                 name="title"
                 rules={[{ required: true }]}
               >
-                <AppInput placeholder="Nhập tên khóa học" />
+                <AppInput
+                  placeholder={t("builder.metadataDialog.titlePlaceholder")}
+                />
               </Form.Item>
               <Form.Item
-                label="Mô tả"
+                label={t("builder.metadataDialog.description")}
                 name="description"
                 rules={[{ required: true }]}
               >
-                <AppInput.TextArea rows={4} placeholder="Mô tả khóa học" />
+                <AppInput.TextArea
+                  rows={4}
+                  placeholder={t(
+                    "builder.metadataDialog.descriptionPlaceholder",
+                  )}
+                />
               </Form.Item>
               <Form.Item
-                label="Hình thức triển khai"
+                label={t("builder.metadataDialog.courseType")}
                 name="courseTypeId"
                 rules={[
                   {
                     required: true,
-                    message: "Vui lòng chọn hình thức triển khai",
+                    message: t("builder.metadataDialog.courseTypeRequired"),
                   },
                 ]}
               >
                 <AppSelect
                   loading={courseTypes.isLoading}
-                  placeholder="Chọn hình thức triển khai"
+                  placeholder={t(
+                    "builder.metadataDialog.courseTypePlaceholder",
+                  )}
                   options={(courseTypes.data ?? []).map((item) => ({
                     label: item.name,
                     value: item.id,
@@ -540,36 +566,38 @@ const InstructorCourseBuilderPage = () => {
               </Form.Item>
               <div className={styles.priceFields}>
                 <Form.Item
-                  label="Danh mục chuyên môn"
+                  label={t("builder.metadataDialog.subject")}
                   name="subjectCategoryId"
                   rules={[
                     {
                       required: true,
-                      message: "Vui lòng chọn danh mục chuyên môn",
+                      message: t("builder.metadataDialog.subjectRequired"),
                     },
                   ]}
                 >
                   <AppSelect
                     loading={subjectCategories.isLoading}
-                    placeholder="Chọn danh mục chuyên môn"
+                    placeholder={t(
+                      "builder.metadataDialog.subjectPlaceholder",
+                    )}
                     options={buildSubjectCategoryOptions(
                       subjectCategories.data ?? [],
                     )}
                   />
                 </Form.Item>
                 <Form.Item
-                  label="Chủ đề khóa học"
+                  label={t("builder.metadataDialog.tag")}
                   name="tagId"
                   rules={[
                     {
                       required: true,
-                      message: "Vui lòng chọn chủ đề khóa học",
+                      message: t("builder.metadataDialog.tagRequired"),
                     },
                   ]}
                 >
                   <AppSelect
                     loading={tags.isLoading}
-                    placeholder="Chọn chủ đề khóa học"
+                    placeholder={t("builder.metadataDialog.tagPlaceholder")}
                     options={(tags.data ?? []).map((item) => ({
                       label: item.name,
                       value: item.id,
@@ -581,21 +609,26 @@ const InstructorCourseBuilderPage = () => {
           )}
           <div className={styles.priceFields}>
             <Form.Item
-              label="Giá niêm yết"
+              label={t("builder.metadataDialog.price")}
               name="price"
               rules={[{ required: true }, { type: "number", min: 1000 }]}
             >
               <AppInputNumber
                 min={1000}
                 step={1000}
-                placeholder="Nhập giá"
+                placeholder={t("builder.metadataDialog.pricePlaceholder")}
               />
             </Form.Item>
-            <Form.Item label="Giá khuyến mãi" name="promotionPrice">
+            <Form.Item
+              label={t("builder.metadataDialog.promotionPrice")}
+              name="promotionPrice"
+            >
               <AppInputNumber
                 min={0}
                 step={1000}
-                placeholder="Không bắt buộc"
+                placeholder={t(
+                  "builder.metadataDialog.promotionPlaceholder",
+                )}
               />
             </Form.Item>
           </div>
@@ -604,8 +637,8 @@ const InstructorCourseBuilderPage = () => {
       <Dialog
         open={sectionOpen}
         width={560}
-        title="Thêm chương mới"
-        okText="Tạo chương"
+        title={t("builder.sectionDialog.title")}
+        okText={t("builder.sectionDialog.confirm")}
         confirmLoading={addSection.isPending}
         onCancel={() => setSectionOpen(false)}
         onOk={() => sectionForm.submit()}
@@ -620,27 +653,27 @@ const InstructorCourseBuilderPage = () => {
       </Dialog>
       <Dialog
         open={readinessOpen}
-        title="Kiểm tra trước khi gửi duyệt"
-        okText="Gửi kiểm duyệt"
+        title={t("builder.readinessDialog.title")}
+        okText={t("builder.readinessDialog.confirm")}
         okButtonProps={{ disabled: !readiness.data?.isReady }}
         confirmLoading={submit.isPending}
         onCancel={() => setReadinessOpen(false)}
         onOk={() => submit.mutate()}
       >
         {readiness.isLoading ? (
-          "Đang kiểm tra nội dung..."
+          t("builder.readinessDialog.checking")
         ) : readiness.data?.isReady ? (
           <Alert
             showIcon
             type="success"
-            message="Khóa học đã sẵn sàng"
-            description="Sau khi gửi, nội dung sẽ được khóa trong thời gian quản trị viên kiểm duyệt."
+            message={t("builder.readinessDialog.ready")}
+            description={t("builder.readinessDialog.readyDescription")}
           />
         ) : (
           <Alert
             showIcon
             type="warning"
-            message="Cần hoàn thiện thêm"
+            message={t("builder.readinessDialog.incomplete")}
             description={
               <ul>
                 {(readiness.data?.violations ?? []).map((item) => (
