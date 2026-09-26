@@ -1,0 +1,56 @@
+import { useEffect, useState } from 'react'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { Alert, Descriptions, Empty, Form, Skeleton, Tag } from 'antd'
+import { examApi } from '@/entities/apis/course-module/exam.api'
+import type { ExamResponse } from '@/entities/viewmodels/exam-response'
+import { getApiError } from '@/shared/api/api-error'
+import { Button } from '@/shared/components/button/button'
+import { Dialog } from '@/shared/components/dialog/dialog'
+import { AppInput } from '@/shared/components/input/app-input'
+import { AppPagination } from '@/shared/components/pagination/app-pagination'
+import { AppSelect } from '@/shared/components/select/app-select'
+import { BusinessStatus, GeneralStatus } from '@/shared/constants'
+import { SP_CONSTANT } from '@/shared/constants/localize'
+import { PAGINATION_CONFIG } from '@/shared/constants/pagination'
+import { useTranslationCustom } from '@/shared/hooks/use-translation-custom'
+import { SearchMagnifyingGlassIcon } from '@/shared/icons'
+import { toast } from '@/shared/ui/toast/toast-store'
+import styles from './exams.module.scss'
+
+const PAGE_SIZE = PAGINATION_CONFIG.pageSize.default
+
+const AdminExamsPage = () => {
+  const { t } = useTranslationCustom({ keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.adminExams })
+  const client = useQueryClient()
+  const [page, setPage] = useState(1); const [search, setSearch] = useState(''); const [keyword, setKeyword] = useState('')
+  const [status, setStatus] = useState<number>(BusinessStatus.PendingReview); const [selected, setSelected] = useState<ExamResponse | null>(null); const [rejecting, setRejecting] = useState(false)
+  const [form] = Form.useForm<{ note: string }>()
+  const labels: Record<number, string> = { [BusinessStatus.PendingReview]: t('status.pending'), [BusinessStatus.Published]: t('status.published'), [BusinessStatus.Draft]: t('status.draft'), [BusinessStatus.Archived]: t('status.archived') }
+  useEffect(() => { const timer = window.setTimeout(() => { setPage(1); setKeyword(search.trim()) }, 350); return () => window.clearTimeout(timer) }, [search])
+  const list = useQuery({ queryKey: ['admin-exam-review', page, keyword, status], queryFn: ({ signal }) => examApi.reviewPagination({ pageNumber: page, pageSize: PAGE_SIZE, keyword: keyword || null, businessStatus: status as 0 | 1 | 2 | 3 }, { signal }) })
+  const detail = useQuery({ queryKey: ['admin-exam-review-detail', selected?.id], queryFn: ({ signal }) => examApi.getReviewById(selected!.id, { signal }), enabled: selected != null })
+  const refresh = async () => { await client.invalidateQueries({ queryKey: ['admin-exam-review'] }); await client.invalidateQueries({ queryKey: ['admin-exam-review-detail'] }) }
+  const approve = useMutation({ mutationFn: (id: number) => examApi.approve(id), onSuccess: async () => { await refresh(); setSelected(null); toast.success(t('toasts.approved')) }, onError: (error) => toast.error(getApiError(error).message) })
+  const reject = useMutation({ mutationFn: ({ id, note }: { id: number; note: string }) => examApi.reject(id, note), onSuccess: async () => { await refresh(); setSelected(null); setRejecting(false); form.resetFields(); toast.success(t('toasts.rejected')) }, onError: (error) => toast.error(getApiError(error).message) })
+  const activation = useMutation({ mutationFn: ({ id, active }: { id: number; active: boolean }) => examApi.setActivation(id, active), onSuccess: async (exam) => { await refresh(); setSelected(exam); toast.success(t(exam.status === GeneralStatus.Active ? 'toasts.activated' : 'toasts.deactivated')) }, onError: (error) => toast.error(getApiError(error).message) })
+  const exam = detail.data ?? selected
+  const records = list.data?.records ?? []
+  return <section className={styles.page}>
+    <header className={styles.header}><div><span>{t('eyebrow')}</span><h1>{t('title')}</h1><p>{t('description')}</p></div><div className={styles.summary}><strong>{list.data?.totalRecords ?? 0}</strong><span>{labels[status]}</span></div></header>
+    <div className={styles.toolbar}><AppInput allowClear prefix={<SearchMagnifyingGlassIcon />} placeholder={t('search')} value={search} onChange={(event) => setSearch(event.target.value)} /><AppSelect value={status} onChange={(value) => { setPage(1); setStatus(value) }} options={Object.entries(labels).map(([value, label]) => ({ value: Number(value), label }))} /></div>
+    {list.isError && <Alert showIcon type="error" message={t('loadError')} description={getApiError(list.error).message} />}
+    {list.isLoading ? <div className={styles.list}><Skeleton active /><Skeleton active /></div> : records.length === 0 ? <div className={styles.empty}><Empty description={t('empty')} /></div> : <div className={styles.list}>{records.map((item) => <button className={styles.row} key={item.id} type="button" onClick={() => setSelected(item)}><div className={styles.cover}>{item.thumbnailUrl ? <img alt="" src={item.thumbnailUrl} /> : 'EXAM'}</div><div className={styles.info}><strong>{item.title}</strong><span>{item.creatorId} · {t('questions', { count: item.totalQuestions })}</span><p>{item.description || t('missingDescription')}</p></div><div className={styles.rowState}><Tag color={item.businessStatus === BusinessStatus.PendingReview ? 'processing' : item.businessStatus === BusinessStatus.Published ? 'success' : 'default'}>{labels[item.businessStatus]}</Tag>{item.status !== GeneralStatus.Active && <Tag color="error">{t('status.disabled')}</Tag>}</div></button>)}</div>}
+    <AppPagination current={page} pageSize={PAGE_SIZE} total={list.data?.totalRecords ?? 0} onChange={setPage} />
+    <Dialog width={900} footer={null} open={selected != null} title={t('review.title')} onCancel={() => { setSelected(null); setRejecting(false) }}>
+      {detail.isLoading || !exam ? <Skeleton active /> : <div className={styles.review}>
+        <div className={styles.reviewHero}>{exam.thumbnailUrl && <img alt="" src={exam.thumbnailUrl} />}<div><Tag>{labels[exam.businessStatus]}</Tag><h2>{exam.title}</h2><p>{exam.description}</p></div></div>
+        <Descriptions bordered size="small" column={{ xs: 1, sm: 2 }} items={[{ key: 'category', label: t('review.category'), children: exam.examCategoryName || '—' }, { key: 'duration', label: t('review.duration'), children: t('review.minutes', { count: exam.durationMinutes }) }, { key: 'points', label: t('review.points'), children: exam.totalPoints }, { key: 'passing', label: t('review.passing'), children: exam.passingScore ?? 0 }]} />
+        <div className={styles.questions}>{exam.questions.map((question, index) => <article key={question.questionId}><strong>{t('review.question', { number: index + 1, points: question.point })}</strong><p>{question.content}</p><ul>{question.options.map((option) => <li className={option.isCorrect ? styles.correct : undefined} key={option.id}>{option.content}{option.isCorrect ? ` — ${t('review.correct')}` : ''}</li>)}</ul></article>)}</div>
+        {exam.reviewNote && <Alert showIcon type="warning" message={t('review.previousNote')} description={exam.reviewNote} />}
+        {rejecting ? <Form form={form} layout="vertical" onFinish={({ note }) => reject.mutate({ id: exam.id, note })}><Form.Item label={t('review.rejectReason')} name="note" rules={[{ required: true, message: t('review.rejectRequired') }]}><AppInput.TextArea autoSize={{ minRows: 3 }} placeholder={t('review.rejectPlaceholder')} /></Form.Item><div className={styles.actions}><Button onClick={() => setRejecting(false)}>{t('review.cancel')}</Button><Button danger htmlType="submit" loading={reject.isPending}>{t('review.confirmReject')}</Button></div></Form> : <div className={styles.actions}>{exam.businessStatus === BusinessStatus.PendingReview && <><Button danger onClick={() => setRejecting(true)}>{t('review.reject')}</Button><Button appearance="primary" className={styles.primaryButton} loading={approve.isPending} onClick={() => approve.mutate(exam.id)}>{t('review.approve')}</Button></>}<Button appearance="outline" loading={activation.isPending} onClick={() => activation.mutate({ id: exam.id, active: exam.status !== GeneralStatus.Active })}>{exam.status === GeneralStatus.Active ? t('review.deactivate') : t('review.activate')}</Button></div>}
+      </div>}
+    </Dialog>
+  </section>
+}
+
+export default AdminExamsPage
