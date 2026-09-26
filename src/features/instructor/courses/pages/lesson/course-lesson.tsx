@@ -301,43 +301,45 @@ const InstructorCourseLessonPage = () => {
             </div>
           </div>
 
-          {lesson.type === LessonType.Article && (
-            <ArticleContentEditor
-              editable={editable}
-              saving={saveArticle.isPending}
-              value={article}
-              onChange={setArticleDraft}
-              onSave={() => saveArticle.mutate()}
-            />
-          )}
+          <div className={styles.contentBody}>
+            {lesson.type === LessonType.Article && (
+              <ArticleContentEditor
+                editable={editable}
+                saving={saveArticle.isPending}
+                value={article}
+                onChange={setArticleDraft}
+                onSave={() => saveArticle.mutate()}
+              />
+            )}
 
-          {lesson.type === LessonType.Video && (
-            <VideoContentEditor
-              beforeUpload={beforeUpload}
-              contentProcessing={contentProcessing}
-              directVideoUrl={directVideoUrl}
-              editable={editable}
-              lessonTitle={lesson.title}
-              savingYoutube={saveYoutube.isPending}
-              source={videoSource}
-              uploadProgress={uploadStatus}
-              youtubeEmbedUrl={youtubeEmbedUrl}
-              youtubeValue={youtube}
-              onSaveYoutube={() => saveYoutube.mutate()}
-              onSourceChange={setVideoSourceOverride}
-              onYoutubeChange={setYoutubeDraft}
-            />
-          )}
+            {lesson.type === LessonType.Video && (
+              <VideoContentEditor
+                beforeUpload={beforeUpload}
+                contentProcessing={contentProcessing}
+                directVideoUrl={directVideoUrl}
+                editable={editable}
+                lessonTitle={lesson.title}
+                savingYoutube={saveYoutube.isPending}
+                source={videoSource}
+                uploadProgress={uploadStatus}
+                youtubeEmbedUrl={youtubeEmbedUrl}
+                youtubeValue={youtube}
+                onSaveYoutube={() => saveYoutube.mutate()}
+                onSourceChange={setVideoSourceOverride}
+                onYoutubeChange={setYoutubeDraft}
+              />
+            )}
 
-          {lesson.type === LessonType.Document && (
-            <DocumentContentEditor
-              beforeUpload={beforeUpload}
-              contentProcessing={contentProcessing}
-              editable={editable}
-              resources={lesson.resources}
-              uploadProgress={uploadStatus}
-            />
-          )}
+            {lesson.type === LessonType.Document && (
+              <DocumentContentEditor
+                beforeUpload={beforeUpload}
+                contentProcessing={contentProcessing}
+                editable={editable}
+                resources={lesson.resources}
+                uploadProgress={uploadStatus}
+              />
+            )}
+          </div>
         </div>
       </div>
     </section>
