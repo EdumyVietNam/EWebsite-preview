@@ -854,7 +854,13 @@
           "dropHint": "or select a file from your device",
           "choose": "Choose document",
           "formats": "PDF, Word, Excel, or PowerPoint · Up to 50 MB",
-          "current": "Current documents"
+          "current": "Current documents",
+          "selectToPreview": "Select to preview",
+          "unknownFormat": "Document",
+          "openOriginal": "Open original",
+          "previewTitle": "Preview {{title}}",
+          "previewUnavailable": "This format cannot be previewed",
+          "previewUnavailableHint": "You can still open the original document in a new tab to view or download it."
         },
         "processing": {
           "uploading": "Uploading {{percent}}%",

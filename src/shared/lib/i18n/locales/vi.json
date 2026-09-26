@@ -854,7 +854,13 @@
           "dropHint": "hoặc nhấn để chọn tệp từ thiết bị",
           "choose": "Chọn tài liệu",
           "formats": "PDF, Word, Excel hoặc PowerPoint · Tối đa 50 MB",
-          "current": "Tài liệu hiện tại"
+          "current": "Tài liệu hiện tại",
+          "selectToPreview": "Nhấn để xem trước",
+          "unknownFormat": "Tài liệu",
+          "openOriginal": "Mở bản gốc",
+          "previewTitle": "Xem trước {{title}}",
+          "previewUnavailable": "Không thể xem trước định dạng này",
+          "previewUnavailableHint": "Bạn vẫn có thể mở tài liệu gốc trong tab mới để xem hoặc tải xuống."
         },
         "processing": {
           "uploading": "Đang tải lên {{percent}}%",
