@@ -5,9 +5,10 @@ import { useParams } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { questionApi } from '@/entities/apis/course-module/question.api'
-import { examQueryOptions } from '@/entities/queries/course-module/exam.query'
-import type { ExamQuestionResponse } from '@/entities/viewmodels/exam-response'
+import { questionQueryOptions } from '@/entities/queries/course-module/question.query'
+import type { QuestionResponse } from '@/entities/viewmodels/question-response'
 import { getApiError } from '@/shared/api/api-error'
+import { courseQueryKeys } from '@/shared/api/query-keys/course-query-keys'
 import { Button } from '@/shared/components/button/button'
 import { AppInput } from '@/shared/components/input/app-input'
 import { AppRadio } from '@/shared/components/radio/app-radio'
@@ -23,7 +24,7 @@ interface DraftOption { id: number; content: string }
 interface QuestionEditorProps {
   examId: number
   questionId: number
-  source?: ExamQuestionResponse
+  source?: QuestionResponse
 }
 
 const QuestionEditor = ({ examId, questionId, source }: QuestionEditorProps) => {
@@ -36,7 +37,15 @@ const QuestionEditor = ({ examId, questionId, source }: QuestionEditorProps) => 
   const [mode, setMode] = useState<'edit' | 'preview'>('edit')
   const save = useMutation({
     mutationFn: () => questionApi.createOrUpdate({ questions: [{ id: questionId, examId, content: content.trim(), options: options.map((option, index) => ({ ...option, isCorrect: index === correctIndex })) }] }),
-    onSuccess: async () => { await client.invalidateQueries({ queryKey: ['course', 'exams'] }); toast.success(t('question.saved')); navigate(buildPath(`/instructor-panel/exams/${examId}`)) },
+    onSuccess: async () => {
+      await Promise.all([
+        client.invalidateQueries({ queryKey: courseQueryKeys.questionLists() }),
+        client.invalidateQueries({ queryKey: courseQueryKeys.instructorExamDetail(examId) }),
+        client.invalidateQueries({ queryKey: courseQueryKeys.questionDetail(questionId) }),
+      ])
+      toast.success(t('question.saved'))
+      navigate(buildPath(`/instructor-panel/exams/${examId}`))
+    },
     onError: (error) => toast.error(getApiError(error).message),
   })
   const valid = content.trim().length > 0 && options.length >= 2 && options.length <= 5 && options.every((item) => item.content.trim()) && correctIndex >= 0 && correctIndex < options.length
@@ -63,11 +72,10 @@ const InstructorExamQuestionPage = () => {
   const examId = Number(params.id)
   const questionId = Number(params.questionId ?? 0)
   const { t } = useTranslationCustom({ keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.instructorExams })
-  const detail = useQuery(examQueryOptions.instructorDetail(examId))
-  const source = detail.data?.questions.find((item) => item.questionId === questionId)
-  if (detail.isLoading) return <Skeleton active />
-  if (detail.isError || (questionId > 0 && !source)) return <Alert showIcon type="error" message={t('common.loadError')} description={detail.error ? getApiError(detail.error).message : t('common.notFound')} />
-  return <QuestionEditor examId={examId} questionId={questionId} source={source} />
+  const question = useQuery(questionQueryOptions.getById(questionId))
+  if (questionId > 0 && question.isLoading) return <Skeleton active />
+  if (questionId > 0 && (question.isError || !question.data)) return <Alert showIcon type="error" message={t('common.loadError')} description={question.error ? getApiError(question.error).message : t('common.notFound')} />
+  return <QuestionEditor examId={examId} questionId={questionId} source={question.data} />
 }
 
 export default InstructorExamQuestionPage
