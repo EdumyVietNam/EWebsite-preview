@@ -139,8 +139,253 @@
   gap: 1rem;
 }
 
-.articleEditor > :global(.ant-btn) {
-  justify-self: end;
+.articleTabs {
+  :global(.ant-tabs-nav) {
+    margin: 0;
+  }
+
+  :global(.ant-tabs-nav::before) {
+    border-color: $color-border-light;
+  }
+
+  :global(.ant-tabs-tab) {
+    min-width: 7rem;
+    justify-content: center;
+    padding: 0.625rem 0.75rem;
+  }
+
+  :global(.ant-tabs-content-holder) {
+    padding-top: 1rem;
+  }
+}
+
+.markdownEditor {
+  overflow: hidden;
+  border: 1px solid $color-border-default;
+  border-radius: 0.875rem;
+  background: $color-neutral-0;
+
+  &:focus-within {
+    border-color: $color-primary-400;
+    box-shadow: 0 0 0 0.2rem rgba($color-primary-500, 0.08);
+  }
+}
+
+.markdownToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.5rem;
+  border-bottom: 1px solid $color-border-light;
+  background: $color-neutral-50;
+
+  button {
+    display: grid;
+    width: 2.25rem;
+    height: 2.25rem;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 0.5rem;
+    background: transparent;
+    color: $color-text-secondary;
+    cursor: pointer;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+
+    &:hover:not(:disabled),
+    &:focus-visible {
+      background: $color-primary-50;
+      color: $color-primary-700;
+      outline: none;
+    }
+
+    &:focus-visible {
+      box-shadow: 0 0 0 2px $color-border-focus;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.45;
+    }
+
+    svg {
+      width: 1.125rem;
+      height: 1.125rem;
+    }
+  }
+}
+
+.markdownTextarea.markdownTextarea:global(.ant-input) {
+  min-height: 26rem;
+  padding: 1rem;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  resize: vertical;
+
+  &:focus {
+    border: 0;
+    box-shadow: none;
+  }
+}
+
+.markdownPreview {
+  min-height: 28rem;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  overflow-wrap: anywhere;
+  border: 1px solid $color-border-default;
+  border-radius: 0.875rem;
+  background: $color-neutral-0;
+  color: $color-text-primary;
+  font-size: $font-size-body-normal;
+  line-height: 1.75;
+
+  > :first-child {
+    margin-top: 0;
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin: 1.5em 0 0.625em;
+    color: $color-text-primary;
+    line-height: 1.3;
+  }
+
+  h1 {
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid $color-border-light;
+    font-size: $font-size-heading-5;
+  }
+
+  h2 {
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid $color-border-light;
+    font-size: $font-size-heading-6;
+  }
+
+  h3 {
+    font-size: $font-size-body-medium;
+  }
+
+  p,
+  ul,
+  ol,
+  blockquote,
+  pre,
+  table {
+    margin: 0 0 1rem;
+  }
+
+  ul,
+  ol {
+    padding-left: 1.5rem;
+  }
+
+  li + li {
+    margin-top: 0.25rem;
+  }
+
+  blockquote {
+    padding: 0.75rem 1rem;
+    border-left: 0.25rem solid $color-primary-300;
+    border-radius: 0 0.5rem 0.5rem 0;
+    background: $color-primary-50;
+    color: $color-text-secondary;
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  code {
+    padding: 0.15rem 0.35rem;
+    border-radius: 0.35rem;
+    background: $color-neutral-100;
+    color: $color-primary-800;
+    font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+    font-size: 0.875em;
+  }
+
+  pre {
+    max-width: 100%;
+    padding: 1rem;
+    overflow-x: auto;
+    border-radius: 0.75rem;
+    background: $color-neutral-900;
+
+    code {
+      padding: 0;
+      background: transparent;
+      color: $color-neutral-0;
+    }
+  }
+
+  a {
+    color: $color-primary-700;
+    font-weight: $font-weight-bold;
+    text-underline-offset: 0.2em;
+  }
+
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+
+    th,
+    td {
+      padding: 0.625rem 0.75rem;
+      border: 1px solid $color-border-default;
+      text-align: left;
+    }
+
+    th {
+      background: $color-neutral-50;
+      font-weight: $font-weight-bold;
+    }
+  }
+
+  img {
+    max-width: 100%;
+    border-radius: 0.75rem;
+  }
+
+  input[type="checkbox"] {
+    margin-right: 0.5rem;
+  }
+}
+
+.markdownEmpty {
+  display: grid;
+  min-height: 24rem;
+  place-items: center;
+  color: $color-text-tertiary;
+  text-align: center;
+}
+
+.articleFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+
+  > span {
+    color: $color-text-tertiary;
+    font-size: 0.75rem;
+  }
 }
 
 .sourceTabs {
@@ -579,6 +824,15 @@
 
   .documentPreview > iframe {
     height: 30rem;
+  }
+
+  .articleFooter {
+    align-items: stretch;
+    flex-direction: column;
+
+    > :global(.ant-btn) {
+      width: 100%;
+    }
   }
 
   .uploadZone {
