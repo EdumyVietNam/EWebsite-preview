@@ -757,6 +757,7 @@
         },
         "readinessDialog": {
           "title": "Kiểm tra trước khi gửi duyệt",
+          "description": "Xác nhận trạng thái nội dung trước khi chuyển khóa học đến quản trị viên.",
           "confirm": "Gửi kiểm duyệt",
           "checking": "Đang kiểm tra nội dung...",
           "ready": "Khóa học đã sẵn sàng",

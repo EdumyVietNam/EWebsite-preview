@@ -757,6 +757,7 @@
         },
         "readinessDialog": {
           "title": "Check before submitting",
+          "description": "Confirm the content status before sending the course to an administrator.",
           "confirm": "Submit for review",
           "checking": "Checking course content...",
           "ready": "Course is ready",
