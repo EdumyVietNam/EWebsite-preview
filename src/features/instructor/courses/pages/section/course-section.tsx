@@ -8,27 +8,23 @@ import { sectionMutationOptions } from "@/entities/queries/course-module/section
 import { getApiError } from "@/shared/api/api-error";
 import { courseQueryKeys } from "@/shared/api/query-keys/course-query-keys";
 import { Button } from "@/shared/components/button/button";
-import { Dialog } from "@/shared/components/dialog/dialog";
 import { BusinessStatus, GeneralStatus, LessonType } from "@/shared/constants";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
 import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import {
   AddPlusIcon,
-  ChevronRightMDIcon,
   EditPencil01Icon,
   TrashEmptyIcon,
 } from "@/shared/icons";
 import { toast } from "@/shared/ui/toast/toast-store";
-import { CourseBackButton } from "../_components/course-back-button";
-import {
-  LessonFormFields,
-  SectionFormFields,
-  type LessonFormValues,
-  type SectionFormValues,
-} from "../_components/course-form-fields";
-import { CourseStatusTag } from "../_components/course-status-tag";
-import { LESSON_TYPE_KEYS } from "../hooks/course-content-options";
+import { CourseBackButton } from "../../_components/course-back-button";
+import type {
+  LessonFormValues,
+  SectionFormValues,
+} from "../../_components/course-form-fields";
+import { LessonList } from "./components/lesson-list";
+import { SectionDialogs } from "./components/section-dialogs";
 import styles from "./course-section.module.scss";
 
 const InstructorCourseSectionPage = () => {
@@ -218,118 +214,40 @@ const InstructorCourseSectionPage = () => {
         )}
       </div>
       <div className={styles.lessons}>
-        {lessons.length === 0 ? (
-          <div className={styles.state}>
-            <strong>{t("section.emptyTitle")}</strong>
-            <p>{t("section.emptyDescription")}</p>
-          </div>
-        ) : (
-          lessons.map((lesson) => (
-            <div className={styles.lesson} key={lesson.id}>
-              <button
-                type="button"
-                onClick={() =>
-                  navigate(
-                    buildPath(
-                      `/instructor-panel/courses/${courseId}/sections/${sectionId}/lessons/${lesson.id}`,
-                    ),
-                  )
-                }
-              >
-                <span>{String(lesson.order).padStart(2, "0")}</span>
-                <div>
-                  <strong>{lesson.title}</strong>
-                  <small>
-                    {t(
-                      lesson.duration
-                        ? "section.lessonMeta"
-                        : "section.lessonMetaNoDuration",
-                      {
-                        type: t(
-                          `contentTypes.${LESSON_TYPE_KEYS[lesson.type]}`,
-                        ),
-                        duration: lesson.duration,
-                      },
-                    )}
-                  </small>
-                </div>
-                <CourseStatusTag
-                  className={styles.statusTag}
-                  status={lesson.businessStatus}
-                />
-                <ChevronRightMDIcon />
-              </button>
-              {editable && (
-                <Button
-                  aria-label={t("section.deleteLessonAria", {
-                    title: lesson.title,
-                  })}
-                  danger
-                  type="text"
-                  icon={<TrashEmptyIcon />}
-                  onClick={() => setDeleteId(lesson.id)}
-                />
-              )}
-            </div>
-          ))
-        )}
+        <LessonList
+          editable={editable}
+          lessons={lessons}
+          onDelete={setDeleteId}
+          onOpen={(lessonId) =>
+            navigate(
+              buildPath(
+                `/instructor-panel/courses/${courseId}/sections/${sectionId}/lessons/${lessonId}`,
+              ),
+            )
+          }
+        />
       </div>
-      <Dialog
-        open={lessonOpen}
-        width={560}
-        title={t("section.createLessonDialog.title")}
-        okText={t("section.createLessonDialog.confirm")}
-        confirmLoading={addLesson.isPending}
-        onCancel={() => setLessonOpen(false)}
-        onOk={() => lessonForm.submit()}
-      >
-        <Form<LessonFormValues>
-          form={lessonForm}
-          layout="vertical"
-          onFinish={handleAddLesson}
-        >
-          <LessonFormFields />
-        </Form>
-      </Dialog>
-      <Dialog
-        open={editOpen}
-        width={560}
-        title={t("section.editDialog.title")}
-        okText={t("section.editDialog.confirm")}
-        confirmLoading={updateSection.isPending}
-        onCancel={() => setEditOpen(false)}
-        onOk={() => sectionForm.submit()}
-      >
-        <Form<SectionFormValues>
-          form={sectionForm}
-          layout="vertical"
-          onFinish={handleUpdateSection}
-        >
-          <SectionFormFields mode="edit" />
-        </Form>
-      </Dialog>
-      <Dialog
-        open={deleteId != null}
-        title={t("section.deleteLessonDialog.title")}
-        okText={t("section.deleteLessonDialog.confirm")}
-        okButtonProps={{ danger: true }}
-        confirmLoading={removeLesson.isPending}
-        onCancel={() => setDeleteId(null)}
-        onOk={() => deleteId != null && handleRemoveLesson(deleteId)}
-      >
-        {t("section.deleteLessonDialog.description")}
-      </Dialog>
-      <Dialog
-        open={deleteSectionOpen}
-        title={t("section.deleteDialog.title")}
-        okText={t("section.deleteDialog.confirm")}
-        okButtonProps={{ danger: true }}
-        confirmLoading={removeSection.isPending}
-        onCancel={() => setDeleteSectionOpen(false)}
-        onOk={handleRemoveSection}
-      >
-        {t("section.deleteDialog.description", { title: section.title })}
-      </Dialog>
+      <SectionDialogs
+        createLessonForm={lessonForm}
+        createLessonOpen={lessonOpen}
+        createLessonPending={addLesson.isPending}
+        deleteLessonOpen={deleteId != null}
+        deleteLessonPending={removeLesson.isPending}
+        deleteSectionOpen={deleteSectionOpen}
+        deleteSectionPending={removeSection.isPending}
+        editSectionForm={sectionForm}
+        editSectionOpen={editOpen}
+        editSectionPending={updateSection.isPending}
+        sectionTitle={section.title}
+        onCloseCreateLesson={() => setLessonOpen(false)}
+        onCloseDeleteLesson={() => setDeleteId(null)}
+        onCloseDeleteSection={() => setDeleteSectionOpen(false)}
+        onCloseEditSection={() => setEditOpen(false)}
+        onCreateLesson={handleAddLesson}
+        onDeleteLesson={() => deleteId != null && handleRemoveLesson(deleteId)}
+        onDeleteSection={handleRemoveSection}
+        onEditSection={handleUpdateSection}
+      />
     </section>
   );
 };

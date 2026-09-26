@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Alert, Form, Progress, Tag, Upload } from "antd";
+import { Alert, Form, Tag } from "antd";
 import type { UploadProps } from "antd";
 import { useParams } from "react-router-dom";
 import { courseApi } from "@/entities/apis/course-module/course.api";
@@ -15,66 +15,27 @@ import type { CourseDocumentUploadResponse } from "@/entities/viewmodels/course-
 import type { CourseVideoUploadResponse } from "@/entities/viewmodels/course-video-upload-response";
 import { getApiError } from "@/shared/api/api-error";
 import { courseQueryKeys } from "@/shared/api/query-keys/course-query-keys";
-import { Button } from "@/shared/components/button/button";
-import { AppInput } from "@/shared/components/input/app-input";
-import { AppRadio } from "@/shared/components/radio/app-radio";
 import { BusinessStatus, GeneralStatus, LessonType } from "@/shared/constants";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
 import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
-import {
-  CloudUploadIcon,
-  ExternalLinkIcon,
-  FileAddIcon,
-  FileDocumentIcon,
-  SaveIcon,
-} from "@/shared/icons";
 import { toast } from "@/shared/ui/toast/toast-store";
-import { CourseBackButton } from "../_components/course-back-button";
+import { CourseBackButton } from "../../_components/course-back-button";
+import type { LessonFormValues } from "../../_components/course-form-fields";
+import { ArticleContentEditor } from "./components/article-content-editor";
+import { DocumentContentEditor } from "./components/document-content-editor";
+import { LessonInformationCard } from "./components/lesson-information-card";
+import { UploadProgress } from "./components/upload-progress";
 import {
-  LessonFormFields,
-  type LessonFormValues,
-} from "../_components/course-form-fields";
+  VideoContentEditor,
+  type VideoSource,
+} from "./components/video-content-editor";
+import { getYoutubeEmbedUrl } from "./lib/youtube";
 import styles from "./course-lesson.module.scss";
 
 type ContentUploadResponse =
   | CourseVideoUploadResponse
   | CourseDocumentUploadResponse;
-
-const getYoutubeEmbedUrl = (value: string | null | undefined) => {
-  const rawUrl = value?.trim();
-  if (!rawUrl) return null;
-
-  try {
-    const url = new URL(
-      /^https?:\/\//i.test(rawUrl) ? rawUrl : `https://${rawUrl}`,
-    );
-    const hostname = url.hostname.toLowerCase().replace(/^www\./, "");
-    let videoId = "";
-
-    if (hostname === "youtu.be") {
-      videoId = url.pathname.split("/").filter(Boolean)[0] ?? "";
-    } else if (
-      hostname === "youtube.com" ||
-      hostname === "m.youtube.com" ||
-      hostname === "music.youtube.com" ||
-      hostname === "youtube-nocookie.com"
-    ) {
-      if (url.pathname === "/watch") {
-        videoId = url.searchParams.get("v") ?? "";
-      } else {
-        const match = url.pathname.match(/^\/(?:embed|shorts|live)\/([^/?#]+)/);
-        videoId = match?.[1] ?? "";
-      }
-    }
-
-    return /^[A-Za-z0-9_-]{11}$/.test(videoId)
-      ? `https://www.youtube-nocookie.com/embed/${videoId}`
-      : null;
-  } catch {
-    return null;
-  }
-};
 
 const InstructorCourseLessonPage = () => {
   const params = useParams();
@@ -89,9 +50,8 @@ const InstructorCourseLessonPage = () => {
   const [form] = Form.useForm<LessonFormValues>();
   const [articleDraft, setArticleDraft] = useState<string | null>(null);
   const [youtubeDraft, setYoutubeDraft] = useState<string | null>(null);
-  const [videoSourceOverride, setVideoSourceOverride] = useState<
-    "upload" | "youtube" | null
-  >(null);
+  const [videoSourceOverride, setVideoSourceOverride] =
+    useState<VideoSource | null>(null);
   const [uploadPercent, setUploadPercent] = useState(0);
   const [uploadFileName, setUploadFileName] = useState("");
   const [contentJobId, setContentJobId] = useState("");
@@ -276,19 +236,13 @@ const InstructorCourseLessonPage = () => {
       ? t("lesson.processing.processing")
       : t("lesson.processing.waiting");
 
-  const uploadStatus = contentProcessing && (
-    <div className={styles.uploadStatus} role="status">
-      <div>
-        <strong>{processingLabel}</strong>
-        <span>{uploadFileName}</span>
-      </div>
-      <Progress
-        percent={uploadContent.isPending ? uploadPercent : 100}
-        showInfo={false}
-        status="active"
-      />
-    </div>
-  );
+  const uploadStatus = contentProcessing ? (
+    <UploadProgress
+      fileName={uploadFileName}
+      percent={uploadContent.isPending ? uploadPercent : 100}
+      processingLabel={processingLabel}
+    />
+  ) : null;
 
   return (
     <section className={styles.page}>
@@ -325,9 +279,8 @@ const InstructorCourseLessonPage = () => {
       )}
 
       <div className={styles.columns}>
-        <Form<LessonFormValues>
-          className={styles.card}
-          disabled={!editable}
+        <LessonInformationCard
+          editable={editable}
           form={form}
           initialValues={{
             title: lesson.title,
@@ -335,29 +288,9 @@ const InstructorCourseLessonPage = () => {
             duration: lesson.duration,
             order: lesson.order,
           }}
-          layout="vertical"
-          onFinish={handleUpdate}
-        >
-          <div className={styles.cardHeading}>
-            <span>01</span>
-            <div>
-              <h2>{t("lesson.information.title")}</h2>
-              <p>{t("lesson.information.description")}</p>
-            </div>
-          </div>
-          <LessonFormFields compact />
-          {editable && (
-            <Button
-              block
-              appearance="outline"
-              htmlType="submit"
-              icon={<SaveIcon />}
-              loading={update.isPending}
-            >
-              {t("lesson.information.save")}
-            </Button>
-          )}
-        </Form>
+          saving={update.isPending}
+          onSubmit={handleUpdate}
+        />
 
         <div className={`${styles.card} ${styles.contentCard}`}>
           <div className={styles.cardHeading}>
@@ -369,163 +302,41 @@ const InstructorCourseLessonPage = () => {
           </div>
 
           {lesson.type === LessonType.Article && (
-            <div className={styles.articleEditor}>
-              <AppInput.TextArea
-                disabled={!editable}
-                autoSize={{ minRows: 14 }}
-                placeholder={t("lesson.article.placeholder")}
-                value={article}
-                onChange={(event) => setArticleDraft(event.target.value)}
-              />
-              {editable && (
-                <Button
-                  appearance="primary"
-                  icon={<SaveIcon />}
-                  loading={saveArticle.isPending}
-                  onClick={() => saveArticle.mutate()}
-                >
-                  {t("lesson.article.save")}
-                </Button>
-              )}
-            </div>
+            <ArticleContentEditor
+              editable={editable}
+              saving={saveArticle.isPending}
+              value={article}
+              onChange={setArticleDraft}
+              onSave={() => saveArticle.mutate()}
+            />
           )}
 
           {lesson.type === LessonType.Video && (
-            <div className={styles.videoEditor}>
-              <AppRadio.Group
-                block
-                className={styles.sourceTabs}
-                disabled={!editable || contentProcessing}
-                optionType="button"
-                value={videoSource}
-                onChange={(event) =>
-                  setVideoSourceOverride(event.target.value)
-                }
-              >
-                <AppRadio.Button value="upload">
-                  {t("lesson.video.uploadTab")}
-                </AppRadio.Button>
-                <AppRadio.Button value="youtube">
-                  {t("lesson.video.youtubeTab")}
-                </AppRadio.Button>
-              </AppRadio.Group>
-
-              {videoSource === "youtube" ? (
-                <div className={styles.youtubePanel}>
-                  <div className={styles.youtubeInput}>
-                    <AppInput
-                      disabled={!editable}
-                      placeholder={t("lesson.video.youtubePlaceholder")}
-                      status={youtube && !youtubeEmbedUrl ? "error" : undefined}
-                      value={youtube}
-                      onChange={(event) => setYoutubeDraft(event.target.value)}
-                    />
-                    {editable && (
-                      <Button
-                        appearance="primary"
-                        disabled={!youtubeEmbedUrl}
-                        loading={saveYoutube.isPending}
-                        onClick={() => saveYoutube.mutate()}
-                      >
-                        {t("lesson.video.saveYoutube")}
-                      </Button>
-                    )}
-                  </div>
-                  {youtube && !youtubeEmbedUrl && (
-                    <span className={styles.fieldError}>
-                      {t("lesson.video.invalidYoutube")}
-                    </span>
-                  )}
-                  {youtubeEmbedUrl && (
-                    <div className={styles.videoPreview}>
-                      <iframe
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        allowFullScreen
-                        referrerPolicy="strict-origin-when-cross-origin"
-                        src={youtubeEmbedUrl}
-                        title={t("lesson.video.previewTitle", {
-                          title: lesson.title,
-                        })}
-                      />
-                    </div>
-                  )}
-                </div>
-              ) : (
-                <>
-                  <Upload.Dragger
-                    accept="video/mp4,video/webm,video/quicktime,.avi,.mkv,.m4v"
-                    beforeUpload={beforeUpload}
-                    className={styles.uploadZone}
-                    disabled={!editable || contentProcessing}
-                    maxCount={1}
-                    showUploadList={false}
-                  >
-                    <span className={styles.uploadIcon}>
-                      <CloudUploadIcon />
-                    </span>
-                    <div className={styles.uploadCopy}>
-                      <strong>{t("lesson.video.dropTitle")}</strong>
-                      <span>{t("lesson.video.dropHint")}</span>
-                    </div>
-                    <span className={styles.uploadAction}>
-                      {t("lesson.video.choose")}
-                    </span>
-                    <small>{t("lesson.video.formats")}</small>
-                  </Upload.Dragger>
-                  {uploadStatus}
-                  {directVideoUrl && !contentProcessing && (
-                    <div className={styles.videoPreview}>
-                      <video controls preload="metadata" src={directVideoUrl}>
-                        {t("lesson.video.unsupported")}
-                      </video>
-                    </div>
-                  )}
-                </>
-              )}
-            </div>
+            <VideoContentEditor
+              beforeUpload={beforeUpload}
+              contentProcessing={contentProcessing}
+              directVideoUrl={directVideoUrl}
+              editable={editable}
+              lessonTitle={lesson.title}
+              savingYoutube={saveYoutube.isPending}
+              source={videoSource}
+              uploadProgress={uploadStatus}
+              youtubeEmbedUrl={youtubeEmbedUrl}
+              youtubeValue={youtube}
+              onSaveYoutube={() => saveYoutube.mutate()}
+              onSourceChange={setVideoSourceOverride}
+              onYoutubeChange={setYoutubeDraft}
+            />
           )}
 
           {lesson.type === LessonType.Document && (
-            <div className={styles.documentEditor}>
-              <Upload.Dragger
-                accept=".pdf,.doc,.docx,.xls,.xlsx,.pptx"
-                beforeUpload={beforeUpload}
-                className={styles.uploadZone}
-                disabled={!editable || contentProcessing}
-                maxCount={1}
-                showUploadList={false}
-              >
-                <span className={styles.uploadIcon}>
-                  <FileAddIcon />
-                </span>
-                <div className={styles.uploadCopy}>
-                  <strong>{t("lesson.document.dropTitle")}</strong>
-                  <span>{t("lesson.document.dropHint")}</span>
-                </div>
-                <span className={styles.uploadAction}>
-                  {t("lesson.document.choose")}
-                </span>
-                <small>{t("lesson.document.formats")}</small>
-              </Upload.Dragger>
-              {uploadStatus}
-              {lesson.resources.length > 0 && (
-                <div className={styles.resources}>
-                  <span>{t("lesson.document.current")}</span>
-                  {lesson.resources.map((resource) => (
-                    <a
-                      href={resource.url}
-                      key={resource.id}
-                      rel="noreferrer"
-                      target="_blank"
-                    >
-                      <FileDocumentIcon />
-                      <strong>{resource.title}</strong>
-                      <ExternalLinkIcon />
-                    </a>
-                  ))}
-                </div>
-              )}
-            </div>
+            <DocumentContentEditor
+              beforeUpload={beforeUpload}
+              contentProcessing={contentProcessing}
+              editable={editable}
+              resources={lesson.resources}
+              uploadProgress={uploadStatus}
+            />
           )}
         </div>
       </div>

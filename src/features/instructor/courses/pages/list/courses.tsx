@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Alert, Empty, Skeleton, Tag } from "antd";
+import { Alert, Empty, Skeleton } from "antd";
 import { useLocation } from "react-router-dom";
 import {
   courseMutationOptions,
@@ -12,19 +12,17 @@ import { Button } from "@/shared/components/button/button";
 import { Dialog } from "@/shared/components/dialog/dialog";
 import { AppInput } from "@/shared/components/input/app-input";
 import { AppPagination } from "@/shared/components/pagination/app-pagination";
-import { BusinessStatus, GeneralStatus } from "@/shared/constants";
+import { BusinessStatus } from "@/shared/constants";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { PAGINATION_CONFIG } from "@/shared/constants/pagination";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
 import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import {
   AddPlusIcon,
-  EditPencil01Icon,
   SearchMagnifyingGlassIcon,
-  TrashEmptyIcon,
 } from "@/shared/icons";
 import { toast } from "@/shared/ui/toast/toast-store";
-import { CourseStatusTag } from "../_components/course-status-tag";
+import { CourseCard } from "./components/course-card";
 import styles from "./courses.module.scss";
 
 const PAGE_SIZE = PAGINATION_CONFIG.pageSize.default;
@@ -142,76 +140,18 @@ const InstructorCoursesPage = () => {
         </div>
       ) : (
         <div className={styles.grid}>
-          {records.map((course) => {
-            const readOnly =
-              course.status !== GeneralStatus.Active ||
-              course.businessStatus === BusinessStatus.PendingReview;
-
-            return (
-              <article className={styles.card} key={course.id}>
-                <div className={styles.cover}>
-                  {course.thumbnailUrl ? (
-                    <img
-                      alt={t("list.coverAlt", { title: course.title })}
-                      src={course.thumbnailUrl}
-                    />
-                  ) : (
-                    <span>EDUMY</span>
-                  )}
-                  <CourseStatusTag status={course.businessStatus} />
-                </div>
-                <div className={styles.cardBody}>
-                  <div className={styles.cardMeta}>
-                    <span>
-                      {t("common.sectionsCount", {
-                        count: course.sections?.length ?? 0,
-                      })}
-                    </span>
-                    <span>
-                      {t("common.studentsCount", {
-                        count: course.totalStudents ?? 0,
-                      })}
-                    </span>
-                  </div>
-                  <h2>{course.title}</h2>
-                  <p>{course.description || t("list.missingDescription")}</p>
-                  {course.status !== GeneralStatus.Active && (
-                    <Tag color="error">
-                      {t("status.adminDisabled")}
-                    </Tag>
-                  )}
-                  {course.reviewNote && (
-                    <div className={styles.reviewNote}>
-                      {t("list.reviewNote", { note: course.reviewNote })}
-                    </div>
-                  )}
-                  <div className={styles.actions}>
-                    <Button
-                      appearance="outline"
-                      icon={<EditPencil01Icon />}
-                      onClick={() =>
-                        navigate(
-                          buildPath(`/instructor-panel/courses/${course.id}`),
-                        )
-                      }
-                    >
-                      {readOnly ? t("list.view") : t("list.edit")}
-                    </Button>
-                    {course.businessStatus === BusinessStatus.Draft &&
-                      course.status === GeneralStatus.Active && (
-                        <Button
-                          danger
-                          icon={<TrashEmptyIcon />}
-                          onClick={() => setDeleteTarget(course)}
-                        >
-                          {t("list.delete")}
-                        </Button>
-                      )}
-                  </div>
-                </div>
-              </article>
-            );
-          })}
+          {records.map((course) => (
+            <CourseCard
+              course={course}
+              key={course.id}
+              onDelete={setDeleteTarget}
+              onOpen={(record) =>
+                navigate(
+                  buildPath(`/instructor-panel/courses/${record.id}`),
+                )
+              }
+            />
+          ))}
         </div>
       )}
       <AppPagination
