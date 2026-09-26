@@ -1,5 +1,38 @@
 # Changelog
 
+## [1.15.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.14.0...v1.15.0) (2026-09-26)
+
+
+### Features
+
+* add admin exam review page ([e5b6598](https://github.com/EdumyVietNam/EWebsite/commit/e5b65989ff6ed43f034ef2392a72b868fd4fca48))
+* add course job tracker ([0eb4942](https://github.com/EdumyVietNam/EWebsite/commit/0eb4942b9377f42d2e26ce793bf017aa74fb4698))
+* add document preview helper ([a47e04c](https://github.com/EdumyVietNam/EWebsite/commit/a47e04cbdd3c5013b712c1cd4ea049098fe2fb0b))
+* add document preview to editor ([c17c070](https://github.com/EdumyVietNam/EWebsite/commit/c17c0702dec4742f081f36e1107fe2a051bf39cf))
+* add exam lifecycle APIs ([83667f4](https://github.com/EdumyVietNam/EWebsite/commit/83667f470d4a8c0c6e2fce5446bffcac4bd9f2d7))
+* add exam routes and navigation ([a5c2aef](https://github.com/EdumyVietNam/EWebsite/commit/a5c2aef7f51064ffa9e4b3350610ed4e315ff4fc))
+* add instructor exam pages ([d197a4f](https://github.com/EdumyVietNam/EWebsite/commit/d197a4fdc5afb4f953b650da835c37ddbdb40984))
+* add markdown article editor ([9a1eb16](https://github.com/EdumyVietNam/EWebsite/commit/9a1eb16e959935241680342639f30d9e783b71e6))
+* add move question API ([acb48e5](https://github.com/EdumyVietNam/EWebsite/commit/acb48e543c71ec483d66998443f591cdf5b5b315))
+* localize article editor ([1557995](https://github.com/EdumyVietNam/EWebsite/commit/15579954f5db503db689361bae50b9163d0be6c5))
+* localize document preview ([7d49799](https://github.com/EdumyVietNam/EWebsite/commit/7d49799447b3a13a302117e76b1652a5955256e7))
+* localize exam job tracking ([e64bc97](https://github.com/EdumyVietNam/EWebsite/commit/e64bc97e4e7f2ada9b0b61145c915c93953a1006))
+* localize exam scoring changes ([cbdc8bb](https://github.com/EdumyVietNam/EWebsite/commit/cbdc8bb35aea7f63d667f577aee74ebb8c7e0d39))
+* localize exams ([07eadce](https://github.com/EdumyVietNam/EWebsite/commit/07eadce6acafa8f2dd6f5ce21a410ee9b2f3014e))
+* localize readiness dialog ([d0c9b1c](https://github.com/EdumyVietNam/EWebsite/commit/d0c9b1c7ee48a02b484659eb3c725d17b22706df))
+
+
+### Bug Fixes
+
+* fallback resources from course data ([936ff27](https://github.com/EdumyVietNam/EWebsite/commit/936ff2785a7f7265dabb8875a762e7b580129616))
+* keep add button text white on course list ([756c194](https://github.com/EdumyVietNam/EWebsite/commit/756c19489a87381352ea2cd0ec7eb803f76cb4f1))
+* keep primary button text white in course builder ([d17bf30](https://github.com/EdumyVietNam/EWebsite/commit/d17bf3046d10e4f7bf300e3b4b06e7c472e87b54))
+* keep primary button text white in course section ([f005e82](https://github.com/EdumyVietNam/EWebsite/commit/f005e82342c0105b60f327f07d8756a4cec5a063))
+* refresh readiness on open ([0127afb](https://github.com/EdumyVietNam/EWebsite/commit/0127afb040e56587112a715cacd6a0c1cebf6c8f))
+* scope icon style to first span in course section ([8a0e746](https://github.com/EdumyVietNam/EWebsite/commit/8a0e746f49b1b558bd274cc28a09708586171b9b))
+* simplify duration label ([821804f](https://github.com/EdumyVietNam/EWebsite/commit/821804f6ca3c1d50bada0858e8cc82148a12f6e3))
+* use primary save action in lesson info card ([7e34a4d](https://github.com/EdumyVietNam/EWebsite/commit/7e34a4dda49eef18c5d2c4c80afbb66250933c94))
+
 ## [1.14.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.13.0...v1.14.0) (2026-09-25)
 
 
