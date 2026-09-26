@@ -30,7 +30,7 @@ export const LessonInformationCard = ({
 
   return (
     <Form<LessonFormValues>
-      className={styles.card}
+      className={`${styles.card} ${styles.informationCard}`}
       disabled={!editable}
       form={form}
       initialValues={initialValues}
@@ -48,7 +48,7 @@ export const LessonInformationCard = ({
       {editable && (
         <Button
           block
-          appearance="outline"
+          appearance="primary"
           htmlType="submit"
           icon={<SaveIcon />}
           loading={saving}
