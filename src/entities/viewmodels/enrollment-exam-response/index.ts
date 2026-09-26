@@ -7,7 +7,8 @@ export interface EnrollmentExamResponse {
   title: string
   thumbnailUrl: string | null
   durationMinutes: number
-  totalPoints: number
+  maxScore: number
+  questionsPerAttempt: number
   passingScore: number | null
   price: number
   promotionPrice: number | null

@@ -10,7 +10,7 @@ export interface ExamResultResponse {
   startAt: ISODateString
   submitAt: ISODateString
   score: number
-  totalPoints: number
+  maxScore: number
   passingScore: number | null
   passed: boolean | null
   totalQuestions: number

@@ -7,7 +7,8 @@ export interface SystemExamResponse {
   id: number
   title: string
   durationMinutes: number
-  totalPoints: number
+  questionsPerAttempt: number
+  maxScore: number
   passingScore: number | null
   status: GeneralStatus
   createdAt: ISODateString

@@ -13,6 +13,7 @@ export interface ExamAttempt extends BaseEntity {
   startAt: ISODateString
   submitAt: ISODateString | null
   score: number | null
+  passingScoreSnapshot: number | null
   totalCorrect: number | null
   totalQuestions: number | null
   attemptQuestions: AttemptQuestion[]

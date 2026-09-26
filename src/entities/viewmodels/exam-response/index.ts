@@ -17,7 +17,8 @@ export interface ExamResponse {
   promotionPrice: number | null
   thumbnailUrl: string | null
   durationMinutes: number
-  totalPoints: number
+  questionsPerAttempt: number
+  maxScore: number
   passingScore: number | null
   status: GeneralStatus
   businessStatus: BusinessStatus
@@ -38,7 +39,6 @@ export interface ExamResponse {
 export interface ExamQuestionResponse {
   questionId: number
   content: string
-  point: number
   sortOrder: number
   options: Array<{ id: number; content: string; isCorrect: boolean }>
 }

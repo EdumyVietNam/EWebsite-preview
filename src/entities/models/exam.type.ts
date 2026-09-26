@@ -24,7 +24,8 @@ export interface Exam extends BaseEntity {
   promotionPrice: number | null
   thumbnailUrl: string | null
   durationMinutes: number
-  totalPoints: number
+  questionsPerAttempt: number
+  maxScore: number
   passingScore: number | null
   businessStatus: BusinessStatus
   examQuestions: ExamQuestion[]

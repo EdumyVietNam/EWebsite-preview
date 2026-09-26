@@ -7,7 +7,6 @@ export interface QuestionResponse {
   id: number
   content: string
   creatorId: string
-  point: number
   status: GeneralStatus
   createdAt: ISODateString
   updatedAt: ISODateString | null

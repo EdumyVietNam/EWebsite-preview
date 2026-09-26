@@ -19,7 +19,6 @@ import {
 
 export interface CreateExamPaperVariables {
   examId: number
-  count?: number | null
 }
 
 export const examQueryOptions = {
@@ -91,7 +90,7 @@ export const examMutationOptions = {
   createPaper: (queryClient: QueryClient) =>
     mutationOptions({
       mutationKey: courseMutationKeys.exams.createPaper(),
-      mutationFn: ({ examId, count }: CreateExamPaperVariables) => examApi.createPaper(examId, count),
+      mutationFn: ({ examId }: CreateExamPaperVariables) => examApi.createPaper(examId),
       onSuccess: async () => invalidateKeys(queryClient, courseQueryKeys.examAttempts()),
     }),
   submit: (queryClient: QueryClient) =>

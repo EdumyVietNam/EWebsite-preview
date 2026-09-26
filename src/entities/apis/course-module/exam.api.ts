@@ -148,15 +148,10 @@ export const examApi = {
       data: payload,
       signal: options?.signal,
     }),
-  createPaper: (
-    examId: number,
-    count?: number | null,
-    options?: ApiCallOptions,
-  ) =>
+  createPaper: (examId: number, options?: ApiCallOptions) =>
     courseRequest<ExamPaperResponse>({
       method: "POST",
       url: buildEndpoint(`${path}/CreatePaper/:examId`, { examId }),
-      params: { count },
       signal: options?.signal,
     }),
   submit: (
