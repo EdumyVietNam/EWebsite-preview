@@ -23,11 +23,7 @@ import { BusinessStatus, GeneralStatus } from "@/shared/constants";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
 import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
-import {
-  AddPlusIcon,
-  ChevronRightMDIcon,
-  Image01Icon,
-} from "@/shared/icons";
+import { AddPlusIcon, ChevronRightMDIcon, Image01Icon } from "@/shared/icons";
 import { toast } from "@/shared/ui/toast/toast-store";
 import { CourseBackButton } from "../_components/course-back-button";
 import {
@@ -35,7 +31,7 @@ import {
   type SectionFormValues,
 } from "../_components/course-form-fields";
 import { CourseStatusTag } from "../_components/course-status-tag";
-import { buildSubjectCategoryOptions } from "../lib/course-catalog-options";
+import { buildSubjectCategoryOptions } from "../hooks/course-catalog-options";
 import styles from "./course-builder.module.scss";
 
 interface MetadataForm {
@@ -115,9 +111,7 @@ const InstructorCourseBuilderPage = () => {
     },
     onError: (error) => toast.error(getApiError(error).message),
   });
-  const updateMetadata = useMutation(
-    courseMutationOptions.update(queryClient),
-  );
+  const updateMetadata = useMutation(courseMutationOptions.update(queryClient));
 
   const handleAddSection = (values: SectionFormValues) => {
     addSection.mutate(
@@ -221,9 +215,7 @@ const InstructorCourseBuilderPage = () => {
   ]);
 
   if (query.isLoading)
-    return (
-      <div className={styles.loading}>{t("builder.loading")}</div>
-    );
+    return <div className={styles.loading}>{t("builder.loading")}</div>;
   if (query.isError || !query.data)
     return (
       <Alert
@@ -231,9 +223,7 @@ const InstructorCourseBuilderPage = () => {
         type="error"
         message={t("builder.loadError")}
         description={
-          query.error
-            ? getApiError(query.error).message
-            : t("builder.notFound")
+          query.error ? getApiError(query.error).message : t("builder.notFound")
         }
       />
     );
@@ -577,9 +567,7 @@ const InstructorCourseBuilderPage = () => {
                 >
                   <AppSelect
                     loading={subjectCategories.isLoading}
-                    placeholder={t(
-                      "builder.metadataDialog.subjectPlaceholder",
-                    )}
+                    placeholder={t("builder.metadataDialog.subjectPlaceholder")}
                     options={buildSubjectCategoryOptions(
                       subjectCategories.data ?? [],
                     )}
@@ -626,9 +614,7 @@ const InstructorCourseBuilderPage = () => {
               <AppInputNumber
                 min={0}
                 step={1000}
-                placeholder={t(
-                  "builder.metadataDialog.promotionPlaceholder",
-                )}
+                placeholder={t("builder.metadataDialog.promotionPlaceholder")}
               />
             </Form.Item>
           </div>

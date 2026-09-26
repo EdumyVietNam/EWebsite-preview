@@ -28,7 +28,7 @@ import {
   type SectionFormValues,
 } from "../_components/course-form-fields";
 import { CourseStatusTag } from "../_components/course-status-tag";
-import { LESSON_TYPE_KEYS } from "../lib/course-content-options";
+import { LESSON_TYPE_KEYS } from "../hooks/course-content-options";
 import styles from "./course-section.module.scss";
 
 const InstructorCourseSectionPage = () => {
@@ -140,9 +140,7 @@ const InstructorCourseSectionPage = () => {
         type="error"
         message={t("section.loadError")}
         description={
-          query.error
-            ? getApiError(query.error).message
-            : t("section.notFound")
+          query.error ? getApiError(query.error).message : t("section.notFound")
         }
       />
     );
