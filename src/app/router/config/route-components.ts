@@ -109,6 +109,11 @@ export const InstructorCourseBuilderPage = lazy(() => import('@/features/instruc
 export const InstructorCourseSectionPage = lazy(() => import('@/features/instructor/courses/pages/section/course-section'))
 export const InstructorCourseLessonPage = lazy(() => import('@/features/instructor/courses/pages/lesson/course-lesson'))
 export const AdminCoursesPage = lazy(() => import('@/features/admin/courses/pages/courses'))
+export const InstructorExamsPage = lazy(() => import('@/features/instructor/exams/pages/exams/exams'))
+export const InstructorExamCreatePage = lazy(() => import('@/features/instructor/exams/pages/create/exam-create'))
+export const InstructorExamBuilderPage = lazy(() => import('@/features/instructor/exams/pages/builder/exam-builder'))
+export const InstructorExamQuestionPage = lazy(() => import('@/features/instructor/exams/pages/question/exam-question'))
+export const AdminExamsPage = lazy(() => import('@/features/admin/exams/pages/exams'))
 export const NotFoundPage = lazy(
   () => import('@/features/common/not-found/pages/not-found'),
 )

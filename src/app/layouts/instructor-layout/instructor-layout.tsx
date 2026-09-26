@@ -107,6 +107,17 @@ export const InstructorLayout = () => {
     </span>
   );
 
+  const renderExamLink = (
+    routeId: "instructor-exams" | "instructor-draft-exams" | "instructor-published-exams",
+    label: "allExams" | "draftExams" | "publishedExams",
+    Icon: typeof BookOpenIcon,
+  ) => {
+    const item = items.find((candidate) => candidate.key === routeId);
+    if (!item) return null;
+    const active = selectedKeys.includes(routeId);
+    return <Link aria-current={active ? "page" : undefined} className={`${styles.navLink} ${active ? styles.navLinkActive : ""}`} onClick={() => setDrawerOpen(false)} to={item.path}><Icon aria-hidden focusable={false} /><span>{t(`instructor.items.${label}`)}</span></Link>;
+  };
+
   const sidebarContent = (mobile: boolean) => (
     <div className={styles.sidebarInner}>
       <div className={styles.brandRow}>
@@ -156,9 +167,9 @@ export const InstructorLayout = () => {
         {renderCourseLink("instructor-published-courses", "publishedCourses", FileCheckIcon)}
 
         <p className={styles.navCaption}>{t("instructor.groups.exams")}</p>
-        {renderUnavailable("allExams", ListChecklistIcon)}
-        {renderUnavailable("draftExams", FileDocumentIcon)}
-        {renderUnavailable("publishedExams", FileCheckIcon)}
+        {renderExamLink("instructor-exams", "allExams", ListChecklistIcon)}
+        {renderExamLink("instructor-draft-exams", "draftExams", FileDocumentIcon)}
+        {renderExamLink("instructor-published-exams", "publishedExams", FileCheckIcon)}
 
         <p className={styles.navCaption}>
           {t("instructor.groups.assessmentAndReports")}
