@@ -222,6 +222,13 @@ const InstructorCourseLessonPage = () => {
   }
 
   const lesson = lessonQuery.data;
+  const courseLesson = courseQuery.data?.sections
+    .find((section) => section.id === sectionId)
+    ?.lessons.find((item) => item.id === lessonId);
+  const resources =
+    lesson.resources.length > 0
+      ? lesson.resources
+      : (courseLesson?.resources ?? []);
   const article = articleDraft ?? lesson.articleContent ?? "";
   const youtube = youtubeDraft ?? lesson.videoUrl ?? "";
   const videoSource =
@@ -335,7 +342,7 @@ const InstructorCourseLessonPage = () => {
                 beforeUpload={beforeUpload}
                 contentProcessing={contentProcessing}
                 editable={editable}
-                resources={lesson.resources}
+                resources={resources}
                 uploadProgress={uploadStatus}
               />
             )}
