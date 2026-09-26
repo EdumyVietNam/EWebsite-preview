@@ -257,13 +257,13 @@ const ExamsPage = () => {
               {exams.map((exam) => {
                 const isStandalone = exam.type === ExamType.Standalone;
                 const passingPercentage =
-                  exam.passingScore !== null && exam.totalPoints > 0
+                  exam.passingScore !== null && exam.maxScore > 0
                     ? Math.min(
                         100,
                         Math.max(
                           0,
                           Math.round(
-                            (exam.passingScore / exam.totalPoints) * 100,
+                            (exam.passingScore / exam.maxScore) * 100,
                           ),
                         ),
                       )
@@ -316,7 +316,7 @@ const ExamsPage = () => {
                         <span>
                           <StarIcon aria-hidden focusable={false} />
                           {t("pointCount", {
-                            count: formatNumber(exam.totalPoints, language),
+                            count: formatNumber(exam.maxScore, language),
                           })}
                         </span>
                       </div>
@@ -327,7 +327,7 @@ const ExamsPage = () => {
                           <strong>
                             {exam.passingScore === null
                               ? t("passingScoreUnavailable")
-                              : `${formatNumber(exam.passingScore, language)}/${formatNumber(exam.totalPoints, language)}`}
+                              : `${formatNumber(exam.passingScore, language)}/${formatNumber(exam.maxScore, language)}`}
                           </strong>
                         </div>
                         {passingPercentage !== null && (
