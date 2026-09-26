@@ -2,9 +2,9 @@
 
 .page {
   display: grid;
-  gap: 1.5rem;
+  gap: 1.25rem;
   width: 100%;
-  max-width: 80rem;
+  max-width: 78rem;
   margin: 0 auto;
 }
 
@@ -13,11 +13,26 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1.5rem;
+  padding: 1.375rem 1.5rem;
   border: 1px solid $color-border-default;
   border-radius: 1rem;
-  background: $color-surface-card;
+  background: linear-gradient(
+    135deg,
+    $color-surface-card 0%,
+    $color-primary-50 160%
+  );
   box-shadow: 0 0.5rem 1.5rem rgba($color-neutral-900, 0.04);
+
+  > :global(.ant-tag) {
+    display: inline-flex;
+    min-height: 1.75rem;
+    align-items: center;
+    margin: 0;
+    padding-inline: 0.75rem;
+    border-radius: 999px;
+    line-height: 1;
+    white-space: nowrap;
+  }
 
   > div > span {
     color: $color-primary-600;
@@ -43,7 +58,7 @@
 
 .columns {
   display: grid;
-  grid-template-columns: minmax(19rem, 0.72fr) minmax(0, 1.28fr);
+  grid-template-columns: minmax(20rem, 23.5rem) minmax(0, 1fr);
   gap: 1.25rem;
   align-items: start;
 }
@@ -51,7 +66,8 @@
 .card {
   display: grid;
   min-width: 0;
-  gap: 1rem;
+  align-content: start;
+  gap: 1.25rem;
   padding: 1.5rem;
   border: 1px solid $color-border-default;
   border-radius: 1rem;
@@ -61,27 +77,38 @@
   :global(.ant-form-item) {
     margin-bottom: 0;
   }
+}
 
+.informationCard {
+  position: sticky;
+  top: 5.5rem;
 }
 
 .contentCard {
-  min-height: 30rem;
+  min-height: 0;
+}
+
+.contentBody {
+  display: grid;
+  min-width: 0;
+  align-content: start;
 }
 
 .cardHeading {
   display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-  padding-bottom: 1rem;
+  align-items: center;
+  gap: 0.875rem;
+  padding-bottom: 1.125rem;
   border-bottom: 1px solid $color-border-light;
 
   > span {
     display: grid;
     flex: 0 0 auto;
-    width: 2.25rem;
-    height: 2.25rem;
+    width: 2.5rem;
+    height: 2.5rem;
     place-items: center;
-    border-radius: 0.7rem;
+    border: 1px solid $color-primary-100;
+    border-radius: 0.75rem;
     background: $color-primary-50;
     color: $color-primary-700;
     font-size: $font-size-body-small;
@@ -119,33 +146,54 @@
 .sourceTabs {
   display: flex;
   width: 100%;
+  padding: 0.25rem;
+  border: 1px solid $color-border-light;
+  border-radius: 0.75rem;
+  background: $color-neutral-50;
 
   :global(.ant-radio-button-wrapper) {
     display: inline-grid;
     flex: 1;
-    height: 2.5rem;
+    height: 2.375rem;
     place-items: center;
     padding-inline: 0.75rem;
-    border-color: $color-border-default;
+    border: 0;
+    border-radius: 0.5rem;
+    background: transparent;
     color: $color-text-secondary;
     font-family: $font-sans;
     font-size: $font-size-body-small;
     font-weight: $font-weight-bold;
     line-height: 1;
+
+    &::before {
+      display: none;
+    }
   }
 
   :global(.ant-radio-button-wrapper-checked) {
-    border-color: $color-primary-500;
-    background: $color-primary-50;
+    background: $color-neutral-0;
     color: $color-primary-700;
-    box-shadow: none;
+    box-shadow: 0 0.2rem 0.6rem rgba($color-neutral-900, 0.08);
   }
 }
 
 .youtubeInput {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
   gap: 0.625rem;
+
+  > :global(.ant-btn) {
+    min-width: 8rem;
+  }
+}
+
+.youtubePanel {
+  padding: 1rem;
+  border: 1px solid $color-border-light;
+  border-radius: 0.875rem;
+  background: $color-neutral-50;
 }
 
 .fieldError {
@@ -175,7 +223,7 @@
 
 .uploadZone {
   :global(.ant-upload.ant-upload-drag) {
-    min-height: 18rem;
+    min-height: 15rem;
     border: 1.5px dashed $color-primary-200;
     border-radius: 0.875rem;
     background: $color-primary-50;
@@ -358,8 +406,8 @@
     grid-template-columns: 1fr;
   }
 
-  .contentCard {
-    min-height: 0;
+  .informationCard {
+    position: static;
   }
 }
 
