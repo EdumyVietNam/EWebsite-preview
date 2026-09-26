@@ -95,6 +95,7 @@ const InstructorCoursesPage = () => {
         </div>
         <Button
           appearance="primary"
+          className={styles.addButton}
           icon={<AddPlusIcon />}
           onClick={() =>
             navigate(buildPath("/instructor-panel/courses/create"))
