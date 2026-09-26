@@ -6,6 +6,5 @@ export interface ExamQuestion {
   exam: Exam | null
   questionId: number
   question: Question | null
-  point: number
   sortOrder: number
 }

@@ -46,6 +46,7 @@ export const courseMutationKeys = {
       [...resource('exams'), 'download-template'] as const,
     importQuestions: () =>
       [...resource('exams'), 'import-questions'] as const,
+    moveQuestion: () => [...resource('exams'), 'move-question'] as const,
     createPaper: () => [...resource('exams'), 'create-paper'] as const,
     submit: () => [...resource('exams'), 'submit'] as const,
     delete: () => [...resource('exams'), 'delete'] as const,

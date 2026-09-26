@@ -8,6 +8,7 @@ import { courseMutationKeys } from '@/shared/api/query-keys/course-mutation-keys
 import { courseQueryKeys } from '@/shared/api/query-keys/course-query-keys'
 import { systemQueryKeys } from '@/shared/api/query-keys/system-query-keys'
 import type { PagingRequest } from '@/shared/types/paging-request'
+import type { ExamPagingRequest } from '@/entities/dtos/exam-paging-request'
 import {
   invalidateKeys,
   type AttemptPayload,
@@ -18,7 +19,6 @@ import {
 
 export interface CreateExamPaperVariables {
   examId: number
-  count?: number | null
 }
 
 export const examQueryOptions = {
@@ -34,13 +34,23 @@ export const examQueryOptions = {
       queryFn: ({ signal }) => examApi.pagination(request, { signal }),
     })
   },
-  instructorPagination: (params: PagingRequest) => {
+  instructorPagination: (params: ExamPagingRequest) => {
     const request = { ...params }
     return queryOptions({
       queryKey: courseQueryKeys.instructorExamList(request),
       queryFn: ({ signal }) => examApi.instructorPagination(request, { signal }),
     })
   },
+  instructorDetail: (id: number) => queryOptions({
+    queryKey: courseQueryKeys.instructorExamDetail(id),
+    queryFn: ({ signal }) => examApi.getInstructorById(id, { signal }),
+    enabled: id > 0,
+  }),
+  readiness: (id: number, enabled = true) => queryOptions({
+    queryKey: courseQueryKeys.examReadiness(id),
+    queryFn: ({ signal }) => examApi.readiness(id, { signal }),
+    enabled: id > 0 && enabled,
+  }),
   ownExamsPagination: (params: PagingRequest) => {
     const request = { ...params }
     return queryOptions({
@@ -80,7 +90,7 @@ export const examMutationOptions = {
   createPaper: (queryClient: QueryClient) =>
     mutationOptions({
       mutationKey: courseMutationKeys.exams.createPaper(),
-      mutationFn: ({ examId, count }: CreateExamPaperVariables) => examApi.createPaper(examId, count),
+      mutationFn: ({ examId }: CreateExamPaperVariables) => examApi.createPaper(examId),
       onSuccess: async () => invalidateKeys(queryClient, courseQueryKeys.examAttempts()),
     }),
   submit: (queryClient: QueryClient) =>

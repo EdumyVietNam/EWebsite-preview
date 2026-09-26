@@ -104,6 +104,7 @@ export const ADMIN_NAVIGATION_GROUPS: readonly AdminNavigationGroup[] = [
       {
         key: "exams",
         icon: <FileDocumentIcon aria-hidden focusable={false} />,
+        routeId: "admin-exams",
       },
     ],
   },

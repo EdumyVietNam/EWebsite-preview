@@ -8,7 +8,7 @@ import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import {
   EDITABLE_LESSON_TYPES,
   LESSON_TYPE_KEYS,
-} from "../lib/course-content-options";
+} from "../hooks/course-content-options";
 import styles from "./course-form-fields.module.scss";
 
 export interface SectionFormValues {
@@ -35,63 +35,67 @@ export const SectionFormFields = ({
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.instructorCourses,
   });
 
-  return <>
-    <Form.Item
-      label={t("forms.section.title")}
-      name="title"
-      rules={[
-        {
-          required: true,
-          whitespace: true,
-          max: 255,
-          message: t("forms.section.titleInvalid"),
-        },
-      ]}
-    >
-      <AppInput
-        maxLength={255}
-        placeholder={t(
-          mode === "edit"
-            ? "forms.section.titleEditPlaceholder"
-            : "forms.section.titlePlaceholder",
-        )}
-      />
-    </Form.Item>
-    <Form.Item
-      extra={t("forms.section.orderHint")}
-      label={t("forms.section.order")}
-      name="order"
-      rules={[
-        { required: true, message: t("forms.section.orderRequired") },
-        {
-          type: "integer",
-          min: 1,
-          max: 9999,
-          message: t("forms.section.orderInvalid"),
-        },
-      ]}
-    >
-      <AppInputNumber
-        min={1}
-        max={9999}
-        precision={0}
-        placeholder={t("forms.section.orderPlaceholder")}
-      />
-    </Form.Item>
-    <Form.Item label={t("forms.section.description")} name="description">
-      <AppInput.TextArea
-        rows={3}
-        placeholder={t("forms.section.descriptionPlaceholder")}
-      />
-    </Form.Item>
-  </>;
+  return (
+    <>
+      <Form.Item
+        label={t("forms.section.title")}
+        name="title"
+        rules={[
+          {
+            required: true,
+            whitespace: true,
+            max: 255,
+            message: t("forms.section.titleInvalid"),
+          },
+        ]}
+      >
+        <AppInput
+          maxLength={255}
+          placeholder={t(
+            mode === "edit"
+              ? "forms.section.titleEditPlaceholder"
+              : "forms.section.titlePlaceholder",
+          )}
+        />
+      </Form.Item>
+      <Form.Item
+        extra={t("forms.section.orderHint")}
+        label={t("forms.section.order")}
+        name="order"
+        rules={[
+          { required: true, message: t("forms.section.orderRequired") },
+          {
+            type: "integer",
+            min: 1,
+            max: 9999,
+            message: t("forms.section.orderInvalid"),
+          },
+        ]}
+      >
+        <AppInputNumber
+          min={1}
+          max={9999}
+          precision={0}
+          placeholder={t("forms.section.orderPlaceholder")}
+        />
+      </Form.Item>
+      <Form.Item label={t("forms.section.description")} name="description">
+        <AppInput.TextArea
+          rows={3}
+          placeholder={t("forms.section.descriptionPlaceholder")}
+        />
+      </Form.Item>
+    </>
+  );
 };
 
 interface LessonFormFieldsProps {
   compact?: boolean;
 }
 
-export const LessonFormFields = ({ compact = false }: LessonFormFieldsProps) => {
+export const LessonFormFields = ({
+  compact = false,
+}: LessonFormFieldsProps) => {
   const { t } = useTranslationCustom({
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.instructorCourses,
   });

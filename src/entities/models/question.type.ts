@@ -7,7 +7,6 @@ export interface Question extends BaseEntity {
   content: string
   creatorId: string
   creator: ApplicationUser | null
-  point: number
   options: QuestionOption[]
   examQuestions: ExamQuestion[]
 }

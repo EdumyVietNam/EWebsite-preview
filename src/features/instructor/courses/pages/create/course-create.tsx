@@ -15,8 +15,9 @@ import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
 import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import { ArrowRightMDIcon } from "@/shared/icons";
 import { toast } from "@/shared/ui/toast/toast-store";
-import { CourseBackButton } from "../_components/course-back-button";
-import { buildSubjectCategoryOptions } from "../lib/course-catalog-options";
+import { CourseBackButton } from "../../_components/course-back-button";
+import { buildSubjectCategoryOptions } from "../../hooks/course-catalog-options";
+import { PublishingGuide } from "./components/publishing-guide";
 import styles from "./course-editor.module.scss";
 
 const InstructorCourseCreatePage = () => {
@@ -193,9 +194,7 @@ const InstructorCourseCreatePage = () => {
                       return Promise.resolve();
                     }
                     return Promise.reject(
-                      new Error(
-                        t("create.fields.promotionInvalid"),
-                      ),
+                      new Error(t("create.fields.promotionInvalid")),
                     );
                   },
                 }),
@@ -224,18 +223,7 @@ const InstructorCourseCreatePage = () => {
             </Button>
           </div>
         </Form>
-        <aside className={styles.guide}>
-          <strong>{t("create.guide.title")}</strong>
-          <ol>
-            <li className={styles.current}>
-              {t("create.guide.information")}
-            </li>
-            <li>{t("create.guide.sections")}</li>
-            <li>{t("create.guide.lessons")}</li>
-            <li>{t("create.guide.review")}</li>
-          </ol>
-          <p>{t("create.guide.description")}</p>
-        </aside>
+        <PublishingGuide />
       </div>
     </section>
   );

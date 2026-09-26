@@ -7,7 +7,7 @@ export interface ExamPaperResponse {
   examId: number
   title: string
   durationMinutes: number
-  totalPoints: number
+  maxScore: number
   passingScore: number | null
   totalQuestions: number
   startAt: ISODateString
