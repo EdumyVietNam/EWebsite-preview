@@ -9,6 +9,7 @@ import type { ISODateString } from '@/shared/types/iso-date-string'
 export interface ExamResponse {
   id: number
   title: string
+  description: string | null
   creatorId: string
   courseId: number | null
   lessonId: number | null
@@ -27,4 +28,17 @@ export interface ExamResponse {
   type: ExamType
   examCategoryId: number | null
   examCategoryName: string | null
+  submittedAt: ISODateString | null
+  reviewedAt: ISODateString | null
+  reviewedBy: string | null
+  reviewNote: string | null
+  questions: ExamQuestionResponse[]
+}
+
+export interface ExamQuestionResponse {
+  questionId: number
+  content: string
+  point: number
+  sortOrder: number
+  options: Array<{ id: number; content: string; isCorrect: boolean }>
 }

@@ -14,6 +14,7 @@ import { courseApiClient } from "@/shared/api/axios";
 import { createApiRequester } from "@/shared/api/request";
 import { type ApiCallOptions, type UploadApiCallOptions } from "@/shared/api/options";
 import type { PagingRequest } from "@/shared/types/paging-request";
+import type { ExamPagingRequest } from "@/entities/dtos/exam-paging-request";
 import type { PagingResponse } from "@/shared/types/paging-response";
 
 const courseRequest = createApiRequester(courseApiClient);
@@ -66,6 +67,15 @@ export const examApi = {
       onUploadProgress: options?.onUploadProgress,
       timeout: options?.timeout,
     }),
+  importQuestionsToExam: (examId: number, file: File, options?: UploadApiCallOptions) =>
+    courseRequest<QuestionImportResponse>({
+      method: "POST",
+      url: buildEndpoint(`${path}/ImportQuestions/:examId`, { examId }),
+      data: fileForm(file),
+      signal: options?.signal,
+      onUploadProgress: options?.onUploadProgress,
+      timeout: options?.timeout,
+    }),
   pagination: (payload: PagingRequest, options?: ApiCallOptions) =>
     courseRequest<PagingResponse<ExamResponse>>({
       method: "POST",
@@ -74,12 +84,62 @@ export const examApi = {
       signal: options?.signal,
     }),
   // Keep the backend's "Instuctor" spelling in the URL.
-  instructorPagination: (payload: PagingRequest, options?: ApiCallOptions) =>
+  instructorPagination: (payload: ExamPagingRequest, options?: ApiCallOptions) =>
     courseRequest<PagingResponse<ExamResponse>>({
       method: "POST",
-      url: `${path}/InstuctorPagination`,
+      url: `${path}/InstructorPagination`,
       data: payload,
       signal: options?.signal,
+    }),
+  getInstructorById: (id: number, options?: ApiCallOptions) =>
+    courseRequest<ExamResponse>({
+      method: "GET",
+      url: buildEndpoint(`${path}/Instructor/:id`, { id }),
+      signal: options?.signal,
+    }),
+  getReviewById: (id: number, options?: ApiCallOptions) =>
+    courseRequest<ExamResponse>({
+      method: "GET",
+      url: buildEndpoint(`${path}/Review/:id`, { id }),
+      signal: options?.signal,
+    }),
+  readiness: (id: number, options?: ApiCallOptions) =>
+    courseRequest<{ isReady: boolean; violations: string[] }>({
+      method: "GET",
+      url: buildEndpoint(`${path}/Readiness/:id`, { id }),
+      signal: options?.signal,
+    }),
+  reviewPagination: (payload: ExamPagingRequest, options?: ApiCallOptions) =>
+    courseRequest<PagingResponse<ExamResponse>>({
+      method: "POST",
+      url: `${path}/ReviewPagination`,
+      data: payload,
+      signal: options?.signal,
+    }),
+  submitForReview: (id: number, options?: ApiCallOptions) =>
+    courseRequest<ExamResponse>({ method: "POST", url: buildEndpoint(`${path}/SubmitForReview/:id`, { id }), signal: options?.signal }),
+  withdrawReview: (id: number, options?: ApiCallOptions) =>
+    courseRequest<ExamResponse>({ method: "POST", url: buildEndpoint(`${path}/WithdrawReview/:id`, { id }), signal: options?.signal }),
+  moveToDraft: (id: number, options?: ApiCallOptions) =>
+    courseRequest<ExamResponse>({ method: "POST", url: buildEndpoint(`${path}/MoveToDraft/:id`, { id }), signal: options?.signal }),
+  archive: (id: number, options?: ApiCallOptions) =>
+    courseRequest<ExamResponse>({ method: "POST", url: buildEndpoint(`${path}/Archive/:id`, { id }), signal: options?.signal }),
+  approve: (id: number, options?: ApiCallOptions) =>
+    courseRequest<ExamResponse>({ method: "POST", url: buildEndpoint(`${path}/Approve/:id`, { id }), signal: options?.signal }),
+  reject: (id: number, note: string, options?: ApiCallOptions) =>
+    courseRequest<ExamResponse>({ method: "POST", url: buildEndpoint(`${path}/Reject/:id`, { id }), data: { note }, signal: options?.signal }),
+  setActivation: (id: number, isActive: boolean, options?: ApiCallOptions) =>
+    courseRequest<ExamResponse>({ method: "PUT", url: buildEndpoint(`${path}/Activation/:id`, { id }), data: { isActive }, signal: options?.signal }),
+  reorderQuestions: (id: number, questionIds: number[], options?: ApiCallOptions) =>
+    courseRequest<ExamResponse>({ method: "PUT", url: buildEndpoint(`${path}/ReorderQuestions/:id`, { id }), data: { questionIds }, signal: options?.signal }),
+  uploadThumbnail: (id: number, file: File, options?: UploadApiCallOptions) =>
+    courseRequest<{ examId: number; jobId: string; status: string }>({
+      method: "POST",
+      url: buildEndpoint(`${path}/UploadThumbnail/:id`, { id }),
+      data: fileForm(file),
+      signal: options?.signal,
+      onUploadProgress: options?.onUploadProgress,
+      timeout: options?.timeout,
     }),
   ownExamsPagination: (payload: PagingRequest, options?: ApiCallOptions) =>
     courseRequest<PagingResponse<OwnExamResponse>>({
