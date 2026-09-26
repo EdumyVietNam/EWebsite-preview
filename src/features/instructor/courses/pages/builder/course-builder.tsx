@@ -49,9 +49,7 @@ const InstructorCourseBuilderPage = () => {
   );
   const tags = useQuery(catTagQueryOptions.getActive());
   const query = useQuery(courseQueryOptions.getInstructorById(id));
-  const readiness = useQuery(
-    courseQueryOptions.getReadiness(id, readinessOpen),
-  );
+  const readiness = useQuery(courseQueryOptions.getReadiness(id, false));
   const thumbnailJob = useQuery(
     jobQueryOptions.trackingProgress(thumbnailJobId),
   );
@@ -97,6 +95,13 @@ const InstructorCourseBuilderPage = () => {
     onError: (error) => toast.error(getApiError(error).message),
   });
   const updateMetadata = useMutation(courseMutationOptions.update(queryClient));
+
+  const handleOpenReadiness = () => {
+    // Readiness depends on the latest curriculum, so every user action must
+    // perform a fresh request instead of rendering the previous cached result.
+    void readiness.refetch();
+    setReadinessOpen(true);
+  };
 
   const handleAddSection = (values: SectionFormValues) => {
     addSection.mutate(
@@ -262,7 +267,7 @@ const InstructorCourseBuilderPage = () => {
           setMetadataOpen(true);
         }}
         onMoveDraft={() => moveDraft.mutate()}
-        onSubmitReview={() => setReadinessOpen(true)}
+        onSubmitReview={handleOpenReadiness}
         onWithdrawReview={() => withdraw.mutate()}
       />
       {!editable && (
@@ -331,8 +336,8 @@ const InstructorCourseBuilderPage = () => {
         onSubmit={handleAddSection}
       />
       <ReadinessDialog
-        checking={readiness.isLoading}
-        data={readiness.data}
+        checking={readiness.isFetching}
+        data={readiness.isFetching || readiness.isError ? undefined : readiness.data}
         open={readinessOpen}
         submitting={submit.isPending}
         onClose={() => setReadinessOpen(false)}
