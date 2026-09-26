@@ -834,7 +834,27 @@
         },
         "article": {
           "placeholder": "Viết nội dung bài học bằng Markdown...",
-          "save": "Lưu bài viết"
+          "save": "Lưu bài viết",
+          "editTab": "Chỉnh sửa",
+          "previewTab": "Xem trước",
+          "previewEmpty": "Nội dung xem trước sẽ xuất hiện tại đây.",
+          "markdownHint": "Hỗ trợ Markdown · Ctrl + S để lưu",
+          "toolbar": {
+            "label": "Công cụ định dạng Markdown",
+            "heading": "Tiêu đề",
+            "bold": "In đậm",
+            "italic": "In nghiêng",
+            "bulletList": "Danh sách dấu đầu dòng",
+            "orderedList": "Danh sách đánh số",
+            "quote": "Trích dẫn",
+            "code": "Mã nguồn",
+            "link": "Liên kết"
+          },
+          "samples": {
+            "text": "nội dung",
+            "code": "mã nguồn",
+            "link": "tên liên kết"
+          }
         },
         "video": {
           "uploadTab": "Tải video lên",

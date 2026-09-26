@@ -834,7 +834,27 @@
         },
         "article": {
           "placeholder": "Write the lesson content in Markdown...",
-          "save": "Save article"
+          "save": "Save article",
+          "editTab": "Edit",
+          "previewTab": "Preview",
+          "previewEmpty": "The content preview will appear here.",
+          "markdownHint": "Markdown supported · Ctrl + S to save",
+          "toolbar": {
+            "label": "Markdown formatting tools",
+            "heading": "Heading",
+            "bold": "Bold",
+            "italic": "Italic",
+            "bulletList": "Bulleted list",
+            "orderedList": "Numbered list",
+            "quote": "Quote",
+            "code": "Code",
+            "link": "Link"
+          },
+          "samples": {
+            "text": "content",
+            "code": "code",
+            "link": "link label"
+          }
         },
         "video": {
           "uploadTab": "Upload video",
