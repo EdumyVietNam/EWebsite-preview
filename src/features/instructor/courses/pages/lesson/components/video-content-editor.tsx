@@ -118,9 +118,6 @@ export const VideoContentEditor = ({
               <strong>{t("lesson.video.dropTitle")}</strong>
               <span>{t("lesson.video.dropHint")}</span>
             </div>
-            <span className={styles.uploadAction}>
-              {t("lesson.video.choose")}
-            </span>
             <small>{t("lesson.video.formats")}</small>
           </Upload.Dragger>
           {uploadProgress}
