@@ -599,7 +599,7 @@
           "orderRequired": "Vui lòng nhập thứ tự bài học",
           "orderInvalid": "Thứ tự phải là số nguyên từ 1 đến 9999",
           "orderPlaceholder": "Ví dụ: 1",
-          "duration": "Thời lượng dự kiến (phút)",
+          "duration": "Thời lượng",
           "durationInvalid": "Thời lượng phải là số nguyên từ 1 đến 600 phút",
           "durationPlaceholder": "Ví dụ: 15"
         }

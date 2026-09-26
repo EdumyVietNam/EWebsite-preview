@@ -599,7 +599,7 @@
           "orderRequired": "Enter the lesson order",
           "orderInvalid": "Order must be an integer between 1 and 9999",
           "orderPlaceholder": "Example: 1",
-          "duration": "Estimated duration (minutes)",
+          "duration": "Estimated duration",
           "durationInvalid": "Duration must be an integer between 1 and 600 minutes",
           "durationPlaceholder": "Example: 15"
         }
