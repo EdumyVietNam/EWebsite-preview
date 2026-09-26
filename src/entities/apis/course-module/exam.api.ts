@@ -132,6 +132,8 @@ export const examApi = {
     courseRequest<ExamResponse>({ method: "PUT", url: buildEndpoint(`${path}/Activation/:id`, { id }), data: { isActive }, signal: options?.signal }),
   reorderQuestions: (id: number, questionIds: number[], options?: ApiCallOptions) =>
     courseRequest<ExamResponse>({ method: "PUT", url: buildEndpoint(`${path}/ReorderQuestions/:id`, { id }), data: { questionIds }, signal: options?.signal }),
+  moveQuestion: (id: number, questionId: number, direction: -1 | 1, options?: ApiCallOptions) =>
+    courseRequest<void>({ method: "PUT", url: buildEndpoint(`${path}/MoveQuestion/:id`, { id }), data: { questionId, direction }, signal: options?.signal }),
   uploadThumbnail: (id: number, file: File, options?: UploadApiCallOptions) =>
     courseRequest<{ examId: number; jobId: string; status: string }>({
       method: "POST",

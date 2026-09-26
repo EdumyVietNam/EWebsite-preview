@@ -11,5 +11,6 @@ export interface QuestionResponse {
   createdAt: ISODateString
   updatedAt: ISODateString | null
   createdBy: string | null
+  sortOrder: number | null
   options: QuestionOptionResponse[]
 }
