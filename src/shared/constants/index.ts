@@ -112,10 +112,11 @@ export const CourseJobType = {
   Email: 0,
   AvatarUpload: 1,
   CourseThumbnailUpload: 2,
-  VideoUpload: 3,
-  DocumentUpload: 4,
-  QuestionImport: 5,
-  WordQuestionImport: 6,
+  ExamThumbnailUpload: 3,
+  VideoUpload: 4,
+  DocumentUpload: 5,
+  QuestionImport: 6,
+  WordQuestionImport: 7,
 } as const;
 export type CourseJobType = (typeof CourseJobType)[keyof typeof CourseJobType];
 
