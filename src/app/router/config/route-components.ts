@@ -117,6 +117,7 @@ export const InstructorExamCreatePage = lazy(() => import('@/features/instructor
 export const InstructorExamBuilderPage = lazy(() => import('@/features/instructor/exams/pages/builder/exam-builder'))
 export const InstructorExamQuestionPage = lazy(() => import('@/features/instructor/exams/pages/question/exam-question'))
 export const AdminExamsPage = lazy(() => import('@/features/admin/exams/pages/exams'))
+export const AdminPaymentOrdersPage = lazy(() => import('@/features/admin/payment-orders/pages/payment-orders'))
 export const NotFoundPage = lazy(
   () => import('@/features/common/not-found/pages/not-found'),
 )
