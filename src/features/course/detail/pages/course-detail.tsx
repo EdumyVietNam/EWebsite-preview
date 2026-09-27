@@ -50,9 +50,13 @@ const CourseDetailPage = () => {
     );
   }
 
+  const promotionPrice = course.promotionPrice ?? null;
   const hasPromotion =
-    course.promotionPrice !== null && course.promotionPrice < course.price;
-  const isFree = !hasPromotion && course.price <= 0;
+    promotionPrice !== null && promotionPrice < course.price;
+  const effectivePrice =
+    hasPromotion && promotionPrice !== null
+      ? promotionPrice
+      : course.price;
   const lessonCount =
     course.sections?.reduce(
       (total, section) => total + (section.lessons?.length ?? 0),
@@ -133,33 +137,20 @@ const CourseDetailPage = () => {
           )}
           <div className={styles.purchase}>
             <p className={styles.price}>
-              {isFree ? (
-                <strong className={styles.free}>{t("card.free")}</strong>
-              ) : (
-                <>
-                  <strong>
-                    {formatCurrency(
-                      hasPromotion
-                        ? (course.promotionPrice as number)
-                        : course.price,
-                      language,
-                    )}
-                  </strong>
-                  {hasPromotion && (
-                    <s>{formatCurrency(course.price, language)}</s>
-                  )}
-                </>
+              <strong>{formatCurrency(effectivePrice, language)}</strong>
+              {hasPromotion && (
+                <s>{formatCurrency(course.price, language)}</s>
               )}
             </p>
             <Button
               appearance="primary"
               loading={adding}
-              onClick={() => addToCart(isFree)}
+              onClick={() => addToCart()}
             >
               {!adding && (
                 <ShoppingCart01Icon aria-hidden focusable={false} />
               )}
-              {isFree ? t("card.enroll") : t("card.buy")}
+              {t("card.buy")}
             </Button>
           </div>
         </div>

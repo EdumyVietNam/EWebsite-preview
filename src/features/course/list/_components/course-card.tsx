@@ -22,7 +22,7 @@ interface CourseCardProps {
   instructorName: string | null;
   detailHref: string;
   adding: boolean;
-  onAddToCart: (courseId: number, isFree: boolean) => void;
+  onAddToCart: (courseId: number) => void;
 }
 
 const countLessons = (course: CourseResponse) =>
@@ -62,15 +62,18 @@ export const CourseCard: FC<CourseCardProps> = ({
   const { language } = useLocaleRouter();
   const navigate = useNavigate();
   const lessonCount = countLessons(course);
+  const promotionPrice = course.promotionPrice ?? null;
   const hasPromotion =
-    course.promotionPrice !== null &&
-    course.promotionPrice !== undefined &&
+    promotionPrice !== null &&
     course.price > 0 &&
-    course.promotionPrice < course.price;
+    promotionPrice < course.price;
+  const effectivePrice =
+    hasPromotion && promotionPrice !== null
+      ? promotionPrice
+      : course.price;
   const discount = hasPromotion
-    ? Math.round((1 - (course.promotionPrice as number) / course.price) * 100)
+    ? Math.round((1 - effectivePrice / course.price) * 100)
     : 0;
-  const isFree = !hasPromotion && course.price <= 0;
   // Chỉ dùng field thật từ BE: instructorName/instructorAvatarUrl trong CourseVM.
   // Không hardcode tên hay URL ảnh mẫu. Null => fallback trung thực bên dưới.
   const rawInstructor = instructorName ?? course.instructorName;
@@ -96,7 +99,7 @@ export const CourseCard: FC<CourseCardProps> = ({
 
   const handleBuyClick = (event: ReactMouseEvent<HTMLButtonElement>) => {
     event.stopPropagation();
-    onAddToCart(course.id, isFree);
+    onAddToCart(course.id);
   };
 
   return (
@@ -240,24 +243,11 @@ export const CourseCard: FC<CourseCardProps> = ({
 
         <div className={styles.footer}>
           <p className={styles.price}>
-            {isFree ? (
-              <strong className={styles.free}>{t("card.free")}</strong>
-            ) : (
-              <>
-                <strong>
-                  {formatCurrency(
-                    hasPromotion
-                      ? (course.promotionPrice as number)
-                      : course.price,
-                    language,
-                  )}
-                </strong>
-                {hasPromotion && (
-                  <s aria-label={t("card.originalPrice")}>
-                    {formatCurrency(course.price, language)}
-                  </s>
-                )}
-              </>
+            <strong>{formatCurrency(effectivePrice, language)}</strong>
+            {hasPromotion && (
+              <s aria-label={t("card.originalPrice")}>
+                {formatCurrency(course.price, language)}
+              </s>
             )}
           </p>
           <button
@@ -268,11 +258,7 @@ export const CourseCard: FC<CourseCardProps> = ({
             type="button"
           >
             <ShoppingCart01Icon aria-hidden focusable={false} />
-            {adding
-              ? t("card.adding")
-              : isFree
-                ? t("card.enroll")
-                : t("card.buy")}
+            {adding ? t("card.adding") : t("card.buy")}
           </button>
         </div>
       </div>

@@ -167,7 +167,7 @@ export const useCourses = () => {
     setSort("newest");
   };
 
-  const addToCart = (courseId: number, isFree: boolean) => {
+  const addToCart = (courseId: number) => {
     if (sessionStatus !== "authenticated") {
       const returnUrl = `${location.pathname}${location.search}`;
       navigate(
@@ -178,8 +178,7 @@ export const useCourses = () => {
     if (addingId !== null) return;
     setAddingId(courseId);
     addToCartMutation.mutate(courseId, {
-      onSuccess: () =>
-        toast.success(t(isFree ? "enrolledInFree" : "addedToCart")),
+      onSuccess: () => toast.success(t("addedToCart")),
       onError: (error) => toast.error(getApiError(error).message),
       onSettled: () =>
         setAddingId((current) => (current === courseId ? null : current)),
