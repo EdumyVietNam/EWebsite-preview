@@ -5,7 +5,10 @@ Ba layout User, Instructor và Admin cùng dùng `NotificationBell` ở
 đã xác thực. Số chưa đọc lấy từ `GET /api/v2/UserNotification/unread-count`;
 menu phân trang lấy từ `POST /api/v2/UserNotification/Pagination`. Khi chọn
 một mục, web gọi `PUT /api/v2/UserNotification/read` và mở đường dẫn nội bộ
-do backend cung cấp.
+do backend cung cấp. Nút **Đánh dấu tất cả đã đọc** gọi
+`PUT /api/v2/UserNotification/read-all` để cập nhật mọi thông báo chưa đọc
+của tài khoản, kể cả các trang chưa tải. Hộp vẫn mở sau thao tác; số chưa đọc
+và danh sách được tải lại. Khi lỗi, người dùng có thể thử lại bằng cùng nút.
 
 ## Khi nào người dùng nhận thông báo
 

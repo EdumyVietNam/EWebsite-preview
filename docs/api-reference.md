@@ -483,6 +483,7 @@ File: `src/entities/apis/system-module/user-notification.api.ts`
 | `unreadCount` | `GET /api/v2/UserNotification/unread-count` |
 | `getById` | `GET /api/v2/UserNotification/:notificationId` |
 | `markAsRead` | `PUT /api/v2/UserNotification/read` |
+| `markAllAsRead` | `PUT /api/v2/UserNotification/read-all` — không có body, trả số mục đã cập nhật |
 
 Companion: `userNotificationQueryOptions`, `userNotificationMutationOptions`.
 Web client nhận `NotificationReceived` tại `{VITE_SYSTEM_API_BASE_URL}/hubs/notification`;
