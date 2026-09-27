@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { Alert, Skeleton } from "antd";
+import { Skeleton } from "antd";
 import { useLayoutNavigation } from "@/app/router/config/route-navigation";
 import {
   SystemDashboardPeriod,
@@ -10,6 +10,7 @@ import {
 import { systemDashboardQueryOptions } from "@/entities/queries/system-module/system-dashboard.query";
 import type { SystemDashboardTransactionResponse } from "@/entities/viewmodels/system-dashboard-response";
 import { Button } from "@/shared/components/button/button";
+import { ApiErrorState } from "@/shared/components/api-error-state/api-error-state";
 import { MetricCard, type MetricCardItem } from "@/shared/components/metric-card/metric-card";
 import { AppSelect } from "@/shared/components/select/app-select";
 import { Table, type TableProps } from "@/shared/components/table/table";
@@ -241,13 +242,7 @@ const ManagementDashboardPage = () => {
 
   if (dashboardQuery.isError || !dashboard) {
     return (
-      <Alert
-        action={<Button onClick={() => dashboardQuery.refetch()}>{t("retry")}</Button>}
-        description={t("loadErrorDescription")}
-        message={t("loadError")}
-        showIcon
-        type="error"
-      />
+      <ApiErrorState title={t("loadError")} description={t("loadErrorDescription")} error={dashboardQuery.error} isRetrying={dashboardQuery.isFetching} onRetry={() => void dashboardQuery.refetch()} />
     );
   }
 
