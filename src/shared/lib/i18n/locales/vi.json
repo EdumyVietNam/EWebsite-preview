@@ -307,9 +307,32 @@
     "instructorExamBuilder": "Biên soạn đề thi",
     "instructorExamQuestion": "Biên soạn câu hỏi",
     "adminExams": "Kiểm duyệt đề thi",
+    "adminPaymentOrders": "Đơn thanh toán",
     "notFound": "Không tìm thấy trang"
   },
   "layouts": {
+    "notifications": {
+      "title": "Thông báo",
+      "loading": "Đang tải thông báo...",
+      "error": "Không thể tải thông báo.",
+      "retry": "Thử lại",
+      "empty": "Chưa có thông báo.",
+      "markAllRead": "Đánh dấu tất cả đã đọc",
+      "markAllReadError": "Không thể đánh dấu tất cả thông báo đã đọc. Vui lòng thử lại.",
+      "previous": "Trước",
+      "next": "Tiếp",
+      "courseEnrolled": "{{actorName}} đã đăng ký khóa học {{itemTitle}} của bạn.",
+      "examEnrolled": "{{actorName}} đã đăng ký đề thi {{itemTitle}} của bạn.",
+      "paymentSuccess": "Thanh toán đơn hàng {{orderCode}} thành công.",
+      "chatMessage": "{{actorName}} đã gửi tin nhắn cho bạn.",
+      "commentReply": "{{actorName}} đã trả lời bình luận của bạn trong {{itemTitle}}.",
+      "applicationApproved": "Đơn đăng ký giảng viên của bạn đã được duyệt.",
+      "applicationRejected": "Đơn đăng ký giảng viên của bạn đã bị từ chối.",
+      "courseApproved": "Khóa học {{itemTitle}} của bạn đã được duyệt xuất bản.",
+      "courseRejected": "Khóa học {{itemTitle}} của bạn đã bị từ chối xuất bản.",
+      "examApproved": "Đề thi {{itemTitle}} của bạn đã được duyệt xuất bản.",
+      "examRejected": "Đề thi {{itemTitle}} của bạn đã bị từ chối xuất bản."
+    },
     "openMenu": "Mở menu",
     "closeMenu": "Đóng menu",
     "login": "Đăng nhập",
@@ -331,7 +354,7 @@
         "catalogs": "Danh mục hệ thống",
         "courses": "Khóa học",
         "exams": "Đề thi",
-        "revenue": "Doanh thu"
+        "revenue": "Thanh toán"
       },
       "items": {
         "users": "Quản lý người dùng",
@@ -350,7 +373,7 @@
         "voucherTypes": "Loại voucher",
         "courses": "Quản lý khóa học",
         "exams": "Quản lý đề thi",
-        "revenue": "Quản lý doanh thu"
+        "revenue": "Đơn thanh toán"
       },
       "footer": {
         "description": "Không gian điều hành và quản lý nội dung Edumy.",
@@ -949,7 +972,7 @@
         "comparison": "Kỳ đối chiếu",
         "chartAria": "Biểu đồ doanh thu và số lượt ghi danh của giảng viên",
         "pointTitle": "{{revenue}} · {{count}} lượt ghi danh",
-        "footnote": "Số trên mỗi cột là lượt ghi danh · Doanh thu được tính theo giá bán của từng nội dung trong đơn đã thanh toán"
+        "footnote": "Số trên mỗi cột là lượt ghi danh · Đơn mới dùng giá lúc tạo đơn; đơn cũ thiếu giá lịch sử dùng giá hiện tại"
       },
       "enrollments": {
         "title": "Học viên mới gần đây",
@@ -1014,7 +1037,7 @@
       },
       "dataNote": {
         "title": "Phạm vi số liệu:",
-        "description": "Doanh thu được tính theo giá hiện tại của nội dung trong các đơn đã thanh toán và thuộc giảng viên đang đăng nhập. Số liệu này chưa phải thu nhập quyết toán và chưa phân bổ giảm giá voucher."
+        "description": "Doanh thu dùng giá lưu trong đơn đã thanh toán; đơn cũ thiếu giá lịch sử dùng giá hiện tại nên chỉ là ước tính. Số liệu chưa phân bổ giảm giá voucher và chưa phải thu nhập quyết toán."
       },
       "kpis": {
         "revenue": {
@@ -2386,6 +2409,32 @@
       "status": { "pending": "Chờ duyệt", "published": "Đã xuất bản", "draft": "Bản nháp", "archived": "Đã lưu trữ", "disabled": "Vô hiệu hóa" },
       "toasts": { "approved": "Đã phê duyệt và xuất bản đề thi.", "rejected": "Đã gửi yêu cầu chỉnh sửa.", "activated": "Đã kích hoạt đề thi.", "deactivated": "Đã vô hiệu hóa đề thi." },
       "review": { "title": "Chi tiết kiểm duyệt", "category": "Danh mục", "duration": "Thời lượng", "minutes": "{{count}} phút", "questionsPerAttempt": "Số câu mỗi lượt", "maxScore": "Thang điểm", "passing": "Điểm đạt", "question": "Câu {{number}}", "correct": "đáp án đúng", "previousNote": "Phản hồi trước đó", "rejectReason": "Nội dung cần chỉnh sửa", "rejectRequired": "Vui lòng nhập lý do.", "rejectPlaceholder": "Nêu rõ nội dung cần giảng viên điều chỉnh...", "cancel": "Hủy", "confirmReject": "Gửi yêu cầu chỉnh sửa", "reject": "Yêu cầu chỉnh sửa", "approve": "Phê duyệt", "deactivate": "Vô hiệu hóa", "activate": "Kích hoạt" }
+    },
+    "adminPaymentOrders": {
+      "title": "Đơn thanh toán",
+      "description": "Theo dõi và đối soát mọi đơn thanh toán của hệ thống.",
+      "search": "Tìm mã đơn, tên hoặc email người mua",
+      "filterStatus": "Mọi trạng thái",
+      "filterDates": "Khoảng ngày tạo đơn",
+      "fromDate": "Từ ngày",
+      "toDate": "Đến ngày",
+      "loadError": "Không thể tải đơn thanh toán",
+      "empty": "Không có đơn phù hợp.",
+      "unknown": "Không rõ người mua",
+      "notAvailable": "Không có dữ liệu",
+      "viewDetail": "Xem chi tiết",
+      "detailTitle": "Chi tiết đơn thanh toán",
+      "course": "Khóa học",
+      "exam": "Đề thi",
+      "products": "Sản phẩm trong đơn",
+      "transactions": "Giao dịch đối soát",
+      "noProducts": "Không có dữ liệu sản phẩm.",
+      "noTransactions": "Chưa có giao dịch đối soát.",
+      "legacyItems": "Đơn cũ có thể thiếu sản phẩm do dữ liệu lịch sử chưa đầy đủ.",
+      "legacyPrice": "Không có giá lịch sử",
+      "statuses": { "Pending": "Chờ thanh toán", "Paid": "Đã thanh toán", "Failed": "Thất bại", "Cancelled": "Đã hủy", "Expired": "Hết hạn" },
+      "columns": { "code": "Mã đơn", "buyer": "Người mua", "items": "Số mục", "total": "Tổng thanh toán", "status": "Trạng thái", "created": "Ngày tạo", "action": "Chi tiết" },
+      "fields": { "buyer": "Người mua", "email": "Email", "created": "Ngày tạo", "paid": "Ngày thanh toán", "expires": "Hết hạn", "cancelled": "Ngày hủy", "bank": "Ngân hàng", "account": "Tài khoản nhận", "voucher": "Voucher", "subtotal": "Tạm tính", "discount": "Giảm giá", "total": "Tổng thanh toán" }
     },
     "notFound": {
       "code": "Lỗi 404",

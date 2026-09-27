@@ -114,6 +114,7 @@ export const ADMIN_NAVIGATION_GROUPS: readonly AdminNavigationGroup[] = [
       {
         key: "revenue",
         icon: <ChartBarVertical01Icon aria-hidden focusable={false} />,
+        routeId: "admin-payment-orders",
       },
     ],
   },

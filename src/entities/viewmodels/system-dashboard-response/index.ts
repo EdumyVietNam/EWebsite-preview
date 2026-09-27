@@ -117,6 +117,7 @@ export interface InstructorDashboardContentResponse {
 }
 
 export interface InstructorDashboardEnrollmentResponse {
+  paymentOrderId: number | null;
   contentType: InstructorDashboardContentType;
   contentId: number;
   contentTitle: string;
