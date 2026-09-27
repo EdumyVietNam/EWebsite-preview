@@ -120,7 +120,8 @@ màn hình nghiệp vụ được hiển thị disabled và không có route. Tr
 và nhóm menu là local UI state, không lưu trong auth store.
 Instructor sidebar liên kết mục thống kê doanh thu tới
 `/instructor-panel/revenue`; route này dùng `InstructorOnly` và lấy báo cáo từ
-Payment module. Các mục khóa học/đề thi chưa có page vẫn ở trạng thái disabled.
+Payment module. Các mục khóa học/đề thi có route được liên kết theo route ID;
+mục chưa có page vẫn ở trạng thái disabled.
 
 ## Contract của một route
 

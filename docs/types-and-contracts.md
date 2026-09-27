@@ -220,5 +220,5 @@ của `T` và phải được giữ nguyên; xem audit để biết các drift �
 - Enum values khớp module sở hữu.
 - Nullability khớp wire contract.
 - Không dùng `any` và không ép type để bỏ qua mismatch.
-- Barrel export đã cập nhật.
+- Consumer import trực tiếp từ file khai báo; không thêm barrel chỉ để re-export.
 - API response generic là payload sau unwrap.

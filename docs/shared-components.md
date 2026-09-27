@@ -77,9 +77,9 @@ tiếp file khai báo:
 
 ```tsx
 import { Button } from "@/shared/components/button/button";
-import { Table } from "@/shared/components/table";
+import { Table } from "@/shared/components/table/table";
 import type { TableProps } from "@/shared/components/table/table";
-import { Tabs } from "@/shared/components/tabs";
+import { Tabs } from "@/shared/components/tabs/tabs";
 import type { TabsProps } from "@/shared/components/tabs/tabs";
 import {
   Dialog,
@@ -97,8 +97,8 @@ Với các wrapper AntD, props và callback vẫn được truyền nguyên vẹ
 `rootClassName`, `classNames`, `styles`, `style`, `ref` (nếu AntD hỗ trợ) và
 `getContainer` có thể dùng để tùy biến từng màn hình. Style mặc định được gắn
 qua `rootClassName`, không ghi đè class của caller.
-`Table` và `Tabs` là ngoại lệ: file `index.ts` của từng thư mục chứa logic
-ghép static helpers của AntD, không phải barrel re-export.
+`Table` và `Tabs` ghép static helpers của AntD ngay trong `table.tsx` và
+`tabs.tsx`; hai thư mục này không có barrel `index.ts`.
 
 ## Pagination
 
@@ -140,6 +140,9 @@ mặc định bị tắt; màn hình phân trang phải dùng `AppPagination` đ
 có một behavior và giao diện phân trang trong hệ thống.
 
 ```tsx
+import { AppPagination } from '@/shared/components/pagination/app-pagination'
+import { PAGINATION_CONFIG } from '@/shared/constants/pagination'
+
 type Row = { id: number; name: string }
 const columns: TableProps<Row>['columns'] = [
   { title: 'Tên', dataIndex: 'name', key: 'name' },
@@ -150,7 +153,12 @@ const columns: TableProps<Row>['columns'] = [
   columns={columns}
   dataSource={rows}
   loading={isLoading}
-  pagination={{ current: page, total, onChange: setPage }}
+/>
+<AppPagination
+  current={page}
+  pageSize={PAGINATION_CONFIG.pageSize.default}
+  total={total}
+  onChange={setPage}
 />
 ```
 
