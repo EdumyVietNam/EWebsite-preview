@@ -143,7 +143,7 @@ File: `src/entities/apis/course-module/course.api.ts`
 | Method | Endpoint | Ghi chú |
 | --- | --- | --- |
 | `create` | `POST /api/v2/Course` | Command |
-| `addToCart` | `POST /api/v2/Course/AddToCart/:courseId` | Invalidates enrollments |
+| `addToCart` | `POST /api/v2/Course/AddToCart/:courseId` | Invalidates enrollments. Course list reuses this for both the icon-only add-to-cart button (stays on list) and Buy now (redirects to `/cart?focus=course:<id>` so cart pre-selects only that course) |
 | `getActive` | `GET /api/v2/Course` | Active list |
 | `pagination` | `POST /api/v2/Course/Pagination` | General paging |
 | `instructorPagination` | `POST /api/v2/Course/InstructorCoursePagination` | Instructor list |

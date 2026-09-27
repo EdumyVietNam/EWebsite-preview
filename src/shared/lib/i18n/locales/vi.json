@@ -2288,6 +2288,10 @@
         "originalPrice": "Giá gốc",
         "detail": "Xem chi tiết",
         "buy": "Mua ngay",
+        "buying": "Đang xử lý...",
+        "addToCart": "Thêm vào giỏ hàng",
+        "addToCartWithTitle": "Thêm {{title}} vào giỏ hàng",
+        "buyNowWithTitle": "Mua ngay {{title}}",
         "adding": "Đang thêm...",
         "instructorRole": "Giảng viên"
       },

@@ -65,6 +65,8 @@ const CoursesPage = () => {
     refetch,
     addingId,
     addToCart,
+    buyingId,
+    buyNow,
   } = useCourses();
   const topRef = useRef<HTMLDivElement>(null);
 
@@ -195,12 +197,14 @@ const CoursesPage = () => {
             {courses.map((course) => (
               <CourseCard
                 adding={addingId === course.id}
+                buying={buyingId === course.id}
                 course={course}
                 courseTypeName={courseTypeNames.get(course.courseTypeId) ?? null}
                 detailHref={buildPath(`/courses/${course.id}`)}
                 instructorName={course.instructorName}
                 key={course.id}
                 onAddToCart={addToCart}
+                onBuyNow={buyNow}
                 subjectCategoryName={
                   course.subjectCategoryId === null
                     ? null

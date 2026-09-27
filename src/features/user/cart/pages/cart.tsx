@@ -51,7 +51,11 @@ const CartPage = () => {
   const [failedQrCode, setFailedQrCode] = useState<string | null>(null);
   const [clock, setClock] = useState(() => Date.now());
   const initializedSelection = useRef(false);
+  const appliedFocus = useRef<string | null>(null);
   const handledPaidOrder = useRef<string | null>(null);
+
+  const focusKey = searchParams.get("focus")?.trim() ?? "";
+  const isValidFocus = /^(course|exam):\d+$/.test(focusKey);
 
   const cartQuery = useQuery(enrollmentQueryOptions.getCart());
   const cart = cartQuery.data;
@@ -69,12 +73,28 @@ const CartPage = () => {
     setSelectedItems((current) => {
       if (!initializedSelection.current) {
         initializedSelection.current = true;
+        // Đến từ "Mua ngay": chỉ tick sẵn món vừa mua, bỏ tick các món cũ.
+        if (isValidFocus && available.has(focusKey)) {
+          appliedFocus.current = focusKey;
+          return new Set([focusKey]);
+        }
         return available;
+      }
+
+      // Cùng phiên cart nhưng focus đổi (bấm Mua ngay món khác rồi quay lại):
+      // chuyển selection sang món mới. Tick tay của user không bị override.
+      if (
+        isValidFocus &&
+        available.has(focusKey) &&
+        appliedFocus.current !== focusKey
+      ) {
+        appliedFocus.current = focusKey;
+        return new Set([focusKey]);
       }
 
       return new Set([...current].filter((key) => available.has(key)));
     });
-  }, [cart]);
+  }, [cart, focusKey, isValidFocus]);
 
   const selectedCourses = useMemo(
     () => courses.filter((course) => selectedItems.has(courseKey(course.courseId))),

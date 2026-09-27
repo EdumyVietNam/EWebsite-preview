@@ -3,6 +3,7 @@ import { Suspense, type FC } from "react";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import { RouteHead } from "@/app/router/config/route-head";
+import { ScrollToTop } from "@/app/router/config/scroll-to-top";
 
 export const RootLayout: FC = () => {
   const { t } = useTranslationCustom({
@@ -11,6 +12,7 @@ export const RootLayout: FC = () => {
 
   return (
     <>
+      <ScrollToTop />
       <RouteHead />
       <Suspense
         fallback={
