@@ -1,5 +1,6 @@
 import { mutationOptions, queryOptions, type QueryClient } from '@tanstack/react-query'
 import type { CreateOrderRequest } from '@/entities/dtos/create-order-request'
+import type { PaymentHistoryRequest } from '@/entities/dtos/payment-history-request'
 import { paymentOrderApi } from '@/entities/apis/payment-module/payment-order.api'
 import { OrderStatus } from '@/shared/constants'
 import { courseQueryKeys } from '@/shared/api/query-keys/course-query-keys'
@@ -10,6 +11,11 @@ import { invalidateKeys } from '@/entities/queries/shared'
 const POLL_INTERVAL_MS = 3_000
 
 export const paymentOrderQueryOptions = {
+  history: (params: PaymentHistoryRequest) =>
+    queryOptions({
+      queryKey: paymentQueryKeys.orderHistory(params),
+      queryFn: ({ signal }) => paymentOrderApi.history(params, { signal }),
+    }),
   getByCode: (code: string) =>
     queryOptions({
       queryKey: paymentQueryKeys.order(code),

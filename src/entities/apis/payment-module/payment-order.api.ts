@@ -1,4 +1,6 @@
 import type { CreateOrderRequest } from "@/entities/dtos/create-order-request";
+import type { PaymentHistoryRequest } from "@/entities/dtos/payment-history-request";
+import type { PaymentHistoryResponse } from "@/entities/viewmodels/payment-history-response";
 import type { PaymentOrderResponse } from "@/entities/viewmodels/payment-order-response";
 import type { PaymentStatusResponse } from "@/entities/viewmodels/payment-status-response";
 import { buildEndpoint } from "@/shared/api/endpoints";
@@ -10,6 +12,13 @@ const paymentOrderRequest = createApiRequester(paymentApiClient);
 const paymentOrderPath = "/api/v2/PaymentOrder";
 
 export const paymentOrderApi = {
+  history: (params: PaymentHistoryRequest, options?: ApiCallOptions) =>
+    paymentOrderRequest<PaymentHistoryResponse>({
+      method: "GET",
+      url: `${paymentOrderPath}/history`,
+      params,
+      signal: options?.signal,
+    }),
   create: (payload: CreateOrderRequest, options?: ApiCallOptions) =>
     paymentOrderRequest<PaymentOrderResponse>({
       method: "POST",

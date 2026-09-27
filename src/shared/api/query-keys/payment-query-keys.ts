@@ -12,12 +12,15 @@ import type {
   InstructorRevenueByPeriodRequest,
   InstructorRevenueSummaryRequest,
 } from '@/entities/dtos/instructor-report-request'
+import type { PaymentHistoryRequest } from '@/entities/dtos/payment-history-request'
 
 const paymentRootKey = ['payment'] as const
 
 export const paymentQueryKeys = {
   all: paymentRootKey,
   orders: () => [...paymentRootKey, 'orders'] as const,
+  orderHistory: (params: Readonly<PaymentHistoryRequest>) =>
+    [...paymentRootKey, 'orders', 'history', params] as const,
   order: (orderCode: string) =>
     [...paymentRootKey, 'orders', orderCode] as const,
   orderStatus: (orderCode: string) =>
