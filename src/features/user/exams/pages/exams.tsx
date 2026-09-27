@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Alert, Skeleton } from "antd";
+import { Skeleton } from "antd";
+import { ApiErrorState } from "@/shared/components/api-error-state/api-error-state";
 import { examQueryOptions } from "@/entities/queries/course-module/exam.query";
 import { Button } from "@/shared/components/button/button";
 import { AppInput } from "@/shared/components/input/app-input";
@@ -24,7 +25,7 @@ const ProfileExamsPage = () => {
   const { language } = useLocaleRouter();
   const [page, setPage] = useState(PAGINATION_CONFIG.initialPage);
   const [keyword, setKeyword] = useState("");
-  const { data, isPending, isError, refetch } = useQuery(
+  const { data, isPending, isError, isFetching, error, refetch } = useQuery(
     examQueryOptions.ownExamsPagination({
       pageNumber: page,
       pageSize: PAGE_SIZE,
@@ -59,10 +60,7 @@ const ProfileExamsPage = () => {
           ))}
         </div>
       ) : isError ? (
-        <div className={styles.state}>
-          <Alert message={t("error")} showIcon type="error" />
-          <Button onClick={() => void refetch()}>{t("retry")}</Button>
-        </div>
+        <ApiErrorState title={t("error")} error={error} isRetrying={isFetching} onRetry={() => void refetch()} />
       ) : exams.length === 0 ? (
         <ProfileEmptyState
           kind="exams"

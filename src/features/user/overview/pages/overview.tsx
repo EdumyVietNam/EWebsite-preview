@@ -1,9 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
-import { Alert, Skeleton } from "antd";
+import { Skeleton } from "antd";
 import { ProfileSidebar } from "@/features/user/_components/navigation/profile-sidebar";
 import { ProfileEmptyState } from "@/features/user/_components/feedback/profile-empty-state";
 import { profileQueryOptions } from "@/entities/queries/system-module/profile.query";
-import { Button } from "@/shared/components/button/button";
+import { ApiErrorState } from "@/shared/components/api-error-state/api-error-state";
 import { MetricCard, type MetricCardItem } from "@/shared/components/metric-card/metric-card";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
@@ -24,7 +24,7 @@ const ProfileOverviewPage = () => {
   });
   const { language } = useLocaleRouter();
   const currentUser = useAuthStore((state) => state.currentUser);
-  const { data, isPending, isError, refetch } = useQuery(
+  const { data, isPending, isError, isFetching, error, refetch } = useQuery(
     profileQueryOptions.getDashboard(),
   );
   const displayName =
@@ -96,15 +96,7 @@ const ProfileOverviewPage = () => {
               <Skeleton active paragraph={{ rows: 5 }} />
             </div>
           ) : isError ? (
-            <div className={styles.error}>
-              <Alert
-                description={t("errorDescription")}
-                message={t("errorTitle")}
-                showIcon
-                type="error"
-              />
-              <Button onClick={() => void refetch()}>{t("retry")}</Button>
-            </div>
+            <ApiErrorState title={t("errorTitle")} description={t("errorDescription")} error={error} isRetrying={isFetching} onRetry={() => void refetch()} />
           ) : data ? (
             <>
               <MetricCard items={metrics} columns={4} minItemWidth={180} />

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Alert, Skeleton } from "antd";
+import { Skeleton } from "antd";
 import { catInstructorApplicationRequirementQueryOptions } from "@/entities/queries/system-module/cat-instructor-application-requirement.query";
 import { profileMutationOptions, profileQueryOptions } from "@/entities/queries/system-module/profile.query";
 import { systemJobQueryOptions } from "@/entities/queries/system-module/job.query";
@@ -10,6 +10,7 @@ import { ProfileCollectionLayout } from "@/features/user/_components/collection/
 import { ProfileEmptyState } from "@/features/user/_components/feedback/profile-empty-state";
 import { getApiError } from "@/shared/api/api-error";
 import { Button } from "@/shared/components/button/button";
+import { ApiErrorState } from "@/shared/components/api-error-state/api-error-state";
 import { Dialog } from "@/shared/components/dialog/dialog";
 import { GeneralStatus } from "@/shared/constants";
 import { SP_CONSTANT } from "@/shared/constants/localize";
@@ -302,17 +303,15 @@ const ProfileDocumentsPage = () => {
           <Skeleton active paragraph={{ rows: 5 }} />
         </div>
       ) : isError ? (
-        <div className={styles.error}>
-          <Alert message={t("loadError")} showIcon type="error" />
-          <Button
-            onClick={() => {
-              void requirementsQuery.refetch();
-              void documentsQuery.refetch();
-            }}
-          >
-            {t("retry")}
-          </Button>
-        </div>
+        <ApiErrorState
+          title={t("loadError")}
+          error={requirementsQuery.error ?? documentsQuery.error}
+          isRetrying={requirementsQuery.isFetching || documentsQuery.isFetching}
+          onRetry={() => {
+            if (requirementsQuery.isError) void requirementsQuery.refetch();
+            if (documentsQuery.isError) void documentsQuery.refetch();
+          }}
+        />
       ) : (
         <>
           <div className={styles.summary}>
