@@ -27,7 +27,7 @@ export const useCourseDetail = () => {
     courseMutationOptions.addToCart(queryClient),
   );
 
-  const addToCart = (isFree: boolean) => {
+  const addToCart = () => {
     if (validId === 0 || adding) return;
     if (sessionStatus !== "authenticated") {
       const returnUrl = `${location.pathname}${location.search}`;
@@ -38,8 +38,7 @@ export const useCourseDetail = () => {
     }
     setAdding(true);
     addToCartMutation.mutate(validId, {
-      onSuccess: () =>
-        toast.success(t(isFree ? "enrolledInFree" : "addedToCart")),
+      onSuccess: () => toast.success(t("addedToCart")),
       onError: (error) => toast.error(getApiError(error).message),
       onSettled: () => setAdding(false),
     });
