@@ -492,7 +492,7 @@
 
 @media (width <= 64rem) {
   .cartLayout,
-  .loadingGrid { grid-template-columns: 1fr; }
+  .loadingGrid { grid-template-columns: minmax(0, 1fr); }
 
   .summary { position: static; }
 }
@@ -511,7 +511,7 @@
 }
 
 @media (width <= 30rem) {
-  .sectionHeader { padding-inline: 1rem; }
+  .sectionHeader { flex-wrap: wrap; padding-inline: 1rem; }
   .cartItem { padding: 1rem; grid-template-columns: auto minmax(0, 1fr) auto; }
   .thumbnail { display: none; }
   .price { grid-column: 2; }

@@ -50,6 +50,7 @@
 .navItem,
 .activeNavItem,
 .disabledNavItem {
+  position: relative;
   display: flex;
   min-height: 2.25rem;
   align-items: center;
