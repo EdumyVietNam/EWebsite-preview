@@ -14,6 +14,14 @@
 Lưu ý: convention hiện tại dùng factory camelCase như `courseQueryKeys`, không
 dùng constant `QUERY_KEYS.COURSES` viết tay.
 
+## Chỉ dẫn cho coding agent
+
+`.codex/AGENTS.md` là nguồn convention chung của dự án. `AGENTS.md` ở gốc
+repository hướng Codex và OpenCode đọc file này; `opencode.json` còn khai báo
+file đó trong `instructions` để OpenCode nạp trực tiếp. Khi đổi quy ước, cập nhật
+`.codex/AGENTS.md` và tài liệu liên quan trong `docs/` cùng thay đổi, tránh tạo
+một bản convention riêng cho từng công cụ.
+
 ## Chọn đúng layer
 
 | Nhu cầu                             | Vị trí                                                            |
