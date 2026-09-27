@@ -11,6 +11,12 @@ const request = createApiRequester(systemApiClient);
 const path = "/api/v2/UserNotification";
 
 export const userNotificationApi = {
+  unreadCount: (options?: ApiCallOptions) =>
+    request<number>({
+      method: "GET",
+      url: `${path}/unread-count`,
+      signal: options?.signal,
+    }),
   pagination: (payload: PagingRequest, options?: ApiCallOptions) =>
     request<PagingResponse<UserNotificationResponse>>({
       method: "POST",

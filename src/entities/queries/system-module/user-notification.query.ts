@@ -7,6 +7,10 @@ import type { PagingRequest } from '@/shared/types/paging-request'
 import { invalidateKeys } from '@/entities/queries/shared'
 
 export const userNotificationQueryOptions = {
+  unreadCount: () => queryOptions({
+    queryKey: systemQueryKeys.notificationUnreadCount(),
+    queryFn: ({ signal }) => userNotificationApi.unreadCount({ signal }),
+  }),
   pagination: (params: PagingRequest) => {
     const request = { ...params }
     return queryOptions({
