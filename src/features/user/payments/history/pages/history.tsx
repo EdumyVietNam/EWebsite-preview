@@ -1,6 +1,6 @@
-import { Alert, Skeleton } from "antd";
+import { Skeleton } from "antd";
 import { ProfileCollectionLayout } from "@/features/user/_components/collection/profile-collection-layout";
-import { Button } from "@/shared/components/button/button";
+import { ApiErrorState } from "@/shared/components/api-error-state/api-error-state";
 import { AppPagination } from "@/shared/components/pagination/app-pagination";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
@@ -40,10 +40,7 @@ const ProfilePaymentsPage = () => {
           ))}
         </div>
       ) : query.isError ? (
-        <div className={styles.state}>
-          <Alert message={t("error")} showIcon type="error" />
-          <Button onClick={() => void query.refetch()}>{t("retry")}</Button>
-        </div>
+        <ApiErrorState title={t("error")} error={query.error} isRetrying={query.isFetching} onRetry={() => void query.refetch()} />
       ) : orders.length === 0 ? (
         <div className={styles.state}>{t("empty")}</div>
       ) : (

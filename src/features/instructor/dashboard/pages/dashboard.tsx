@@ -1,7 +1,7 @@
 import { useMemo, useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { Alert, Avatar, Empty, Rate, Skeleton } from "antd";
+import { Avatar, Empty, Rate, Skeleton } from "antd";
 import {
   SystemDashboardPeriod,
   type SystemDashboardPeriod as DashboardPeriod,
@@ -11,7 +11,7 @@ import type {
   InstructorDashboardContentResponse,
   InstructorDashboardEnrollmentResponse,
 } from "@/entities/viewmodels/system-dashboard-response";
-import { Button } from "@/shared/components/button/button";
+import { ApiErrorState } from "@/shared/components/api-error-state/api-error-state";
 import {
   MetricCard,
   type MetricCardItem,
@@ -96,15 +96,7 @@ const TeachingDashboardPage = () => {
 
   if (dashboardQuery.isError || !dashboard) {
     return (
-      <Alert
-        action={
-          <Button onClick={() => dashboardQuery.refetch()}>{t("retry")}</Button>
-        }
-        description={t("loadErrorDescription")}
-        message={t("loadError")}
-        showIcon
-        type="error"
-      />
+      <ApiErrorState title={t("loadError")} description={t("loadErrorDescription")} error={dashboardQuery.error} isRetrying={dashboardQuery.isFetching} onRetry={() => void dashboardQuery.refetch()} />
     );
   }
 

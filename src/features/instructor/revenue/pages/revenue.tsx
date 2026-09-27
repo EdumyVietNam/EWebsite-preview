@@ -1,10 +1,11 @@
 import { useMemo, useState, type ReactNode } from 'react'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
-import { Alert, Empty, Skeleton } from 'antd'
+import { Empty, Skeleton } from 'antd'
 import dayjs, { type Dayjs } from 'dayjs'
 import type { InstructorReportPeriod } from '@/entities/dtos/instructor-report-request'
 import { instructorReportQueryOptions } from '@/entities/queries/payment-module/instructor-report.query'
 import { Button } from '@/shared/components/button/button'
+import { ApiErrorState } from '@/shared/components/api-error-state/api-error-state'
 import { AppDatePicker } from '@/shared/components/date-picker/app-date-picker'
 import { AppInput } from '@/shared/components/input/app-input'
 import { MetricCard, type MetricCardItem } from '@/shared/components/metric-card/metric-card'
@@ -426,13 +427,7 @@ const InstructorRevenuePage = () => {
 
   if (hasError || !summary) {
     return (
-      <Alert
-        action={<Button onClick={refetchAll}>{t('retry')}</Button>}
-        description={t('loadErrorDescription')}
-        message={t('loadError')}
-        showIcon
-        type="error"
-      />
+      <ApiErrorState title={t('loadError')} description={t('loadErrorDescription')} error={queries.find((query) => query.isError)?.error} isRetrying={queries.some((query) => query.isFetching)} onRetry={refetchAll} />
     )
   }
 

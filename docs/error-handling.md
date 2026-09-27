@@ -70,14 +70,22 @@ if (query.isError) {
   const error = getApiError(query.error);
   if (error.kind === "not-found") return <NotFound />;
   return (
-    <ErrorState
-      message={error.message}
-      requestId={error.requestId}
+    <ApiErrorState
+      error={query.error}
+      isRetrying={query.isFetching}
       onRetry={() => query.refetch()}
     />
   );
 }
 ```
+
+Import `ApiErrorState` từ
+`@/shared/components/api-error-state/api-error-state`. Component tự chuẩn hóa
+`ApiError`, hiển thị `requestId` và cung cấp nhãn retry theo ngôn ngữ hiện tại.
+Truyền `title` hoặc `description` nếu cần thông báo riêng của màn hình, và
+`compact` cho drawer/dialog. Với nhiều query phụ thuộc cùng một màn hình, thử
+lại các query lỗi; không dùng component này để thay validation hoặc toast lỗi
+submit form.
 
 Không render stale success UI như mới nếu query failure làm dữ liệu không còn
 đáng tin. React Query phân biệt `isPending`, `isError`, `isFetching`; dùng đúng

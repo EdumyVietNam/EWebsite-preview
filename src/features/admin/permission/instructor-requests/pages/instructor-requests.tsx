@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Alert, Avatar, Dropdown } from "antd";
+import { Avatar, Dropdown } from "antd";
 import { instructorRequestQueryOptions } from "@/entities/queries/system-module/instructor-request.query";
 import { permissionMutationOptions } from "@/entities/queries/authen-module/permission.query";
 import type { InstructorRequestPaginationResponse } from "@/entities/viewmodels/instructor-request-response";
 import { getApiError } from "@/shared/api/api-error";
 import { Button } from "@/shared/components/button/button";
+import { ApiErrorState } from "@/shared/components/api-error-state/api-error-state";
 import { AppInput } from "@/shared/components/input/app-input";
 import { AppPagination } from "@/shared/components/pagination/app-pagination";
 import { Table, type TableProps } from "@/shared/components/table/table";
@@ -272,12 +273,7 @@ const AdminInstructorRequestsPage = () => {
         </div>
 
         {listQuery.isError && (
-          <div className={styles.errorState}>
-            <Alert message={t("loadError")} showIcon type="error" />
-            <Button onClick={() => void listQuery.refetch()}>
-              {t("retry")}
-            </Button>
-          </div>
+          <ApiErrorState compact title={t("loadError")} error={listQuery.error} isRetrying={listQuery.isFetching} onRetry={() => void listQuery.refetch()} />
         )}
 
         <div className={styles.tableFrame}>

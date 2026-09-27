@@ -1,5 +1,6 @@
-import { Alert, Empty, Skeleton } from "antd";
+import { Empty, Skeleton } from "antd";
 import { Button } from "@/shared/components/button/button";
+import { ApiErrorState } from "@/shared/components/api-error-state/api-error-state";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
 import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
@@ -19,7 +20,7 @@ const CourseDetailPage = () => {
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.courses,
   });
   const { buildPath, language } = useLocaleRouter();
-  const { courseId, course, isPending, isError, refetch, adding, addToCart } =
+  const { courseId, course, isPending, isError, error, isFetching, refetch, adding, addToCart } =
     useCourseDetail();
 
   if (courseId === 0) {
@@ -44,10 +45,7 @@ const CourseDetailPage = () => {
   if (isError || course === null) {
     return (
       <div className={styles.page}>
-        <div className={styles.state}>
-          <Alert message={t("detail.error")} showIcon type="error" />
-          <Button onClick={() => void refetch()}>{t("retry")}</Button>
-        </div>
+        <ApiErrorState title={t("detail.error")} error={error} isRetrying={isFetching} onRetry={() => void refetch()} />
       </div>
     );
   }

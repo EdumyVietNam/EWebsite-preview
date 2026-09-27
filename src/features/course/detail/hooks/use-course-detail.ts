@@ -49,6 +49,8 @@ export const useCourseDetail = () => {
     course: courseQuery.data ?? null,
     isPending: courseQuery.isPending,
     isError: courseQuery.isError,
+    error: courseQuery.error,
+    isFetching: courseQuery.isFetching,
     refetch: courseQuery.refetch,
     adding,
     addToCart,
