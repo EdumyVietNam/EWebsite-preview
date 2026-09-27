@@ -22,6 +22,12 @@
       "dismiss": "Press to dismiss notification"
     },
     "components": {
+      "apiErrorState": {
+        "title": "Unable to load data",
+        "description": "Something went wrong while loading the data. Please try again.",
+        "retry": "Try again",
+        "requestId": "Request ID: {{id}}"
+      },
       "table": { "empty": "No data" },
       "pagination": {
         "ariaLabel": "Pagination navigation",
@@ -2310,6 +2316,8 @@
         }
       },
       "demo": {
+        "apiErrorDescription": "The connection to the server was interrupted.",
+        "reset": "Reset preview",
         "component": "Component",
         "source": "Source",
         "status": "Status",

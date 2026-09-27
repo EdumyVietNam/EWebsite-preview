@@ -22,6 +22,12 @@
       "dismiss": "Nhấn để đóng thông báo"
     },
     "components": {
+      "apiErrorState": {
+        "title": "Không thể tải dữ liệu",
+        "description": "Đã xảy ra lỗi khi tải dữ liệu. Vui lòng thử lại.",
+        "retry": "Thử lại",
+        "requestId": "Mã yêu cầu: {{id}}"
+      },
       "table": { "empty": "Không có dữ liệu" },
       "pagination": {
         "ariaLabel": "Điều hướng phân trang",
@@ -2307,6 +2313,8 @@
         }
       },
       "demo": {
+        "apiErrorDescription": "Kết nối tới máy chủ bị gián đoạn.",
+        "reset": "Đặt lại preview",
         "component": "Component",
         "source": "Nguồn",
         "status": "Trạng thái",
