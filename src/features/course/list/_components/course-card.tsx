@@ -22,7 +22,9 @@ interface CourseCardProps {
   instructorName: string | null;
   detailHref: string;
   adding: boolean;
+  buying: boolean;
   onAddToCart: (courseId: number) => void;
+  onBuyNow: (courseId: number) => void;
 }
 
 const countLessons = (course: CourseResponse) =>
@@ -54,7 +56,9 @@ export const CourseCard: FC<CourseCardProps> = ({
   instructorName,
   detailHref,
   adding,
+  buying,
   onAddToCart,
+  onBuyNow,
 }) => {
   const { t } = useTranslationCustom({
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.courses,
@@ -97,9 +101,14 @@ export const CourseCard: FC<CourseCardProps> = ({
     navigate(detailHref);
   };
 
-  const handleBuyClick = (event: ReactMouseEvent<HTMLButtonElement>) => {
+  const handleAddClick = (event: ReactMouseEvent<HTMLButtonElement>) => {
     event.stopPropagation();
     onAddToCart(course.id);
+  };
+
+  const handleBuyClick = (event: ReactMouseEvent<HTMLButtonElement>) => {
+    event.stopPropagation();
+    onBuyNow(course.id);
   };
 
   return (
@@ -250,16 +259,29 @@ export const CourseCard: FC<CourseCardProps> = ({
               </s>
             )}
           </p>
-          <button
-            aria-busy={adding}
-            className={styles.buyButton}
-            disabled={adding}
-            onClick={handleBuyClick}
-            type="button"
-          >
-            <ShoppingCart01Icon aria-hidden focusable={false} />
-            {adding ? t("card.adding") : t("card.buy")}
-          </button>
+          <div className={styles.actions}>
+            <button
+              aria-busy={adding}
+              aria-label={t("card.addToCartWithTitle", { title: course.title })}
+              className={styles.cartIconButton}
+              disabled={adding || buying}
+              onClick={handleAddClick}
+              title={t("card.addToCart")}
+              type="button"
+            >
+              <ShoppingCart01Icon aria-hidden focusable={false} />
+            </button>
+            <button
+              aria-busy={buying}
+              aria-label={t("card.buyNowWithTitle", { title: course.title })}
+              className={styles.buyButton}
+              disabled={adding || buying}
+              onClick={handleBuyClick}
+              type="button"
+            >
+              {buying ? t("card.buying") : t("card.buy")}
+            </button>
+          </div>
         </div>
       </div>
     </article>

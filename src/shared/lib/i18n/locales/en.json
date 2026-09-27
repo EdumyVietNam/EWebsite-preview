@@ -2268,6 +2268,10 @@
         "originalPrice": "Original price",
         "detail": "View details",
         "buy": "Buy now",
+        "buying": "Processing...",
+        "addToCart": "Add to cart",
+        "addToCartWithTitle": "Add {{title}} to cart",
+        "buyNowWithTitle": "Buy {{title}} now",
         "adding": "Adding...",
         "instructorRole": "Instructor"
       },
