@@ -2,7 +2,7 @@ import { getApiError } from "@/shared/api/api-error";
 import { Button } from "@/shared/components/button/button";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
-import { ArrowReload02Icon, CircleWarningIcon } from "@/shared/icons";
+import { ArrowReload02Icon, WorkerIcon } from "@/shared/icons";
 import styles from "./api-error-state.module.scss";
 
 export interface ApiErrorStateProps {
@@ -37,8 +37,8 @@ export const ApiErrorState = ({
         .join(" ")}
       role="alert"
     >
-      <span aria-hidden="true" className={styles.icon}>
-        <CircleWarningIcon focusable={false} />
+      <span aria-hidden="true" className={styles.illustration}>
+        <WorkerIcon focusable={false} />
       </span>
       <div className={styles.content}>
         <h2>{title ?? t("components.apiErrorState.title")}</h2>
