@@ -4,12 +4,27 @@
   width: min(22rem, calc(100vw - 2rem));
   max-height: min(70vh, 36rem);
   overflow-y: auto;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 0.5rem;
+  margin-bottom: 0.75rem;
 
   h2 {
-    margin: 0 0 0.75rem;
+    margin: 0;
     font-size: 1rem;
     font-weight: 700;
   }
+}
+
+.actionError {
+  margin: 0 0 0.75rem;
+  color: $color-error-700;
+  font-size: 0.875rem;
 }
 
 .list {

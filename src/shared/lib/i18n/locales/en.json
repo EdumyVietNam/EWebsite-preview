@@ -316,6 +316,8 @@
       "error": "Could not load notifications.",
       "retry": "Retry",
       "empty": "No notifications yet.",
+      "markAllRead": "Mark all as read",
+      "markAllReadError": "Could not mark all notifications as read. Please try again.",
       "previous": "Previous",
       "next": "Next",
       "courseEnrolled": "{{actorName}} enrolled in your course {{itemTitle}}.",

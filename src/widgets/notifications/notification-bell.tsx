@@ -60,6 +60,9 @@ export const NotificationBell = () => {
     enabled: isAuthenticated && open,
   });
   const markRead = useMutation(userNotificationMutationOptions.markAsRead(queryClient));
+  const markAllRead = useMutation(
+    userNotificationMutationOptions.markAllAsRead(queryClient),
+  );
 
   useEffect(() => {
     if (!isAuthenticated || !accessToken) return;
@@ -140,7 +143,23 @@ export const NotificationBell = () => {
   const total = list.data?.totalRecords ?? 0;
   const content = (
     <div className={styles.menu}>
-      <h2>{t("notifications.title")}</h2>
+      <div className={styles.header}>
+        <h2>{t("notifications.title")}</h2>
+        <Button
+          type="link"
+          size="small"
+          disabled={count.data === 0 || markAllRead.isPending}
+          loading={markAllRead.isPending}
+          onClick={() => markAllRead.mutate()}
+        >
+          {t("notifications.markAllRead")}
+        </Button>
+      </div>
+      {markAllRead.isError && (
+        <p className={styles.actionError} role="alert">
+          {t("notifications.markAllReadError")}
+        </p>
+      )}
       {list.isPending ? (
         <p role="status">{t("notifications.loading")}</p>
       ) : list.isError ? (

@@ -316,6 +316,8 @@
       "error": "Không thể tải thông báo.",
       "retry": "Thử lại",
       "empty": "Chưa có thông báo.",
+      "markAllRead": "Đánh dấu tất cả đã đọc",
+      "markAllReadError": "Không thể đánh dấu tất cả thông báo đã đọc. Vui lòng thử lại.",
       "previous": "Trước",
       "next": "Tiếp",
       "courseEnrolled": "{{actorName}} đã đăng ký khóa học {{itemTitle}} của bạn.",
