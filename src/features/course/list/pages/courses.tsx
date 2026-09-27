@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
-import { Alert, Empty, Skeleton } from "antd";
+import { Empty, Skeleton } from "antd";
 import { Button } from "@/shared/components/button/button";
+import { ApiErrorState } from "@/shared/components/api-error-state/api-error-state";
 import { AppPagination } from "@/shared/components/pagination/app-pagination";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
@@ -40,20 +41,32 @@ const CoursesPage = () => {
     courseTypes,
     isTypesPending,
     isTypesError,
+    typesError,
+    isTypesFetching,
+    refetchTypes,
     tags,
     isTagsPending,
     isTagsError,
+    tagsError,
+    isTagsFetching,
+    refetchTags,
     subjectCategories,
     isSubjectsPending,
     isSubjectsError,
+    subjectsError,
+    isSubjectsFetching,
+    refetchSubjects,
     courses,
     totalRecords,
     isPending,
     isFetching,
     isError,
+    error,
     refetch,
     addingId,
     addToCart,
+    buyingId,
+    buyNow,
   } = useCourses();
   const topRef = useRef<HTMLDivElement>(null);
 
@@ -133,9 +146,17 @@ const CoursesPage = () => {
       />
 
       {filtersError && (
-        <div className={styles.state}>
-          <Alert message={t("filtersError")} showIcon type="warning" />
-        </div>
+        <ApiErrorState
+          compact
+          title={t("filtersError")}
+          error={typesError ?? tagsError ?? subjectsError}
+          isRetrying={isTypesFetching || isTagsFetching || isSubjectsFetching}
+          onRetry={() => {
+            if (isTypesError) void refetchTypes();
+            if (isTagsError) void refetchTags();
+            if (isSubjectsError) void refetchSubjects();
+          }}
+        />
       )}
 
       {!isPending && !isError && (
@@ -162,10 +183,7 @@ const CoursesPage = () => {
           ))}
         </div>
       ) : isError ? (
-        <div className={styles.state}>
-          <Alert message={t("error")} showIcon type="error" />
-          <Button onClick={() => void refetch()}>{t("retry")}</Button>
-        </div>
+        <ApiErrorState title={t("error")} error={error} isRetrying={isFetching} onRetry={() => void refetch()} />
       ) : courses.length === 0 ? (
         <div className={styles.state}>
           <Empty description={hasActiveFilters ? t("emptySearch") : t("empty")} />
@@ -179,12 +197,14 @@ const CoursesPage = () => {
             {courses.map((course) => (
               <CourseCard
                 adding={addingId === course.id}
+                buying={buyingId === course.id}
                 course={course}
                 courseTypeName={courseTypeNames.get(course.courseTypeId) ?? null}
                 detailHref={buildPath(`/courses/${course.id}`)}
                 instructorName={course.instructorName}
                 key={course.id}
                 onAddToCart={addToCart}
+                onBuyNow={buyNow}
                 subjectCategoryName={
                   course.subjectCategoryId === null
                     ? null

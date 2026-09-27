@@ -24,10 +24,6 @@ const initials = (name: string) =>
     .join("")
     .toLocaleUpperCase();
 
-const unavailableItems = [
-  { key: "payments", icon: <CreditCard01Icon aria-hidden focusable={false} /> },
-] as const;
-
 export const ProfileSidebar = () => {
   const { t } = useTranslationCustom({
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.profileOverview,
@@ -124,19 +120,21 @@ export const ProfileSidebar = () => {
             <span className={styles.navText}>{t("sidebar.exams")}</span>
           </NavLink>
         </Tooltip>
-        {unavailableItems.map(({ key, icon }) => (
-          <Tooltip
-            key={key}
-            title={`${t(`sidebar.${key}`)} — ${t("comingSoon")}`}
-            placement="top"
-            mouseEnterDelay={0.1}
+        <Tooltip
+          title={t("sidebar.payments")}
+          placement="top"
+          mouseEnterDelay={0.1}
+        >
+          <NavLink
+            className={({ isActive }) =>
+              isActive ? styles.activeNavItem : styles.navItem
+            }
+            to={buildPath("/profile/payments")}
           >
-            <span className={styles.disabledNavItem}>
-              {icon}
-              <span className={styles.navText}>{t(`sidebar.${key}`)}</span>
-            </span>
-          </Tooltip>
-        ))}
+            <CreditCard01Icon aria-hidden focusable={false} />
+            <span className={styles.navText}>{t("sidebar.payments")}</span>
+          </NavLink>
+        </Tooltip>
         <Tooltip
           title={t("sidebar.documents")}
           placement="top"

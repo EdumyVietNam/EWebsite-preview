@@ -36,7 +36,7 @@ const InstructorExamCreatePage = () => {
         </div>
         <div className={styles.threeColumns}>
           <Form.Item label={t('fields.price')} name="price"><AppInputNumber min={0} step={1000} placeholder={t('placeholders.price')} /></Form.Item>
-          <Form.Item label={t('fields.promotionPrice')} name="promotionPrice"><AppInputNumber min={0} step={1000} placeholder={t('placeholders.promotion')} /></Form.Item>
+          <Form.Item dependencies={['price']} label={t('fields.promotionPrice')} name="promotionPrice" rules={[({ getFieldValue }) => ({ validator(_, value) { if (value == null) return Promise.resolve(); const price = Number(getFieldValue('price')); if (typeof value === 'number' && value >= 0 && Number.isFinite(price) && value < price) return Promise.resolve(); return Promise.reject(new Error(t('validation.promotionInvalid'))); } })]}><AppInputNumber min={0} step={1000} placeholder={t('placeholders.promotion')} /></Form.Item>
           <Form.Item label={t('fields.passingScore')} name="passingScore"><AppInputNumber min={0} max={10} step={0.5} placeholder={t('placeholders.passing')} /></Form.Item>
         </div>
         <div className={styles.formActions}><Button appearance="outline" onClick={() => navigate(buildPath('/instructor-panel/exams'))}>{t('common.cancel')}</Button><Button appearance="primary" className={styles.primaryButton} htmlType="submit" loading={create.isPending}>{t('create.submit')} <ArrowRightMDIcon /></Button></div>

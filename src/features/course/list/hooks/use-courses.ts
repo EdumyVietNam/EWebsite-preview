@@ -81,6 +81,7 @@ export const useCourses = () => {
   const [maxPrice, setMaxPrice] = useState<number | null>(null);
   const [sort, setSort] = useState<CourseSortKey>("newest");
   const [addingId, setAddingId] = useState<number | null>(null);
+  const [buyingId, setBuyingId] = useState<number | null>(null);
   const sessionStatus = useAuthStore((state) => state.sessionStatus);
   const [draftKeyword, setDraftKeyword] = useState("");
 
@@ -104,6 +105,9 @@ export const useCourses = () => {
     placeholderData: keepPreviousData,
   });
   const addToCartMutation = useMutation(
+    courseMutationOptions.addToCart(queryClient),
+  );
+  const buyNowMutation = useMutation(
     courseMutationOptions.addToCart(queryClient),
   );
 
@@ -167,7 +171,7 @@ export const useCourses = () => {
     setSort("newest");
   };
 
-  const addToCart = (courseId: number, isFree: boolean) => {
+  const addToCart = (courseId: number) => {
     if (sessionStatus !== "authenticated") {
       const returnUrl = `${location.pathname}${location.search}`;
       navigate(
@@ -175,14 +179,34 @@ export const useCourses = () => {
       );
       return;
     }
-    if (addingId !== null) return;
+    if (addingId !== null || buyingId !== null) return;
     setAddingId(courseId);
     addToCartMutation.mutate(courseId, {
-      onSuccess: () =>
-        toast.success(t(isFree ? "enrolledInFree" : "addedToCart")),
+      onSuccess: () => toast.success(t("addedToCart")),
       onError: (error) => toast.error(getApiError(error).message),
       onSettled: () =>
         setAddingId((current) => (current === courseId ? null : current)),
+    });
+  };
+
+  const buyNow = (courseId: number) => {
+    if (sessionStatus !== "authenticated") {
+      const returnUrl = `${location.pathname}${location.search}`;
+      navigate(
+        `${buildPath("/login")}?returnUrl=${encodeURIComponent(returnUrl)}`,
+      );
+      return;
+    }
+    if (addingId !== null || buyingId !== null) return;
+    setBuyingId(courseId);
+    buyNowMutation.mutate(courseId, {
+      onSuccess: () =>
+        navigate(
+          `${buildPath("/cart")}?focus=${encodeURIComponent(`course:${courseId}`)}`,
+        ),
+      onError: (error) => toast.error(getApiError(error).message),
+      onSettled: () =>
+        setBuyingId((current) => (current === courseId ? null : current)),
     });
   };
 
@@ -210,19 +234,31 @@ export const useCourses = () => {
     courseTypes: courseTypesQuery.data ?? [],
     isTypesPending: courseTypesQuery.isPending,
     isTypesError: courseTypesQuery.isError,
+    typesError: courseTypesQuery.error,
+    isTypesFetching: courseTypesQuery.isFetching,
+    refetchTypes: courseTypesQuery.refetch,
     tags: tagsQuery.data ?? [],
     isTagsPending: tagsQuery.isPending,
     isTagsError: tagsQuery.isError,
+    tagsError: tagsQuery.error,
+    isTagsFetching: tagsQuery.isFetching,
+    refetchTags: tagsQuery.refetch,
     subjectCategories: subjectCategoriesQuery.data ?? [],
     isSubjectsPending: subjectCategoriesQuery.isPending,
     isSubjectsError: subjectCategoriesQuery.isError,
+    subjectsError: subjectCategoriesQuery.error,
+    isSubjectsFetching: subjectCategoriesQuery.isFetching,
+    refetchSubjects: subjectCategoriesQuery.refetch,
     courses: coursesQuery.data?.records ?? [],
     totalRecords: coursesQuery.data?.totalRecords ?? 0,
     isPending: coursesQuery.isPending,
     isFetching: coursesQuery.isFetching,
     isError: coursesQuery.isError,
+    error: coursesQuery.error,
     refetch: coursesQuery.refetch,
     addingId,
     addToCart,
+    buyingId,
+    buyNow,
   };
 };

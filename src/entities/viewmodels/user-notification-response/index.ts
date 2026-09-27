@@ -6,6 +6,7 @@ export interface UserNotificationResponse {
   userId: string
   title: string
   content: string
+  templateData: string | null
   actionUrl: string | null
   entityType: string | null
   entityId: number | null

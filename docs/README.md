@@ -59,6 +59,7 @@ runtime, pull request phải cập nhật tài liệu liên quan trong cùng tha
 | [Layout và route config](./layouts-and-route-config.md) | Khai báo route metadata, layout, menu và breadcrumb |
 | [Form và validation](./forms-and-validation.md) | React Hook Form, Zod và backend field errors |
 | [Toast notification](./toast.md) | Hiển thị lỗi form API bằng toast toàn cục |
+| [Thông báo](./notifications.md) | SignalR, chuông thông báo và trạng thái đã đọc |
 | [Internationalization](./internationalization.md) | Cấu hình i18next và thêm bản dịch an toàn |
 | [Xử lý lỗi](./error-handling.md) | Hiển thị lỗi HTTP nhất quán |
 | [Styling và UI](./styling-and-ui.md) | Tailwind, Ant Design và SCSS |
@@ -85,7 +86,7 @@ runtime, pull request phải cập nhật tài liệu liên quan trong cùng tha
 ## Trạng thái hiện tại
 
 - 4 Axios clients: Authentication, Course, Payment và System.
-- 39 API object, 222 API methods và query/mutation options tương ứng.
+- 39 API object, 223 API methods và query/mutation options tương ứng.
 - JWT lưu bằng Zustand persistence; access token được decode để phục vụ UI.
 - Refresh token sử dụng single-flight và mỗi request chỉ retry tối đa một lần.
 - Router được sinh từ route config, hỗ trợ User, Admin/Maintainer, Instructor và

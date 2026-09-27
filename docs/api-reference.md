@@ -4,14 +4,14 @@
 
 Catalog này phản ánh API objects đã khai báo trong `src/entities/apis` sau lần
 audit bốn backend modules. Các controller nội bộ, webhook, test và controller đã
-comment toàn bộ không thuộc catalog ứng dụng. Tổng cộng: 39 controllers, 222
+comment toàn bộ không thuộc catalog ứng dụng. Tổng cộng: 39 controllers, 223
 endpoints được khai báo ở frontend.
 
 | Module | Controllers | Methods | Base URL env |
 | --- | ---: | ---: | --- |
 | Authentication | 4 | 24 | `VITE_AUTH_API_BASE_URL` |
 | Course Management | 12 | 77 | `VITE_COURSE_API_BASE_URL` |
-| Payment | 3 | 13 | `VITE_PAYMENT_API_BASE_URL` |
+| Payment | 3 | 14 | `VITE_PAYMENT_API_BASE_URL` |
 | System Management | 20 | 108 | `VITE_SYSTEM_API_BASE_URL` |
 
 Mỗi row dùng format `HTTP_VERB frontendMethod -> route`. Route được nối vào base
@@ -143,7 +143,7 @@ File: `src/entities/apis/course-module/course.api.ts`
 | Method | Endpoint | Ghi chú |
 | --- | --- | --- |
 | `create` | `POST /api/v2/Course` | Command |
-| `addToCart` | `POST /api/v2/Course/AddToCart/:courseId` | Invalidates enrollments |
+| `addToCart` | `POST /api/v2/Course/AddToCart/:courseId` | Invalidates enrollments. Course list reuses this for both the icon-only add-to-cart button (stays on list) and Buy now (redirects to `/cart?focus=course:<id>` so cart pre-selects only that course) |
 | `getActive` | `GET /api/v2/Course` | Active list |
 | `pagination` | `POST /api/v2/Course/Pagination` | General paging |
 | `instructorPagination` | `POST /api/v2/Course/InstructorCoursePagination` | Instructor list |
@@ -295,10 +295,12 @@ File: `src/entities/apis/payment-module/payment-order.api.ts`
 | Method | Endpoint | Ghi chú |
 | --- | --- | --- |
 | `create` | `POST /api/v2/PaymentOrder/create` | Invalidates order/enrollment dependencies |
+| `history` | `GET /api/v2/PaymentOrder/history?pageNumber=&pageSize=` | Danh sách đơn của user hiện tại, có bản chụp sản phẩm; page size 1–100 |
 | `getByCode` | `GET /api/v2/PaymentOrder/GetOrderByCode/:code` | Order detail |
-| `getStatus` | `GET /api/v2/PaymentOrder/GetPaymentOrderStatus/:code` | Poll 3 giây khi Pending |
+| `getStatus` | `GET /api/v2/PaymentOrder/GetPaymentOrderStatus/:code` | Chỉ chủ đơn được xem; poll 3 giây khi Pending |
 
 Companion: `paymentOrderQueryOptions`, `paymentOrderMutationOptions`.
+`history` trả `pageNumber`, `totalRecords`, `records` sau global envelope. Mỗi record gồm mã đơn, khoản tiền, trạng thái chuỗi, thời gian, `itemsComplete` và `items` (`itemType` 0 Course/1 Exam, `itemId`, `title`). `Pending` quá hạn được trả thành `Expired` để hiển thị; đơn cũ có thể thiếu sản phẩm và có `itemsComplete: false`.
 
 ### AdminReportController — `adminReportApi`
 
@@ -478,10 +480,14 @@ File: `src/entities/apis/system-module/user-notification.api.ts`
 | Method | Endpoint |
 | --- | --- |
 | `pagination` | `POST /api/v2/UserNotification/Pagination` |
+| `unreadCount` | `GET /api/v2/UserNotification/unread-count` |
 | `getById` | `GET /api/v2/UserNotification/:notificationId` |
 | `markAsRead` | `PUT /api/v2/UserNotification/read` |
+| `markAllAsRead` | `PUT /api/v2/UserNotification/read-all` — không có body, trả số mục đã cập nhật |
 
 Companion: `userNotificationQueryOptions`, `userNotificationMutationOptions`.
+Web client nhận `NotificationReceived` tại `{VITE_SYSTEM_API_BASE_URL}/hubs/notification`;
+chi tiết luồng hiển thị ở [Thông báo](./notifications.md).
 
 ## Endpoint exclusions đã xác nhận
 

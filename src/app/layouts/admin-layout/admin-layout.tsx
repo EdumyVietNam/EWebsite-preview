@@ -5,6 +5,7 @@ import { authApi } from "@/entities/apis/authen-module/auth.api";
 import { AppBreadcrumb } from "@/shared/components/breadcrumb/app-breadcrumb";
 import { Drawer } from "@/shared/components/drawer/drawer";
 import { LanguageSwitcher } from "@/shared/components/language/change-language/ui/language-switcher";
+import { NotificationBell } from "@/widgets/notifications/notification-bell";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
 import { useLogout } from "@/shared/hooks/use-logout";
@@ -267,6 +268,7 @@ export const AdminLayout = () => {
             <MenuAlt01Icon aria-hidden focusable={false} />
           </button>
           <div className={styles.headerActions}>
+            <NotificationBell />
             <LanguageSwitcher />
           </div>
         </header>

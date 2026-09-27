@@ -23,6 +23,7 @@ export const RouteTitleKey = {
   ProfileInformation: "profileInformation",
   ProfileCourses: "profileCourses",
   ProfileExams: "profileExams",
+  ProfilePayments: "profilePayments",
   ProfileInstructorApplication: "profileInstructorApplication",
   ProfileDocuments: "profileDocuments",
   Login: "login",
@@ -66,6 +67,7 @@ export const RouteTitleKey = {
   InstructorExamBuilder: "instructorExamBuilder",
   InstructorExamQuestion: "instructorExamQuestion",
   AdminExams: "adminExams",
+  AdminPaymentOrders: "adminPaymentOrders",
   NotFound: "notFound",
 } as const;
 

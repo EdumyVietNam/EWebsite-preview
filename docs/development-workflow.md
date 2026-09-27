@@ -14,6 +14,14 @@
 Lưu ý: convention hiện tại dùng factory camelCase như `courseQueryKeys`, không
 dùng constant `QUERY_KEYS.COURSES` viết tay.
 
+## Chỉ dẫn cho coding agent
+
+`.codex/AGENTS.md` là nguồn convention chung của dự án. `AGENTS.md` ở gốc
+repository hướng Codex và OpenCode đọc file này; `opencode.json` còn khai báo
+file đó trong `instructions` để OpenCode nạp trực tiếp. Khi đổi quy ước, cập nhật
+`.codex/AGENTS.md` và tài liệu liên quan trong `docs/` cùng thay đổi, tránh tạo
+một bản convention riêng cho từng công cụ.
+
 ## Chọn đúng layer
 
 | Nhu cầu                             | Vị trí                                                            |
@@ -114,7 +122,7 @@ như các options System Course/Exam hiện có.
 
 ## Quy trình thêm màn hình và protected route
 
-1. Tạo màn hình trong `pages/` của feature tương ứng.
+1. Tạo màn hình dưới nhóm chức năng tương ứng trong `src/features/`, với `_components/`, `hooks/` và `pages/`; đặt route page trong `pages/`.
 2. Lazy import page trong `src/app/router/config/route-components.ts`.
 3. Thêm `RouteTitleKey` và bản dịch `routes.*` vào cả hai locale.
 4. Thêm entry vào `appRoutes`; chọn `AppLayout`, `requireAuth` hoặc `policy`.
@@ -127,19 +135,21 @@ dẫn và ví dụ đầy đủ tại [Layout và route config](./layouts-and-ro
 
 ## Quy trình thêm feature
 
-Feature là một nhóm màn hình/chức năng có ý nghĩa với người dùng, không chỉ là
-component hiển thị. Cấu trúc màn hình chuẩn:
+Feature được nhóm theo chức năng có ý nghĩa với người dùng, không chỉ là
+component hiển thị. Mỗi màn hình mới dùng cấu trúc chuẩn:
 
 ```text
 src/features/<scope>/<group>/<screen>/
-├── pages/          # page component được router sử dụng
+├── _components/    # component chỉ dùng trong màn hình hiện tại
 ├── hooks/          # custom hook và orchestration của màn hình
-└── _components/    # component chỉ dùng trong màn hình hiện tại
+└── pages/          # page component được router sử dụng
 ```
 
 Feature ngắn như authentication có thể dùng `src/features/auth/login/`. Schema
 của màn hình được khai báo trực tiếp trong page; utility dùng lại đặt tại
 `shared/utils`. Router lazy import trực tiếp file trong `pages/`.
+Không đặt component/hook riêng màn hình trong `pages/` hoặc ở cấp nhóm chức năng;
+chỉ đưa lên cấp nhóm khi được nhiều màn hình trong nhóm dùng chung.
 
 Không tạo `index.ts` chỉ để re-export cho màn hình hoặc thư mục con.
 

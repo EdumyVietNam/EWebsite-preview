@@ -1,5 +1,7 @@
 import { useState, type CSSProperties } from "react";
+import { ApiError } from "@/shared/api/api-error";
 import { AppBreadcrumb } from "@/shared/components/breadcrumb/app-breadcrumb";
+import { ApiErrorState } from "@/shared/components/api-error-state/api-error-state";
 import { Button } from "@/shared/components/button/button";
 import { AppCheckbox } from "@/shared/components/checkbox/app-checkbox";
 import { AppDatePicker } from "@/shared/components/date-picker/app-date-picker";
@@ -108,6 +110,7 @@ const TypographyPage = () => {
   const [legacySwitchChecked, setLegacySwitchChecked] = useState(true);
   const [radioValue, setRadioValue] = useState("student");
   const [paginationPage, setPaginationPage] = useState(2);
+  const [previewRetrying, setPreviewRetrying] = useState(false);
 
   const tableColumns: TableProps<PreviewRow>["columns"] = [
     { title: t("demo.component"), dataIndex: "component", key: "component" },
@@ -392,6 +395,31 @@ const TypographyPage = () => {
             </div>
           </div>
           <div className={styles.componentStack}>
+            <article className={styles.componentPanel}>
+              <div className={styles.previewHeader}>
+                <h3>ApiErrorState</h3>
+                <code>query feedback · retry</code>
+              </div>
+              <div className={styles.errorStatePreview}>
+                <ApiErrorState
+                  onRetry={() => setPreviewRetrying(true)}
+                  isRetrying={previewRetrying}
+                />
+                <Button onClick={() => setPreviewRetrying(false)}>
+                  {t("demo.reset")}
+                </Button>
+                <ApiErrorState
+                  compact
+                  error={new ApiError({
+                    kind: "network",
+                    message: t("demo.apiErrorDescription"),
+                    requestId: "DEMO-123",
+                  })}
+                  onRetry={() => setPreviewRetrying(true)}
+                  isRetrying={previewRetrying}
+                />
+              </div>
+            </article>
             <article className={styles.componentPanel}>
               <div className={styles.previewHeader}>
                 <h3>AppBreadcrumb</h3>

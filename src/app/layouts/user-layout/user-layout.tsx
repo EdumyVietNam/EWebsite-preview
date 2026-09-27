@@ -9,12 +9,12 @@ import { Button } from "@/shared/components/button/button";
 import { Drawer } from "@/shared/components/drawer/drawer";
 import { AppInput } from "@/shared/components/input/app-input";
 import { LanguageSwitcher } from "@/shared/components/language/change-language/ui/language-switcher";
+import { NotificationBell } from "@/widgets/notifications/notification-bell";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
 import { useLogout } from "@/shared/hooks/use-logout";
 import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import {
-  BellIcon,
   ChevronDownIcon,
   LogOutIcon,
   MailIcon,
@@ -167,13 +167,9 @@ export const UserLayout = () => {
                 href={buildPath("/cart")}
                 icon={<ShoppingCart01Icon aria-hidden focusable={false} />}
               />
-              <Button
-                appearance="icon"
-                aria-label={t("public.notifications")}
-                disabled
-                icon={<BellIcon aria-hidden focusable={false} />}
-                title={t("public.comingSoon")}
-              />
+            </div>
+            <div className={styles.notificationAction}>
+              <NotificationBell />
             </div>
 
             <div className={styles.desktopLanguage}>

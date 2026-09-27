@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Alert, Empty, Skeleton } from "antd";
+import { Empty, Skeleton } from "antd";
 import { useLocation } from "react-router-dom";
 import {
   courseMutationOptions,
@@ -9,6 +9,7 @@ import {
 import type { CourseResponse } from "@/entities/viewmodels/course-response";
 import { getApiError } from "@/shared/api/api-error";
 import { Button } from "@/shared/components/button/button";
+import { ApiErrorState } from "@/shared/components/api-error-state/api-error-state";
 import { Dialog } from "@/shared/components/dialog/dialog";
 import { AppInput } from "@/shared/components/input/app-input";
 import { AppPagination } from "@/shared/components/pagination/app-pagination";
@@ -114,19 +115,6 @@ const InstructorCoursesPage = () => {
         />
         <span>{t("list.total", { count: query.data?.totalRecords ?? 0 })}</span>
       </div>
-      {query.isError && (
-        <Alert
-          showIcon
-          type="error"
-          action={
-            <Button onClick={() => query.refetch()}>
-              {t("common.retry")}
-            </Button>
-          }
-          description={getApiError(query.error).message}
-          message={t("list.loadError")}
-        />
-      )}
       {query.isLoading ? (
         <div className={styles.grid}>
           {[1, 2, 3].map((item) => (
@@ -135,6 +123,8 @@ const InstructorCoursesPage = () => {
             </div>
           ))}
         </div>
+      ) : query.isError ? (
+        <ApiErrorState title={t("list.loadError")} error={query.error} isRetrying={query.isFetching} onRetry={() => void query.refetch()} />
       ) : records.length === 0 ? (
         <div className={styles.empty}>
           <Empty description={t("list.empty")} />
@@ -155,12 +145,14 @@ const InstructorCoursesPage = () => {
           ))}
         </div>
       )}
-      <AppPagination
-        current={page}
-        pageSize={PAGE_SIZE}
-        total={query.data?.totalRecords ?? 0}
-        onChange={setPage}
-      />
+      {!query.isError && (
+        <AppPagination
+          current={page}
+          pageSize={PAGE_SIZE}
+          total={query.data?.totalRecords ?? 0}
+          onChange={setPage}
+        />
+      )}
       <Dialog
         open={Boolean(deleteTarget)}
         title={t("list.deleteTitle")}

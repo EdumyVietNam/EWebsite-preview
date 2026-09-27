@@ -1,0 +1,23 @@
+@use '@/app/styles/variables' as *;
+
+.count { margin: 0 0 1rem; color: $color-text-secondary; font-size: .875rem; }
+.list { display: grid; gap: 1rem; min-width: 0; margin-bottom: 1.5rem; }
+.card, .state { min-width: 0; border: 1px solid $color-border-default; border-radius: 1rem; background: $color-surface-card; }
+.card { padding: 1.25rem; }
+.state { display: grid; justify-items: center; gap: 1rem; padding: 2rem; text-align: center; color: $color-text-secondary; }
+.cardHeader { display: flex; align-items: start; justify-content: space-between; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid $color-border-light; }
+.orderIdentity { min-width: 0; h2 { overflow-wrap: anywhere; margin: 0 0 .35rem; color: $color-text-primary; font-size: 1rem; } p { margin: 0; color: $color-text-tertiary; font-size: .8rem; } }
+.status { flex: none; padding: .3rem .7rem; border-radius: 99px; font-size: .75rem; font-weight: 700; }
+.Pending { color: $color-warning-700; background: $color-warning-50; }
+.Paid { color: $color-success-700; background: $color-success-50; }
+.Failed, .Cancelled { color: $color-error-700; background: $color-error-50; }
+.Expired, .Unknown { color: $color-text-secondary; background: $color-neutral-100; }
+.cardBody { display: grid; grid-template-columns: minmax(0, 1fr) minmax(13rem, 17rem); gap: 1.5rem; padding-top: 1rem; }
+.products { min-width: 0; h3 { margin: 0 0 .75rem; font-size: .875rem; color: $color-text-primary; } ul { display: grid; gap: .65rem; margin: 0; padding: 0; list-style: none; } li { display: flex; align-items: baseline; gap: .6rem; min-width: 0; color: $color-text-primary; font-size: .875rem; overflow-wrap: anywhere; } }
+.itemType { flex: none; color: $color-text-tertiary; font-size: .75rem; }
+.missing { margin: .75rem 0 0; color: $color-text-tertiary; font-size: .8rem; }
+.summary { min-width: 0; dl { display: grid; gap: .5rem; margin: 0; } dl > div { display: flex; justify-content: space-between; gap: .75rem; font-size: .875rem; } dt { color: $color-text-secondary; } dd { margin: 0; color: $color-text-primary; font-weight: 600; white-space: nowrap; } .total { padding-top: .6rem; border-top: 1px solid $color-border-light; font-weight: 700; } .total dt, .total dd { color: $color-text-primary; } }
+.paidAt { margin: .75rem 0 0; color: $color-text-tertiary; font-size: .8rem; }
+.summary :global(a) { margin-top: .85rem; }
+@media (max-width: 680px) { .cardBody { grid-template-columns: minmax(0, 1fr); gap: 1rem; } .card { padding: 1rem; } }
+@media (max-width: 400px) { .products li { display: grid; gap: .15rem; } }

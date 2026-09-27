@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { Alert, Empty, Skeleton, Tag } from 'antd'
+import { Empty, Skeleton, Tag } from 'antd'
 import { useLocation } from 'react-router-dom'
 import { examApi } from '@/entities/apis/course-module/exam.api'
 import { examQueryOptions } from '@/entities/queries/course-module/exam.query'
 import type { ExamResponse } from '@/entities/viewmodels/exam-response'
 import { getApiError } from '@/shared/api/api-error'
 import { Button } from '@/shared/components/button/button'
+import { ApiErrorState } from '@/shared/components/api-error-state/api-error-state'
 import { Dialog } from '@/shared/components/dialog/dialog'
 import { AppInput } from '@/shared/components/input/app-input'
 import { AppPagination } from '@/shared/components/pagination/app-pagination'
@@ -61,8 +62,8 @@ const InstructorExamsPage = () => {
       <AppInput allowClear prefix={<SearchMagnifyingGlassIcon />} placeholder={t('list.search')} value={search} onChange={(event) => setSearch(event.target.value)} />
       <span>{t('list.total', { count: query.data?.totalRecords ?? 0 })}</span>
     </div>
-    {query.isError && <Alert showIcon type="error" message={t('common.loadError')} description={getApiError(query.error).message} />}
     {query.isLoading ? <div className={styles.grid}>{[1, 2, 3].map((item) => <div className={styles.card} key={item}><Skeleton active /></div>)}</div>
+      : query.isError ? <ApiErrorState title={t('common.loadError')} error={query.error} isRetrying={query.isFetching} onRetry={() => void query.refetch()} />
       : records.length === 0 ? <div className={styles.empty}><Empty description={t('list.empty')} /></div>
       : <div className={styles.grid}>{records.map((exam) => <article className={styles.card} key={exam.id}>
         <div className={styles.cover}>{exam.thumbnailUrl ? <img alt="" src={exam.thumbnailUrl} /> : <span>EDUMY EXAM</span>}<Tag color={exam.businessStatus === BusinessStatus.Published ? 'success' : exam.businessStatus === BusinessStatus.PendingReview ? 'processing' : 'default'}>{statusLabel(exam.businessStatus)}</Tag></div>
@@ -76,7 +77,7 @@ const InstructorExamsPage = () => {
           {exam.businessStatus === BusinessStatus.Draft && exam.status === GeneralStatus.Active && <Button danger icon={<TrashEmptyIcon />} onClick={() => setDeleteTarget(exam)}>{t('list.delete')}</Button>}</div>
         </div>
       </article>)}</div>}
-    <AppPagination current={page} pageSize={PAGE_SIZE} total={query.data?.totalRecords ?? 0} onChange={setPage} />
+    {!query.isError && <AppPagination current={page} pageSize={PAGE_SIZE} total={query.data?.totalRecords ?? 0} onChange={setPage} />}
     <Dialog open={deleteTarget != null} title={t('list.deleteTitle')} okText={t('list.delete')} okButtonProps={{ danger: true, loading: remove.isPending }} onCancel={() => setDeleteTarget(null)} onOk={() => deleteTarget && remove.mutate(deleteTarget.id)}>{t('list.deleteDescription', { title: deleteTarget?.title ?? '' })}</Dialog>
   </section>
 }

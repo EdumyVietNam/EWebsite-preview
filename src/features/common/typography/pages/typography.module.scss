@@ -151,6 +151,15 @@
   gap: 1.25rem;
 }
 
+.errorStatePreview {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+
+  > :first-child,
+  > :last-child { width: 100%; }
+}
+
 .tokenPanel,
 .componentPanel,
 .typePanel {

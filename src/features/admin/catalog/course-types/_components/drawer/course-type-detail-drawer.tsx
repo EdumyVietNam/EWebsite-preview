@@ -1,8 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
-import { Alert, Skeleton } from "antd";
+import { Skeleton } from "antd";
 import { catCourseTypeQueryOptions } from "@/entities/queries/system-module/cat-course-type.query";
 import type { CourseTypeResponse } from "@/entities/viewmodels/course-type-response";
 import { Button } from "@/shared/components/button/button";
+import { ApiErrorState } from "@/shared/components/api-error-state/api-error-state";
 import { Drawer } from "@/shared/components/drawer/drawer";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
@@ -39,10 +40,7 @@ export const CourseTypeDetailDrawer = ({
       {detailQuery.isPending ? (
         <Skeleton active paragraph={{ rows: 5 }} />
       ) : detailQuery.isError ? (
-        <div className={styles.errorState}>
-          <Alert message={t("detailError")} showIcon type="error" />
-          <Button onClick={() => void detailQuery.refetch()}>{t("retry")}</Button>
-        </div>
+        <ApiErrorState compact title={t("detailError")} error={detailQuery.error} isRetrying={detailQuery.isFetching} onRetry={() => void detailQuery.refetch()} />
       ) : detail ? (
         <div className={styles.detail}>
           <p>{t("detailDescription")}</p>

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Alert, Skeleton } from "antd";
+import { Skeleton } from "antd";
 import { Link, Navigate } from "react-router-dom";
 import { catInstructorApplicationRequirementQueryOptions } from "@/entities/queries/system-module/cat-instructor-application-requirement.query";
 import {
@@ -13,6 +13,7 @@ import { getApiError } from "@/shared/api/api-error";
 import { AuthRole } from "@/shared/auth/types";
 import { hasRole } from "@/shared/auth/authorization";
 import { Button } from "@/shared/components/button/button";
+import { ApiErrorState } from "@/shared/components/api-error-state/api-error-state";
 import { Dialog } from "@/shared/components/dialog/dialog";
 import { GeneralStatus } from "@/shared/constants";
 import { SP_CONSTANT } from "@/shared/constants/localize";
@@ -170,6 +171,18 @@ const ProfileInstructorApplicationPage = () => {
             {t("viewDocuments")}
           </Link>
         </div>
+        {(documentsQuery.isError || requirementsQuery.isError) && (
+          <ApiErrorState
+            compact
+            title={t("documentsUnknown")}
+            error={documentsQuery.error ?? requirementsQuery.error}
+            isRetrying={documentsQuery.isFetching || requirementsQuery.isFetching}
+            onRetry={() => {
+              if (documentsQuery.isError) void documentsQuery.refetch();
+              if (requirementsQuery.isError) void requirementsQuery.refetch();
+            }}
+          />
+        )}
         <p className={styles.advisory}>{t("checkNote")}</p>
       </section>
 
@@ -190,12 +203,7 @@ const ProfileInstructorApplicationPage = () => {
         {requestsQuery.isPending ? (
           <Skeleton active paragraph={{ rows: 2 }} />
         ) : requestsQuery.isError ? (
-          <div className={styles.queryError}>
-            <Alert message={t("statusError")} showIcon type="error" />
-            <Button onClick={() => void requestsQuery.refetch()}>
-              {t("retry")}
-            </Button>
-          </div>
+          <ApiErrorState compact title={t("statusError")} error={requestsQuery.error} isRetrying={requestsQuery.isFetching} onRetry={() => void requestsQuery.refetch()} />
         ) : (
           <>
             {hasOpenRequest && (

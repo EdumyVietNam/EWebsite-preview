@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { Alert, Segmented, Skeleton } from 'antd'
+import { Segmented, Skeleton } from 'antd'
 import { useParams } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
@@ -10,6 +10,7 @@ import type { QuestionResponse } from '@/entities/viewmodels/question-response'
 import { getApiError } from '@/shared/api/api-error'
 import { courseQueryKeys } from '@/shared/api/query-keys/course-query-keys'
 import { Button } from '@/shared/components/button/button'
+import { ApiErrorState } from '@/shared/components/api-error-state/api-error-state'
 import { AppInput } from '@/shared/components/input/app-input'
 import { AppRadio } from '@/shared/components/radio/app-radio'
 import { SP_CONSTANT } from '@/shared/constants/localize'
@@ -74,7 +75,7 @@ const InstructorExamQuestionPage = () => {
   const { t } = useTranslationCustom({ keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.instructorExams })
   const question = useQuery(questionQueryOptions.getById(questionId))
   if (questionId > 0 && question.isLoading) return <Skeleton active />
-  if (questionId > 0 && (question.isError || !question.data)) return <Alert showIcon type="error" message={t('common.loadError')} description={question.error ? getApiError(question.error).message : t('common.notFound')} />
+  if (questionId > 0 && (question.isError || !question.data)) return <ApiErrorState title={t('common.loadError')} description={question.error ? undefined : t('common.notFound')} error={question.error} isRetrying={question.isFetching} onRetry={() => void question.refetch()} />
   return <QuestionEditor examId={examId} questionId={questionId} source={question.data} />
 }
 

@@ -9,6 +9,7 @@ import { catExamCategoryQueryOptions } from '@/entities/queries/system-module/ca
 import { getApiError } from '@/shared/api/api-error'
 import { courseQueryKeys } from '@/shared/api/query-keys/course-query-keys'
 import { Button } from '@/shared/components/button/button'
+import { ApiErrorState } from '@/shared/components/api-error-state/api-error-state'
 import { Dialog } from '@/shared/components/dialog/dialog'
 import { AppInput } from '@/shared/components/input/app-input'
 import { AppInputNumber } from '@/shared/components/input-number/app-input-number'
@@ -146,7 +147,7 @@ const InstructorExamBuilderPage = () => {
   const importBusy = importWord.isPending || importExcel.isPending || importJob.isTracking
 
   if (detail.isLoading) return <Skeleton active />
-  if (detail.isError || !exam) return <Alert showIcon type="error" message={t('common.loadError')} description={detail.error ? getApiError(detail.error).message : t('common.notFound')} />
+  if (detail.isError || !exam) return <ApiErrorState title={t('common.loadError')} description={detail.error ? undefined : t('common.notFound')} error={detail.error} isRetrying={detail.isFetching} onRetry={() => void detail.refetch()} />
 
   return <section className={styles.page}>
     <button className={styles.back} type="button" onClick={() => navigate(buildPath('/instructor-panel/exams'))}>← {t('common.back')}</button>
@@ -159,7 +160,7 @@ const InstructorExamBuilderPage = () => {
           <Form.Item label={t('fields.title')} name="title" rules={[{ required: true }]}><AppInput placeholder={t('placeholders.title')} /></Form.Item>
           <Form.Item label={t('fields.description')} name="description" rules={[{ required: true }]}><AppInput.TextArea autoSize={{ minRows: 4, maxRows: 8 }} placeholder={t('placeholders.description')} /></Form.Item>
           <div className={styles.threeColumns}><Form.Item label={t('fields.category')} name="examCategoryId"><AppSelect placeholder={t('placeholders.category')} options={(categories.data ?? []).map((item) => ({ label: item.name, value: item.id }))} /></Form.Item><Form.Item label={t('fields.duration')} name="durationMinutes"><AppInputNumber min={1} placeholder={t('placeholders.duration')} /></Form.Item><Form.Item label={t('fields.questionsPerAttempt')} name="questionsPerAttempt"><AppInputNumber min={1} precision={0} placeholder={t('placeholders.questionsPerAttempt')} /></Form.Item></div>
-          <div className={styles.threeColumns}><Form.Item label={t('fields.price')} name="price"><AppInputNumber min={0} /></Form.Item><Form.Item label={t('fields.promotionPrice')} name="promotionPrice"><AppInputNumber min={0} /></Form.Item><Form.Item label={t('fields.passingScore')} name="passingScore"><AppInputNumber min={0} max={10} /></Form.Item></div>
+          <div className={styles.threeColumns}><Form.Item label={t('fields.price')} name="price"><AppInputNumber min={0} /></Form.Item><Form.Item dependencies={['price']} label={t('fields.promotionPrice')} name="promotionPrice" rules={[({ getFieldValue }) => ({ validator(_, value) { if (value == null) return Promise.resolve(); const price = Number(getFieldValue('price')); if (typeof value === 'number' && value >= 0 && Number.isFinite(price) && value < price) return Promise.resolve(); return Promise.reject(new Error(t('validation.promotionInvalid'))); } })]}><AppInputNumber min={0} /></Form.Item><Form.Item label={t('fields.passingScore')} name="passingScore"><AppInputNumber min={0} max={10} /></Form.Item></div>
           {editable && <div className={styles.formActions}><Button appearance="primary" className={styles.primaryButton} htmlType="submit" loading={update.isPending}>{t('common.save')}</Button></div>}
         </Form>
         <ExamQuestionBank key={id} editable={editable} examId={id} />

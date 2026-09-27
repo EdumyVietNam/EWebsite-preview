@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Alert, Skeleton } from "antd";
+import { Skeleton } from "antd";
 import { examQueryOptions } from "@/entities/queries/course-module/exam.query";
 import { type ExamResponse } from "@/entities/viewmodels/exam-response";
 import { Button } from "@/shared/components/button/button";
+import { ApiErrorState } from "@/shared/components/api-error-state/api-error-state";
 import { AppInput } from "@/shared/components/input/app-input";
 import { AppPagination } from "@/shared/components/pagination/app-pagination";
 import { ExamType } from "@/shared/constants";
@@ -72,7 +73,7 @@ const ExamsPage = () => {
   const [page, setPage] = useState(PAGINATION_CONFIG.initialPage);
   const [searchInput, setSearchInput] = useState("");
   const [keyword, setKeyword] = useState("");
-  const { data, isPending, isError, refetch } = useQuery(
+  const { data, isPending, isError, isFetching, error, refetch } = useQuery(
     examQueryOptions.pagination({
       pageNumber: page,
       pageSize: PAGE_SIZE,
@@ -229,12 +230,7 @@ const ExamsPage = () => {
             ))}
           </div>
         ) : isError ? (
-          <div className={styles.state}>
-            <Alert message={t("error")} showIcon type="error" />
-            <Button appearance="primary" onClick={() => void refetch()}>
-              {t("retry")}
-            </Button>
-          </div>
+          <ApiErrorState title={t("error")} error={error} isRetrying={isFetching} onRetry={() => void refetch()} />
         ) : exams.length === 0 ? (
           <div className={styles.empty} role="status">
             <span className={styles.emptyIcon}>

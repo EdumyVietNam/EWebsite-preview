@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Alert, Descriptions, Empty, Form, Skeleton, Tag } from "antd";
+import { Descriptions, Empty, Form, Skeleton, Tag } from "antd";
 import type { CourseResponse } from "@/entities/viewmodels/course-response";
 import { courseApi } from "@/entities/apis/course-module/course.api";
 import { getApiError } from "@/shared/api/api-error";
 import { Button } from "@/shared/components/button/button";
+import { ApiErrorState } from "@/shared/components/api-error-state/api-error-state";
 import { Dialog } from "@/shared/components/dialog/dialog";
 import { AppInput } from "@/shared/components/input/app-input";
 import { AppPagination } from "@/shared/components/pagination/app-pagination";
@@ -142,19 +143,13 @@ const AdminCoursesPage = () => {
           }))}
         />
       </div>
-      {list.isError && (
-        <Alert
-          showIcon
-          type="error"
-          message={t("loadError")}
-          description={getApiError(list.error).message}
-        />
-      )}
       {list.isLoading ? (
         <div className={styles.list}>
           <Skeleton active />
           <Skeleton active />
         </div>
+      ) : list.isError ? (
+        <ApiErrorState title={t("loadError")} error={list.error} isRetrying={list.isFetching} onRetry={() => void list.refetch()} />
       ) : records.length === 0 ? (
         <div className={styles.empty}>
           <Empty description={t("empty")} />
@@ -203,12 +198,14 @@ const AdminCoursesPage = () => {
           ))}
         </div>
       )}
-      <AppPagination
-        current={page}
-        pageSize={PAGE_SIZE}
-        total={list.data?.totalRecords ?? 0}
-        onChange={setPage}
-      />
+      {!list.isError && (
+        <AppPagination
+          current={page}
+          pageSize={PAGE_SIZE}
+          total={list.data?.totalRecords ?? 0}
+          onChange={setPage}
+        />
+      )}
       <Dialog
         width={860}
         footer={null}
@@ -219,8 +216,12 @@ const AdminCoursesPage = () => {
           setRejecting(false);
         }}
       >
-        {detail.isLoading || !course ? (
+        {detail.isLoading ? (
           <Skeleton active />
+        ) : detail.isError ? (
+          <ApiErrorState compact error={detail.error} isRetrying={detail.isFetching} onRetry={() => void detail.refetch()} />
+        ) : !course ? (
+          <ApiErrorState compact isRetrying={detail.isFetching} onRetry={() => void detail.refetch()} />
         ) : (
           <div className={styles.review}>
             <div className={styles.reviewHero}>

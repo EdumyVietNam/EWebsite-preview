@@ -46,6 +46,7 @@ export const systemQueryKeys = {
     [...systemRootKey, "instructor-requests", "my", "grouped"] as const,
 
   notifications: () => [...systemRootKey, "notifications"] as const,
+  notificationUnreadCount: () => [...systemRootKey, "notifications", "unread-count"] as const,
   notificationLists: () => [...systemRootKey, "notifications", "list"] as const,
   notificationList: (params: Readonly<PagingRequest>) =>
     [...systemRootKey, "notifications", "list", params] as const,

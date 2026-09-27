@@ -4,6 +4,7 @@ import { Avatar, Grid } from "antd";
 import { Drawer } from "@/shared/components/drawer/drawer";
 import { AppBreadcrumb } from "@/shared/components/breadcrumb/app-breadcrumb";
 import { LanguageSwitcher } from "@/shared/components/language/change-language/ui/language-switcher";
+import { NotificationBell } from "@/widgets/notifications/notification-bell";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
 import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
@@ -260,6 +261,7 @@ export const InstructorLayout = () => {
             <MenuAlt01Icon aria-hidden focusable={false} />
           </button>
           <div className={styles.headerActions}>
+            <NotificationBell />
             <LanguageSwitcher />
           </div>
         </header>

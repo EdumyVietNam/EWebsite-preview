@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Alert, Dropdown, Skeleton } from "antd";
+import { Dropdown, Skeleton } from "antd";
 import { CatalogDeleteDialog } from "@/features/admin/catalog/_components/dialog/catalog-delete-dialog";
 import { getApiError } from "@/shared/api/api-error";
 import { Button } from "@/shared/components/button/button";
+import { ApiErrorState } from "@/shared/components/api-error-state/api-error-state";
 import { Drawer } from "@/shared/components/drawer/drawer";
 import { AppInput } from "@/shared/components/input/app-input";
 import { AppPagination } from "@/shared/components/pagination/app-pagination";
@@ -280,12 +281,7 @@ export const CatalogManagementPage = <T extends CatalogEntry>({
           </div>
         </div>
         {listQuery.isError && (
-          <div className={styles.errorState}>
-            <Alert message={t("loadError")} showIcon type="error" />
-            <Button onClick={() => void listQuery.refetch()}>
-              {t("retry")}
-            </Button>
-          </div>
+          <ApiErrorState compact title={t("loadError")} error={listQuery.error} isRetrying={listQuery.isFetching} onRetry={() => void listQuery.refetch()} />
         )}
         <div className={styles.tableFrame}>
           <Table<T>
@@ -313,12 +309,7 @@ export const CatalogManagementPage = <T extends CatalogEntry>({
         {detailQuery.isPending ? (
           <Skeleton active paragraph={{ rows: 5 }} />
         ) : detailQuery.isError ? (
-          <div className={styles.errorState}>
-            <Alert message={t("detailError")} showIcon type="error" />
-            <Button onClick={() => void detailQuery.refetch()}>
-              {t("retry")}
-            </Button>
-          </div>
+          <ApiErrorState compact title={t("detailError")} error={detailQuery.error} isRetrying={detailQuery.isFetching} onRetry={() => void detailQuery.refetch()} />
         ) : (
           detail && (
             <div className={styles.detail}>

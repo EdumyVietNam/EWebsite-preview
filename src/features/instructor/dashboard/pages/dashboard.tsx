@@ -1,7 +1,8 @@
 import { useMemo, useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { Alert, Avatar, Empty, Rate, Skeleton } from "antd";
+import { Avatar, Descriptions, Empty, Rate, Skeleton } from "antd";
+import { paymentOrderQueryOptions } from "@/entities/queries/payment-module/payment-order.query";
 import {
   SystemDashboardPeriod,
   type SystemDashboardPeriod as DashboardPeriod,
@@ -11,7 +12,9 @@ import type {
   InstructorDashboardContentResponse,
   InstructorDashboardEnrollmentResponse,
 } from "@/entities/viewmodels/system-dashboard-response";
+import { ApiErrorState } from "@/shared/components/api-error-state/api-error-state";
 import { Button } from "@/shared/components/button/button";
+import { Drawer } from "@/shared/components/drawer/drawer";
 import {
   MetricCard,
   type MetricCardItem,
@@ -52,6 +55,8 @@ const TeachingDashboardPage = () => {
   const { t } = useTranslationCustom({
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.instructorDashboard,
   });
+  const { t: orderT } = useTranslationCustom({ keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.adminPaymentOrders });
+  const [selectedOrderId, setSelectedOrderId] = useState(0);
   const { buildPath, language } = useLocaleRouter();
   const currentUser = useAuthStore((state) => state.currentUser);
   const [period, setPeriod] = useState<DashboardPeriod>(
@@ -60,6 +65,10 @@ const TeachingDashboardPage = () => {
   const dashboardQuery = useQuery(
     systemDashboardQueryOptions.instructorOverview({ period }),
   );
+  const selectedOrder = useQuery({
+    ...paymentOrderQueryOptions.instructorOrderDetail(selectedOrderId),
+    enabled: selectedOrderId > 0,
+  });
   const dashboard = dashboardQuery.data;
   const displayName =
     currentUser?.fullName?.trim() ||
@@ -96,15 +105,7 @@ const TeachingDashboardPage = () => {
 
   if (dashboardQuery.isError || !dashboard) {
     return (
-      <Alert
-        action={
-          <Button onClick={() => dashboardQuery.refetch()}>{t("retry")}</Button>
-        }
-        description={t("loadErrorDescription")}
-        message={t("loadError")}
-        showIcon
-        type="error"
-      />
+      <ApiErrorState title={t("loadError")} description={t("loadErrorDescription")} error={dashboardQuery.error} isRetrying={dashboardQuery.isFetching} onRetry={() => void dashboardQuery.refetch()} />
     );
   }
 
@@ -209,6 +210,13 @@ const TeachingDashboardPage = () => {
       width: 150,
       render: (value: string) =>
         formatDate(value, language, { dateStyle: "medium" }),
+    },
+    {
+      title: orderT("columns.action"),
+      key: "order",
+      render: (_, item) => item.paymentOrderId ? (
+        <Button type="link" onClick={() => { if (item.paymentOrderId) setSelectedOrderId(item.paymentOrderId); }}>{orderT("viewDetail")}</Button>
+      ) : "—",
     },
   ];
 
@@ -350,7 +358,7 @@ const TeachingDashboardPage = () => {
                 rowKey={(item) =>
                   `${item.contentType}-${item.contentId}-${item.studentId}`
                 }
-                scroll={{ x: 660 }}
+                scroll={{ x: 760 }}
                 size="small"
               />
             ) : (
@@ -489,6 +497,24 @@ const TeachingDashboardPage = () => {
           />
         )}
       </section>
+
+      <Drawer open={selectedOrderId > 0} onClose={() => setSelectedOrderId(0)} title={orderT("detailTitle")} width="min(36rem, 100vw)">
+        {selectedOrder.isPending ? <Skeleton active paragraph={{ rows: 6 }} /> : selectedOrder.isError ? (
+          <ApiErrorState title={orderT("loadError")} error={selectedOrder.error} isRetrying={selectedOrder.isFetching} onRetry={() => void selectedOrder.refetch()} />
+        ) : selectedOrder.data ? (
+          <div className={styles.orderDetail}>
+            <h2>{selectedOrder.data.paymentCode}</h2>
+            <Descriptions bordered size="small" column={1}>
+              <Descriptions.Item label={orderT("columns.status")}>{orderT(`statuses.${selectedOrder.data.orderStatus}`)}</Descriptions.Item>
+              <Descriptions.Item label={orderT("fields.buyer")}>{selectedOrder.data.buyerName || orderT("unknown")}</Descriptions.Item>
+              <Descriptions.Item label={orderT("fields.created")}>{formatDate(selectedOrder.data.createdAt, language, { dateStyle: "medium", timeStyle: "short" })}</Descriptions.Item>
+              <Descriptions.Item label={orderT("fields.paid")}>{selectedOrder.data.paidAt ? formatDate(selectedOrder.data.paidAt, language, { dateStyle: "medium", timeStyle: "short" }) : orderT("notAvailable")}</Descriptions.Item>
+            </Descriptions>
+            <h3>{orderT("products")}</h3>
+            <ul>{selectedOrder.data.items.map((item) => <li key={`${item.itemType}-${item.itemId}`}><span>{orderT(item.itemType === 0 ? "course" : "exam")}: {item.title}</span><strong>{item.unitPrice === null ? orderT("legacyPrice") : formatCurrency(item.unitPrice, language)}</strong></li>)}</ul>
+          </div>
+        ) : null}
+      </Drawer>
 
       <footer className={styles.scopeNote}>
         <CircleCheckIcon aria-hidden focusable={false} />

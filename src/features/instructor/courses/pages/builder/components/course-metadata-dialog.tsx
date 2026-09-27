@@ -11,6 +11,10 @@ import { BusinessStatus } from "@/shared/constants";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import { buildSubjectCategoryOptions } from "../../../hooks/course-catalog-options";
+import {
+  MIN_COURSE_PRICE,
+  validateCoursePromotion,
+} from "../../../hooks/course-pricing";
 import type { CourseMetadataFormValues } from "../types";
 import styles from "../course-builder.module.scss";
 
@@ -152,17 +156,45 @@ export const CourseMetadataDialog = ({
           <Form.Item
             label={t("builder.metadataDialog.price")}
             name="price"
-            rules={[{ required: true }, { type: "number", min: 1000 }]}
+            rules={[
+              { required: true },
+              {
+                type: "number",
+                min: MIN_COURSE_PRICE,
+                message: t("create.fields.priceMin"),
+              },
+            ]}
           >
             <AppInputNumber
-              min={1000}
               step={1000}
               placeholder={t("builder.metadataDialog.pricePlaceholder")}
             />
           </Form.Item>
           <Form.Item
+            dependencies={["price"]}
             label={t("builder.metadataDialog.promotionPrice")}
             name="promotionPrice"
+            rules={[
+              ({ getFieldValue }) => ({
+                validator(_, value) {
+                  const error = validateCoursePromotion(
+                    getFieldValue("price"),
+                    value,
+                  );
+                  if (error === "notAllowed") {
+                    return Promise.reject(
+                      new Error(t("create.fields.promotionNotAllowed")),
+                    );
+                  }
+                  if (error === "invalid") {
+                    return Promise.reject(
+                      new Error(t("create.fields.promotionInvalid")),
+                    );
+                  }
+                  return Promise.resolve();
+                },
+              }),
+            ]}
           >
             <AppInputNumber
               min={0}

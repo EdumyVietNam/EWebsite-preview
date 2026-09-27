@@ -13,6 +13,7 @@ import { catCourseTypeQueryOptions } from "@/entities/queries/system-module/cat-
 import { catSubjectCategoryQueryOptions } from "@/entities/queries/system-module/cat-subject-category.query";
 import { catTagQueryOptions } from "@/entities/queries/system-module/cat-tag.query";
 import { getApiError } from "@/shared/api/api-error";
+import { ApiErrorState } from "@/shared/components/api-error-state/api-error-state";
 import { courseQueryKeys } from "@/shared/api/query-keys/course-query-keys";
 import { BusinessStatus, GeneralStatus } from "@/shared/constants";
 import { SP_CONSTANT } from "@/shared/constants/localize";
@@ -208,14 +209,7 @@ const InstructorCourseBuilderPage = () => {
     return <div className={styles.loading}>{t("builder.loading")}</div>;
   if (query.isError || !query.data)
     return (
-      <Alert
-        showIcon
-        type="error"
-        message={t("builder.loadError")}
-        description={
-          query.error ? getApiError(query.error).message : t("builder.notFound")
-        }
-      />
+      <ApiErrorState title={t("builder.loadError")} description={query.error ? undefined : t("builder.notFound")} error={query.error} isRetrying={query.isFetching} onRetry={() => void query.refetch()} />
     );
   const course = query.data;
   const editable =

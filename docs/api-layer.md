@@ -97,9 +97,7 @@ Rules:
 url: buildEndpoint(`${path}/:id`, { id });
 
 // Query string
-params: {
-  (userId, voucherCode);
-}
+params: { userId, voucherCode };
 
 // JSON body
 data: payload;

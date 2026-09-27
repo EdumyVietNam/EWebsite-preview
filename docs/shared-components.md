@@ -4,6 +4,30 @@ Tất cả component trong tài liệu này phải có ví dụ chạy thật tr
 `/typography`. Khi thêm hoặc thay đổi shared component, làm theo
 [quy trình cập nhật trang preview](./component-preview.md).
 
+## Lỗi tải dữ liệu API
+
+`ApiErrorState` hiển thị lỗi tải dữ liệu của query và hành động thử lại trên
+trang, trong drawer hoặc dialog. Component chuẩn hóa `error` qua `getApiError`,
+hiển thị `requestId` nếu backend trả về, và tự dịch tiêu đề, mô tả mặc định cùng
+nhãn nút sang `vi/en`. Truyền `title`/`description` khi màn hình cần ngữ cảnh
+riêng; dùng `compact` trong khu vực hẹp. `onRetry` nhận callback refetch và
+`isRetrying` nhận `query.isFetching` để tránh bấm lặp khi đang tải.
+
+```tsx
+import { ApiErrorState } from '@/shared/components/api-error-state/api-error-state'
+
+{query.isError && (
+  <ApiErrorState
+    error={query.error}
+    isRetrying={query.isFetching}
+    onRetry={() => void query.refetch()}
+  />
+)}
+```
+
+Component này dùng cho lỗi tải dữ liệu. Lỗi validation và submit form tiếp tục
+hiển thị tại field hoặc qua toast theo quy ước form.
+
 ## Form controls dựa trên Ant Design
 
 Các wrapper form giữ nguyên props, ref, generic và compound API của Ant Design,
@@ -77,9 +101,9 @@ tiếp file khai báo:
 
 ```tsx
 import { Button } from "@/shared/components/button/button";
-import { Table } from "@/shared/components/table";
+import { Table } from "@/shared/components/table/table";
 import type { TableProps } from "@/shared/components/table/table";
-import { Tabs } from "@/shared/components/tabs";
+import { Tabs } from "@/shared/components/tabs/tabs";
 import type { TabsProps } from "@/shared/components/tabs/tabs";
 import {
   Dialog,
@@ -97,8 +121,8 @@ Với các wrapper AntD, props và callback vẫn được truyền nguyên vẹ
 `rootClassName`, `classNames`, `styles`, `style`, `ref` (nếu AntD hỗ trợ) và
 `getContainer` có thể dùng để tùy biến từng màn hình. Style mặc định được gắn
 qua `rootClassName`, không ghi đè class của caller.
-`Table` và `Tabs` là ngoại lệ: file `index.ts` của từng thư mục chứa logic
-ghép static helpers của AntD, không phải barrel re-export.
+`Table` và `Tabs` ghép static helpers của AntD ngay trong `table.tsx` và
+`tabs.tsx`; hai thư mục này không có barrel `index.ts`.
 
 ## Pagination
 
@@ -140,6 +164,9 @@ mặc định bị tắt; màn hình phân trang phải dùng `AppPagination` đ
 có một behavior và giao diện phân trang trong hệ thống.
 
 ```tsx
+import { AppPagination } from '@/shared/components/pagination/app-pagination'
+import { PAGINATION_CONFIG } from '@/shared/constants/pagination'
+
 type Row = { id: number; name: string }
 const columns: TableProps<Row>['columns'] = [
   { title: 'Tên', dataIndex: 'name', key: 'name' },
@@ -150,7 +177,12 @@ const columns: TableProps<Row>['columns'] = [
   columns={columns}
   dataSource={rows}
   loading={isLoading}
-  pagination={{ current: page, total, onChange: setPage }}
+/>
+<AppPagination
+  current={page}
+  pageSize={PAGINATION_CONFIG.pageSize.default}
+  total={total}
+  onChange={setPage}
 />
 ```
 

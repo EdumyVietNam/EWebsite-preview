@@ -17,6 +17,10 @@ import { ArrowRightMDIcon } from "@/shared/icons";
 import { toast } from "@/shared/ui/toast/toast-store";
 import { CourseBackButton } from "../../_components/course-back-button";
 import { buildSubjectCategoryOptions } from "../../hooks/course-catalog-options";
+import {
+  MIN_COURSE_PRICE,
+  validateCoursePromotion,
+} from "../../hooks/course-pricing";
 import { PublishingGuide } from "./components/publishing-guide";
 import styles from "./course-editor.module.scss";
 
@@ -169,13 +173,12 @@ const InstructorCourseCreatePage = () => {
                 { required: true, message: t("create.fields.priceRequired") },
                 {
                   type: "number",
-                  min: 1000,
+                  min: MIN_COURSE_PRICE,
                   message: t("create.fields.priceMin"),
                 },
               ]}
             >
               <AppInputNumber
-                min={1000}
                 step={1000}
                 placeholder={t("create.fields.pricePlaceholder")}
               />
@@ -187,15 +190,21 @@ const InstructorCourseCreatePage = () => {
               rules={[
                 ({ getFieldValue }) => ({
                   validator(_, value) {
-                    if (
-                      value == null ||
-                      (value >= 0 && value < Number(getFieldValue("price")))
-                    ) {
-                      return Promise.resolve();
-                    }
-                    return Promise.reject(
-                      new Error(t("create.fields.promotionInvalid")),
+                    const error = validateCoursePromotion(
+                      getFieldValue("price"),
+                      value,
                     );
+                    if (error === "notAllowed") {
+                      return Promise.reject(
+                        new Error(t("create.fields.promotionNotAllowed")),
+                      );
+                    }
+                    if (error === "invalid") {
+                      return Promise.reject(
+                        new Error(t("create.fields.promotionInvalid")),
+                      );
+                    }
+                    return Promise.resolve();
                   },
                 }),
               ]}

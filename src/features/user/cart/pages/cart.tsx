@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Alert, Skeleton } from "antd";
+import { Skeleton } from "antd";
 import { Link, useSearchParams } from "react-router-dom";
 import {
   enrollmentMutationOptions,
@@ -10,6 +10,7 @@ import { paymentOrderMutationOptions, paymentOrderQueryOptions } from "@/entitie
 import { type EnrollmentCourseResponse } from "@/entities/viewmodels/enrollment-course-response";
 import { type EnrollmentExamResponse } from "@/entities/viewmodels/enrollment-exam-response";
 import { Button } from "@/shared/components/button/button";
+import { ApiErrorState } from "@/shared/components/api-error-state/api-error-state";
 import { Dialog } from "@/shared/components/dialog/dialog";
 import { AppInput } from "@/shared/components/input/app-input";
 import { getApiError } from "@/shared/api/api-error";
@@ -50,7 +51,11 @@ const CartPage = () => {
   const [failedQrCode, setFailedQrCode] = useState<string | null>(null);
   const [clock, setClock] = useState(() => Date.now());
   const initializedSelection = useRef(false);
+  const appliedFocus = useRef<string | null>(null);
   const handledPaidOrder = useRef<string | null>(null);
+
+  const focusKey = searchParams.get("focus")?.trim() ?? "";
+  const isValidFocus = /^(course|exam):\d+$/.test(focusKey);
 
   const cartQuery = useQuery(enrollmentQueryOptions.getCart());
   const cart = cartQuery.data;
@@ -68,12 +73,28 @@ const CartPage = () => {
     setSelectedItems((current) => {
       if (!initializedSelection.current) {
         initializedSelection.current = true;
+        // Đến từ "Mua ngay": chỉ tick sẵn món vừa mua, bỏ tick các món cũ.
+        if (isValidFocus && available.has(focusKey)) {
+          appliedFocus.current = focusKey;
+          return new Set([focusKey]);
+        }
         return available;
+      }
+
+      // Cùng phiên cart nhưng focus đổi (bấm Mua ngay món khác rồi quay lại):
+      // chuyển selection sang món mới. Tick tay của user không bị override.
+      if (
+        isValidFocus &&
+        available.has(focusKey) &&
+        appliedFocus.current !== focusKey
+      ) {
+        appliedFocus.current = focusKey;
+        return new Set([focusKey]);
       }
 
       return new Set([...current].filter((key) => available.has(key)));
     });
-  }, [cart]);
+  }, [cart, focusKey, isValidFocus]);
 
   const selectedCourses = useMemo(
     () => courses.filter((course) => selectedItems.has(courseKey(course.courseId))),
@@ -473,12 +494,7 @@ const CartPage = () => {
           <Skeleton active paragraph={{ rows: 6 }} title />
         </div>
       ) : cartQuery.isError ? (
-        <div className={styles.errorState}>
-          <Alert message={t("loadError")} showIcon type="error" />
-          <Button appearance="primary" onClick={() => void cartQuery.refetch()}>
-            {t("retry")}
-          </Button>
-        </div>
+        <ApiErrorState title={t("loadError")} error={cartQuery.error} isRetrying={cartQuery.isFetching} onRetry={() => void cartQuery.refetch()} />
       ) : !cart || cart.totalItems === 0 ? (
         <section className={styles.emptyState}>
           <span className={styles.emptyIcon}>
@@ -658,7 +674,7 @@ const CartPage = () => {
         {orderQuery.isPending ? (
           <Skeleton active paragraph={{ rows: 8 }} title={false} />
         ) : orderQuery.isError || !orderQuery.data ? (
-          <Alert message={t("payment.loadError")} showIcon type="error" />
+          <ApiErrorState compact title={t("payment.loadError")} error={orderQuery.error} isRetrying={orderQuery.isFetching} onRetry={() => void orderQuery.refetch()} />
         ) : (
           <div className={styles.paymentDialog}>
             <p className={styles.paymentMessage} aria-live="polite">

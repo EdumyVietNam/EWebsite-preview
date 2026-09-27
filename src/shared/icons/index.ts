@@ -446,4 +446,5 @@ export { default as WindowCodeBlockIcon } from './assets/System/Window_Code_Bloc
 export { default as WindowIcon } from './assets/System/Window.svg?react'
 export { default as WindowSidebarIcon } from './assets/System/Window_Sidebar.svg?react'
 export { default as WindowTerminalIcon } from './assets/System/Window_Terminal.svg?react'
+export { default as WorkerIcon } from './assets/Warning/worker.svg?react'
 export { default as YoutubeIcon } from './assets/Brand/youtube.svg?react'
