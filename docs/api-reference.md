@@ -206,7 +206,7 @@ File: `src/entities/apis/course-module/exam.api.ts`
 | Method | Endpoint | Ghi chú |
 | --- | --- | --- |
 | `create` | `POST /api/v2/Exam` | Command |
-| `addToCart` | `POST /api/v2/Exam/AddToCart/:examId` | Invalidates enrollments |
+| `addToCart` | `POST /api/v2/Exam/AddToCart/:examId` | Invalidates enrollments. Exam list reuses this for both the icon-only add-to-cart button (stays on list) and Buy now (redirects to `/cart?focus=exam:<id>` so cart pre-selects only that exam). BE already rejects course-attached, unpublished and own exams |
 | `downloadTemplate` | `GET /api/v2/Exam/DownloadTemplate` | Blob |
 | `getActive` | `GET /api/v2/Exam/GetActive` | Active list |
 | `importQuestions` | `POST /api/v2/Exam/ImportQuestions` | Multipart |
