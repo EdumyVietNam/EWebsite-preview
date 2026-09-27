@@ -257,6 +257,7 @@
     "profileInformation": "Personal information",
     "profileCourses": "My courses",
     "profileExams": "My exams",
+    "profilePayments": "Payment history",
     "profileInstructorApplication": "Become an instructor",
     "profileDocuments": "Supporting documents",
     "login": "Sign in",
@@ -1542,6 +1543,35 @@
       "enrolledOn": "Enrolled on {{date}}",
       "progress": "{{value}}% progress",
       "examMeta": "{{date}} · {{minutes}} min"
+    },
+    "profilePayments": {
+      "title": "Payment history",
+      "description": "Track your payment orders and the products in each order.",
+      "total": "{{count}} payment orders",
+      "loading": "Loading payment history",
+      "error": "Could not load payment history.",
+      "retry": "Try again",
+      "empty": "You have no payment orders yet.",
+      "pagination": "Select a payment history page",
+      "createdAt": "Created {{date}}",
+      "paidAt": "Paid {{date}}",
+      "subtotal": "Subtotal",
+      "discount": "Discount",
+      "totalAmount": "Total amount",
+      "products": "Products in this order",
+      "course": "Course",
+      "exam": "Exam",
+      "missingItems": "Product information is no longer available for this order.",
+      "incompleteItems": "The product details of this older order may be incomplete.",
+      "reopenQr": "Reopen QR code",
+      "statuses": {
+        "Pending": "Pending",
+        "Paid": "Paid",
+        "Failed": "Failed",
+        "Cancelled": "Cancelled",
+        "Expired": "Expired",
+        "Unknown": "Unknown"
+      }
     },
     "profileCourses": {
       "title": "My courses",
