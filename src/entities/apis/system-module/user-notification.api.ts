@@ -40,4 +40,10 @@ export const userNotificationApi = {
       data: payload,
       signal: options?.signal,
     }),
+  markAllAsRead: (options?: ApiCallOptions) =>
+    request<number>({
+      method: "PUT",
+      url: `${path}/read-all`,
+      signal: options?.signal,
+    }),
 } as const;

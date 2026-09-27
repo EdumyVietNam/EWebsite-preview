@@ -36,4 +36,9 @@ export const userNotificationMutationOptions = {
         ...payload.notificationIds.map((id) => systemQueryKeys.notificationDetail(id)),
       ),
   }),
+  markAllAsRead: (queryClient: QueryClient) => mutationOptions({
+    mutationKey: systemMutationKeys.notifications.markAllAsRead(),
+    mutationFn: () => userNotificationApi.markAllAsRead(),
+    onSuccess: () => invalidateKeys(queryClient, systemQueryKeys.notifications()),
+  }),
 } as const

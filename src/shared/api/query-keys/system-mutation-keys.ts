@@ -55,5 +55,6 @@ export const systemMutationKeys = {
   },
   notifications: {
     markAsRead: () => [...resource('notifications'), 'mark-as-read'] as const,
+    markAllAsRead: () => [...resource('notifications'), 'mark-all-as-read'] as const,
   },
 } as const
