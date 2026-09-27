@@ -307,6 +307,7 @@
     "instructorExamBuilder": "Exam builder",
     "instructorExamQuestion": "Question editor",
     "adminExams": "Exam review",
+    "adminPaymentOrders": "Payment orders",
     "notFound": "Page not found"
   },
   "layouts": {
@@ -353,7 +354,7 @@
         "catalogs": "System catalogs",
         "courses": "Courses",
         "exams": "Exams",
-        "revenue": "Revenue"
+        "revenue": "Payments"
       },
       "items": {
         "users": "Manage users",
@@ -372,7 +373,7 @@
         "voucherTypes": "Voucher types",
         "courses": "Manage courses",
         "exams": "Manage exams",
-        "revenue": "Revenue management"
+        "revenue": "Payment orders"
       },
       "footer": {
         "description": "The operations and content management space for Edumy.",
@@ -971,7 +972,7 @@
         "comparison": "Comparison period",
         "chartAria": "Chart of instructor revenue and enrollment volume",
         "pointTitle": "{{revenue}} · {{count}} enrollments",
-        "footnote": "Numbers above labels show enrollments · Revenue uses each content item's selling price in paid orders"
+        "footnote": "Numbers show enrollments · New orders use captured prices; older orders without them use current prices"
       },
       "enrollments": {
         "title": "Recent learners",
@@ -1036,7 +1037,7 @@
       },
       "dataNote": {
         "title": "Data scope:",
-        "description": "Revenue uses current content prices for paid orders owned by the signed-in instructor. It is not a settlement amount and does not allocate voucher discounts."
+        "description": "Revenue uses prices captured in paid orders. Older orders without price snapshots use current prices as estimates. Voucher discounts are not allocated and this is not a settlement amount."
       },
       "kpis": {
         "revenue": {
@@ -2407,6 +2408,32 @@
       "status": { "pending": "Pending review", "published": "Published", "draft": "Draft", "archived": "Archived", "disabled": "Disabled" },
       "toasts": { "approved": "Exam approved and published.", "rejected": "Revision request sent.", "activated": "Exam activated.", "deactivated": "Exam deactivated." },
       "review": { "title": "Review details", "category": "Category", "duration": "Duration", "minutes": "{{count}} minutes", "questionsPerAttempt": "Questions per attempt", "maxScore": "Score scale", "passing": "Passing score", "question": "Question {{number}}", "correct": "correct answer", "previousNote": "Previous feedback", "rejectReason": "Required revisions", "rejectRequired": "Please provide a reason.", "rejectPlaceholder": "Explain what the instructor needs to revise...", "cancel": "Cancel", "confirmReject": "Send revision request", "reject": "Request revisions", "approve": "Approve", "deactivate": "Deactivate", "activate": "Activate" }
+    },
+    "adminPaymentOrders": {
+      "title": "Payment orders",
+      "description": "Review and reconcile every payment order in the system.",
+      "search": "Search code, buyer name or email",
+      "filterStatus": "All statuses",
+      "filterDates": "Order creation date range",
+      "fromDate": "From",
+      "toDate": "To",
+      "loadError": "Could not load payment orders",
+      "empty": "No matching orders.",
+      "unknown": "Unknown buyer",
+      "notAvailable": "Not available",
+      "viewDetail": "View details",
+      "detailTitle": "Payment order details",
+      "course": "Course",
+      "exam": "Exam",
+      "products": "Order items",
+      "transactions": "Payment transactions",
+      "noProducts": "No product information is available.",
+      "noTransactions": "No payment transactions yet.",
+      "legacyItems": "Older orders may have incomplete product history.",
+      "legacyPrice": "Historical price unavailable",
+      "statuses": { "Pending": "Pending", "Paid": "Paid", "Failed": "Failed", "Cancelled": "Cancelled", "Expired": "Expired" },
+      "columns": { "code": "Order code", "buyer": "Buyer", "items": "Items", "total": "Total", "status": "Status", "created": "Created", "action": "Details" },
+      "fields": { "buyer": "Buyer", "email": "Email", "created": "Created", "paid": "Paid", "expires": "Expires", "cancelled": "Cancelled", "bank": "Bank", "account": "Receiving account", "voucher": "Voucher", "subtotal": "Subtotal", "discount": "Discount", "total": "Total" }
     },
     "notFound": {
       "code": "Error 404",
