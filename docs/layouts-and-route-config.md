@@ -123,6 +123,10 @@ Instructor sidebar liên kết mục thống kê doanh thu tới
 Payment module. Các mục khóa học/đề thi có route được liên kết theo route ID;
 mục chưa có page vẫn ở trạng thái disabled.
 
+Trong hồ sơ người dùng, `/profile/payments` yêu cầu đăng nhập và được liên kết
+từ sidebar “Lịch sử thanh toán”. Đơn Pending còn hiệu lực dẫn về `/cart?order=`
+để mở lại QR trong luồng giỏ hàng hiện có.
+
 ## Contract của một route
 
 Contract trong `src/app/router/config/route-types.ts`:

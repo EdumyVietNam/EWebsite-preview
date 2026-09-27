@@ -65,6 +65,8 @@ authoritative.
 
 ## Confirmed backend drift
 
+- Payment `PaymentOrderController.history` trả danh sách phân trang chỉ cho chủ đơn, với bản chụp sản phẩm từ thời điểm tạo đơn. Migration ở System Management khôi phục các liên kết sản phẩm cũ còn tồn tại; `itemsComplete: false` báo dữ liệu cũ có thể thiếu. API trạng thái theo mã cũng kiểm tra chủ đơn.
+
 - `SystemDashboardController` là endpoint tổng hợp read-only thuộc System
   Management, dùng chung database cho Identity, Course/Exam và Payment. Endpoint
   yêu cầu policy `AdminOrMaintainer`; doanh thu chỉ lấy đơn `Paid`, còn role
