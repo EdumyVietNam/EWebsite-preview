@@ -5,7 +5,7 @@ import {
   useQuery,
   useQueryClient,
 } from '@tanstack/react-query'
-import { Alert, Empty, Skeleton, Tag } from 'antd'
+import { Empty, Skeleton, Tag } from 'antd'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { examApi } from '@/entities/apis/course-module/exam.api'
@@ -17,6 +17,7 @@ import { getApiError } from '@/shared/api/api-error'
 import { courseMutationKeys } from '@/shared/api/query-keys/course-mutation-keys'
 import { courseQueryKeys } from '@/shared/api/query-keys/course-query-keys'
 import { Button } from '@/shared/components/button/button'
+import { ApiErrorState } from '@/shared/components/api-error-state/api-error-state'
 import { Dialog } from '@/shared/components/dialog/dialog'
 import { AppInput } from '@/shared/components/input/app-input'
 import { AppPagination } from '@/shared/components/pagination/app-pagination'
@@ -124,17 +125,7 @@ export const ExamQuestionBank = ({ editable, examId }: ExamQuestionBankProps) =>
             <Skeleton active paragraph={{ rows: 5 }} />
           </div>
         ) : questions.isError ? (
-          <Alert
-            showIcon
-            type="error"
-            message={t('builder.questionLoadError')}
-            description={getApiError(questions.error).message}
-            action={
-              <Button appearance="outline" onClick={() => void questions.refetch()}>
-                {t('common.retry')}
-              </Button>
-            }
-          />
+          <ApiErrorState compact title={t('builder.questionLoadError')} error={questions.error} isRetrying={questions.isFetching} onRetry={() => void questions.refetch()} />
         ) : records.length === 0 ? (
           <div className={styles.empty}>
             <Empty description={keyword ? t('builder.noMatchingQuestions') : t('builder.noQuestions')} />

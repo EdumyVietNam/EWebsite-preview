@@ -14,6 +14,7 @@ import {
 import type { CourseDocumentUploadResponse } from "@/entities/viewmodels/course-document-upload-response";
 import type { CourseVideoUploadResponse } from "@/entities/viewmodels/course-video-upload-response";
 import { getApiError } from "@/shared/api/api-error";
+import { ApiErrorState } from "@/shared/components/api-error-state/api-error-state";
 import { courseQueryKeys } from "@/shared/api/query-keys/course-query-keys";
 import { BusinessStatus, GeneralStatus, LessonType } from "@/shared/constants";
 import { SP_CONSTANT } from "@/shared/constants/localize";
@@ -210,13 +211,14 @@ const InstructorCourseLessonPage = () => {
   }
   if (courseQuery.isError || lessonQuery.isError || !lessonQuery.data) {
     return (
-      <Alert
-        showIcon
-        type="error"
-        message={t("lesson.loadError")}
-        description={
-          getApiError(courseQuery.error ?? lessonQuery.error).message
-        }
+      <ApiErrorState
+        title={t("lesson.loadError")}
+        error={courseQuery.error ?? lessonQuery.error}
+        isRetrying={courseQuery.isFetching || lessonQuery.isFetching}
+        onRetry={() => {
+          if (courseQuery.isError) void courseQuery.refetch();
+          if (lessonQuery.isError || !lessonQuery.data) void lessonQuery.refetch();
+        }}
       />
     );
   }

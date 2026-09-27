@@ -8,6 +8,7 @@ import { sectionMutationOptions } from "@/entities/queries/course-module/section
 import { getApiError } from "@/shared/api/api-error";
 import { courseQueryKeys } from "@/shared/api/query-keys/course-query-keys";
 import { Button } from "@/shared/components/button/button";
+import { ApiErrorState } from "@/shared/components/api-error-state/api-error-state";
 import { BusinessStatus, GeneralStatus, LessonType } from "@/shared/constants";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
@@ -131,14 +132,7 @@ const InstructorCourseSectionPage = () => {
     return <div className={styles.state}>{t("section.loading")}</div>;
   if (query.isError || !query.data || !section)
     return (
-      <Alert
-        showIcon
-        type="error"
-        message={t("section.loadError")}
-        description={
-          query.error ? getApiError(query.error).message : t("section.notFound")
-        }
-      />
+      <ApiErrorState title={t("section.loadError")} description={query.error ? undefined : t("section.notFound")} error={query.error} isRetrying={query.isFetching} onRetry={() => void query.refetch()} />
     );
   const lessons = [...section.lessons].sort((a, b) => a.order - b.order);
   const nextLessonOrder = Math.max(0, ...lessons.map((item) => item.order)) + 1;

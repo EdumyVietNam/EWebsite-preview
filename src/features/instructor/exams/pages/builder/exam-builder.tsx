@@ -9,6 +9,7 @@ import { catExamCategoryQueryOptions } from '@/entities/queries/system-module/ca
 import { getApiError } from '@/shared/api/api-error'
 import { courseQueryKeys } from '@/shared/api/query-keys/course-query-keys'
 import { Button } from '@/shared/components/button/button'
+import { ApiErrorState } from '@/shared/components/api-error-state/api-error-state'
 import { Dialog } from '@/shared/components/dialog/dialog'
 import { AppInput } from '@/shared/components/input/app-input'
 import { AppInputNumber } from '@/shared/components/input-number/app-input-number'
@@ -146,7 +147,7 @@ const InstructorExamBuilderPage = () => {
   const importBusy = importWord.isPending || importExcel.isPending || importJob.isTracking
 
   if (detail.isLoading) return <Skeleton active />
-  if (detail.isError || !exam) return <Alert showIcon type="error" message={t('common.loadError')} description={detail.error ? getApiError(detail.error).message : t('common.notFound')} />
+  if (detail.isError || !exam) return <ApiErrorState title={t('common.loadError')} description={detail.error ? undefined : t('common.notFound')} error={detail.error} isRetrying={detail.isFetching} onRetry={() => void detail.refetch()} />
 
   return <section className={styles.page}>
     <button className={styles.back} type="button" onClick={() => navigate(buildPath('/instructor-panel/exams'))}>← {t('common.back')}</button>
