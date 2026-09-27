@@ -310,6 +310,26 @@
     "notFound": "Không tìm thấy trang"
   },
   "layouts": {
+    "notifications": {
+      "title": "Thông báo",
+      "loading": "Đang tải thông báo...",
+      "error": "Không thể tải thông báo.",
+      "retry": "Thử lại",
+      "empty": "Chưa có thông báo.",
+      "previous": "Trước",
+      "next": "Tiếp",
+      "courseEnrolled": "{{actorName}} đã đăng ký khóa học {{itemTitle}} của bạn.",
+      "examEnrolled": "{{actorName}} đã đăng ký đề thi {{itemTitle}} của bạn.",
+      "paymentSuccess": "Thanh toán đơn hàng {{orderCode}} thành công.",
+      "chatMessage": "{{actorName}} đã gửi tin nhắn cho bạn.",
+      "commentReply": "{{actorName}} đã trả lời bình luận của bạn trong {{itemTitle}}.",
+      "applicationApproved": "Đơn đăng ký giảng viên của bạn đã được duyệt.",
+      "applicationRejected": "Đơn đăng ký giảng viên của bạn đã bị từ chối.",
+      "courseApproved": "Khóa học {{itemTitle}} của bạn đã được duyệt xuất bản.",
+      "courseRejected": "Khóa học {{itemTitle}} của bạn đã bị từ chối xuất bản.",
+      "examApproved": "Đề thi {{itemTitle}} của bạn đã được duyệt xuất bản.",
+      "examRejected": "Đề thi {{itemTitle}} của bạn đã bị từ chối xuất bản."
+    },
     "openMenu": "Mở menu",
     "closeMenu": "Đóng menu",
     "login": "Đăng nhập",

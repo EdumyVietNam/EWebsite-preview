@@ -310,6 +310,26 @@
     "notFound": "Page not found"
   },
   "layouts": {
+    "notifications": {
+      "title": "Notifications",
+      "loading": "Loading notifications...",
+      "error": "Could not load notifications.",
+      "retry": "Retry",
+      "empty": "No notifications yet.",
+      "previous": "Previous",
+      "next": "Next",
+      "courseEnrolled": "{{actorName}} enrolled in your course {{itemTitle}}.",
+      "examEnrolled": "{{actorName}} enrolled in your exam {{itemTitle}}.",
+      "paymentSuccess": "Payment for order {{orderCode}} was successful.",
+      "chatMessage": "{{actorName}} sent you a message.",
+      "commentReply": "{{actorName}} replied to your comment on {{itemTitle}}.",
+      "applicationApproved": "Your instructor application was approved.",
+      "applicationRejected": "Your instructor application was rejected.",
+      "courseApproved": "Your course {{itemTitle}} was approved for publication.",
+      "courseRejected": "Your course {{itemTitle}} was rejected for publication.",
+      "examApproved": "Your exam {{itemTitle}} was approved for publication.",
+      "examRejected": "Your exam {{itemTitle}} was rejected for publication."
+    },
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "login": "Sign in",
