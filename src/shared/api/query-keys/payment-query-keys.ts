@@ -13,12 +13,17 @@ import type {
   InstructorRevenueSummaryRequest,
 } from '@/entities/dtos/instructor-report-request'
 import type { PaymentHistoryRequest } from '@/entities/dtos/payment-history-request'
+import type { PaymentOrderManagementRequest } from '@/entities/dtos/payment-order-management-request'
 
 const paymentRootKey = ['payment'] as const
 
 export const paymentQueryKeys = {
   all: paymentRootKey,
   orders: () => [...paymentRootKey, 'orders'] as const,
+  adminOrders: (params: Readonly<PaymentOrderManagementRequest>) =>
+    [...paymentRootKey, 'orders', 'admin', params] as const,
+  adminOrderDetail: (id: number) => [...paymentRootKey, 'orders', 'admin-detail', id] as const,
+  instructorOrderDetail: (id: number) => [...paymentRootKey, 'orders', 'instructor-detail', id] as const,
   orderHistory: (params: Readonly<PaymentHistoryRequest>) =>
     [...paymentRootKey, 'orders', 'history', params] as const,
   order: (orderCode: string) =>

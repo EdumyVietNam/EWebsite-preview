@@ -1,6 +1,8 @@
 import type { CreateOrderRequest } from "@/entities/dtos/create-order-request";
 import type { PaymentHistoryRequest } from "@/entities/dtos/payment-history-request";
+import type { PaymentOrderManagementRequest } from "@/entities/dtos/payment-order-management-request";
 import type { PaymentHistoryResponse } from "@/entities/viewmodels/payment-history-response";
+import type { InstructorPaymentOrderDetailResponse, PaymentOrderManagementDetailResponse, PaymentOrderManagementListResponse } from "@/entities/viewmodels/payment-order-management-response";
 import type { PaymentOrderResponse } from "@/entities/viewmodels/payment-order-response";
 import type { PaymentStatusResponse } from "@/entities/viewmodels/payment-status-response";
 import { buildEndpoint } from "@/shared/api/endpoints";
@@ -12,6 +14,18 @@ const paymentOrderRequest = createApiRequester(paymentApiClient);
 const paymentOrderPath = "/api/v2/PaymentOrder";
 
 export const paymentOrderApi = {
+  adminOrders: (params: PaymentOrderManagementRequest, options?: ApiCallOptions) =>
+    paymentOrderRequest<PaymentOrderManagementListResponse>({
+      method: "GET", url: `${paymentOrderPath}/admin/orders`, params, signal: options?.signal,
+    }),
+  adminOrderDetail: (id: number, options?: ApiCallOptions) =>
+    paymentOrderRequest<PaymentOrderManagementDetailResponse>({
+      method: "GET", url: buildEndpoint(`${paymentOrderPath}/admin/orders/:id`, { id }), signal: options?.signal,
+    }),
+  instructorOrderDetail: (id: number, options?: ApiCallOptions) =>
+    paymentOrderRequest<InstructorPaymentOrderDetailResponse>({
+      method: "GET", url: buildEndpoint(`${paymentOrderPath}/instructor/orders/:id`, { id }), signal: options?.signal,
+    }),
   history: (params: PaymentHistoryRequest, options?: ApiCallOptions) =>
     paymentOrderRequest<PaymentHistoryResponse>({
       method: "GET",
