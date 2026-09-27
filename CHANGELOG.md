@@ -1,5 +1,37 @@
 # Changelog
 
+## [1.16.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.15.0...v1.16.0) (2026-09-27)
+
+
+### Features
+
+* add admin payment orders page and route ([7bafc9c](https://github.com/EdumyVietNam/EWebsite/commit/7bafc9c1a76cc87328adbc3ea9d0b88b37fe3932))
+* add AI codex convention ([3fbbd56](https://github.com/EdumyVietNam/EWebsite/commit/3fbbd5653610f61cb29dc2e3a473aefaf78e964e))
+* add AI opencode convention ([7776947](https://github.com/EdumyVietNam/EWebsite/commit/7776947d382754d102b0effc652ffd5b04ebcf98))
+* add ApiErrorState component ([c5de099](https://github.com/EdumyVietNam/EWebsite/commit/c5de09915c9e8c93912df964e7090b7f6c755ebe))
+* add instructor order detail view ([709d114](https://github.com/EdumyVietNam/EWebsite/commit/709d114c22852805f0ea8f8fb80ff9edc0dd48a3))
+* add mark-all-as-read action to notification bell ([33d7653](https://github.com/EdumyVietNam/EWebsite/commit/33d7653cd41dbf3e9713ba54569a5ee66810d135))
+* add mark-all-as-read notification API ([24d3862](https://github.com/EdumyVietNam/EWebsite/commit/24d38629af381baeb5631dd83cb00b744ac177e0))
+* add notification bell widget ([cd7a426](https://github.com/EdumyVietNam/EWebsite/commit/cd7a426f0258f7a5d744f19da57368cc79ec8b4c))
+* add notification unread-count API ([7f419f0](https://github.com/EdumyVietNam/EWebsite/commit/7f419f025dba9820863472d32709a2663d7c9efe))
+* add payment history API contract ([a6f51f3](https://github.com/EdumyVietNam/EWebsite/commit/a6f51f32291f0a1de37f6d88d94b5e1a2717bc5b))
+* add payment history route and navigation ([8226133](https://github.com/EdumyVietNam/EWebsite/commit/8226133274a80970a16104758e68938ba7cb2674))
+* add payment history screen ([ba31a73](https://github.com/EdumyVietNam/EWebsite/commit/ba31a73fd23a9dea5de9ad8e1115115626196a09))
+* add payment order management API contract ([348b222](https://github.com/EdumyVietNam/EWebsite/commit/348b222023b71b450dbe9d088c8c6afed6e75bc4))
+* add payment orders locales ([fc7a81b](https://github.com/EdumyVietNam/EWebsite/commit/fc7a81bec3e885f98a69e8a879b5bed715b7e42b))
+* add worker icon ([9f77565](https://github.com/EdumyVietNam/EWebsite/commit/9f77565038218987f24eb0e5f6cda113a7e4efaf))
+* align course card layout with pinned bottom block and fair tags ([a7e6750](https://github.com/EdumyVietNam/EWebsite/commit/a7e67500aab1d3c1f849e349e02b98a0787e4975))
+* extend notification payloads with template data ([6a1f6cd](https://github.com/EdumyVietNam/EWebsite/commit/6a1f6cde2242e82c7f3e20b972880cb1c40b59a5))
+* integrate notification bell into layouts ([d37e44b](https://github.com/EdumyVietNam/EWebsite/commit/d37e44ba0d4d408a260f1f6a49a6aa3ea1299dd1))
+* split buy now from add to cart on course list with cart focus ([9a9c856](https://github.com/EdumyVietNam/EWebsite/commit/9a9c8569dc431cc2bf6bafee663c52517bd05084))
+
+
+### Bug Fixes
+
+* drop free course flow and enforce 10k minimum price ([4542123](https://github.com/EdumyVietNam/EWebsite/commit/454212398f7130f083463093d217405f2d94c70a))
+* global layout ([8c543a3](https://github.com/EdumyVietNam/EWebsite/commit/8c543a32659d568c45afb4c98b495a74e80f6f48))
+* responsive layout on mobile ([7bb31d2](https://github.com/EdumyVietNam/EWebsite/commit/7bb31d295bd84255eab9b1b83e6b60e56afc816f))
+
 ## [1.15.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.14.0...v1.15.0) (2026-09-26)
 
 
