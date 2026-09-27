@@ -1,4 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
+import { useState } from "react";
 import type { FC, MouseEvent as ReactMouseEvent } from "react";
 import type { CourseResponse } from "@/entities/viewmodels/course-response";
 import { SP_CONSTANT } from "@/shared/constants/localize";
@@ -96,6 +97,18 @@ export const CourseCard: FC<CourseCardProps> = ({
     Number.isFinite(averageRating) &&
     totalReviews > 0;
 
+  // Vùng tags chỉ hiện 1 hàng nên pill đứng cuối dễ bị ẩn. Loại khóa học
+  // đứng đầu cố định, thứ tự 2 tag còn lại random 1 lần khi mount: mỗi lần
+  // reload/rời trang rồi quay lại sẽ xếp khác, còn trong phiên xem thì đứng yên.
+  const [secondaryFirst] = useState(() => Math.random() < 0.5);
+  const secondaryTags = [
+    tagName,
+    subjectCategoryName,
+  ].filter((name): name is string => name !== null);
+  const orderedSecondaryTags = secondaryFirst
+    ? secondaryTags
+    : [...secondaryTags].reverse();
+
   const handleCardClick = (event: ReactMouseEvent<HTMLElement>) => {
     if ((event.target as HTMLElement).closest("button,a")) return;
     navigate(detailHref);
@@ -143,25 +156,18 @@ export const CourseCard: FC<CourseCardProps> = ({
       </div>
 
       <div className={styles.body}>
-        {(courseTypeName ?? tagName ?? subjectCategoryName) && (
-          <div className={styles.tags}>
-            {courseTypeName && (
-              <span className={styles.category} title={courseTypeName}>
-                {courseTypeName}
-              </span>
-            )}
-            {tagName && (
-              <span className={styles.tag} title={tagName}>
-                {tagName}
-              </span>
-            )}
-            {subjectCategoryName && (
-              <span className={styles.tag} title={subjectCategoryName}>
-                {subjectCategoryName}
-              </span>
-            )}
-          </div>
-        )}
+        <div className={styles.tags}>
+          {courseTypeName && (
+            <span className={styles.category} title={courseTypeName}>
+              {courseTypeName}
+            </span>
+          )}
+          {orderedSecondaryTags.map((name) => (
+            <span className={styles.tag} key={name} title={name}>
+              {name}
+            </span>
+          ))}
+        </div>
         <h3>
           <Link className={styles.titleLink} to={detailHref}>
             {course.title}
@@ -199,88 +205,90 @@ export const CourseCard: FC<CourseCardProps> = ({
           )}
         </p>
 
-        <hr className={styles.dividerDashed} />
+        <div className={styles.bottom}>
+          <hr className={styles.dividerDashed} />
 
-        <p className={styles.meta}>
-          <span className={styles.metaItem}>
-            <BookOpenIcon aria-hidden focusable={false} />
-            {t("card.lessons", {
-              count: formatNumber(lessonCount, language),
-            })}
-          </span>
-          <span aria-hidden="true">·</span>
-          <span className={styles.metaItem}>
-            <FileDocumentIcon aria-hidden focusable={false} />
-            {t("card.exams", {
-              count: formatNumber(course.totalExams ?? 0, language),
-            })}
-          </span>
-          <span aria-hidden="true">·</span>
-          <span className={styles.metaItem}>
-            <User01Icon aria-hidden focusable={false} />
-            {t("card.students", {
-              count: formatNumber(totalStudents, language),
-            })}
-          </span>
-        </p>
-        <div className={styles.instructorRow}>
-          <span
-            className={`${styles.avatar} ${styles[`av${avatarVariant}`]}`}
-          >
-            {instructorAvatar ? (
-              <img
-                alt={displayInstructor}
-                loading="lazy"
-                onError={(event) => {
-                  event.currentTarget.hidden = true;
-                }}
-                src={instructorAvatar}
-              />
-            ) : instructor ? (
-              getInitials(instructor)
-            ) : (
+          <p className={`${styles.meta} ${styles.statsMeta}`}>
+            <span className={styles.metaItem}>
+              <BookOpenIcon aria-hidden focusable={false} />
+              {t("card.lessons", {
+                count: formatNumber(lessonCount, language),
+              })}
+            </span>
+            <span aria-hidden="true">·</span>
+            <span className={styles.metaItem}>
+              <FileDocumentIcon aria-hidden focusable={false} />
+              {t("card.exams", {
+                count: formatNumber(course.totalExams ?? 0, language),
+              })}
+            </span>
+            <span aria-hidden="true">·</span>
+            <span className={styles.metaItem}>
               <User01Icon aria-hidden focusable={false} />
-            )}
-          </span>
-          <span className={styles.instructorName}>{displayInstructor}</span>
-          <span className={styles.instructorRole}>
-            {t("card.instructorRole")}
-          </span>
-        </div>
-
-        <hr className={styles.dividerSolid} />
-
-        <div className={styles.footer}>
-          <p className={styles.price}>
-            <strong>{formatCurrency(effectivePrice, language)}</strong>
-            {hasPromotion && (
-              <s aria-label={t("card.originalPrice")}>
-                {formatCurrency(course.price, language)}
-              </s>
-            )}
+              {t("card.students", {
+                count: formatNumber(totalStudents, language),
+              })}
+            </span>
           </p>
-          <div className={styles.actions}>
-            <button
-              aria-busy={adding}
-              aria-label={t("card.addToCartWithTitle", { title: course.title })}
-              className={styles.cartIconButton}
-              disabled={adding || buying}
-              onClick={handleAddClick}
-              title={t("card.addToCart")}
-              type="button"
+          <div className={styles.instructorRow}>
+            <span
+              className={`${styles.avatar} ${styles[`av${avatarVariant}`]}`}
             >
-              <ShoppingCart01Icon aria-hidden focusable={false} />
-            </button>
-            <button
-              aria-busy={buying}
-              aria-label={t("card.buyNowWithTitle", { title: course.title })}
-              className={styles.buyButton}
-              disabled={adding || buying}
-              onClick={handleBuyClick}
-              type="button"
-            >
-              {buying ? t("card.buying") : t("card.buy")}
-            </button>
+              {instructorAvatar ? (
+                <img
+                  alt={displayInstructor}
+                  loading="lazy"
+                  onError={(event) => {
+                    event.currentTarget.hidden = true;
+                  }}
+                  src={instructorAvatar}
+                />
+              ) : instructor ? (
+                getInitials(instructor)
+              ) : (
+                <User01Icon aria-hidden focusable={false} />
+              )}
+            </span>
+            <span className={styles.instructorName}>{displayInstructor}</span>
+            <span className={styles.instructorRole}>
+              {t("card.instructorRole")}
+            </span>
+          </div>
+
+          <hr className={styles.dividerSolid} />
+
+          <div className={styles.footer}>
+            <p className={styles.price}>
+              <strong>{formatCurrency(effectivePrice, language)}</strong>
+              {hasPromotion && (
+                <s aria-label={t("card.originalPrice")}>
+                  {formatCurrency(course.price, language)}
+                </s>
+              )}
+            </p>
+            <div className={styles.actions}>
+              <button
+                aria-busy={adding}
+                aria-label={t("card.addToCartWithTitle", { title: course.title })}
+                className={styles.cartIconButton}
+                disabled={adding || buying}
+                onClick={handleAddClick}
+                title={t("card.addToCart")}
+                type="button"
+              >
+                <ShoppingCart01Icon aria-hidden focusable={false} />
+              </button>
+              <button
+                aria-busy={buying}
+                aria-label={t("card.buyNowWithTitle", { title: course.title })}
+                className={styles.buyButton}
+                disabled={adding || buying}
+                onClick={handleBuyClick}
+                type="button"
+              >
+                {buying ? t("card.buying") : t("card.buy")}
+              </button>
+            </div>
           </div>
         </div>
       </div>
