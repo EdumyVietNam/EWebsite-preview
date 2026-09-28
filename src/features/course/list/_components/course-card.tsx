@@ -153,6 +153,19 @@ export const CourseCard: FC<CourseCardProps> = ({
             {t("card.discount", { value: formatNumber(discount, language) })}
           </span>
         )}
+        <button
+          aria-busy={adding}
+          aria-label={t("card.addToCartWithTitle", {
+            title: course.title,
+          })}
+          className={styles.coverCartButton}
+          disabled={adding || buying}
+          onClick={handleAddClick}
+          title={t("card.addToCart")}
+          type="button"
+        >
+          <ShoppingCart01Icon aria-hidden focusable={false} />
+        </button>
       </div>
 
       <div className={styles.body}>
@@ -266,29 +279,16 @@ export const CourseCard: FC<CourseCardProps> = ({
                 </s>
               )}
             </p>
-            <div className={styles.actions}>
-              <button
-                aria-busy={adding}
-                aria-label={t("card.addToCartWithTitle", { title: course.title })}
-                className={styles.cartIconButton}
-                disabled={adding || buying}
-                onClick={handleAddClick}
-                title={t("card.addToCart")}
-                type="button"
-              >
-                <ShoppingCart01Icon aria-hidden focusable={false} />
-              </button>
-              <button
-                aria-busy={buying}
-                aria-label={t("card.buyNowWithTitle", { title: course.title })}
-                className={styles.buyButton}
-                disabled={adding || buying}
-                onClick={handleBuyClick}
-                type="button"
-              >
-                {buying ? t("card.buying") : t("card.buy")}
-              </button>
-            </div>
+            <button
+              aria-busy={buying}
+              aria-label={t("card.buyNowWithTitle", { title: course.title })}
+              className={styles.buyButton}
+              disabled={adding || buying}
+              onClick={handleBuyClick}
+              type="button"
+            >
+              {buying ? t("card.buying") : t("card.buy")}
+            </button>
           </div>
         </div>
       </div>
