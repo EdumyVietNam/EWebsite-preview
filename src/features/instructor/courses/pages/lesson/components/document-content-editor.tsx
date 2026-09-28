@@ -4,7 +4,7 @@ import type { ResourceResponse } from "@/entities/viewmodels/resource-response";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import { ExternalLinkIcon, FileAddIcon, FileDocumentIcon } from "@/shared/icons";
-import { getDocumentPreviewInfo } from "../lib/document-preview";
+import { getDocumentPreviewInfo } from "@/entities/lib/course-media/document-preview";
 import styles from "../course-lesson.module.scss";
 
 interface DocumentContentEditorProps {

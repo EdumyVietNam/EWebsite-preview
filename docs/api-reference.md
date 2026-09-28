@@ -136,6 +136,11 @@ File: `src/entities/apis/course-module/course-progress.api.ts`
 
 Companion: `courseProgressQueryOptions`, `courseProgressMutationOptions`.
 
+Progress is scoped to an Active enrollment. `getByCourse` returns `completedSectionIds`
+from personal section completions; the legacy `progress` percentage remains a floor
+for enrollments created before this tracking was added. Completing a section is
+idempotent and affects only the current user.
+
 ### CourseController — `courseApi`
 
 File: `src/entities/apis/course-module/course.api.ts`
@@ -148,7 +153,7 @@ File: `src/entities/apis/course-module/course.api.ts`
 | `pagination` | `POST /api/v2/Course/Pagination` | General paging |
 | `instructorPagination` | `POST /api/v2/Course/InstructorCoursePagination` | Instructor list |
 | `ownCoursesPagination` | `POST /api/v2/Course/OwnCoursesPagination` | Khóa chưa xóa có ghi danh Active của user hiện tại, kể cả khi đã lưu trữ/ngừng xuất bản |
-| `getById` | `GET /api/v2/Course/:id` | Công khai khi Published/Active; user có ghi danh Active xem được khóa chưa xóa ở mọi trạng thái. `enrolledAt` chỉ có khi đã ghi danh |
+| `getById` | `GET /api/v2/Course/:id` | Công khai khi Published/Active; user có ghi danh Active xem được khóa chưa xóa ở mọi trạng thái. `enrolledAt` chỉ có khi đã ghi danh. URL tài liệu trong `sections[].lessons[].resources` chỉ có với người đã ghi danh Active hoặc người quản lý khóa |
 | `delete` | `DELETE /api/v2/Course/:id` | Command |
 | `disable` | `DELETE /api/v2/Course/Disable/:id` | Route tương đối, dùng prefix chuẩn của course module |
 | `update` | `PUT /api/v2/Course/Update` | ID nằm trong payload |
@@ -258,8 +263,8 @@ File: `src/entities/apis/course-module/lesson.api.ts`
 
 | Method | Endpoint |
 | --- | --- |
-| `getBySection` | `GET /api/v2/Lesson?sectionId=...` |
-| `getById` | `GET /api/v2/Lesson/:id` |
+| `getBySection` | `GET /api/v2/Lesson?sectionId=...` — yêu cầu đăng nhập; chỉ metadata bài Published/Active |
+| `getById` | `GET /api/v2/Lesson/:id` — yêu cầu đăng nhập; nội dung video/article/tài liệu chỉ trả về cho người ghi danh Active, giảng viên sở hữu hoặc admin |
 | `create` | `POST /api/v2/Lesson` |
 | `update` | `PUT /api/v2/Lesson/:id` |
 | `changeStatus` | `PUT /api/v2/Lesson/ChangeStatus` |

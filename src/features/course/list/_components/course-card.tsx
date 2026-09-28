@@ -1,6 +1,5 @@
-import { Link, useNavigate } from "react-router-dom";
-import { useState } from "react";
-import type { FC, MouseEvent as ReactMouseEvent } from "react";
+import { Link } from "react-router-dom";
+import type { FC } from "react";
 import type { CourseResponse } from "@/entities/viewmodels/course-response";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
@@ -65,7 +64,6 @@ export const CourseCard: FC<CourseCardProps> = ({
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.courses,
   });
   const { language } = useLocaleRouter();
-  const navigate = useNavigate();
   const lessonCount = countLessons(course);
   const promotionPrice = course.promotionPrice ?? null;
   const hasPromotion =
@@ -97,39 +95,13 @@ export const CourseCard: FC<CourseCardProps> = ({
     Number.isFinite(averageRating) &&
     totalReviews > 0;
 
-  // Vùng tags chỉ hiện 1 hàng nên pill đứng cuối dễ bị ẩn. Loại khóa học
-  // đứng đầu cố định, thứ tự 2 tag còn lại random 1 lần khi mount: mỗi lần
-  // reload/rời trang rồi quay lại sẽ xếp khác, còn trong phiên xem thì đứng yên.
-  const [secondaryFirst] = useState(() => Math.random() < 0.5);
-  const secondaryTags = [
-    tagName,
-    subjectCategoryName,
-  ].filter((name): name is string => name !== null);
-  const orderedSecondaryTags = secondaryFirst
-    ? secondaryTags
-    : [...secondaryTags].reverse();
-
-  const handleCardClick = (event: ReactMouseEvent<HTMLElement>) => {
-    if ((event.target as HTMLElement).closest("button,a")) return;
-    navigate(detailHref);
-  };
-
-  const handleAddClick = (event: ReactMouseEvent<HTMLButtonElement>) => {
-    event.stopPropagation();
-    onAddToCart(course.id);
-  };
-
-  const handleBuyClick = (event: ReactMouseEvent<HTMLButtonElement>) => {
-    event.stopPropagation();
-    onBuyNow(course.id);
-  };
+  const secondaryTags = [tagName, subjectCategoryName]
+    .filter((name): name is string => name !== null);
 
   return (
-    <article
-      className={`${styles.card} ${styles.clickable}`}
-      onClick={handleCardClick}
-    >
+    <article className={styles.card}>
       <div className={styles.cover}>
+        <Link aria-label={course.title} className={styles.coverLink} to={detailHref}>
         {course.thumbnailUrl ? (
           <img
             alt={course.title}
@@ -148,6 +120,7 @@ export const CourseCard: FC<CourseCardProps> = ({
             src="/favicon.png"
           />
         )}
+        </Link>
         {discount > 0 && (
           <span className={styles.discount}>
             {t("card.discount", { value: formatNumber(discount, language) })}
@@ -160,7 +133,7 @@ export const CourseCard: FC<CourseCardProps> = ({
           })}
           className={styles.coverCartButton}
           disabled={adding || buying}
-          onClick={handleAddClick}
+          onClick={() => onAddToCart(course.id)}
           title={t("card.addToCart")}
           type="button"
         >
@@ -175,7 +148,7 @@ export const CourseCard: FC<CourseCardProps> = ({
               {courseTypeName}
             </span>
           )}
-          {orderedSecondaryTags.map((name) => (
+          {secondaryTags.map((name) => (
             <span className={styles.tag} key={name} title={name}>
               {name}
             </span>
@@ -284,7 +257,7 @@ export const CourseCard: FC<CourseCardProps> = ({
               aria-label={t("card.buyNowWithTitle", { title: course.title })}
               className={styles.buyButton}
               disabled={adding || buying}
-              onClick={handleBuyClick}
+              onClick={() => onBuyNow(course.id)}
               type="button"
             >
               {buying ? t("card.buying") : t("card.buy")}

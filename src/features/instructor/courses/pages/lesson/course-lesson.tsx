@@ -31,7 +31,7 @@ import {
   VideoContentEditor,
   type VideoSource,
 } from "./components/video-content-editor";
-import { getYoutubeEmbedUrl } from "./lib/youtube";
+import { getYoutubeEmbedUrl } from "@/entities/lib/course-media/youtube";
 import styles from "./course-lesson.module.scss";
 
 type ContentUploadResponse =

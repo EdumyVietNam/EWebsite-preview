@@ -39,6 +39,14 @@ const CourseLearnPage = () => {
     refetchProgress,
     sections,
     selected,
+    lesson,
+    isLessonPending,
+    isLessonError,
+    lessonError,
+    isLessonFetching,
+    refetchLesson,
+    previousLesson,
+    nextLesson,
     selectedSection,
     selectLesson,
     completedSectionIds,
@@ -74,6 +82,14 @@ const CourseLearnPage = () => {
           isRetrying={isCourseFetching}
           onRetry={() => void refetchCourse()}
         />
+      </div>
+    );
+  }
+
+  if (isProgressPending) {
+    return (
+      <div aria-busy="true" aria-label={t("learn.loading")} className={styles.page}>
+        <Skeleton active paragraph={{ rows: 5 }} title />
       </div>
     );
   }
@@ -129,18 +145,39 @@ const CourseLearnPage = () => {
       ) : (
           <div className={styles.layout}>
             <div className={styles.main}>
-              <div className={styles.stage}>
-                <div className={styles.stageCard}>
-                  <div
-                    aria-label={t("learn.lessonContent")}
-                    className={styles.lessonScroll}
-                    role="region"
-                    tabIndex={0}
-                  >
-                    <LessonViewer lesson={selected?.lesson ?? null} />
-                  </div>
-                </div>
+              <div
+                aria-label={t("learn.lessonContent")}
+                className={styles.lessonViewport}
+                role="region"
+              >
+                {isLessonError ? (
+                  <ApiErrorState
+                    title={t("learn.error")}
+                    error={lessonError}
+                    isRetrying={isLessonFetching}
+                    onRetry={() => void refetchLesson()}
+                  />
+                ) : isLessonPending && selected !== null ? (
+                  <Skeleton active paragraph={{ rows: 4 }} title />
+                ) : (
+                  <LessonViewer lesson={lesson} />
+                )}
               </div>
+              <nav aria-label={t("learn.lessonNavigation")} className={styles.lessonNavigation}>
+                <Button
+                  disabled={previousLesson === null}
+                  onClick={() => previousLesson && selectLesson(previousLesson.sectionId, previousLesson.lessonId)}
+                >
+                  {t("learn.previousLesson")}
+                </Button>
+                <Button
+                  appearance="primary"
+                  disabled={nextLesson === null}
+                  onClick={() => nextLesson && selectLesson(nextLesson.sectionId, nextLesson.lessonId)}
+                >
+                  {t("learn.nextLesson")}
+                </Button>
+              </nav>
               <Tabs
                 activeKey={tab}
                 items={[
@@ -150,7 +187,7 @@ const CourseLearnPage = () => {
                     children: (
                       <CourseOverview
                         course={course}
-                        lesson={selected?.lesson ?? null}
+                        lesson={lesson}
                         section={selectedSection}
                       />
                     ),

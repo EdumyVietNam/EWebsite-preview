@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { courseQueryOptions } from "@/entities/queries/course-module/course.query";
+import { lessonQueryOptions } from "@/entities/queries/course-module/lesson.query";
 import {
   courseProgressMutationOptions,
   courseProgressQueryOptions,
@@ -60,6 +61,30 @@ export const useCourseLearn = () => {
     return { sectionId: section.id, lesson };
   }, [sections, searchParams]);
 
+  // Chỉ tải nội dung riêng của bài sau khi xác nhận ghi danh và ID thuộc khóa học.
+  const lessonQuery = useQuery({
+    ...lessonQueryOptions.getById(selected?.lesson.id ?? 0),
+    enabled: progressQuery.isSuccess && selected !== null,
+    retry: false,
+  });
+  const lesson =
+    selected !== null && lessonQuery.data?.id === selected.lesson.id &&
+    lessonQuery.data?.sectionId === selected.sectionId
+      ? lessonQuery.data
+      : null;
+
+  const orderedLessons = useMemo(
+    () => sections.flatMap((section) =>
+      [...(section.lessons ?? [])]
+        .sort((left, right) => left.order - right.order)
+        .map((item) => ({ sectionId: section.id, lessonId: item.id }))),
+    [sections],
+  );
+  const selectedIndex = orderedLessons.findIndex((item) =>
+    item.sectionId === selected?.sectionId && item.lessonId === selected.lesson.id);
+  const previousLesson = selectedIndex > 0 ? orderedLessons[selectedIndex - 1] : null;
+  const nextLesson = selectedIndex >= 0 ? orderedLessons[selectedIndex + 1] ?? null : null;
+
   const selectLesson = (sectionId: number, lessonId: number) => {
     setSearchParams(
       { sectionId: String(sectionId), lessonId: String(lessonId) },
@@ -113,6 +138,14 @@ export const useCourseLearn = () => {
     refetchProgress,
     sections,
     selected,
+    lesson,
+    isLessonPending: lessonQuery.isPending,
+    isLessonError: lessonQuery.isError,
+    lessonError: lessonQuery.error,
+    isLessonFetching: lessonQuery.isFetching,
+    refetchLesson: lessonQuery.refetch,
+    previousLesson,
+    nextLesson,
     selectedSection,
     selectLesson,
     completedSectionIds,

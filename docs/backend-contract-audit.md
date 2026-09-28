@@ -103,6 +103,13 @@ authoritative.
 - Course `CourseController.GetById` likewise returns non-deleted courses to
   active enrollees after publication changes; `OwnCoursesPagination` includes
   those courses. Public access remains limited to Published/Active courses.
+  Public course list/detail metadata omits resource URLs. `Lesson/:id` now
+  requires an active enrollment, course owner, or admin; learners can only
+  retrieve Published/Active lessons in Published/Active sections.
+- Course progress now records completed sections per enrollment in
+  `EnrollmentSectionCompletions`, migrated by SystemManagementModule. The
+  `completedSectionIds` response reflects this table; existing enrollment
+  percentages are retained without inventing old section history.
 - `OwnExamsPagination` requires authentication, not the Instructor role.
 
 ## Excluded backend-only contracts
