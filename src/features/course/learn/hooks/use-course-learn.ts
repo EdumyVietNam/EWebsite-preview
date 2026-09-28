@@ -1,0 +1,106 @@
+import { useMemo } from "react";
+import { useParams, useSearchParams } from "react-router-dom";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { courseQueryOptions } from "@/entities/queries/course-module/course.query";
+import {
+  courseProgressMutationOptions,
+  courseProgressQueryOptions,
+} from "@/entities/queries/course-module/course-progress.query";
+import type { LessonResponse } from "@/entities/viewmodels/lesson-response";
+import { getApiError } from "@/shared/api/api-error";
+import { SP_CONSTANT } from "@/shared/constants/localize";
+import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
+import { toast } from "@/shared/ui/toast/toast-store";
+
+export interface SelectedLesson {
+  sectionId: number;
+  lesson: LessonResponse;
+}
+
+export const useCourseLearn = () => {
+  const { t } = useTranslationCustom({
+    keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.courses,
+  });
+  const queryClient = useQueryClient();
+  const { id } = useParams();
+  const courseId = Number(id);
+  const validId = Number.isInteger(courseId) && courseId > 0 ? courseId : 0;
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const courseQuery = useQuery(courseQueryOptions.getById(validId));
+  const progressQuery = useQuery({
+    ...courseProgressQueryOptions.getByCourse(validId),
+    retry: false,
+  });
+  const completeSectionMutation = useMutation(
+    courseProgressMutationOptions.completeSection(queryClient),
+  );
+
+  const sections = useMemo(
+    () =>
+      [...(courseQuery.data?.sections ?? [])].sort(
+        (left, right) => left.order - right.order,
+      ),
+    [courseQuery.data],
+  );
+
+  const selected = useMemo<SelectedLesson | null>(() => {
+    if (sections.length === 0) return null;
+    const sectionId = Number(searchParams.get("sectionId"));
+    const lessonId = Number(searchParams.get("lessonId"));
+    const section = sections.find((item) => item.id === sectionId) ?? sections[0];
+    const lessons = [...(section.lessons ?? [])].sort(
+      (left, right) => left.order - right.order,
+    );
+    if (lessons.length === 0) return null;
+    const lesson =
+      lessons.find((item) => item.id === lessonId) ?? lessons[0];
+    return { sectionId: section.id, lesson };
+  }, [sections, searchParams]);
+
+  const selectLesson = (sectionId: number, lessonId: number) => {
+    setSearchParams(
+      { sectionId: String(sectionId), lessonId: String(lessonId) },
+      { replace: false },
+    );
+  };
+
+  const refetchProgress = progressQuery.refetch;
+
+  const completeSection = (sectionId: number) => {
+    if (validId === 0 || completeSectionMutation.isPending) return;
+    completeSectionMutation.mutate(
+      { courseId: validId, sectionId },
+      {
+        // Factory đã invalidate key progress; refetch tường minh thêm một
+        // lượt để header chắc chắn đọc số liệu mới nhất sau success.
+        onSuccess: async () => {
+          toast.success(t("learn.sectionCompleted"));
+          await refetchProgress();
+        },
+        onError: (error) => toast.error(getApiError(error).message),
+      },
+    );
+  };
+
+  return {
+    courseId: validId,
+    course: courseQuery.data ?? null,
+    isPending: courseQuery.isPending,
+    isCourseError: courseQuery.isError,
+    courseError: courseQuery.error,
+    isCourseFetching: courseQuery.isFetching,
+    refetchCourse: courseQuery.refetch,
+    progress: progressQuery.data ?? null,
+    isProgressPending: progressQuery.isPending,
+    isProgressError: progressQuery.isError,
+    progressError: progressQuery.error,
+    isProgressFetching: progressQuery.isFetching,
+    refetchProgress,
+    sections,
+    selected,
+    selectLesson,
+    completeSection,
+    isCompleting: completeSectionMutation.isPending,
+  };
+};

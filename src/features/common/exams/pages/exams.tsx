@@ -1,13 +1,16 @@
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Skeleton } from "antd";
-import { examQueryOptions } from "@/entities/queries/course-module/exam.query";
-import { type ExamResponse } from "@/entities/viewmodels/exam-response";
+import { useLocation } from "react-router-dom";
+import {
+  examMutationOptions,
+  examQueryOptions,
+} from "@/entities/queries/course-module/exam.query";
+import { getApiError } from "@/shared/api/api-error";
 import { Button } from "@/shared/components/button/button";
 import { ApiErrorState } from "@/shared/components/api-error-state/api-error-state";
 import { AppInput } from "@/shared/components/input/app-input";
 import { AppPagination } from "@/shared/components/pagination/app-pagination";
-import { ExamType } from "@/shared/constants";
 import { PAGINATION_CONFIG } from "@/shared/constants/pagination";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
@@ -19,60 +22,28 @@ import {
   ListChecklistIcon,
   SearchMagnifyingGlassIcon,
   ShieldCheckIcon,
-  StarIcon,
 } from "@/shared/icons";
-import { formatCurrency, formatNumber } from "@/shared/lib/i18n/formatters";
+import { formatNumber } from "@/shared/lib/i18n/formatters";
+import { useAuthStore } from "@/shared/stores/auth";
+import { toast } from "@/shared/ui/toast/toast-store";
+import { ExamCard } from "../_components/exam-card";
 import styles from "./exams.module.scss";
 
 const PAGE_SIZE = PAGINATION_CONFIG.pageSize.examGrid;
-
-interface ExamPriceProps {
-  exam: Pick<ExamResponse, "price" | "promotionPrice">;
-  language: Parameters<typeof formatCurrency>[1];
-  promotionLabel: (value: number) => string;
-  freeLabel: string;
-}
-
-const ExamPrice = ({
-  exam,
-  language,
-  promotionLabel,
-  freeLabel,
-}: ExamPriceProps) => {
-  const finalPrice = exam.promotionPrice ?? exam.price;
-  const hasPromotion =
-    exam.price > 0 &&
-    exam.promotionPrice !== null &&
-    exam.promotionPrice < exam.price;
-  const promotionPercentage = hasPromotion
-    ? Math.round(((exam.price - finalPrice) / exam.price) * 100)
-    : 0;
-
-  return (
-    <div className={styles.priceBlock}>
-      <div className={styles.priceRow}>
-        <strong>
-          {finalPrice === 0 ? freeLabel : formatCurrency(finalPrice, language)}
-        </strong>
-        {hasPromotion && (
-          <span className={styles.promotionBadge}>
-            {promotionLabel(promotionPercentage)}
-          </span>
-        )}
-      </div>
-      {hasPromotion && <del>{formatCurrency(exam.price, language)}</del>}
-    </div>
-  );
-};
 
 const ExamsPage = () => {
   const { t } = useTranslationCustom({
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.exams,
   });
-  const { language } = useLocaleRouter();
+  const { language, buildPath, navigate } = useLocaleRouter();
+  const location = useLocation();
+  const queryClient = useQueryClient();
+  const sessionStatus = useAuthStore((state) => state.sessionStatus);
   const [page, setPage] = useState(PAGINATION_CONFIG.initialPage);
   const [searchInput, setSearchInput] = useState("");
   const [keyword, setKeyword] = useState("");
+  const [addingId, setAddingId] = useState<number | null>(null);
+  const [buyingId, setBuyingId] = useState<number | null>(null);
   const { data, isPending, isError, isFetching, error, refetch } = useQuery(
     examQueryOptions.pagination({
       pageNumber: page,
@@ -81,6 +52,52 @@ const ExamsPage = () => {
     }),
   );
   const exams = data?.records ?? [];
+  const addToCartMutation = useMutation(
+    examMutationOptions.addToCart(queryClient),
+  );
+  const buyNowMutation = useMutation(
+    examMutationOptions.addToCart(queryClient),
+  );
+
+  const redirectToLogin = () => {
+    const returnUrl = `${location.pathname}${location.search}`;
+    navigate(
+      `${buildPath("/login")}?returnUrl=${encodeURIComponent(returnUrl)}`,
+    );
+  };
+
+  const addToCart = (examId: number) => {
+    if (sessionStatus !== "authenticated") {
+      redirectToLogin();
+      return;
+    }
+    if (addingId !== null || buyingId !== null) return;
+    setAddingId(examId);
+    addToCartMutation.mutate(examId, {
+      onSuccess: () => toast.success(t("addedToCart")),
+      onError: (error) => toast.error(getApiError(error).message),
+      onSettled: () =>
+        setAddingId((current) => (current === examId ? null : current)),
+    });
+  };
+
+  const buyNow = (examId: number) => {
+    if (sessionStatus !== "authenticated") {
+      redirectToLogin();
+      return;
+    }
+    if (addingId !== null || buyingId !== null) return;
+    setBuyingId(examId);
+    buyNowMutation.mutate(examId, {
+      onSuccess: () =>
+        navigate(
+          `${buildPath("/cart")}?focus=${encodeURIComponent(`exam:${examId}`)}`,
+        ),
+      onError: (error) => toast.error(getApiError(error).message),
+      onSettled: () =>
+        setBuyingId((current) => (current === examId ? null : current)),
+    });
+  };
 
   const submitSearch = () => {
     setPage(PAGINATION_CONFIG.initialPage);
@@ -218,15 +235,12 @@ const ExamsPage = () => {
             className={styles.grid}
           >
             {Array.from({ length: 6 }, (_, index) => (
-              <article
-                className={`${styles.card} ${styles.skeletonCard}`}
-                key={index}
-              >
+              <div className={styles.skeletonCard} key={index}>
                 <Skeleton.Image active className={styles.skeletonImage} />
                 <div className={styles.skeletonBody}>
                   <Skeleton active paragraph={{ rows: 4 }} title />
                 </div>
-              </article>
+              </div>
             ))}
           </div>
         ) : isError ? (
@@ -250,117 +264,16 @@ const ExamsPage = () => {
         ) : (
           <>
             <div className={styles.grid}>
-              {exams.map((exam) => {
-                const isStandalone = exam.type === ExamType.Standalone;
-                const passingPercentage =
-                  exam.passingScore !== null && exam.maxScore > 0
-                    ? Math.min(
-                        100,
-                        Math.max(
-                          0,
-                          Math.round(
-                            (exam.passingScore / exam.maxScore) * 100,
-                          ),
-                        ),
-                      )
-                    : null;
-
-                return (
-                  <article className={styles.card} key={exam.id}>
-                    <div className={styles.cover}>
-                      <FileDocumentIcon aria-hidden focusable={false} />
-                      {exam.thumbnailUrl && (
-                        <img
-                          alt={t("thumbnailAlt", { title: exam.title })}
-                          loading="lazy"
-                          onError={(event) => {
-                            event.currentTarget.hidden = true;
-                          }}
-                          src={exam.thumbnailUrl}
-                        />
-                      )}
-                      <span
-                        className={`${styles.typeBadge} ${
-                          isStandalone
-                            ? styles.standaloneBadge
-                            : styles.courseBadge
-                        }`}
-                      >
-                        {isStandalone ? t("typeStandalone") : t("typeCourse")}
-                      </span>
-                    </div>
-
-                    <div className={styles.cardBody}>
-                      <span className={styles.category}>
-                        {exam.examCategoryName || t("categoryFallback")}
-                      </span>
-                      <h3>{exam.title}</h3>
-
-                      <div className={styles.metrics}>
-                        <span>
-                          <ClockIcon aria-hidden focusable={false} />
-                          {t("durationMinutes", {
-                            count: formatNumber(exam.durationMinutes, language),
-                          })}
-                        </span>
-                        <span>
-                          <ListChecklistIcon aria-hidden focusable={false} />
-                          {t("questionCount", {
-                            count: formatNumber(exam.totalQuestions, language),
-                          })}
-                        </span>
-                        <span>
-                          <StarIcon aria-hidden focusable={false} />
-                          {t("pointCount", {
-                            count: formatNumber(exam.maxScore, language),
-                          })}
-                        </span>
-                      </div>
-
-                      <div className={styles.passingScore}>
-                        <div>
-                          <span>{t("passingScore")}</span>
-                          <strong>
-                            {exam.passingScore === null
-                              ? t("passingScoreUnavailable")
-                              : `${formatNumber(exam.passingScore, language)}/${formatNumber(exam.maxScore, language)}`}
-                          </strong>
-                        </div>
-                        {passingPercentage !== null && (
-                          <span className={styles.scoreTrack}>
-                            <span style={{ width: `${passingPercentage}%` }} />
-                          </span>
-                        )}
-                      </div>
-
-                      <footer className={styles.cardFooter}>
-                        <div>
-                          <small>
-                            {isStandalone ? t("priceLabel") : t("accessLabel")}
-                          </small>
-                          {isStandalone ? (
-                            <ExamPrice
-                              exam={exam}
-                              freeLabel={t("free")}
-                              language={language}
-                              promotionLabel={(value) =>
-                                t("promotion", { value })
-                              }
-                            />
-                          ) : (
-                            <strong className={styles.courseAccess}>
-                              {t("includedWithCourse")}
-                            </strong>
-                          )}
-                        </div>
-                        <span className={styles.assessmentMark}>
-                          <ChartLineIcon aria-hidden focusable={false} />
-                        </span>
-                      </footer>
-                    </div>
-                  </article>
-                );
-              })}
+              {exams.map((exam) => (
+                <ExamCard
+                  adding={addingId === exam.id}
+                  buying={buyingId === exam.id}
+                  exam={exam}
+                  key={exam.id}
+                  onAddToCart={addToCart}
+                  onBuyNow={buyNow}
+                />
+              ))}
             </div>
 
             <AppPagination

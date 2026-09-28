@@ -1,0 +1,13 @@
+@use "@/app/styles/variables" as *;
+
+.page { width: min(100%, 64rem); margin: 0 auto; padding: 1rem 1.25rem 3rem; }
+
+.header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin: 1rem 0 1.25rem; h1 { margin: 0 0 0.25rem; font-size: 1.4rem; font-weight: 800; } p { margin: 0; color: $color-text-secondary; font-size: 0.88rem; } }
+
+.tableScroll { overflow-x: auto; border: 1px solid $color-border-default; border-radius: 1rem; background: $color-surface-card; }
+
+.statusDone { display: inline-block; padding: 0.2rem 0.7rem; border-radius: 99px; background: $color-success-50; color: $color-success-700; font-size: 0.75rem; font-weight: 700; }
+.statusPending { display: inline-block; padding: 0.2rem 0.7rem; border-radius: 99px; background: $color-warning-50; color: $color-warning-700; font-size: 0.75rem; font-weight: 700; }
+
+.state { display: grid; justify-items: center; gap: 1rem; padding: 3rem 1rem; border: 1px solid $color-border-default; border-radius: 1rem; background: $color-surface-card; text-align: center; p { margin: 0; color: $color-text-secondary; font-size: 0.9rem; } }
+.emptyIcon { display: grid; width: 3.5rem; height: 3.5rem; place-items: center; border-radius: 99px; background: $color-primary-50; color: $color-primary-600; svg { width: 1.6rem; height: 1.6rem; } }

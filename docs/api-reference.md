@@ -178,10 +178,13 @@ File: `src/entities/apis/course-module/exam-attempt.api.ts`
 | Method | Endpoint |
 | --- | --- |
 | `getById` | `GET /api/v2/ExamAttempt/:id` |
+| `getResult` | `GET /api/v2/ExamAttempt/:id/Result → ExamResultVM` (đọc lại full kết quả: điểm, `passed`, đúng/sai từng câu; chỉ chủ attempt hoặc Admin; chưa nộp → `400`, sai chủ → `403`) |
 | `pagination` | `POST /api/v2/ExamAttempt/Pagination?examId=...&userId=...` |
-| `delete` | `DELETE /api/v2/ExamAttempt/:id` |
+| `delete` | `DELETE /api/v2/ExamAttempt/:id` (trang thi gọi khi thoát chưa nộp: nút Thoát chờ xong mới chuyển trang, back/reload/đóng tab dùng `fetch keepalive`; đã nộp thì không gọi) |
 
 Companion: `examAttemptQueryOptions`, `examAttemptMutationOptions`.
+Trang kết quả FE ưu tiên `ExamResultVM` forward sau khi nộp, thiếu thì gọi
+`getResult` nên lịch sử/reload/deep-link đều full palette + review.
 
 ### ExamCommentController — `examCommentApi`
 
@@ -189,15 +192,20 @@ File: `src/entities/apis/course-module/exam-comment.api.ts`
 
 | Method | Endpoint |
 | --- | --- |
-| `create` | `POST /api/v2/ExamComment` |
-| `update` | `PUT /api/v2/ExamComment/:id` |
+| `create` | `POST /api/v2/ExamComment` (`rating?` 1–5, root only; reply bị ép `null`; đã có rating ở comment khác → `400 rating_already_submitted`) |
+| `update` | `PUT /api/v2/ExamComment/:id` (`rating?`; reply gửi rating → `400 rating_not_allowed_for_reply`) |
 | `delete` | `DELETE /api/v2/ExamComment/:id` |
 | `getByExam` | `GET /api/v2/ExamComment/GetByExam?examId=...` |
-| `pagination` | `POST /api/v2/ExamComment/Pagination` |
+| `pagination` | `POST /api/v2/ExamComment/Pagination` (filter `rating?` 1–5, sai range → `400`) |
 | `getById` | `GET /api/v2/ExamComment/:id` |
 | `getByUser` | `GET /api/v2/ExamComment/GetByUser?userId=...&examId=...` |
 
 Companion: `examCommentQueryOptions`, `examCommentMutationOptions`.
+`ExamCommentVM` trả thêm `rating: number|null` và `replyCount: number`.
+Gửi `rating` khi chưa enroll (standalone → `ExamEnrollments`, gắn course/lesson
+→ `Enrollments` theo `CourseId`) trả `403 exam_not_enrolled`; comment text
+thuần không check enroll. FE gate form `Rate` theo `isOwned` nhưng đó chỉ là
+hàng rào UX, BE mới là authoritative.
 
 ### ExamController — `examApi`
 
@@ -206,7 +214,7 @@ File: `src/entities/apis/course-module/exam.api.ts`
 | Method | Endpoint | Ghi chú |
 | --- | --- | --- |
 | `create` | `POST /api/v2/Exam` | Command |
-| `addToCart` | `POST /api/v2/Exam/AddToCart/:examId` | Invalidates enrollments |
+| `addToCart` | `POST /api/v2/Exam/AddToCart/:examId` | Invalidates enrollments. Exam list reuses this for both the icon-only add-to-cart button (stays on list) and Buy now (redirects to `/cart?focus=exam:<id>` so cart pre-selects only that exam). BE already rejects course-attached, unpublished and own exams |
 | `downloadTemplate` | `GET /api/v2/Exam/DownloadTemplate` | Blob |
 | `getActive` | `GET /api/v2/Exam/GetActive` | Active list |
 | `importQuestions` | `POST /api/v2/Exam/ImportQuestions` | Multipart |
@@ -223,6 +231,11 @@ File: `src/entities/apis/course-module/exam.api.ts`
 | `importQuestionsFromWord` | `POST /api/v2/Exam/ImportQuestionFromWordTemplate/:examId` | Multipart |
 
 Companion: `examQueryOptions`, `examMutationOptions`.
+`ExamVM` enrich `averageRating: number|null`, `totalReviews: number` và
+`ratingDistribution: {stars1..stars5}` trong `Pagination` và `GetActive`
+(trang detail FE resolve qua 2 nguồn này vì không có `GET /:id` public).
+Trang detail FE hiển thị khối Đánh giá (điểm TB + bars 1–5) và form `Rate`
+chỉ khi đã enroll; từng bình luận hiện sao của người viết khi có.
 
 Hai điểm cần lưu ý từ backend: `InstuctorPagination` yêu cầu role Instructor
 nhưng hiện không lọc theo `CreatorId` (trả mọi đề đã Published);

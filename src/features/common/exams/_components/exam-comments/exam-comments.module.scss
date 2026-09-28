@@ -1,0 +1,23 @@
+@use "@/app/styles/variables" as *;
+
+.block { border: 1px solid $color-border-default; border-radius: 1rem; background: $color-surface-card; padding: 1.25rem; h2 { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 1rem; font-size: 1.05rem; font-weight: 800; svg { width: 1.4rem; height: 1.4rem; color: $color-primary-600; } } }
+
+.list { display: grid; gap: 0.9rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+
+.commentItem { border: 1px solid $color-border-default; border-radius: 0.85rem; background: $color-neutral-50; padding: 1rem; }
+.replyItem { border: 1px dashed $color-border-default; border-radius: 0.85rem; background: $color-surface-card; padding: 0.9rem; }
+.replyList { display: grid; gap: 0.75rem; margin: 0.9rem 0 0; padding: 0 0 0 0.75rem; border-left: 2px solid $color-primary-100; list-style: none; }
+
+.commentHead { display: flex; align-items: center; gap: 0.7rem; }
+.avatar { width: 2.5rem; height: 2.5rem; border-radius: 99px; object-fit: cover; }
+.avatarFallback { display: grid; width: 2.5rem; height: 2.5rem; flex: none; place-items: center; border-radius: 99px; background: linear-gradient(135deg, $color-primary-500, $color-primary-700); color: $color-neutral-0; font-size: 0.8rem; font-weight: 800; }
+.commentMeta { display: flex; min-width: 0; flex-direction: column; strong { overflow: hidden; font-size: 0.87rem; font-weight: 700; white-space: nowrap; text-overflow: ellipsis; } time { color: $color-text-tertiary; font-size: 0.75rem; } }
+.commentBody { margin: 0.7rem 0 0; color: $color-text-primary; font-size: 0.88rem; line-height: 1.65; white-space: pre-line; }
+.commentActions { display: flex; flex-wrap: wrap; gap: 0.25rem 0.5rem; margin-top: 0.6rem; }
+
+.form { display: grid; gap: 0.6rem; margin-top: 0.75rem; }
+.formActions { display: flex; justify-content: flex-end; gap: 0.6rem; }
+.fieldError { margin: 0; color: $color-error-500; font-size: 0.78rem; font-weight: 600; }
+.ratingRow { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; color: $color-text-secondary; font-size: 0.83rem; font-weight: 600; }
+.commentRating { font-size: 0.85rem; }
+.muted { margin: 1rem 0 0; color: $color-text-tertiary; font-size: 0.88rem; }

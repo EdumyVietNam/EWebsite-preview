@@ -3,6 +3,7 @@ import type { ChangeStatusRequest } from '@/entities/dtos/change-status-request'
 import type { CreateExamRequest } from '@/entities/dtos/create-exam-request'
 import type { SubmitExamRequest } from '@/entities/dtos/submit-exam-request'
 import type { UpdateExamRequest } from '@/entities/dtos/update-exam-request'
+import type { ExamPaperResponse } from '@/entities/viewmodels/exam-paper-response'
 import { examApi, type ImportWordQuestionsInput } from '@/entities/apis/course-module/exam.api'
 import { courseMutationKeys } from '@/shared/api/query-keys/course-mutation-keys'
 import { courseQueryKeys } from '@/shared/api/query-keys/course-query-keys'
@@ -19,6 +20,11 @@ import {
 
 export interface CreateExamPaperVariables {
   examId: number
+}
+
+export interface CachedExamPaper {
+  attemptId: number
+  paper: ExamPaperResponse
 }
 
 export const examQueryOptions = {
@@ -51,6 +57,28 @@ export const examQueryOptions = {
     queryFn: ({ signal }) => examApi.readiness(id, { signal }),
     enabled: id > 0 && enabled,
   }),
+  /**
+   * Creates the exam paper through a query (not a mutation) so every mount,
+   * StrictMode remount and retry shares a single underlying request by key.
+   * The backend is not idempotent — each POST spawns a new attempt — so a
+   * manual module-level guard was replaced by this key-based dedupe after it
+   * leaked and blocked paper creation with no request in flight.
+   * Leaving the page without submitting deletes the attempt (see the take
+   * page abandon flow), so no resume cache is kept: a fresh mount always
+   * means a fresh attempt.
+   */
+  paper: (examId: number) =>
+    queryOptions({
+      queryKey: courseQueryKeys.examPaper(examId),
+      queryFn: async ({ signal }) => {
+        const paper = await examApi.createPaper(examId, { signal })
+        const next: CachedExamPaper = { attemptId: paper.attemptId, paper }
+        return next
+      },
+      enabled: examId > 0,
+      staleTime: Infinity,
+      retry: 1,
+    }),
   ownExamsPagination: (params: PagingRequest) => {
     const request = { ...params }
     return queryOptions({

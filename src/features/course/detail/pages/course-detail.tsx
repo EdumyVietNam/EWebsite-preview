@@ -12,6 +12,7 @@ import {
   User01Icon,
 } from "@/shared/icons";
 import { formatCurrency, formatNumber } from "@/shared/lib/i18n/formatters";
+import { CourseComments } from "../_components/course-comments";
 import { useCourseDetail } from "../hooks/use-course-detail";
 import styles from "./course-detail.module.scss";
 
@@ -20,8 +21,22 @@ const CourseDetailPage = () => {
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.courses,
   });
   const { buildPath, language } = useLocaleRouter();
-  const { courseId, course, isPending, isError, error, isFetching, refetch, adding, addToCart } =
-    useCourseDetail();
+  const {
+    courseId,
+    course,
+    isPending,
+    isError,
+    error,
+    isFetching,
+    refetch,
+    isOwned,
+    isOwnershipLoading,
+    adding,
+    buying,
+    addToCart,
+    buyNow,
+    goToLearn,
+  } = useCourseDetail();
 
   if (courseId === 0) {
     return (
@@ -52,7 +67,9 @@ const CourseDetailPage = () => {
 
   const promotionPrice = course.promotionPrice ?? null;
   const hasPromotion =
-    promotionPrice !== null && promotionPrice < course.price;
+    promotionPrice !== null &&
+    course.price > 0 &&
+    promotionPrice < course.price;
   const effectivePrice =
     hasPromotion && promotionPrice !== null
       ? promotionPrice
@@ -62,6 +79,7 @@ const CourseDetailPage = () => {
       (total, section) => total + (section.lessons?.length ?? 0),
       0,
     ) ?? 0;
+  const busy = adding || buying;
 
   return (
     <div className={styles.page}>
@@ -136,22 +154,39 @@ const CourseDetailPage = () => {
             <p className={styles.description}>{course.description}</p>
           )}
           <div className={styles.purchase}>
-            <p className={styles.price}>
-              <strong>{formatCurrency(effectivePrice, language)}</strong>
-              {hasPromotion && (
-                <s>{formatCurrency(course.price, language)}</s>
-              )}
-            </p>
-            <Button
-              appearance="primary"
-              loading={adding}
-              onClick={() => addToCart()}
-            >
-              {!adding && (
-                <ShoppingCart01Icon aria-hidden focusable={false} />
-              )}
-              {t("card.buy")}
-            </Button>
+            {isOwned ? (
+              <Button appearance="primary" onClick={goToLearn}>
+                <BookOpenIcon aria-hidden focusable={false} />
+                {t("detail.learnNow")}
+              </Button>
+            ) : isOwnershipLoading ? (
+              <Button appearance="primary" disabled loading>
+                {t("card.buy")}
+              </Button>
+            ) : (
+              <>
+                <p className={styles.price}>
+                  <strong>{formatCurrency(effectivePrice, language)}</strong>
+                  {hasPromotion && (
+                    <s>{formatCurrency(course.price, language)}</s>
+                  )}
+                </p>
+                <Button disabled={busy} loading={adding} onClick={() => addToCart()}>
+                  {!adding && (
+                    <ShoppingCart01Icon aria-hidden focusable={false} />
+                  )}
+                  {t("card.addToCart")}
+                </Button>
+                <Button
+                  appearance="primary"
+                  disabled={busy}
+                  loading={buying}
+                  onClick={() => buyNow()}
+                >
+                  {t("card.buy")}
+                </Button>
+              </>
+            )}
           </div>
         </div>
       </section>
@@ -184,6 +219,8 @@ const CourseDetailPage = () => {
           </ol>
         </section>
       )}
+
+      <CourseComments courseId={course.id} />
     </div>
   );
 };
