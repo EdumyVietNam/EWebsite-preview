@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.18.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.17.0...v1.18.0) (2026-09-28)
+
+
+### Features
+
+* **cards:** modernize course card cart action and harmonize hover lift ([a5cf135](https://github.com/EdumyVietNam/EWebsite/commit/a5cf1353118091b451f850dd7dbcb9763f20fe39))
+* **exam-result:** navigate back to exam details instead of exam list ([cbbfbfd](https://github.com/EdumyVietNam/EWebsite/commit/cbbfbfd8a8a7aed7843d4ae9e4ed4956cdb2c8d9))
+* restyle course detail/learn pages and add comment ratings ([e961cc5](https://github.com/EdumyVietNam/EWebsite/commit/e961cc5efffa9a8745c2540829b9a09495db3c04))
+
+
+### Bug Fixes
+
+* **exam-detail:** restructure rating summary to 2-row grid and fix star colors ([04f087f](https://github.com/EdumyVietNam/EWebsite/commit/04f087f11fa38b1738199a1053b6990f0751d97e))
+
 ## [1.17.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.16.0...v1.17.0) (2026-09-28)
 
 
