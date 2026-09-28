@@ -7,6 +7,7 @@ import {
   enrollmentQueryOptions,
 } from "@/entities/queries/course-module/enrollment.query";
 import { paymentOrderMutationOptions, paymentOrderQueryOptions } from "@/entities/queries/payment-module/payment-order.query";
+import { invalidateKeys } from "@/entities/queries/shared";
 import { type EnrollmentCourseResponse } from "@/entities/viewmodels/enrollment-course-response";
 import { type EnrollmentExamResponse } from "@/entities/viewmodels/enrollment-exam-response";
 import { Button } from "@/shared/components/button/button";
@@ -14,6 +15,8 @@ import { ApiErrorState } from "@/shared/components/api-error-state/api-error-sta
 import { Dialog } from "@/shared/components/dialog/dialog";
 import { AppInput } from "@/shared/components/input/app-input";
 import { getApiError } from "@/shared/api/api-error";
+import { courseQueryKeys } from "@/shared/api/query-keys/course-query-keys";
+import { systemQueryKeys } from "@/shared/api/query-keys/system-query-keys";
 import { OrderItemType, OrderStatus } from "@/shared/constants";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
@@ -173,7 +176,14 @@ const CartPage = () => {
     handledPaidOrder.current = paymentCode;
     toast.success(t("payment.paidToast"));
     void cartQuery.refetch();
-  }, [cartQuery, paymentCode, paymentStatus, t]);
+    void invalidateKeys(
+      queryClient,
+      courseQueryKeys.courses(),
+      courseQueryKeys.exams(),
+      courseQueryKeys.courseProgresses(),
+      systemQueryKeys.profileDashboard(),
+    );
+  }, [cartQuery, paymentCode, paymentStatus, queryClient, t]);
 
   const createOrderMutation = useMutation(
     paymentOrderMutationOptions.create(queryClient),
