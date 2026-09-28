@@ -128,8 +128,7 @@ qua `rootClassName`, không ghi đè class của caller.
 
 `AppPagination` là component phân trang duy nhất của hệ thống, kế thừa toàn bộ
 `PaginationProps` của Ant Design. Component tự áp dụng responsive, ẩn bộ chọn
-số dòng và ẩn phân trang một trang theo mặc định; nhãn điều hướng và tổng bản
-ghi được localize tập trung. Với controlled pagination, component tự đưa
+số dòng và ẩn phân trang một trang theo mặc định; nhãn điều hướng được localize tập trung. Với controlled pagination, component tự đưa
 `current` về trang hợp lệ cuối cùng khi tổng bản ghi giảm sau thao tác xóa.
 
 ```tsx
