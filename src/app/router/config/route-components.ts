@@ -21,6 +21,9 @@ export const CoursesPage = lazy(
 export const CourseDetailPage = lazy(
   () => import('@/features/course/detail/pages/course-detail'),
 )
+export const CourseLearnPage = lazy(
+  () => import('@/features/course/learn/pages/course-learn'),
+)
 export const ExamsPage = lazy(
   () => import('@/features/common/exams/pages/exams'),
 )
