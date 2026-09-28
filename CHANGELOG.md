@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.17.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.16.0...v1.17.0) (2026-09-28)
+
+
+### Features
+
+* add course detail ownership CTA, comments and learn page ([92864c2](https://github.com/EdumyVietNam/EWebsite/commit/92864c2f9c4721555a142ab88a1caa4aa86ad70e))
+* add exam detail, take, history and result screens ([705cb4b](https://github.com/EdumyVietNam/EWebsite/commit/705cb4b61096fec15863611a53a042452eb080a1))
+* add exam ratings, attempt abandon flow and review fixes ([d544114](https://github.com/EdumyVietNam/EWebsite/commit/d544114d35b8e98f1e8f16226f022e9ea2eb605a))
+* redesign exam cards with purchase actions and exam price floor ([50146e4](https://github.com/EdumyVietNam/EWebsite/commit/50146e470e2a3d85f51cc8d6f4ab1a1761969f69))
+
 ## [1.16.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.15.0...v1.16.0) (2026-09-27)
 
 
