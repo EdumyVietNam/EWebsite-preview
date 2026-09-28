@@ -10,6 +10,7 @@ import { ExamComments } from "../../_components/exam-comments/exam-comments";
 import { ExamDetailHero } from "../_components/exam-detail-hero";
 import { ExamDetailSections } from "../_components/exam-detail-sections";
 import { ExamDetailSidebar } from "../_components/exam-detail-sidebar";
+import { ExamRatingSummary } from "../_components/exam-rating-summary";
 import { useExamDetail } from "../hooks/use-exam-detail";
 import { useRelatedExams } from "../hooks/use-related-exams";
 import styles from "./exam-detail.module.scss";
@@ -111,7 +112,9 @@ const ExamDetailPage = () => {
         <div className={styles.main}>
           <ExamDetailSections exam={exam} />
 
-          <ExamComments examId={exam.id} />
+          <ExamRatingSummary exam={exam} />
+
+          <ExamComments examId={exam.id} isOwned={isOwned} />
 
           <section aria-labelledby="exam-detail-related" className={styles.block}>
             <h2 id="exam-detail-related">{t("relatedTitle")}</h2>

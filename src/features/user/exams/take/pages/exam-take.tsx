@@ -5,6 +5,8 @@ import { Empty, Skeleton } from "antd";
 import type { ExamPaperResponse } from "@/entities/viewmodels/exam-paper-response";
 import type { ExamResultResponse } from "@/entities/viewmodels/exam-result-response";
 import { examMutationOptions } from "@/entities/queries/course-module/exam.query";
+import { examAttemptMutationOptions } from "@/entities/queries/course-module/exam-attempt.query";
+import { courseQueryKeys } from "@/shared/api/query-keys/course-query-keys";
 import { getApiError } from "@/shared/api/api-error";
 import { ApiErrorState } from "@/shared/components/api-error-state/api-error-state";
 import { Button } from "@/shared/components/button/button";
@@ -21,21 +23,23 @@ import { QuestionCard } from "../_components/question-card";
 import { SubmitConfirmDialog } from "../_components/submit-confirm-dialog";
 import { useExamAnswers } from "../hooks/use-exam-answers";
 import { useExamTimer } from "../hooks/use-exam-timer";
-import { clearCachedPaper, useExamPaper } from "../hooks/use-exam-paper";
+import { useStaleAttemptCleanup } from "../hooks/use-stale-attempt-cleanup";
+import { abandonAttemptBeacon } from "../hooks/abandon-attempt";
+import { useExamPaper } from "../hooks/use-exam-paper";
 import styles from "./exam-take.module.scss";
 
 interface ExamTakeRunnerProps {
   examId: number;
   attemptId: number;
   paper: ExamPaperResponse;
-  readiness: { isReady: boolean; violations: string[] } | null;
+  onSubmitted: () => void;
 }
 
 const ExamTakeRunner: FC<ExamTakeRunnerProps> = ({
   examId,
   attemptId,
   paper,
-  readiness,
+  onSubmitted,
 }) => {
   const { t } = useTranslationCustom({
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.examTake,
@@ -53,10 +57,19 @@ const ExamTakeRunner: FC<ExamTakeRunnerProps> = ({
     goTo,
   } = useExamAnswers(paper.questions);
   const timer = useExamTimer(paper.startAt, paper.durationMinutes);
+  useStaleAttemptCleanup({
+    examId,
+    currentAttemptId: attemptId,
+    durationMinutes: paper.durationMinutes,
+  });
   const submitMutation = useMutation(examMutationOptions.submit(queryClient));
+  const deleteMutation = useMutation(
+    examAttemptMutationOptions.delete(queryClient),
+  );
   const [confirming, setConfirming] = useState(false);
   const [confirmingExit, setConfirmingExit] = useState(false);
   const submittedRef = useRef(false);
+  const abandonedRef = useRef(false);
   const submitting = submitMutation.isPending;
   const currentQuestion = paper.questions[current];
   const averagePoint =
@@ -64,9 +77,26 @@ const ExamTakeRunner: FC<ExamTakeRunnerProps> = ({
       ? t("averagePoint", { value: formatNumber(0, language) })
       : t("averagePoint", {
           value: formatNumber(paper.maxScore / total, language, {
-            maximumFractionDigits: 1,
+            maximumFractionDigits: 2,
           }),
         });
+
+  const confirmExit = () => {
+    if (abandonedRef.current) {
+      navigate(buildPath(`/exams/${examId}`));
+      return;
+    }
+    abandonedRef.current = true;
+    setConfirmingExit(false);
+    // Drop the paper cache too: without this, going Back re-renders the
+    // deleted attempt from cache and submitting it 404s.
+    void queryClient.removeQueries({
+      queryKey: courseQueryKeys.examPaper(examId),
+    });
+    deleteMutation.mutate(attemptId, {
+      onSettled: () => navigate(buildPath(`/exams/${examId}`)),
+    });
+  };
 
   const doSubmit = () => {
     if (submittedRef.current || submitting) return;
@@ -83,9 +113,18 @@ const ExamTakeRunner: FC<ExamTakeRunnerProps> = ({
       },
       {
         onSuccess: (result: ExamResultResponse) => {
-          clearCachedPaper(examId);
+          onSubmitted();
           navigate(buildPath(`/exams/${examId}/attempts/${attemptId}`), {
-            state: { result },
+            state: {
+              result,
+              paperOptions: paper.questions.map((question) => ({
+                questionId: question.questionId,
+                options: question.options.map((option) => ({
+                  id: option.id,
+                  content: option.content,
+                })),
+              })),
+            },
           });
         },
         onError: (error) => {
@@ -110,9 +149,27 @@ const ExamTakeRunner: FC<ExamTakeRunnerProps> = ({
       if (submittedRef.current) return;
       event.preventDefault();
     };
+    // Fires after the leave is committed (no cancel option), unlike
+    // beforeunload — so the attempt is only deleted on a real exit.
+    const handlePageHide = () => {
+      if (submittedRef.current || abandonedRef.current) return;
+      abandonedRef.current = true;
+      abandonAttemptBeacon(attemptId);
+    };
     window.addEventListener("beforeunload", handleBeforeUnload);
-    return () => window.removeEventListener("beforeunload", handleBeforeUnload);
-  }, []);
+    window.addEventListener("pagehide", handlePageHide);
+    // bfcache restores the page (and its answers) without remounting after
+    // Back — but the attempt may already be deleted, so reload for a fresh one.
+    const handlePageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) window.location.reload();
+    };
+    window.addEventListener("pageshow", handlePageShow);
+    return () => {
+      window.removeEventListener("beforeunload", handleBeforeUnload);
+      window.removeEventListener("pagehide", handlePageHide);
+      window.removeEventListener("pageshow", handlePageShow);
+    };
+  }, [attemptId]);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -149,11 +206,6 @@ const ExamTakeRunner: FC<ExamTakeRunnerProps> = ({
 
   return (
     <div className={styles.page}>
-      {readiness !== null && !readiness.isReady && (
-        <p role="alert" className={styles.readinessAlert}>
-          <strong>{t("notReady")}:</strong> {readiness.violations.join(" ")}
-        </p>
-      )}
       <ExamTopbar
         title={paper.title}
         totalQuestions={paper.totalQuestions}
@@ -215,7 +267,8 @@ const ExamTakeRunner: FC<ExamTakeRunnerProps> = ({
         title={t("exitTitle")}
         okText={t("exitConfirm")}
         cancelText={t("exitCancel")}
-        onOk={() => navigate(buildPath(`/exams/${examId}`))}
+        confirmLoading={deleteMutation.isPending}
+        onOk={confirmExit}
         onCancel={() => setConfirmingExit(false)}
       >
         <p>{t("exitDescription")}</p>
@@ -233,7 +286,7 @@ const ExamTakePage = () => {
   const parsedId = Number(id);
   const examId =
     Number.isInteger(parsedId) && parsedId > 0 ? parsedId : 0;
-  const { attemptId, paper, isPending, isError, error, retry, readiness } =
+  const { attemptId, paper, isPending, isError, error, refetch, clearPaperCache } =
     useExamPaper(examId);
 
   if (examId === 0) {
@@ -254,7 +307,7 @@ const ExamTakePage = () => {
           <ApiErrorState
             title={t("error")}
             error={error}
-            onRetry={retry}
+            onRetry={refetch}
           />
           <Button
             appearance="outline"
@@ -286,7 +339,7 @@ const ExamTakePage = () => {
       examId={examId}
       attemptId={attemptId}
       paper={paper}
-      readiness={readiness}
+      onSubmitted={clearPaperCache}
     />
   );
 };

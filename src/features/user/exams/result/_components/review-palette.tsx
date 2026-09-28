@@ -86,7 +86,12 @@ export const ReviewPalette: FC<ReviewPaletteProps> = ({
       </ol>
 
       <div className={styles.paletteFooter}>
-        <Button appearance="primary" block onClick={onBackToResult}>
+        <Button
+          appearance="primary"
+          block
+          className={styles.backButton}
+          onClick={onBackToResult}
+        >
           {t("backToResultAction")}
         </Button>
         <Button appearance="outline" block onClick={onGoToList}>

@@ -13,9 +13,8 @@ import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
 import { useAuthStore } from "@/shared/stores/auth";
 import { toast } from "@/shared/ui/toast/toast-store";
 
-const COMMENT_PAGE_SIZE = PAGINATION_CONFIG.pageSize.default;
-
-/** Parent-level comments, 10 per page; replies ride nested in each record. */
+/** Root comments, 5 per page; replies ride nested in each record. */
+const COMMENT_PAGE_SIZE = 5;
 export const useExamComments = (examId: number) => {
   const queryClient = useQueryClient();
   const { buildPath, navigate } = useLocaleRouter();
@@ -23,6 +22,8 @@ export const useExamComments = (examId: number) => {
   const sessionStatus = useAuthStore((state) => state.sessionStatus);
   const claims = useAuthStore((state) => state.claims);
   const currentUser = useAuthStore((state) => state.currentUser);
+  const isAuthenticated = sessionStatus === "authenticated";
+  const currentUserId = claims?.userId ?? currentUser?.id ?? null;
   const [page, setPage] = useState(PAGINATION_CONFIG.initialPage);
 
   const commentsQuery = useQuery(
@@ -32,6 +33,23 @@ export const useExamComments = (examId: number) => {
       pageSize: COMMENT_PAGE_SIZE,
     }),
   );
+  // The backend allows a single rating per user per exam (latest wins in the
+  // aggregate), so the root form hides its Rate selector once the user rates.
+  const mineQuery = useQuery({
+    ...examCommentQueryOptions.getByUser({
+      userId: currentUserId ?? "",
+      examId,
+    }),
+    enabled: isAuthenticated && currentUserId !== null && examId > 0,
+  });
+  const ownRating =
+    [...(mineQuery.data ?? [])]
+      .filter(
+        (comment) =>
+          comment.parentCommentId === null && comment.rating !== null,
+      )
+      .sort((a, b) => b.id - a.id)[0]?.rating ?? null;
+
   const createMutation = useMutation(
     examCommentMutationOptions.create(queryClient),
   );
@@ -95,8 +113,10 @@ export const useExamComments = (examId: number) => {
     error: commentsQuery.error,
     isFetching: commentsQuery.isFetching,
     refetch: commentsQuery.refetch,
-    isAuthenticated: sessionStatus === "authenticated",
-    currentUserId: claims?.userId ?? currentUser?.id ?? null,
+    isAuthenticated,
+    currentUserId,
+    ownRating,
+    isMinePending: mineQuery.isPending,
     isCreating: createMutation.isPending,
     isUpdating: updateMutation.isPending,
     deletingId: deleteMutation.isPending ? deleteMutation.variables : null,

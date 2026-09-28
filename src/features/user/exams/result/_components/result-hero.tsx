@@ -42,7 +42,7 @@ export const ResultHero: FC<ResultHeroProps> = ({
       ? Math.min(Math.max(view.score / view.maxScore, 0), 1)
       : 0;
   const dashOffset = DONUT_CIRCUMFERENCE * (1 - ratio);
-  const isPass = view.passed ?? (view.score !== null && view.score > 0);
+  const isPass = view.passed ?? false;
 
   return (
     <section aria-labelledby="exam-result-title" className={styles.hero}>

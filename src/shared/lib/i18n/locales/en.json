@@ -2115,7 +2115,6 @@
       "passingScoreUnavailable": "Not set",
       "attemptsLabel": "Your attempts",
       "attemptsValue": "{{count}} attempts",
-      "attemptsLoginHint": "Sign in to view",
       "descriptionTitle": "About this exam",
       "noDescription": "This exam has no detailed description yet.",
       "rulesTitle": "Exam rules",
@@ -2142,7 +2141,12 @@
       "loginToBuy": "Sign in to buy this exam and start taking it.",
       "loginAction": "Sign in",
       "thumbnailAlt": "Cover image for {{title}}",
-      "guarantee": "Secure checkout with EDUMY. The exam is yours right after successful payment."
+      "guarantee": "Secure checkout with EDUMY. The exam is yours right after successful payment.",
+      "ratingTitle": "Ratings",
+      "noRatings": "No ratings for this exam yet.",
+      "ratingAverage": "Average {{value}} out of 5",
+      "ratingCount": "{{count}} ratings",
+      "ratingStars": "{{count}} stars"
     },
     "examTake": {
       "invalidId": "Invalid exam.",
@@ -2154,7 +2158,7 @@
       "notReady": "Exam is not ready",
       "exit": "Exit",
       "exitTitle": "Leave the exam?",
-      "exitDescription": "Unsubmitted answers will not be saved. Are you sure you want to leave?",
+      "exitDescription": "Leaving will delete this attempt and nothing will be saved. Are you sure you want to exit?",
       "exitConfirm": "Exit",
       "exitCancel": "Keep taking",
       "keepDoing": "Keep taking the exam",
@@ -2241,6 +2245,8 @@
       "title": "Review your answers",
       "subMeta": "{{title}} · {{total}} questions · Submitted",
       "questionOf": "Question {{current}}/{{total}}",
+      "questionNo": "Question {{current}}",
+      "questionTotal": "/ {{total}}",
       "correct": "Correct",
       "wrong": "Wrong",
       "skipped": "Skipped",
@@ -2282,7 +2288,9 @@
       "pagination": "Comment pages",
       "anonymousName": "User",
       "edited": "Edited",
-      "repliesCount": "{{count}} replies"
+      "repliesCount": "{{count}} replies",
+      "ratingLabel": "Your rating",
+      "ratingValue": "{{value}} stars"
     },
     "helpCenter": {
       "eyebrow": "EDUMY SUPPORT",

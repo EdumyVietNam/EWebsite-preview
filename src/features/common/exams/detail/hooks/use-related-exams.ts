@@ -8,15 +8,21 @@ interface UseRelatedExamsParams {
   type: ExamResponse["type"];
 }
 
-/** Similar exams from the same getActive() cache, excluding the current one. */
+/** Similar exams from a public pagination page, excluding the current one. */
 export const useRelatedExams = ({
   examId,
   examCategoryId,
   type,
 }: UseRelatedExamsParams) => {
-  const activeQuery = useQuery(examQueryOptions.getActive());
+  const listQuery = useQuery(
+    examQueryOptions.pagination({
+      pageNumber: 1,
+      pageSize: 50,
+      keyword: null,
+    }),
+  );
   const related =
-    activeQuery.data
+    listQuery.data?.records
       ?.filter((exam) => {
         if (exam.id === examId) return false;
         if (examCategoryId !== null && exam.examCategoryId === examCategoryId)
@@ -27,10 +33,10 @@ export const useRelatedExams = ({
 
   return {
     related,
-    isPending: activeQuery.isPending,
-    isError: activeQuery.isError,
-    error: activeQuery.error,
-    isFetching: activeQuery.isFetching,
-    refetch: activeQuery.refetch,
+    isPending: listQuery.isPending,
+    isError: listQuery.isError,
+    error: listQuery.error,
+    isFetching: listQuery.isFetching,
+    refetch: listQuery.refetch,
   };
 };

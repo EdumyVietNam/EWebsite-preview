@@ -1,13 +1,18 @@
 import { Empty, Skeleton } from "antd";
+import { useQueryClient } from "@tanstack/react-query";
+import { useLocation } from "react-router-dom";
 import { ApiErrorState } from "@/shared/components/api-error-state/api-error-state";
 import { Button } from "@/shared/components/button/button";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
 import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
-import { clearCachedPaper } from "@/features/user/exams/take/hooks/use-exam-paper";
+import { courseQueryKeys } from "@/shared/api/query-keys/course-query-keys";
 import { ResultHero } from "../_components/result-hero";
 import { ResultPalette } from "../_components/result-palette";
-import { useExamResult } from "../hooks/use-exam-result";
+import {
+  useExamResult,
+  type ResultLocationState,
+} from "../hooks/use-exam-result";
 import styles from "./exam-result.module.scss";
 
 const ExamResultPage = () => {
@@ -15,6 +20,10 @@ const ExamResultPage = () => {
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.examResult,
   });
   const { buildPath, navigate } = useLocaleRouter();
+  const queryClient = useQueryClient();
+  const location = useLocation();
+  const incomingPaperOptions =
+    (location.state as ResultLocationState | null)?.paperOptions ?? null;
   const {
     examId,
     attemptId,
@@ -77,7 +86,9 @@ const ExamResultPage = () => {
       <ResultHero
         view={view}
         onRetake={() => {
-          clearCachedPaper(examId);
+          void queryClient.removeQueries({
+            queryKey: courseQueryKeys.examPaper(examId),
+          });
           navigate(buildPath(`/exams/${examId}/take`));
         }}
         onViewDetail={
@@ -85,7 +96,12 @@ const ExamResultPage = () => {
             ? () =>
                 navigate(
                   buildPath(`/exams/${examId}/attempts/${attemptId}/review`),
-                  { state: { result: view.result } },
+                  {
+                    state: {
+                      result: view.result,
+                      paperOptions: incomingPaperOptions ?? undefined,
+                    },
+                  },
                 )
             : null
         }
@@ -98,7 +114,13 @@ const ExamResultPage = () => {
           onSelect={(index) =>
             navigate(
               buildPath(`/exams/${examId}/attempts/${attemptId}/review`),
-              { state: { result: view.result, initialQuestion: index } },
+              {
+                state: {
+                  result: view.result,
+                  initialQuestion: index,
+                  paperOptions: incomingPaperOptions ?? undefined,
+                },
+              },
             )
           }
         />

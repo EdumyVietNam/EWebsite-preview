@@ -17,23 +17,28 @@
 .questionCard { border: 1px solid $color-border-default; border-radius: 1rem; background: $color-surface-card; padding: 1.25rem; box-shadow: 0 1px 2px rgb(15 23 42 / 4%); }
 .questionHead { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-bottom: 1rem; padding-bottom: 0.9rem; border-bottom: 1px solid $color-border-default; }
 .questionNo { margin: 0; font-size: 1.02rem; font-weight: 800; }
+.questionTotal { color: $color-text-tertiary; font-size: 0.85rem; font-weight: 600; }
 .badgeCorrect, .badgeWrong, .badgeSkipped { display: inline-flex; align-items: center; gap: 0.35rem; margin-left: auto; padding: 0.25rem 0.75rem; border-radius: 99px; font-size: 0.75rem; font-weight: 700; svg { width: 0.95rem; height: 0.95rem; } }
-.badgeCorrect { background: $color-success-50; color: $color-success-700; }
-.badgeWrong { background: $color-error-50; color: $color-error-600; }
-.badgeSkipped { background: $color-neutral-100; color: $color-text-secondary; }
+.badgeCorrect { border: 1px solid $color-success-100; background: $color-success-50; color: $color-success-700; }
+.badgeWrong { border: 1px solid $color-error-100; background: $color-error-50; color: $color-error-600; }
+.badgeSkipped { border: 1px solid $color-border-default; background: $color-neutral-100; color: $color-text-secondary; }
 .questionContent { margin: 0; font-size: 0.97rem; font-weight: 500; line-height: 1.7; }
 
 .options { display: grid; gap: 0.7rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
 .option { display: flex; align-items: center; gap: 0.7rem; padding: 0.85rem 1rem; border: 1.5px solid $color-border-default; border-radius: 0.8rem; }
 .optionCorrect { border-color: $color-success-500; background: $color-success-50; box-shadow: 0 0 0 3px $color-success-100; }
 .optionWrong { border-color: $color-error-500; background: $color-error-50; box-shadow: 0 0 0 3px $color-error-100; }
+.optionSkipped { border-style: dashed; background: $color-neutral-50; }
+.optionKey { display: grid; width: 1.875rem; height: 1.875rem; flex: none; place-items: center; border: 1.5px solid $color-neutral-300; border-radius: 99px; background: $color-neutral-0; color: $color-text-tertiary; font-size: 0.8rem; font-weight: 700; }
+.optionCorrect .optionKey { border-color: $color-success-500; background: $color-success-500; color: $color-neutral-0; }
+.optionWrong .optionKey { border-color: $color-error-500; background: $color-error-500; color: $color-neutral-0; }
 .optionText { min-width: 0; flex: 1; color: $color-text-primary; font-size: 0.9rem; line-height: 1.55; }
 .tagCorrect, .tagWrong, .tagChosen { display: inline-flex; flex: none; align-items: center; gap: 0.3rem; font-size: 0.72rem; font-weight: 800; svg { width: 0.9rem; height: 0.9rem; } }
 .tagCorrect { color: $color-success-700; }
 .tagWrong { color: $color-error-600; }
 .tagChosen { color: $color-text-tertiary; }
 
-.questionNav { display: flex; gap: 0.7rem; margin-top: 1.4rem; padding-top: 1.2rem; border-top: 1px dashed $color-border-default; }
+.questionNav { display: flex; gap: 0.7rem; margin-top: 1.4rem; padding-top: 1.2rem; border-top: 1px dashed $color-border-default; button svg { width: 0.95rem; height: 0.95rem; } }
 .navSpacer { flex: 1; }
 
 .palette { border: 1px solid $color-border-default; border-radius: 1rem; background: $color-surface-card; padding: 1.25rem; }
@@ -49,6 +54,7 @@
 .cellSkipped { border-style: dashed; background: $color-neutral-100; color: $color-text-secondary; }
 .cellCurrent { box-shadow: 0 0 0 3px $color-primary-100; }
 .paletteFooter { display: grid; gap: 0.6rem; margin-top: 1.1rem; padding-top: 1.1rem; border-top: 1px dashed $color-border-default; }
+.backButton { border-color: $color-success-600 !important; background: $color-success-600 !important; &:hover:not(:disabled) { border-color: $color-success-700 !important; background: $color-success-700 !important; } }
 
 .statePage { display: grid; justify-items: center; gap: 1rem; width: min(100%, 48rem); margin: 0 auto; padding: 3rem 1.25rem; }
 .state { display: grid; justify-items: center; gap: 1rem; width: 100%; padding: 3rem 1rem; border: 1px solid $color-border-default; border-radius: 1rem; background: $color-surface-card; text-align: center; }

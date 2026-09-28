@@ -201,16 +201,14 @@ export const ExamDetailSidebar: FC<ExamDetailSidebarProps> = ({
                   })}
             </dd>
           </div>
-          {attemptsTotal !== null && (
-            <div>
-              <dt>{t("attemptsLabel")}</dt>
-              <dd>
-                {t("attemptsValue", {
-                  count: formatNumber(attemptsTotal, language),
-                })}
-              </dd>
-            </div>
-          )}
+          <div>
+            <dt>{t("attemptsLabel")}</dt>
+            <dd>
+              {t("attemptsValue", {
+                count: formatNumber(attemptsTotal ?? 0, language),
+              })}
+            </dd>
+          </div>
         </dl>
       </div>
 

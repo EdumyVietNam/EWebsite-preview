@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Skeleton } from "antd";
+import { Link } from "react-router-dom";
 import { ProfileSidebar } from "@/features/user/_components/navigation/profile-sidebar";
 import { ProfileEmptyState } from "@/features/user/_components/feedback/profile-empty-state";
 import { profileQueryOptions } from "@/entities/queries/system-module/profile.query";
@@ -22,7 +23,7 @@ const ProfileOverviewPage = () => {
   const { t } = useTranslationCustom({
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.profileOverview,
   });
-  const { language } = useLocaleRouter();
+  const { language, buildPath, navigate } = useLocaleRouter();
   const currentUser = useAuthStore((state) => state.currentUser);
   const { data, isPending, isError, isFetching, error, refetch } = useQuery(
     profileQueryOptions.getDashboard(),
@@ -165,7 +166,17 @@ const ProfileOverviewPage = () => {
                   ) : (
                     <ul className={styles.recentList}>
                       {data.recentExams.map((exam) => (
-                        <li className={styles.recentRow} key={exam.examId}>
+                        <li
+                          className={`${styles.recentRow} ${styles.clickableRow}`}
+                          key={exam.examId}
+                          onClick={(event) => {
+                            if (
+                              (event.target as HTMLElement).closest("a")
+                            )
+                              return;
+                            navigate(buildPath(`/exams/${exam.examId}`));
+                          }}
+                        >
                           <span className={styles.thumbnail}>
                             <FileDocumentIcon aria-hidden focusable={false} />
                             {exam.thumbnailUrl && (
@@ -180,7 +191,14 @@ const ProfileOverviewPage = () => {
                             )}
                           </span>
                           <div className={styles.rowContent}>
-                            <strong title={exam.title}>{exam.title}</strong>
+                            <strong title={exam.title}>
+                              <Link
+                                to={buildPath(`/exams/${exam.examId}`)}
+                                className={styles.rowLink}
+                              >
+                                {exam.title}
+                              </Link>
+                            </strong>
                             <span>
                               {t("examMeta", {
                                 date: formatDate(exam.enrolledAt, language),

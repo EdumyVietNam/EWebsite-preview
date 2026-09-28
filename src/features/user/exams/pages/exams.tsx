@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useState, type MouseEvent as ReactMouseEvent } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Skeleton } from "antd";
+import { Link } from "react-router-dom";
 import { ApiErrorState } from "@/shared/components/api-error-state/api-error-state";
 import { examQueryOptions } from "@/entities/queries/course-module/exam.query";
 import { Button } from "@/shared/components/button/button";
@@ -33,6 +34,12 @@ const ProfileExamsPage = () => {
     }),
   );
   const exams = data?.records ?? [];
+
+  const handleCardClick =
+    (examId: number) => (event: ReactMouseEvent<HTMLElement>) => {
+      if ((event.target as HTMLElement).closest("button,a")) return;
+      navigate(buildPath(`/exams/${examId}`));
+    };
 
   return (
     <ProfileCollectionLayout title={t("title")} description={t("description")}>
@@ -71,7 +78,11 @@ const ProfileExamsPage = () => {
         <>
           <div className={styles.list}>
             {exams.map((exam) => (
-              <article className={styles.card} key={exam.id}>
+              <article
+                className={`${styles.card} ${styles.clickable}`}
+                key={exam.id}
+                onClick={handleCardClick(exam.id)}
+              >
                 <div className={styles.cover}>
                   <FileDocumentIcon aria-hidden focusable={false} />
                   {exam.thumbnailUrl && (
@@ -85,7 +96,14 @@ const ProfileExamsPage = () => {
                 </div>
                 <div className={styles.body}>
                   {exam.examCategoryName && <span className={styles.category}>{exam.examCategoryName}</span>}
-                  <h2>{exam.title}</h2>
+                  <h2>
+                    <Link
+                      to={buildPath(`/exams/${exam.id}`)}
+                      className={styles.titleLink}
+                    >
+                      {exam.title}
+                    </Link>
+                  </h2>
                   <p className={styles.meta}>
                     <span>{t("duration", { count: formatNumber(exam.durationMinutes, language) })}</span>
                     <span aria-hidden="true">·</span>

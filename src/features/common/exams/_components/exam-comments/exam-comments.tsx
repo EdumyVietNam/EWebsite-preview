@@ -1,7 +1,6 @@
 import { Skeleton } from "antd";
 import type { FC } from "react";
 import { ApiErrorState } from "@/shared/components/api-error-state/api-error-state";
-import { Button } from "@/shared/components/button/button";
 import { AppPagination } from "@/shared/components/pagination/app-pagination";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
@@ -15,9 +14,10 @@ import styles from "./exam-comments.module.scss";
 
 interface ExamCommentsProps {
   examId: number;
+  isOwned: boolean;
 }
 
-export const ExamComments: FC<ExamCommentsProps> = ({ examId }) => {
+export const ExamComments: FC<ExamCommentsProps> = ({ examId, isOwned }) => {
   const { t } = useTranslationCustom({
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.examComments,
   });
@@ -35,6 +35,8 @@ export const ExamComments: FC<ExamCommentsProps> = ({ examId }) => {
     refetch,
     isAuthenticated,
     currentUserId,
+    ownRating,
+    isMinePending,
     isCreating,
     isUpdating,
     deletingId,
@@ -50,30 +52,6 @@ export const ExamComments: FC<ExamCommentsProps> = ({ examId }) => {
         <ChatDotsIcon aria-hidden focusable={false} />
         {t("title", { count: formatNumber(total, language) })}
       </h2>
-
-      {isAuthenticated ? (
-        <ExamCommentForm
-          examId={examId}
-          isPending={isCreating}
-          onSubmit={(values) =>
-            createComment({
-              examId,
-              content: values.content,
-              parentCommentId: null,
-            })
-          }
-        />
-      ) : (
-        <p className={styles.loginHint}>
-          {t("loginToComment")}{" "}
-          <Button
-            type="link"
-            onClick={redirectToLogin}
-          >
-            {t("loginAction")}
-          </Button>
-        </p>
-      )}
 
       {isPending ? (
         <ul aria-busy="true" aria-label={t("loading")} className={styles.list}>
@@ -108,14 +86,14 @@ export const ExamComments: FC<ExamCommentsProps> = ({ examId }) => {
                 isCreating={isCreating}
                 isUpdating={isUpdating}
                 deletingId={deletingId}
-                onCreate={(content, parentCommentId, onSuccess) =>
+                onCreate={(input, onSuccess) =>
                   createComment(
-                    { examId, content, parentCommentId },
+                    { examId, ...input },
                     onSuccess,
                   )
                 }
-                onUpdate={(id, content, onSuccess) =>
-                  updateComment(id, { content }, onSuccess)
+                onUpdate={(id, input, onSuccess) =>
+                  updateComment(id, input, onSuccess)
                 }
                 onDelete={deleteComment}
                 onLogin={redirectToLogin}
@@ -130,6 +108,22 @@ export const ExamComments: FC<ExamCommentsProps> = ({ examId }) => {
             total={total}
           />
         </>
+      )}
+
+      {isAuthenticated && (
+        <ExamCommentForm
+          examId={examId}
+          showRating={isOwned && ownRating === null && !isMinePending}
+          isPending={isCreating}
+          onSubmit={(values) =>
+            createComment({
+              examId,
+              content: values.content,
+              parentCommentId: null,
+              rating: values.rating,
+            })
+          }
+        />
       )}
     </section>
   );

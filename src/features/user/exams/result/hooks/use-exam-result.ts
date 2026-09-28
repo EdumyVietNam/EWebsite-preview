@@ -3,7 +3,6 @@ import { useQuery } from "@tanstack/react-query";
 import type { ExamResultResponse } from "@/entities/viewmodels/exam-result-response";
 import type { ExamResultQuestionResponse } from "@/entities/viewmodels/exam-result-question-response";
 import { examAttemptQueryOptions } from "@/entities/queries/course-module/exam-attempt.query";
-import { examQueryOptions } from "@/entities/queries/course-module/exam.query";
 
 export interface ExamResultView {
   attemptId: number;
@@ -24,8 +23,20 @@ export interface ExamResultView {
   result: ExamResultResponse | null;
 }
 
-interface ResultLocationState {
+interface ResultPaperOption {
+  id: number;
+  content: string;
+}
+
+export interface ResultPaperOptionsSnapshot {
+  questionId: number;
+  options: ResultPaperOption[];
+}
+
+export interface ResultLocationState {
   result?: ExamResultResponse;
+  paperOptions?: ResultPaperOptionsSnapshot[];
+  initialQuestion?: number;
 }
 
 const durationBetween = (start: string, end: string | null) => {
@@ -36,6 +47,17 @@ const durationBetween = (start: string, end: string | null) => {
   return Number.isFinite(seconds) && seconds >= 0 ? seconds : null;
 };
 
+const resolvePassed = (
+  passed: boolean | null,
+  score: number | null,
+  passingScore: number | null,
+): boolean | null => {
+  if (passed !== null) return passed;
+  // Never congratulate on a guess: without a passing bar, default to fail.
+  if (score === null || passingScore === null) return false;
+  return score >= passingScore;
+};
+
 const fromFullResult = (result: ExamResultResponse): ExamResultView => ({
   attemptId: result.attemptId,
   examId: result.examId,
@@ -43,7 +65,7 @@ const fromFullResult = (result: ExamResultResponse): ExamResultView => ({
   score: result.score,
   maxScore: result.maxScore,
   passingScore: result.passingScore,
-  passed: result.passed,
+  passed: resolvePassed(result.passed, result.score, result.passingScore),
   totalQuestions: result.totalQuestions,
   totalCorrect: result.totalCorrect,
   totalWrong: result.questions.filter(
@@ -62,9 +84,9 @@ const fromFullResult = (result: ExamResultResponse): ExamResultView => ({
 
 /**
  * Prefers the ExamResultResponse forwarded after submit. On reload or
- * deep-link it falls back to ExamAttemptResponse (score/summary only —
- * per-question correctness is unavailable there, so the palette and the
- * review page stay hidden until a full result exists).
+ * deep-link it re-reads the full result from
+ * GET /api/v2/ExamAttempt/:id/Result, so the palette and the review page
+ * work everywhere — not just right after submitting.
  */
 export const useExamResult = () => {
   const { id, attemptId: attemptParam } = useParams();
@@ -84,12 +106,8 @@ export const useExamResult = () => {
     forwarded.attemptId === attemptId &&
     forwarded.examId === examId;
 
-  const attemptQuery = useQuery({
-    ...examAttemptQueryOptions.getById(attemptId),
-    enabled: examId > 0 && attemptId > 0 && !hasFullResult,
-  });
-  const activeQuery = useQuery({
-    ...examQueryOptions.getActive(),
+  const resultQuery = useQuery({
+    ...examAttemptQueryOptions.getResult(attemptId),
     enabled: examId > 0 && attemptId > 0 && !hasFullResult,
   });
 
@@ -120,45 +138,24 @@ export const useExamResult = () => {
     };
   }
 
-  const attempt = attemptQuery.data ?? null;
-  const exam = activeQuery.data?.find((item) => item.id === examId) ?? null;
-  const mismatched = attempt !== null && attempt.examId !== examId;
+  const fetched = resultQuery.data ?? null;
+  const mismatched = fetched !== null && fetched.examId !== examId;
 
   const view: ExamResultView | null =
-    attempt === null || mismatched
-      ? null
-      : {
-          attemptId: attempt.id,
-          examId: attempt.examId,
-          title: exam?.title ?? "",
-          score: attempt.score,
-          maxScore: exam?.maxScore ?? null,
-          passingScore: attempt.passingScoreSnapshot,
-          passed: null,
-          totalQuestions: attempt.totalQuestions,
-          totalCorrect: attempt.totalCorrect,
-          totalWrong: null,
-          totalSkipped: null,
-          durationSec: durationBetween(attempt.startAt, attempt.submitAt),
-          questions: null,
-          certificateNumber: null,
-          isFull: false,
-          result: null,
-        };
+    fetched === null || mismatched ? null : fromFullResult(fetched);
 
   return {
     examId,
     attemptId,
     view,
     mismatched,
-    isPending: attemptQuery.isPending,
+    isPending: resultQuery.isPending,
     isError:
-      attemptQuery.isError || (attemptQuery.isSuccess && view === null),
-    error: attemptQuery.error,
-    isFetching: attemptQuery.isFetching || activeQuery.isFetching,
+      resultQuery.isError || (resultQuery.isSuccess && view === null),
+    error: resultQuery.error,
+    isFetching: resultQuery.isFetching,
     refetch: () => {
-      void attemptQuery.refetch();
-      void activeQuery.refetch();
+      void resultQuery.refetch();
     },
   };
 };

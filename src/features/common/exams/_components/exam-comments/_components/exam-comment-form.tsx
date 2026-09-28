@@ -1,6 +1,7 @@
 import type { FC } from "react";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { Rate } from "antd";
 import { z } from "zod";
 import { AppInput } from "@/shared/components/input/app-input";
 import { Button } from "@/shared/components/button/button";
@@ -14,6 +15,7 @@ const commentSchema = z.object({
     .trim()
     .min(1, "contentRequired")
     .max(2000, "contentTooLong"),
+  rating: z.number().min(1).max(5).nullish(),
 });
 
 type CommentFormValues = z.infer<typeof commentSchema>;
@@ -23,6 +25,8 @@ interface ExamCommentFormProps {
   parentCommentId?: number | null;
   commentId?: number;
   defaultValue?: string;
+  defaultRating?: number | null;
+  showRating?: boolean;
   placeholder?: string;
   autoFocus?: boolean;
   isPending: boolean;
@@ -32,6 +36,8 @@ interface ExamCommentFormProps {
 
 export const ExamCommentForm: FC<ExamCommentFormProps> = ({
   defaultValue = "",
+  defaultRating = null,
+  showRating = false,
   placeholder,
   autoFocus = false,
   isPending,
@@ -42,13 +48,13 @@ export const ExamCommentForm: FC<ExamCommentFormProps> = ({
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.examComments,
   });
   const {
-    register,
     handleSubmit,
     reset,
+    control,
     formState: { errors },
   } = useForm<CommentFormValues>({
     resolver: zodResolver(commentSchema),
-    defaultValues: { content: defaultValue },
+    defaultValues: { content: defaultValue, rating: defaultRating },
   });
   const contentError = errors.content?.message as
     | "contentRequired"
@@ -65,19 +71,42 @@ export const ExamCommentForm: FC<ExamCommentFormProps> = ({
         if (defaultValue === "") reset();
       })}
     >
-      <AppInput.TextArea
-        {...register("content")}
-        id={defaultValue === "" ? "exam-comment-new" : undefined}
-        rows={3}
-        autoFocus={autoFocus}
-        aria-describedby={errorId}
-        aria-invalid={Boolean(contentError)}
-        placeholder={placeholder ?? t("placeholder")}
+      <Controller
+        control={control}
+        name="content"
+        render={({ field }) => (
+          <AppInput.TextArea
+            {...field}
+            id={defaultValue === "" ? "exam-comment-new" : undefined}
+            rows={3}
+            autoFocus={autoFocus}
+            aria-describedby={errorId}
+            aria-invalid={Boolean(contentError)}
+            placeholder={placeholder ?? t("placeholder")}
+          />
+        )}
       />
       {contentError && (
         <p className={styles.fieldError} id={errorId} role="alert">
           {t(contentError)}
         </p>
+      )}
+      {showRating && (
+        <div className={styles.ratingRow}>
+          <span id="exam-comment-rating-label">{t("ratingLabel")}</span>
+          <Controller
+            control={control}
+            name="rating"
+            render={({ field }) => (
+              <Rate
+                allowClear
+                aria-labelledby="exam-comment-rating-label"
+                value={field.value ?? 0}
+                onChange={(value) => field.onChange(value === 0 ? null : value)}
+              />
+            )}
+          />
+        </div>
       )}
       <div className={styles.formActions}>
         {onCancel && (

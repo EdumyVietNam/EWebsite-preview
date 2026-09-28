@@ -2112,7 +2112,6 @@
       "passingScoreUnavailable": "Chưa đặt",
       "attemptsLabel": "Lượt đã làm",
       "attemptsValue": "{{count}} lượt",
-      "attemptsLoginHint": "Đăng nhập để xem",
       "descriptionTitle": "Giới thiệu",
       "noDescription": "Đề thi chưa có mô tả chi tiết.",
       "rulesTitle": "Quy định làm bài",
@@ -2139,7 +2138,12 @@
       "loginToBuy": "Đăng nhập để mua đề thi và làm bài.",
       "loginAction": "Đăng nhập",
       "thumbnailAlt": "Ảnh bìa đề thi {{title}}",
-      "guarantee": "Thanh toán an toàn qua EDUMY. Đề thi thuộc về bạn ngay sau khi thanh toán thành công."
+      "guarantee": "Thanh toán an toàn qua EDUMY. Đề thi thuộc về bạn ngay sau khi thanh toán thành công.",
+      "ratingTitle": "Đánh giá",
+      "noRatings": "Chưa có đánh giá nào cho đề thi này.",
+      "ratingAverage": "Điểm trung bình {{value}} trên 5",
+      "ratingCount": "{{count}} đánh giá",
+      "ratingStars": "{{count}} sao"
     },
     "examTake": {
       "invalidId": "Đề thi không hợp lệ.",
@@ -2151,7 +2155,7 @@
       "notReady": "Đề thi chưa sẵn sàng",
       "exit": "Thoát",
       "exitTitle": "Thoát khỏi bài thi?",
-      "exitDescription": "Bài làm chưa nộp sẽ không được lưu. Bạn có chắc muốn thoát?",
+      "exitDescription": "Rời đi sẽ xóa toàn bộ bài làm này và không lưu lại. Bạn có chắc muốn thoát?",
       "exitConfirm": "Thoát",
       "exitCancel": "Tiếp tục làm",
       "keepDoing": "Tiếp tục làm bài",
@@ -2238,6 +2242,8 @@
       "title": "Xem chi tiết bài làm",
       "subMeta": "{{title}} · {{total}} câu · Đã nộp bài",
       "questionOf": "Câu {{current}}/{{total}}",
+      "questionNo": "Câu {{current}}",
+      "questionTotal": "/ {{total}}",
       "correct": "Đúng",
       "wrong": "Sai",
       "skipped": "Bỏ trống",
@@ -2279,7 +2285,9 @@
       "pagination": "Phân trang bình luận",
       "anonymousName": "Người dùng",
       "edited": "Đã sửa",
-      "repliesCount": "{{count}} trả lời"
+      "repliesCount": "{{count}} trả lời",
+      "ratingLabel": "Đánh giá của bạn",
+      "ratingValue": "{{value}} sao"
     },
     "helpCenter": {
       "eyebrow": "HỖ TRỢ EDUMY",

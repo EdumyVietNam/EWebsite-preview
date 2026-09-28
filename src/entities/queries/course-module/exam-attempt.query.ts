@@ -17,6 +17,12 @@ export const examAttemptQueryOptions = {
       queryFn: ({ signal }) => examAttemptApi.getById(id, { signal }),
       enabled: id > 0,
     }),
+  getResult: (id: number) =>
+    queryOptions({
+      queryKey: courseQueryKeys.examAttemptResult(id),
+      queryFn: ({ signal }) => examAttemptApi.getResult(id, { signal }),
+      enabled: id > 0,
+    }),
   pagination: ({ paging, filters }: ExamAttemptPaginationParams) => {
     const request = { ...paging }
     const normalizedFilters = { ...filters }

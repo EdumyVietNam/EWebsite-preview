@@ -1,4 +1,5 @@
 import { useState, type FC } from "react";
+import { Rate } from "antd";
 import type { ExamCommentResponse } from "@/entities/viewmodels/exam-comment-response";
 import { Button } from "@/shared/components/button/button";
 import { Dialog } from "@/shared/components/dialog/dialog";
@@ -11,7 +12,7 @@ import {
   EditPencil01Icon,
   TrashFullIcon,
 } from "@/shared/icons";
-import { formatDate } from "@/shared/lib/i18n/formatters";
+import { formatDate, formatNumber } from "@/shared/lib/i18n/formatters";
 import { ExamCommentForm } from "./exam-comment-form";
 import styles from "../exam-comments.module.scss";
 
@@ -25,11 +26,18 @@ interface ExamCommentItemProps {
   isUpdating: boolean;
   deletingId: number | null;
   onCreate: (
-    content: string,
-    parentCommentId: number | null,
+    input: {
+      content: string;
+      parentCommentId: number | null;
+      rating?: number | null;
+    },
     onSuccess?: () => void,
   ) => void;
-  onUpdate: (id: number, content: string, onSuccess: () => void) => void;
+  onUpdate: (
+    id: number,
+    input: { content: string; rating?: number | null },
+    onSuccess: () => void,
+  ) => void;
   onDelete: (id: number) => void;
   onLogin: () => void;
 }
@@ -92,6 +100,16 @@ export const ExamCommentItem: FC<ExamCommentItemProps> = ({
           )}
           <div className={styles.commentMeta}>
             <strong>{displayName}</strong>
+            {comment.rating !== null && (
+              <Rate
+                disabled
+                value={comment.rating}
+                className={styles.commentRating}
+                aria-label={t("ratingValue", {
+                  value: formatNumber(comment.rating, language),
+                })}
+              />
+            )}
             <time dateTime={comment.createdAt}>
               {formatDate(comment.createdAt, language, {
                 day: "2-digit",
@@ -108,10 +126,16 @@ export const ExamCommentItem: FC<ExamCommentItemProps> = ({
             examId={examId}
             commentId={comment.id}
             defaultValue={comment.content}
+            defaultRating={comment.rating}
+            showRating={depth === 0}
             isPending={isUpdating}
             onCancel={() => setEditing(false)}
             onSubmit={(values) =>
-              onUpdate(comment.id, values.content, () => setEditing(false))
+              onUpdate(
+                comment.id,
+                { content: values.content, rating: values.rating },
+                () => setEditing(false),
+              )
             }
           />
         ) : (
@@ -128,8 +152,8 @@ export const ExamCommentItem: FC<ExamCommentItemProps> = ({
                 onClick={() => setReplying((current) => !current)}
               >
                 {t("reply")}
-                {comment.replies.length > 0 &&
-                  ` (${comment.replies.length})`}
+                {comment.replyCount > 0 &&
+                  ` (${formatNumber(comment.replyCount, language)})`}
               </Button>
             ) : (
               <Button type="text" size="small" onClick={onLogin}>
@@ -171,8 +195,9 @@ export const ExamCommentItem: FC<ExamCommentItemProps> = ({
               isPending={isCreating}
               onCancel={() => setReplying(false)}
               onSubmit={(values) =>
-                onCreate(values.content, comment.id, () =>
-                  setReplying(false),
+                onCreate(
+                  { content: values.content, parentCommentId: comment.id },
+                  () => setReplying(false),
                 )
               }
             />

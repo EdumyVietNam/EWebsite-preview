@@ -15,7 +15,9 @@ import { toast } from "@/shared/ui/toast/toast-store";
  * Exam detail source of truth.
  * BE has no public GET /api/v2/Exam/:id (only Instructor/:id and Review/:id,
  * both require elevated rights), so the detail is resolved by finding the id
- * inside getActive() first, then falling back to a pagination page.
+ * inside a pagination page first — Pagination is proven public — then falling
+ * back to getActive(), which requires authentication on BE. Either source
+ * succeeding counts; only both failing surfaces an error.
  * If BE later adds a public detail endpoint, only this hook changes.
  */
 export const useExamDetail = () => {
@@ -34,24 +36,29 @@ export const useExamDetail = () => {
   const [addingId, setAddingId] = useState<number | null>(null);
   const [buyingId, setBuyingId] = useState<number | null>(null);
 
-  const activeQuery = useQuery(examQueryOptions.getActive());
-  const activeFound =
-    activeQuery.data?.find((exam) => exam.id === examId) ?? null;
-  const needsFallback =
-    examId > 0 && activeQuery.isSuccess && activeFound === null;
-  const fallbackQuery = useQuery({
+  const primaryQuery = useQuery({
     ...examQueryOptions.pagination({
       pageNumber: 1,
       pageSize: 50,
       keyword: null,
     }),
+    enabled: examId > 0,
+  });
+  const primaryFound =
+    (primaryQuery.data?.records ?? []).find(
+      (exam) => exam.id === examId,
+    ) ?? null;
+  const needsFallback =
+    examId > 0 &&
+    ((primaryQuery.isSuccess && primaryFound === null) ||
+      primaryQuery.isError);
+  const fallbackQuery = useQuery({
+    ...examQueryOptions.getActive(),
     enabled: needsFallback,
   });
   const fallbackFound =
-    (fallbackQuery.data?.records ?? []).find(
-      (exam) => exam.id === examId,
-    ) ?? null;
-  const exam = activeFound ?? fallbackFound;
+    fallbackQuery.data?.find((exam) => exam.id === examId) ?? null;
+  const exam = primaryFound ?? fallbackFound;
 
   const ownedQuery = useQuery({
     ...examQueryOptions.ownExamsPagination({
@@ -159,16 +166,16 @@ export const useExamDetail = () => {
 
   const isPending =
     examId > 0 &&
-    (activeQuery.isPending || (needsFallback && fallbackQuery.isPending));
+    (primaryQuery.isPending || (needsFallback && fallbackQuery.isPending));
   const isError =
     examId > 0 &&
     exam === null &&
     !isPending &&
-    (activeQuery.isError || fallbackQuery.isError);
-  const error = activeQuery.error ?? fallbackQuery.error;
-  const isFetching = activeQuery.isFetching || fallbackQuery.isFetching;
+    (primaryQuery.isError || fallbackQuery.isError);
+  const error = primaryQuery.error ?? fallbackQuery.error;
+  const isFetching = primaryQuery.isFetching || fallbackQuery.isFetching;
   const refetch = () => {
-    void activeQuery.refetch();
+    void primaryQuery.refetch();
     if (needsFallback) void fallbackQuery.refetch();
   };
 

@@ -115,11 +115,9 @@ export const ExamDetailHero: FC<ExamDetailHeroProps> = ({
           <div>
             <dt>{t("attemptsLabel")}</dt>
             <dd>
-              {attemptsTotal === null
-                ? t("attemptsLoginHint")
-                : t("attemptsValue", {
-                    count: formatNumber(attemptsTotal, language),
-                  })}
+              {t("attemptsValue", {
+                count: formatNumber(attemptsTotal ?? 0, language),
+              })}
             </dd>
           </div>
         </div>

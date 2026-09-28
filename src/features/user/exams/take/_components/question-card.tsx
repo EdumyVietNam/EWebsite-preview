@@ -1,12 +1,16 @@
 import type { FC } from "react";
 import type { PaperQuestionResponse } from "@/entities/viewmodels/paper-question-response";
-import { AppRadio } from "@/shared/components/radio/app-radio";
 import { Button } from "@/shared/components/button/button";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
 import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
-import { FlagIcon } from "@/shared/icons";
+import {
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  FlagIcon,
+} from "@/shared/icons";
 import { formatNumber } from "@/shared/lib/i18n/formatters";
+import { stripQuestionOrderPrefix } from "@/features/user/exams/utils/exam-question-text";
 import styles from "../pages/exam-take.module.scss";
 
 const OPTION_KEYS = ["A", "B", "C", "D", "E", "F", "G", "H"] as const;
@@ -71,36 +75,46 @@ export const QuestionCard: FC<QuestionCardProps> = ({
         id={`take-question-${question.questionId}`}
         className={styles.questionContent}
       >
-        {question.content}
+        {stripQuestionOrderPrefix(question.content)}
       </h2>
 
-      <AppRadio.Group
+      <div
         className={styles.options}
-        value={selectedOptionId}
-        onChange={(event) => onSelect(Number(event.target.value))}
+        role="radiogroup"
+        aria-label={t("questionOf", {
+          current: formatNumber(order + 1, language),
+          total: formatNumber(total, language),
+        })}
       >
-        {question.options.map((option, index) => (
-          <AppRadio
-            key={option.id}
-            value={option.id}
-            className={
-              selectedOptionId === option.id
-                ? `${styles.option} ${styles.optionSelected}`
-                : styles.option
-            }
-          >
-            <span className={styles.optionKey}>
-              {OPTION_KEYS[index] ?? formatNumber(index + 1, language)}
-            </span>
-            <span className={styles.optionText}>{option.content}</span>
-          </AppRadio>
-        ))}
-      </AppRadio.Group>
+        {question.options.map((option, index) => {
+          const isSelected = selectedOptionId === option.id;
+          return (
+            <button
+              key={option.id}
+              type="button"
+              role="radio"
+              aria-checked={isSelected}
+              className={
+                isSelected
+                  ? `${styles.option} ${styles.optionSelected}`
+                  : styles.option
+              }
+              onClick={() => onSelect(option.id)}
+            >
+              <span aria-hidden="true" className={styles.optionKey}>
+                {OPTION_KEYS[index] ?? formatNumber(index + 1, language)}
+              </span>
+              <span className={styles.optionText}>{option.content}</span>
+            </button>
+          );
+        })}
+      </div>
 
       <div className={styles.questionNav}>
         <Button
           appearance="outline"
           disabled={isFirst}
+          icon={<ChevronLeftIcon aria-hidden focusable={false} />}
           onClick={onPrevious}
         >
           {t("previous")}
@@ -108,6 +122,7 @@ export const QuestionCard: FC<QuestionCardProps> = ({
         <span className={styles.navSpacer} />
         <Button appearance="primary" disabled={isLast} onClick={onNext}>
           {t("next")}
+          <ChevronRightIcon aria-hidden focusable={false} />
         </Button>
       </div>
     </section>

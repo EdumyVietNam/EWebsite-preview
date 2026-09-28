@@ -6,17 +6,27 @@ import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
 import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import {
   CheckBigIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
   CircleCheckIcon,
   CloseCircleIcon,
 } from "@/shared/icons";
 import { formatNumber } from "@/shared/lib/i18n/formatters";
+import { stripQuestionOrderPrefix } from "@/features/user/exams/utils/exam-question-text";
 import styles from "../pages/exam-review.module.scss";
+
+const OPTION_KEYS = ["A", "B", "C", "D", "E", "F", "G", "H"] as const;
+
+interface ReviewOption {
+  id: number;
+  content: string | null;
+}
 
 interface ReviewQuestionCardProps {
   question: ExamResultQuestionResponse;
   index: number;
   total: number;
-  optionContents: ReadonlyMap<number, string>;
+  options: ReadonlyArray<ReviewOption>;
   isFirst: boolean;
   isLast: boolean;
   onPrevious: () => void;
@@ -27,7 +37,7 @@ export const ReviewQuestionCard: FC<ReviewQuestionCardProps> = ({
   question,
   index,
   total,
-  optionContents,
+  options,
   isFirst,
   isLast,
   onPrevious,
@@ -43,11 +53,9 @@ export const ReviewQuestionCard: FC<ReviewQuestionCardProps> = ({
     : isSkipped
       ? "skipped"
       : "wrong";
-  // The result VM carries only option ids, so only involved options can be
-  // shown; text comes from the paper cached while taking the exam.
-  const visibleOptionIds = [
-    ...new Set([...question.correctOptionIds, ...question.selectedOptionIds]),
-  ].sort((a, b) => a - b);
+  // Options come fully ordered from the paper cache or the exam bank;
+  // only when both miss do involved ids render with a fallback label.
+  const visibleOptions = options;
 
   return (
     <section
@@ -56,10 +64,14 @@ export const ReviewQuestionCard: FC<ReviewQuestionCardProps> = ({
     >
       <div className={styles.questionHead}>
         <p className={styles.questionNo}>
-          {t("questionOf", {
+          {t("questionNo", {
             current: formatNumber(index + 1, language),
-            total: formatNumber(total, language),
-          })}
+          })}{" "}
+          <span className={styles.questionTotal}>
+            {t("questionTotal", {
+              total: formatNumber(total, language),
+            })}
+          </span>
         </p>
         <span
           className={
@@ -85,30 +97,36 @@ export const ReviewQuestionCard: FC<ReviewQuestionCardProps> = ({
         id={`review-question-${question.questionId}`}
         className={styles.questionContent}
       >
-        {question.content}
+        {stripQuestionOrderPrefix(question.content)}
       </h2>
 
       <ul className={styles.options} aria-label={t("title")}>
-        {visibleOptionIds.map((optionId) => {
-          const isCorrectOption =
-            question.correctOptionIds.includes(optionId);
-          const isSelected =
-            question.selectedOptionIds.includes(optionId);
+        {visibleOptions.map((option, optionIndex) => {
+          const isCorrectOption = question.correctOptionIds.includes(
+            option.id,
+          );
+          const isSelected = question.selectedOptionIds.includes(option.id);
           return (
             <li
-              key={optionId}
+              key={option.id}
               className={
                 isCorrectOption
                   ? `${styles.option} ${styles.optionCorrect}`
                   : isSelected
                     ? `${styles.option} ${styles.optionWrong}`
-                    : styles.option
+                    : isSkipped
+                      ? `${styles.option} ${styles.optionSkipped}`
+                      : styles.option
               }
             >
+              <span aria-hidden="true" className={styles.optionKey}>
+                {OPTION_KEYS[optionIndex] ??
+                  formatNumber(optionIndex + 1, language)}
+              </span>
               <span className={styles.optionText}>
-                {optionContents.get(optionId) ??
+                {option.content ??
                   t("optionFallback", {
-                    id: formatNumber(optionId, language),
+                    id: formatNumber(option.id, language),
                   })}
               </span>
               {isCorrectOption && (
@@ -134,12 +152,18 @@ export const ReviewQuestionCard: FC<ReviewQuestionCardProps> = ({
       </ul>
 
       <div className={styles.questionNav}>
-        <Button appearance="outline" disabled={isFirst} onClick={onPrevious}>
+        <Button
+          appearance="outline"
+          disabled={isFirst}
+          icon={<ChevronLeftIcon aria-hidden focusable={false} />}
+          onClick={onPrevious}
+        >
           {t("previous")}
         </Button>
         <span className={styles.navSpacer} />
         <Button appearance="primary" disabled={isLast} onClick={onNext}>
           {t("next")}
+          <ChevronRightIcon aria-hidden focusable={false} />
         </Button>
       </div>
     </section>
