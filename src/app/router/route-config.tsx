@@ -18,6 +18,7 @@ import {
   CartPage,
   CheckEmailPage,
   CourseDetailPage,
+  CourseLearnPage,
   CoursesPage,
   ExamDetailPage,
   ExamHistoryPage,
@@ -131,6 +132,14 @@ export const appRoutes: AppRouteConfig[] = [
     path: "courses/:id",
     titleKey: RouteTitleKey.CourseDetail,
     element: <CourseDetailPage />,
+  },
+  {
+    id: "course-learn",
+    path: "courses/:id/learn",
+    titleKey: RouteTitleKey.CourseLearn,
+    element: <CourseLearnPage />,
+    layout: AppLayout.User,
+    requireAuth: true,
   },
   {
     id: "exams",

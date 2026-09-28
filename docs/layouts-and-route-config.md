@@ -73,15 +73,14 @@ Không tự nối `/${language}` trong page hoặc component.
 
 Các nhóm route được khai báo trong `src/app/router/route-config.tsx`:
 
-| Nhóm           | Route tiêu biểu                                                                                          | Layout            | Quyền truy cập                                         |
-| -------------- | -------------------------------------------------------------------------------------------------------- | ----------------- | ------------------------------------------------------ |
-| Public         | `home`, `instructors`, `help-center`, `courses`, `course-detail`, `exams`, `exam-detail`                  | `User`            | Không cần đăng nhập                                    |
-| User           | `cart`, `profile` và các route `profile-*`, `exam-history`, `exam-result`                                 | `User`            | `requireAuth: true`                                    |
-| Thi (riêng)    | `exam-take`, `exam-review` (topbar riêng, không navbar/footer)                                           | `Standalone`      | `requireAuth: true`                                    |
-| Xác thực       | `login`, `register`, đặt lại mật khẩu và callback                                                        | `Standalone`      | Không có guard mặc định                                |
-| Quản trị       | `management`, `admin-*`                                                                                  | `Admin`           | Admin hoặc Maintainer; một số route có policy chặt hơn |
-| Giảng viên     | `teaching`                                                                                               | `Instructor`      | Instructor                                             |
-| Không tìm thấy | `not-found`                                                                                              | `Standalone`      | Không có guard mặc định                                |
+| Nhóm           | Route tiêu biểu                                                           | Layout       | Quyền truy cập                                         |
+| -------------- | ------------------------------------------------------------------------- | ------------ | ------------------------------------------------------ |
+| Public         | `home`, `instructors`, `help-center`, `courses`, `course-detail`, `exams` | `User`       | Không cần đăng nhập                                    |
+| User           | `cart`, `course-learn`, `profile` và các route `profile-*`                | `User`       | `requireAuth: true`                                    |
+| Xác thực       | `login`, `register`, đặt lại mật khẩu và callback                         | `Standalone` | Không có guard mặc định                                |
+| Quản trị       | `management`, `admin-*`                                                   | `Admin`      | Admin hoặc Maintainer; một số route có policy chặt hơn |
+| Giảng viên     | `teaching`                                                                | `Instructor` | Instructor                                             |
+| Không tìm thấy | `not-found`                                                               | `Standalone` | Không có guard mặc định                                |
 
 Page được lazy import từ `config/route-components.ts`. Hiện tất cả route
 đều không khai báo `showInBreadcrumb` hoặc `breadcrumbParentId`, vì vậy không
