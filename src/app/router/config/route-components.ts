@@ -18,7 +18,7 @@ export const InstructorsPage = lazy(
 export const CoursesPage = lazy(
   () => import('@/features/course/list/pages/courses'),
 )
-export const CourseDetailPage = lazy(
+export const CourseDetailPage = lazy( 
   () => import('@/features/course/detail/pages/course-detail'),
 )
 export const CourseLearnPage = lazy(
