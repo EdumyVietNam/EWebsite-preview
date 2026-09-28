@@ -15,8 +15,9 @@
   pending, processing and failed statuses have separate messages. PDF resources
   have an inline preview and an open-in-new-tab link. Other resource formats
   provide the link. Article content renders Markdown with GFM tables and lists.
-  The lesson area starts at 85% of the viewport height. Video lessons expand
-  without an inner scrollbar; document and Markdown lessons scroll inside it.
+  The lesson area starts at 78% of the viewport height and stays within a
+  centered 102rem learning layout. Its white wrapper never scrolls: videos
+  and Markdown expand with the page, while PDFs scroll in the browser viewer.
 - A learner can mark a Published/Active section complete. The backend stores
   each completion for that enrollment, returns `completedSectionIds`, and
   recalculates progress from published lessons. Old enrollment percentages are
