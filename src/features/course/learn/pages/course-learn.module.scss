@@ -1,56 +1,35 @@
 @use '@/app/styles/variables' as *;
 
-.page { width: 100%; margin: 0; padding: 0.75rem 0 3rem; }
+.page { width: min(100%, 72rem); margin: 0 auto; padding: 0.75rem 1.25rem 3rem; }
 .header { margin: 0 0 1rem; h1 { margin: 0; color: $color-text-primary; font-size: 1.4rem; font-weight: 800; line-height: 1.35; } }
-.stage { border-radius: 1rem; background: $color-neutral-900; padding: 1.25rem; }
-.stageCard { border-radius: .75rem; background: $color-surface-card; padding: 1.25rem; }
-.main { display: grid; gap: 1rem; min-width: 0; align-content: start; }
-.lessonScroll { overflow-y: auto; border-radius: .75rem; &:focus-visible { outline: 2px solid $color-primary-600; outline-offset: 2px; } }
-.layout { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
-.rail { display: grid; gap: 1rem; min-width: 0; align-content: start; }
-.reviewsWrap > section { margin-top: 0; }
-.progressCard { border: 1px solid $color-border-default; border-radius: 1rem; background: $color-surface-card; padding: .9rem 1rem; }
+.progressCard { margin-bottom: 1rem; border: 1px solid $color-border-default; border-radius: 1rem; background: $color-surface-card; padding: 1rem 1.25rem; }
 .progressMeta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .75rem; margin-bottom: .6rem; color: $color-text-secondary; font-size: .85rem; strong { color: $color-primary-600; font-size: 1rem; } }
 .progressTrack { height: .6rem; overflow: hidden; border-radius: 99px; background: $color-primary-50; span { display: block; height: 100%; border-radius: 99px; background: $color-primary-600; transition: width .3s ease; } }
-.curriculum { border: 1px solid $color-border-default; border-radius: 1rem; background: $color-surface-card; padding: 1rem; }
-.curriculumTitle { margin: 0 0 .75rem; font-size: 1rem; font-weight: 750; color: $color-text-primary; }
-.curriculum > ol { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; }
-.section { display: grid; gap: .6rem; border-bottom: 1px solid $color-border-default; padding-bottom: .75rem; &:last-child { border-bottom: 0; padding-bottom: 0; } }
-.sectionHead { display: grid; gap: .4rem; justify-items: start; h3 { margin: 0; font-size: .95rem; font-weight: 750; color: $color-text-primary; } p { margin: 0; color: $color-text-secondary; font-size: .82rem; } }
-.sectionToggle { display: flex; align-items: flex-start; gap: .6rem; width: 100%; border: 0; border-radius: .6rem; background: none; padding: .4rem; color: $color-text-primary; text-align: left; cursor: pointer; &:hover { background: $color-primary-50; } &:focus-visible { outline: 2px solid $color-primary-600; outline-offset: 2px; } }
-.sectionToggleText { display: grid; gap: .2rem; min-width: 0; flex: 1; strong { font-size: .92rem; font-weight: 750; } small { color: $color-text-secondary; font-size: .78rem; } }
-.chevron { flex: none; width: 1.1rem; height: 1.1rem; margin-top: .15rem; color: $color-text-secondary; transition: transform .2s ease; }
-.chevronOpen { transform: rotate(180deg); }
-.sectionDescription { margin: 0; color: $color-text-secondary; font-size: .82rem; line-height: 1.6; }
-.curriculum ul { display: grid; gap: .35rem; margin: 0; padding: 0; list-style: none; }
+.layout { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
+.curriculum { border: 1px solid $color-border-default; border-radius: 1rem; background: $color-surface-card; padding: 1rem; ol, ul { margin: 0; padding: 0; list-style: none; } }
+.curriculum > ol { display: grid; gap: 1rem; }
+.section { display: grid; gap: .6rem; }
+.sectionHead { display: grid; gap: .4rem; h3 { margin: 0; font-size: .95rem; font-weight: 750; color: $color-text-primary; } p { margin: 0; color: $color-text-secondary; font-size: .82rem; } }
 .lessonButton { display: flex; align-items: center; gap: .6rem; width: 100%; border: 1px solid transparent; border-radius: .6rem; background: none; padding: .55rem .65rem; color: $color-text-secondary; font-size: .86rem; text-align: left; cursor: pointer; svg { flex: none; width: 1.1rem; height: 1.1rem; } small { flex: none; margin-left: auto; color: $color-text-tertiary; font-size: .75rem; } &:hover { border-color: $color-border-default; color: $color-text-primary; } &:focus-visible { outline: 2px solid $color-primary-600; outline-offset: 2px; } }
 .lessonActive { border-color: $color-primary-600; background: $color-primary-50; color: $color-primary-600; small { color: $color-primary-600; } }
 .lessonTitle { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.content { min-width: 0; border: 1px solid $color-border-default; border-radius: 1rem; background: $color-surface-card; padding: 1.25rem; }
 .lesson { display: grid; gap: 1rem; }
 .lessonHead { display: grid; gap: .3rem; h2 { margin: 0; font-size: 1.15rem; font-weight: 750; color: $color-text-primary; } small { color: $color-text-tertiary; font-size: .8rem; } }
 .lessonType { justify-self: start; border-radius: 99px; background: $color-primary-50; padding: .15rem .7rem; color: $color-primary-600; font-size: .75rem; font-weight: 700; }
-.lessonDescription { margin: 0; color: $color-text-secondary; font-size: .88rem; line-height: 1.65; }
 .lessonEmpty { display: grid; place-items: center; padding: 3rem 1rem; }
 .videoFrame { overflow: hidden; border-radius: .75rem; background: #000; iframe, video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; } }
 .resourcesTitle { margin: 0 0 .6rem; font-size: .95rem; font-weight: 700; color: $color-text-primary; }
 .resourceList { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; a { display: flex; align-items: center; gap: .6rem; border: 1px solid $color-border-default; border-radius: .6rem; padding: .65rem .8rem; color: $color-text-primary; font-size: .88rem; text-decoration: none; overflow-wrap: anywhere; svg { flex: none; width: 1.2rem; height: 1.2rem; color: $color-primary-600; } &:hover { border-color: $color-primary-600; } &:focus-visible { outline: 2px solid $color-primary-600; outline-offset: 2px; } } }
 .markdown { min-width: 0; color: $color-text-primary; font-size: .92rem; line-height: 1.75; overflow-wrap: anywhere; h1, h2, h3, h4 { margin: 1.2em 0 .5em; font-weight: 750; line-height: 1.4; &:first-child { margin-top: 0; } } h1 { font-size: 1.35rem; } h2 { font-size: 1.2rem; } h3 { font-size: 1.05rem; } h4 { font-size: .95rem; } p { margin: 0 0 .8em; } ul, ol { margin: 0 0 .8em; padding-left: 1.4rem; } li + li { margin-top: .25em; } a { color: $color-primary-600; } blockquote { margin: 0 0 .8em; border-left: 3px solid $color-border-default; padding-left: .8rem; color: $color-text-secondary; } pre { overflow-x: auto; border-radius: .6rem; background: $color-primary-50; padding: .8rem 1rem; code { background: none; padding: 0; } } code { border-radius: .3rem; background: $color-primary-50; padding: .1em .35em; font-size: .85em; } table { display: block; width: max-content; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin-bottom: .8em; } th, td { border: 1px solid $color-border-default; padding: .45rem .7rem; text-align: left; } img { max-width: 100%; border-radius: .5rem; } }
-.overview { display: grid; gap: 1.25rem; padding: .5rem 0; section { display: grid; gap: .5rem; align-content: start; } h3 { margin: 0; font-size: 1rem; font-weight: 750; color: $color-text-primary; } h4 { margin: 0; font-size: .95rem; font-weight: 700; color: $color-text-primary; } p { margin: 0; color: $color-text-primary; font-size: .9rem; line-height: 1.7; white-space: pre-line; overflow-wrap: anywhere; } }
-.overview p.muted { color: $color-text-tertiary; }
-.overviewStats { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin: 0; padding: 0; list-style: none; color: $color-text-secondary; font-size: .85rem; li { display: inline-flex; align-items: center; gap: .35rem; svg { width: 1rem; height: 1rem; } } }
-.overviewInstructor { display: flex; align-items: center; gap: .6rem; font-weight: 600; img { width: 2rem; height: 2rem; border-radius: 99px; object-fit: cover; } svg { width: 1.25rem; height: 1.25rem; color: $color-text-secondary; } }
-.overview p.overviewEyebrow { color: $color-text-secondary; font-size: .8rem; font-weight: 700; }
-.sectionDone { display: inline-flex; align-items: center; gap: .35rem; border-radius: 99px; background: $color-success-50; padding: .2rem .7rem; color: $color-success-600; font-size: .75rem; font-weight: 700; svg { width: .9rem; height: .9rem; } }
-.state { display: grid; justify-items: center; gap: 1rem; max-width: 40rem; margin-inline: auto; padding: 3rem 1rem; border: 1px solid $color-border-default; border-radius: 1rem; background: $color-surface-card; text-align: center; h2 { margin: 0; font-size: 1.05rem; } p { margin: 0; color: $color-text-secondary; font-size: .88rem; } }
+.state { display: grid; justify-items: center; gap: 1rem; padding: 3rem 1rem; border: 1px solid $color-border-default; border-radius: 1rem; background: $color-surface-card; text-align: center; h2 { margin: 0; font-size: 1.05rem; } p { margin: 0; color: $color-text-secondary; font-size: .88rem; } }
 .stateActions { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
 
 @media (min-width: 64rem) {
-  .layout { grid-template-columns: minmax(0, 1fr) 22rem; align-items: start; }
-  .rail { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; }
-  .lessonScroll { max-height: 70vh; }
+  .layout { grid-template-columns: 20rem minmax(0, 1fr); align-items: start; }
+  .curriculum { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .progressTrack span { transition: none; }
-  .chevron { transition: none; }
 }

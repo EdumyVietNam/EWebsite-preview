@@ -1,57 +1,25 @@
 @use '@/app/styles/variables' as *;
 
-.page { width: min(100%, 76rem); margin: 0 auto; padding: 0.75rem 0 3rem; }
-.hero { border-radius: 1rem; background: $color-neutral-900; color: $color-neutral-0; padding: 1.75rem; }
-.heroMain { display: grid; gap: .7rem; max-width: 46rem; }
-.tags { display: flex; flex-wrap: wrap; gap: .25rem .5rem; margin: 0; color: $color-primary-100; font-size: .8rem; font-weight: 600; }
-.hero h1 { margin: 0; font-size: 1.6rem; font-weight: 800; line-height: 1.35; }
-.subtitle { margin: 0; color: $color-neutral-0; font-size: .95rem; line-height: 1.7; opacity: .85; white-space: pre-line; }
-.instructor { display: flex; align-items: center; gap: .6rem; margin: 0; font-size: .85rem; font-weight: 600; img { width: 2rem; height: 2rem; border-radius: 99px; object-fit: cover; } svg { width: 1.25rem; height: 1.25rem; } }
-.stats { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin: 0; padding: 0; list-style: none; font-size: .85rem; opacity: .9; li { display: inline-flex; align-items: center; gap: .35rem; svg { width: 1rem; height: 1rem; } } }
-.updated { margin: 0; font-size: .78rem; opacity: .7; }
-.layout { display: grid; gap: 1rem; margin-top: 1rem; grid-template-columns: minmax(0, 1fr); }
-.main { display: grid; gap: 1rem; min-width: 0; align-content: start; }
-.side { min-width: 0; }
-.purchaseCard { overflow: hidden; border: 1px solid $color-border-default; border-radius: 1rem; background: $color-surface-card; }
-.cover { position: relative; display: grid; height: 12rem; place-items: center; background: linear-gradient(135deg, $color-primary-100, $color-primary-50); color: $color-primary-600; svg { width: 3.5rem; height: 3.5rem; } img { width: 100%; height: 100%; object-fit: cover; } }
-.discount { position: absolute; top: .75rem; left: .75rem; border-radius: 99px; background: $color-error-600; padding: .15rem .65rem; color: $color-neutral-0; font-size: .75rem; font-weight: 800; }
-.purchaseBody { display: grid; gap: .6rem; padding: 1.25rem; }
-.miniTrack { height: .5rem; overflow: hidden; border-radius: 99px; background: $color-primary-50; span { display: block; height: 100%; border-radius: 99px; background: $color-primary-600; } }
-.miniMeta { margin: 0; color: $color-text-secondary; font-size: .8rem; }
-.assurances { display: grid; gap: .4rem; margin: .25rem 0 0; padding: 0; list-style: none; color: $color-text-secondary; font-size: .82rem; li { display: flex; align-items: center; gap: .5rem; svg { flex: none; width: 1rem; height: 1rem; color: $color-primary-600; } } }
-.purchaseBody .price, .price { display: flex; align-items: baseline; gap: .6rem; margin: 0; strong { color: $color-primary-600; font-size: 1.5rem; font-weight: 800; } s { color: $color-text-tertiary; font-size: .9rem; } }
+.page { width: min(100%, 64rem); margin: 0 auto; padding: 0.75rem 1.25rem 3rem; }
+.hero { overflow: hidden; border: 1px solid $color-border-default; border-radius: 1rem; background: $color-surface-card; }
+.cover { display: grid; height: 18rem; place-items: center; background: linear-gradient(135deg, $color-primary-100, $color-primary-50); color: $color-primary-600; svg { width: 4rem; height: 4rem; } img { width: 100%; height: 100%; object-fit: cover; } }
+.summary { padding: 1.5rem; h1 { margin: 0 0 .5rem; color: $color-text-primary; font-size: 1.6rem; font-weight: 800; line-height: 1.35; } }
+.instructor { display: flex; align-items: center; gap: .6rem; margin: 0 0 .75rem; color: $color-text-secondary; font-size: .85rem; font-weight: 600; img { width: 2rem; height: 2rem; border-radius: 99px; object-fit: cover; } svg { width: 1.25rem; height: 1.25rem; } }
+.stats { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin: 0 0 1rem; padding: 0; list-style: none; color: $color-text-secondary; font-size: .85rem; li { display: inline-flex; align-items: center; gap: .35rem; svg { width: 1rem; height: 1rem; } } }
+.description { margin: 0 0 1.25rem; color: $color-text-primary; font-size: .92rem; line-height: 1.7; white-space: pre-line; }
+.purchase { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding-top: 1.25rem; border-top: 1px solid $color-border-default; }
+.price { display: flex; align-items: baseline; gap: .6rem; margin: 0; strong { color: $color-primary-600; font-size: 1.5rem; font-weight: 800; } s { color: $color-text-tertiary; font-size: .9rem; } }
 .free { color: $color-success-600 !important; }
-.sections { border: 1px solid $color-border-default; border-radius: 1rem; background: $color-surface-card; padding: 1.25rem; h2 { margin: 0 0 1rem; font-size: 1.1rem; font-weight: 750; } ol { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; } h3 { margin: 0 0 .3rem; font-size: .95rem; font-weight: 700; } ul { display: grid; gap: .45rem; margin: .6rem 0 0; padding: 0; list-style: none; color: $color-text-secondary; font-size: .85rem; } }
-
-.sectionDescription { margin: 0; color: $color-text-secondary; font-size: .82rem; line-height: 1.6; }
+.sections { margin-top: 1.5rem; border: 1px solid $color-border-default; border-radius: 1rem; background: $color-surface-card; padding: 1.5rem; h2 { margin: 0 0 1rem; font-size: 1.1rem; font-weight: 750; } ol { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; } h3 { margin: 0 0 .35rem; font-size: .95rem; font-weight: 700; } ul { display: grid; gap: .3rem; margin: 0; padding-left: 1.1rem; color: $color-text-secondary; font-size: .85rem; } }
 
 .sections ul li {
   display: flex;
-  align-items: flex-start;
-  gap: .6rem;
-
-  svg {
-    flex: none;
-    width: 1rem;
-    height: 1rem;
-    margin-top: .15rem;
-    color: $color-primary-600;
-  }
+  justify-content: space-between;
+  gap: 1rem;
 
   small {
     flex: none;
     color: $color-text-tertiary;
   }
 }
-.lessonText { display: grid; gap: .15rem; min-width: 0; flex: 1; color: $color-text-primary; }
-.lessonText .lessonDescription { color: $color-text-tertiary; font-size: .78rem; line-height: 1.5; }
 .state { display: grid; justify-items: center; gap: 1rem; padding: 3rem 1rem; border: 1px solid $color-border-default; border-radius: 1rem; background: $color-surface-card; text-align: center; }
-
-@media (min-width: 64rem) {
-  .layout { grid-template-columns: minmax(0, 1fr) 22rem; align-items: start; }
-  .side { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .side { position: static; }
-}

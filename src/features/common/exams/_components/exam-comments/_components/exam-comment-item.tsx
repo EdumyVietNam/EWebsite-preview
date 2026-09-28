@@ -99,32 +99,25 @@ export const ExamCommentItem: FC<ExamCommentItemProps> = ({
             </span>
           )}
           <div className={styles.commentMeta}>
-            <strong className={styles.authorName}>{displayName}</strong>
-            <div className={styles.commentSubMeta}>
-              {comment.rating !== null && (
-                <Rate
-                  disabled
-                  value={comment.rating}
-                  className={styles.commentRating}
-                  aria-label={t("ratingValue", {
-                    value: formatNumber(comment.rating, language),
-                  })}
-                />
-              )}
-              {comment.rating !== null && (
-                <span aria-hidden className={styles.dotSeparator}>
-                  ·
-                </span>
-              )}
-              <time dateTime={comment.createdAt}>
-                {formatDate(comment.createdAt, language, {
-                  day: "2-digit",
-                  month: "2-digit",
-                  year: "numeric",
+            <strong>{displayName}</strong>
+            {comment.rating !== null && (
+              <Rate
+                disabled
+                value={comment.rating}
+                className={styles.commentRating}
+                aria-label={t("ratingValue", {
+                  value: formatNumber(comment.rating, language),
                 })}
-                {isEdited && ` · ${t("edited")}`}
-              </time>
-            </div>
+              />
+            )}
+            <time dateTime={comment.createdAt}>
+              {formatDate(comment.createdAt, language, {
+                day: "2-digit",
+                month: "2-digit",
+                year: "numeric",
+              })}
+              {isEdited && ` · ${t("edited")}`}
+            </time>
           </div>
         </div>
 
@@ -155,7 +148,6 @@ export const ExamCommentItem: FC<ExamCommentItemProps> = ({
               <Button
                 type="text"
                 size="small"
-                className={styles.actionBtn}
                 icon={<ChatDotsIcon aria-hidden focusable={false} />}
                 onClick={() => setReplying((current) => !current)}
               >
@@ -164,12 +156,7 @@ export const ExamCommentItem: FC<ExamCommentItemProps> = ({
                   ` (${formatNumber(comment.replyCount, language)})`}
               </Button>
             ) : (
-              <Button
-                type="text"
-                size="small"
-                className={styles.actionBtn}
-                onClick={onLogin}
-              >
+              <Button type="text" size="small" onClick={onLogin}>
                 {t("reply")}
               </Button>
             )}
@@ -178,7 +165,6 @@ export const ExamCommentItem: FC<ExamCommentItemProps> = ({
                 <Button
                   type="text"
                   size="small"
-                  className={styles.actionBtn}
                   icon={<EditPencil01Icon aria-hidden focusable={false} />}
                   onClick={() => setEditing(true)}
                 >
@@ -187,7 +173,7 @@ export const ExamCommentItem: FC<ExamCommentItemProps> = ({
                 <Button
                   type="text"
                   size="small"
-                  className={`${styles.actionBtn} ${styles.dangerBtn}`}
+                  danger
                   icon={<TrashFullIcon aria-hidden focusable={false} />}
                   loading={deletingId === comment.id}
                   onClick={() => setConfirmingDelete(true)}
@@ -217,7 +203,7 @@ export const ExamCommentItem: FC<ExamCommentItemProps> = ({
             />
           ) : (
             <Button appearance="outline" size="small" onClick={onLogin}>
-              {t("loginAction")}
+              {t("loginToComment")}
             </Button>
           )
         )}

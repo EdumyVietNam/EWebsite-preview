@@ -6,7 +6,6 @@ export interface CourseProgressResponse {
   courseTitle: string
   totalSections: number
   completedSections: number
-  completedSectionIds: number[]
   totalLessons: number
   completedLessons: number
   progress: number
