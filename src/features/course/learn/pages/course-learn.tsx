@@ -4,6 +4,7 @@ import { Button } from "@/shared/components/button/button";
 import { ApiErrorState } from "@/shared/components/api-error-state/api-error-state";
 import { Tabs } from "@/shared/components/tabs/tabs";
 import { getApiError } from "@/shared/api/api-error";
+import { LessonType } from "@/shared/constants";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
 import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
@@ -39,12 +40,21 @@ const CourseLearnPage = () => {
     refetchProgress,
     sections,
     selected,
+    lesson,
+    isLessonPending,
+    isLessonError,
+    lessonError,
+    isLessonFetching,
+    refetchLesson,
+    previousLesson,
+    nextLesson,
     selectedSection,
     selectLesson,
     completedSectionIds,
     completeSection,
     isCompleting,
   } = useCourseLearn();
+  const isReadingLesson = lesson !== null && lesson.type !== LessonType.Video;
 
   if (courseId === 0) {
     return (
@@ -74,6 +84,14 @@ const CourseLearnPage = () => {
           isRetrying={isCourseFetching}
           onRetry={() => void refetchCourse()}
         />
+      </div>
+    );
+  }
+
+  if (isProgressPending) {
+    return (
+      <div aria-busy="true" aria-label={t("learn.loading")} className={styles.page}>
+        <Skeleton active paragraph={{ rows: 5 }} title />
       </div>
     );
   }
@@ -129,18 +147,40 @@ const CourseLearnPage = () => {
       ) : (
           <div className={styles.layout}>
             <div className={styles.main}>
-              <div className={styles.stage}>
-                <div className={styles.stageCard}>
-                  <div
-                    aria-label={t("learn.lessonContent")}
-                    className={styles.lessonScroll}
-                    role="region"
-                    tabIndex={0}
-                  >
-                    <LessonViewer lesson={selected?.lesson ?? null} />
-                  </div>
-                </div>
+              <div
+                aria-label={t("learn.lessonContent")}
+                className={`${styles.lessonViewport} ${isReadingLesson ? styles.readingViewport : styles.videoViewport}`}
+                role="region"
+                tabIndex={isReadingLesson ? 0 : undefined}
+              >
+                {isLessonError ? (
+                  <ApiErrorState
+                    title={t("learn.error")}
+                    error={lessonError}
+                    isRetrying={isLessonFetching}
+                    onRetry={() => void refetchLesson()}
+                  />
+                ) : isLessonPending && selected !== null ? (
+                  <Skeleton active paragraph={{ rows: 4 }} title />
+                ) : (
+                  <LessonViewer lesson={lesson} />
+                )}
               </div>
+              <nav aria-label={t("learn.lessonNavigation")} className={styles.lessonNavigation}>
+                <Button
+                  disabled={previousLesson === null}
+                  onClick={() => previousLesson && selectLesson(previousLesson.sectionId, previousLesson.lessonId)}
+                >
+                  {t("learn.previousLesson")}
+                </Button>
+                <Button
+                  appearance="primary"
+                  disabled={nextLesson === null}
+                  onClick={() => nextLesson && selectLesson(nextLesson.sectionId, nextLesson.lessonId)}
+                >
+                  {t("learn.nextLesson")}
+                </Button>
+              </nav>
               <Tabs
                 activeKey={tab}
                 items={[
@@ -150,7 +190,7 @@ const CourseLearnPage = () => {
                     children: (
                       <CourseOverview
                         course={course}
-                        lesson={selected?.lesson ?? null}
+                        lesson={lesson}
                         section={selectedSection}
                       />
                     ),

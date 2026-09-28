@@ -2,7 +2,9 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Empty } from "antd";
 import type { LessonResponse } from "@/entities/viewmodels/lesson-response";
-import { LessonType } from "@/shared/constants";
+import { getDocumentPreviewInfo } from "@/entities/lib/course-media/document-preview";
+import { getYoutubeEmbedUrl } from "@/entities/lib/course-media/youtube";
+import { LessonType, VideoStatus } from "@/shared/constants";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
 import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
@@ -14,49 +16,17 @@ interface LessonViewerProps {
   lesson: LessonResponse | null;
 }
 
-const getYoutubeEmbedUrl = (value: string | null | undefined) => {
-  const rawUrl = value?.trim();
-  if (!rawUrl) return null;
-
-  try {
-    const url = new URL(
-      /^https?:\/\//i.test(rawUrl) ? rawUrl : `https://${rawUrl}`,
-    );
-    const hostname = url.hostname.toLowerCase().replace(/^www\./, "");
-    let videoId = "";
-
-    if (hostname === "youtu.be") {
-      videoId = url.pathname.split("/").filter(Boolean)[0] ?? "";
-    } else if (
-      hostname === "youtube.com" ||
-      hostname === "m.youtube.com" ||
-      hostname === "music.youtube.com" ||
-      hostname === "youtube-nocookie.com"
-    ) {
-      if (url.pathname === "/watch") {
-        videoId = url.searchParams.get("v") ?? "";
-      } else {
-        const match = url.pathname.match(/^\/(?:embed|shorts|live)\/([^/?#]+)/);
-        videoId = match?.[1] ?? "";
-      }
-    }
-
-    return /^[A-Za-z0-9_-]{11}$/.test(videoId)
-      ? `https://www.youtube-nocookie.com/embed/${videoId}`
-      : null;
-  } catch {
-    return null;
-  }
-};
-
-
-
 const LessonVideo = ({ lesson }: { lesson: LessonResponse }) => {
   const { t } = useTranslationCustom({
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.courses,
   });
   const youtubeEmbedUrl = getYoutubeEmbedUrl(lesson.videoUrl);
   const directVideoUrl = youtubeEmbedUrl ? null : lesson.videoUrl?.trim() || null;
+
+  if (lesson.videoStatus === VideoStatus.Failed)
+    return <Empty description={t("learn.videoFailed")} />;
+  if (!youtubeEmbedUrl && (lesson.videoStatus === VideoStatus.Pending || lesson.videoStatus === VideoStatus.Processing))
+    return <Empty description={t("learn.videoProcessing")} />;
 
   if (youtubeEmbedUrl) {
     return (
@@ -98,16 +68,28 @@ const LessonDocument = ({ lesson }: { lesson: LessonResponse }) => {
   return (
     <div>
       <h3 className={styles.resourcesTitle}>{t("learn.resources")}</h3>
-      <ul className={styles.resourceList}>
-        {resources.map((resource) => (
-          <li key={resource.id}>
-            <a href={resource.url} rel="noopener noreferrer" target="_blank">
-              <FileDocumentIcon aria-hidden focusable={false} />
-              <span>{resource.title}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
+      {resources.map((resource) => {
+        const preview = getDocumentPreviewInfo(resource);
+        return (
+          <section className={styles.documentResource} key={resource.id}>
+            <h4>{resource.title}</h4>
+            {preview?.extension === "pdf" && preview.embedUrl && (
+              <iframe
+                className={styles.pdfFrame}
+                loading="lazy"
+                src={preview.embedUrl}
+                title={t("learn.pdfPreviewTitle", { title: resource.title })}
+              />
+            )}
+            {preview && (
+              <a className={styles.resourceLink} href={preview.sourceUrl} rel="noopener noreferrer" target="_blank">
+                <FileDocumentIcon aria-hidden focusable={false} />
+                {t("learn.openDocument")}
+              </a>
+            )}
+          </section>
+        );
+      })}
     </div>
   );
 };
