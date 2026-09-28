@@ -11,6 +11,7 @@
 .enrolled { margin: 0 0 .8rem; color: $color-text-tertiary; font-size: .78rem; }
 .progressTrack { height: .45rem; overflow: hidden; border-radius: 99px; background: $color-neutral-100; span { display: block; height: 100%; border-radius: inherit; background: $color-primary-500; } }
 .progressLabel { display: block; margin-top: .45rem; color: $color-primary-700; font-size: .78rem; font-weight: 650; }
+.detailLink { display: inline-block; margin-top: .85rem; color: $color-primary-700; font-size: .85rem; font-weight: 700; text-decoration: none; &:hover { color: $color-primary-600; text-decoration: underline; } &:focus-visible { outline: 2px solid $color-primary-400; outline-offset: 3px; border-radius: .2rem; } }
 .state { display: grid; justify-items: center; gap: 1rem; padding: 2rem; text-align: center; }
 .skeletonImage { width: 100% !important; height: 10rem !important; }
 @media (max-width: 1200px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
