@@ -6,15 +6,31 @@ import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
 import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import {
   BookOpenIcon,
+  CheckIcon,
   ClockIcon,
+  FileDocumentIcon,
+  PlayCircleIcon,
   ShoppingCart01Icon,
   StarIcon,
   User01Icon,
 } from "@/shared/icons";
-import { formatCurrency, formatNumber } from "@/shared/lib/i18n/formatters";
-import { CourseComments } from "../_components/course-comments";
+import {
+  formatCurrency,
+  formatDate,
+  formatNumber,
+} from "@/shared/lib/i18n/formatters";
+import { LessonType } from "@/shared/constants";
+import { CourseComments } from "../../_components/course-comments/course-comments";
 import { useCourseDetail } from "../hooks/use-course-detail";
 import styles from "./course-detail.module.scss";
+
+const lessonIcon = (type: number) => {
+  if (type === LessonType.Video)
+    return <PlayCircleIcon aria-hidden focusable={false} />;
+  if (type === LessonType.Document)
+    return <FileDocumentIcon aria-hidden focusable={false} />;
+  return <BookOpenIcon aria-hidden focusable={false} />;
+};
 
 const CourseDetailPage = () => {
   const { t } = useTranslationCustom({
@@ -31,11 +47,16 @@ const CourseDetailPage = () => {
     refetch,
     isOwned,
     isOwnershipLoading,
+    progress,
+    nextLesson,
     adding,
     buying,
     addToCart,
     buyNow,
     goToLearn,
+    courseTypeName,
+    tagName,
+    subjectCategoryName,
   } = useCourseDetail();
 
   if (courseId === 0) {
@@ -74,31 +95,38 @@ const CourseDetailPage = () => {
     hasPromotion && promotionPrice !== null
       ? promotionPrice
       : course.price;
+  const discount = hasPromotion
+    ? Math.round((1 - effectivePrice / course.price) * 100)
+    : 0;
   const lessonCount =
     course.sections?.reduce(
       (total, section) => total + (section.lessons?.length ?? 0),
       0,
     ) ?? 0;
   const busy = adding || buying;
+  const breadcrumbs = [courseTypeName, tagName, subjectCategoryName].filter(
+    (name): name is string => name !== null && name.trim() !== "",
+  );
+  const updatedAt = course.updatedAt ?? course.createdAt;
 
   return (
     <div className={styles.page}>
       <section className={styles.hero}>
-        <div className={styles.cover}>
-          {course.thumbnailUrl ? (
-            <img
-              alt={course.title}
-              onError={(event) => {
-                event.currentTarget.hidden = true;
-              }}
-              src={course.thumbnailUrl}
-            />
-          ) : (
-            <BookOpenIcon aria-hidden focusable={false} />
+        <div className={styles.heroMain}>
+          {breadcrumbs.length > 0 && (
+            <p className={styles.tags}>
+              {breadcrumbs.map((name, index) => (
+                <span key={name}>
+                  {index > 0 && <span aria-hidden="true"> · </span>}
+                  {name}
+                </span>
+              ))}
+            </p>
           )}
-        </div>
-        <div className={styles.summary}>
           <h1>{course.title}</h1>
+          {course.description && (
+            <p className={styles.subtitle}>{course.description}</p>
+          )}
           {(course.instructorName ?? course.instructorAvatarUrl) && (
             <p className={styles.instructor}>
               {course.instructorAvatarUrl ? (
@@ -150,77 +178,180 @@ const CourseDetailPage = () => {
                 </li>
               )}
           </ul>
-          {course.description && (
-            <p className={styles.description}>{course.description}</p>
-          )}
-          <div className={styles.purchase}>
-            {isOwned ? (
-              <Button appearance="primary" onClick={goToLearn}>
-                <BookOpenIcon aria-hidden focusable={false} />
-                {t("detail.learnNow")}
-              </Button>
-            ) : isOwnershipLoading ? (
-              <Button appearance="primary" disabled loading>
-                {t("card.buy")}
-              </Button>
-            ) : (
-              <>
-                <p className={styles.price}>
-                  <strong>{formatCurrency(effectivePrice, language)}</strong>
-                  {hasPromotion && (
-                    <s>{formatCurrency(course.price, language)}</s>
-                  )}
-                </p>
-                <Button disabled={busy} loading={adding} onClick={() => addToCart()}>
-                  {!adding && (
-                    <ShoppingCart01Icon aria-hidden focusable={false} />
-                  )}
-                  {t("card.addToCart")}
-                </Button>
-                <Button
-                  appearance="primary"
-                  disabled={busy}
-                  loading={buying}
-                  onClick={() => buyNow()}
-                >
-                  {t("card.buy")}
-                </Button>
-              </>
-            )}
-          </div>
+          <p className={styles.updated}>
+            {t("detail.lastUpdated", {
+              date: formatDate(updatedAt, language, { dateStyle: "medium" }),
+            })}
+          </p>
         </div>
       </section>
 
-      {course.sections.length > 0 && (
-        <section aria-label={t("detail.curriculum")} className={styles.sections}>
-          <h2>{t("detail.curriculum")}</h2>
-          <ol>
-            {course.sections.map((section) => (
-              <li key={section.id}>
-                <h3>{section.title}</h3>
-                {section.lessons.length > 0 && (
-                  <ul>
-                    {section.lessons.map((lesson) => (
-                      <li key={lesson.id}>
-                        <span>{lesson.title}</span>
-                        {lesson.duration !== null && lesson.duration > 0 && (
-                          <small>
-                            {t("detail.durationValue", {
-                              value: formatNumber(lesson.duration, language),
-                            })}
-                          </small>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </li>
-            ))}
-          </ol>
-        </section>
-      )}
+      <div className={styles.layout}>
+        <div className={styles.main}>
+          {course.sections.length > 0 && (
+            <section aria-label={t("detail.curriculum")} className={styles.sections}>
+              <h2>{t("detail.curriculum")}</h2>
+              <ol>
+                {[...course.sections]
+                  .sort((left, right) => left.order - right.order)
+                  .map((section) => (
+                    <li key={section.id}>
+                      <h3>{section.title}</h3>
+                      {section.description && (
+                        <p className={styles.sectionDescription}>
+                          {section.description}
+                        </p>
+                      )}
+                      {section.lessons.length > 0 && (
+                        <ul>
+                          {[...section.lessons]
+                            .sort((left, right) => left.order - right.order)
+                            .map((lesson) => (
+                              <li key={lesson.id}>
+                                {lessonIcon(lesson.type)}
+                                <span className={styles.lessonText}>
+                                  <span>{lesson.title}</span>
+                                  {lesson.description && (
+                                    <small className={styles.lessonDescription}>
+                                      {lesson.description}
+                                    </small>
+                                  )}
+                                </span>
+                                {lesson.duration !== null && lesson.duration > 0 && (
+                                  <small>
+                                    {t("detail.durationValue", {
+                                      value: formatNumber(lesson.duration, language),
+                                    })}
+                                  </small>
+                                )}
+                              </li>
+                            ))}
+                        </ul>
+                      )}
+                    </li>
+                  ))}
+              </ol>
+            </section>
+          )}
 
-      <CourseComments courseId={course.id} />
+          <CourseComments courseId={course.id} />
+        </div>
+
+        <aside className={styles.side}>
+          <div className={styles.purchaseCard}>
+            <div className={styles.cover}>
+              {course.thumbnailUrl ? (
+                <img
+                  alt={course.title}
+                  onError={(event) => {
+                    event.currentTarget.hidden = true;
+                  }}
+                  src={course.thumbnailUrl}
+                />
+              ) : (
+                <BookOpenIcon aria-hidden focusable={false} />
+              )}
+              {discount > 0 && (
+                <span className={styles.discount}>
+                  {t("card.discount", {
+                    value: formatNumber(discount, language),
+                  })}
+                </span>
+              )}
+            </div>
+            <div className={styles.purchaseBody}>
+              {isOwned ? (
+                <>
+                  {progress !== null && (
+                    <>
+                      <div
+                        aria-label={t("learn.progress", {
+                          value: formatNumber(Math.round(progress.progress), language),
+                        })}
+                        aria-valuemax={100}
+                        aria-valuemin={0}
+                        aria-valuenow={Math.round(progress.progress)}
+                        className={styles.miniTrack}
+                        role="progressbar"
+                      >
+                        <span style={{ width: `${Math.min(100, Math.max(0, progress.progress))}%` }} />
+                      </div>
+                      <p className={styles.miniMeta}>
+                        {t("learn.sectionsProgress", {
+                          completed: formatNumber(progress.completedSections, language),
+                          total: formatNumber(progress.totalSections, language),
+                        })}
+                      </p>
+                    </>
+                  )}
+                  <Button appearance="primary" onClick={() => goToLearn()}>
+                    <BookOpenIcon aria-hidden focusable={false} />
+                    {t("detail.learnNow")}
+                  </Button>
+                  {nextLesson !== null &&
+                    (progress === null || progress.progress < 100) && (
+                      <Button
+                        onClick={() => goToLearn(nextLesson.sectionId, nextLesson.lessonId)}
+                      >
+                        {t("detail.continueLesson", { title: nextLesson.title })}
+                      </Button>
+                    )}
+                </>
+              ) : isOwnershipLoading ? (
+                <Button appearance="primary" disabled loading>
+                  {t("card.buy")}
+                </Button>
+              ) : (
+                <>
+                  <p className={styles.price}>
+                    <strong>{formatCurrency(effectivePrice, language)}</strong>
+                    {hasPromotion && (
+                      <s>{formatCurrency(course.price, language)}</s>
+                    )}
+                  </p>
+                  <Button disabled={busy} loading={adding} onClick={() => addToCart()}>
+                    {!adding && (
+                      <ShoppingCart01Icon aria-hidden focusable={false} />
+                    )}
+                    {t("card.addToCart")}
+                  </Button>
+                  <Button
+                    appearance="primary"
+                    disabled={busy}
+                    loading={buying}
+                    onClick={() => buyNow()}
+                  >
+                    {t("card.buy")}
+                  </Button>
+                  <ul className={styles.assurances}>
+                    <li>
+                      <BookOpenIcon aria-hidden focusable={false} />
+                      {t("card.lessons", {
+                        count: formatNumber(lessonCount, language),
+                      })}
+                    </li>
+                    <li>
+                      <ClockIcon aria-hidden focusable={false} />
+                      {course.totalDurationMinutes !== null &&
+                      course.totalDurationMinutes > 0
+                        ? t("detail.durationValue", {
+                            value: formatNumber(course.totalDurationMinutes, language),
+                          })
+                        : t("card.exams", {
+                            count: formatNumber(course.totalExams, language),
+                          })}
+                    </li>
+                    <li>
+                      <CheckIcon aria-hidden focusable={false} />
+                      {t("detail.lifetimeAccess")}
+                    </li>
+                  </ul>
+                </>
+              )}
+            </div>
+          </div>
+        </aside>
+      </div>
     </div>
   );
 };

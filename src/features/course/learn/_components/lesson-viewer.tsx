@@ -166,6 +166,9 @@ export const LessonViewer = ({ lesson }: LessonViewerProps) => {
       <header className={styles.lessonHead}>
         <span className={styles.lessonType}>{typeLabel}</span>
         <h2>{lesson.title}</h2>
+        {lesson.description && (
+          <p className={styles.lessonDescription}>{lesson.description}</p>
+        )}
         {lesson.duration !== null && lesson.duration > 0 && (
           <small>
             {t("detail.durationValue", {

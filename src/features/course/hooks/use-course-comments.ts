@@ -27,6 +27,7 @@ export const courseCommentRepliesPageSize = 20;
 
 export interface CourseCommentFormValues {
   content: string;
+  rating: number | null;
 }
 
 const mapCommentFieldError = (
@@ -84,12 +85,13 @@ export const useCourseComments = (courseId: number) => {
     () =>
       z.object({
         content: z.string().trim().min(1, t("comments.contentRequired")),
+        rating: z.number().int().min(1).max(5).nullable(),
       }),
     [t],
   );
   const form = useForm<CourseCommentFormValues>({
     resolver: zodResolver(schema),
-    defaultValues: { content: "" },
+    defaultValues: { content: "", rating: null },
   });
 
   const redirectToLogin = () => {
@@ -109,7 +111,7 @@ export const useCourseComments = (courseId: number) => {
         courseId,
         content: values.content.trim(),
         parentCommentId: null,
-        rating: null,
+        rating: values.rating,
       },
       {
         onSuccess: () => {
