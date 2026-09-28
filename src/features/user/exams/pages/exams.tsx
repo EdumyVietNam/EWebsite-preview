@@ -22,7 +22,7 @@ const ProfileExamsPage = () => {
   const { t } = useTranslationCustom({
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.profileExams,
   });
-  const { language } = useLocaleRouter();
+  const { language, buildPath, navigate } = useLocaleRouter();
   const [page, setPage] = useState(PAGINATION_CONFIG.initialPage);
   const [keyword, setKeyword] = useState("");
   const { data, isPending, isError, isFetching, error, refetch } = useQuery(
@@ -96,8 +96,13 @@ const ProfileExamsPage = () => {
                   </p>
                 </div>
                 <div className={styles.action}>
-                  <Button disabled>{t("takeExam")}</Button>
-                  <span>{t("unavailable")}</span>
+                  <Button
+                    onClick={() =>
+                      navigate(buildPath(`/exams/${exam.id}/take`))
+                    }
+                  >
+                    {t("takeExam")}
+                  </Button>
                 </div>
               </article>
             ))}

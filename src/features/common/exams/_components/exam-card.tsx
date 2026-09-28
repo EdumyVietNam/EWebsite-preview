@@ -1,4 +1,5 @@
 import type { FC, MouseEvent as ReactMouseEvent } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import type { ExamResponse } from "@/entities/viewmodels/exam-response";
 import { ExamType } from "@/shared/constants";
 import { SP_CONSTANT } from "@/shared/constants/localize";
@@ -37,7 +38,8 @@ export const ExamCard: FC<ExamCardProps> = ({
   const { t } = useTranslationCustom({
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.exams,
   });
-  const { language } = useLocaleRouter();
+  const { language, buildPath } = useLocaleRouter();
+  const navigate = useNavigate();
   const isStandalone = exam.type === ExamType.Standalone;
   const promotionPrice = exam.promotionPrice ?? null;
   const hasPromotion =
@@ -52,6 +54,11 @@ export const ExamCard: FC<ExamCardProps> = ({
     ? Math.round((1 - effectivePrice / exam.price) * 100)
     : 0;
 
+  const handleCardClick = (event: ReactMouseEvent<HTMLElement>) => {
+    if ((event.target as HTMLElement).closest("button,a")) return;
+    navigate(buildPath(`/exams/${exam.id}`));
+  };
+
   const handleAddClick = (event: ReactMouseEvent<HTMLButtonElement>) => {
     event.stopPropagation();
     onAddToCart(exam.id);
@@ -63,7 +70,10 @@ export const ExamCard: FC<ExamCardProps> = ({
   };
 
   return (
-    <article className={styles.card}>
+    <article
+      className={`${styles.card} ${styles.clickable}`}
+      onClick={handleCardClick}
+    >
       <div className={`${styles.cover} ${styles[`grad${gradientVariant(exam)}`]}`}>
         {exam.thumbnailUrl ? (
           <img
@@ -119,7 +129,14 @@ export const ExamCard: FC<ExamCardProps> = ({
             })}
           </span>
         </div>
-        <h3>{exam.title}</h3>
+        <h3>
+          <Link
+            to={buildPath(`/exams/${exam.id}`)}
+            className={styles.titleLink}
+          >
+            {exam.title}
+          </Link>
+        </h3>
         <p className={styles.description}>{exam.description ?? ""}</p>
 
         <div className={styles.bottom}>

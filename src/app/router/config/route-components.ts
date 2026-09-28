@@ -24,6 +24,21 @@ export const CourseDetailPage = lazy(
 export const ExamsPage = lazy(
   () => import('@/features/common/exams/pages/exams'),
 )
+export const ExamDetailPage = lazy(
+  () => import('@/features/common/exams/detail/pages/exam-detail'),
+)
+export const ExamTakePage = lazy(
+  () => import('@/features/user/exams/take/pages/exam-take'),
+)
+export const ExamHistoryPage = lazy(
+  () => import('@/features/user/exams/history/pages/exam-history'),
+)
+export const ExamResultPage = lazy(
+  () => import('@/features/user/exams/result/pages/exam-result'),
+)
+export const ExamReviewPage = lazy(
+  () => import('@/features/user/exams/result/pages/exam-review'),
+)
 export const ProfileOverviewPage = lazy(
   () => import('@/features/user/overview/pages/overview'),
 )

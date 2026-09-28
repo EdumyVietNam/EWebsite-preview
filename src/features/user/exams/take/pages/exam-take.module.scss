@@ -1,0 +1,84 @@
+@use "@/app/styles/variables" as *;
+
+// Exam taking: standalone topbar, 1fr/300px body, sticky progress palette.
+.page { min-height: 100vh; background: $color-neutral-100; }
+
+.topbar { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid $color-border-default; background: $color-surface-card; box-shadow: 0 1px 2px rgb(15 23 42 / 4%); }
+.topbarInner { display: flex; align-items: center; gap: 0.6rem; width: min(100%, 80rem); margin: 0 auto; padding: 0.65rem 0.9rem; }
+.exitButton { flex: none; }
+.exitLabel { font-weight: 700; }
+.divider { width: 1px; height: 1.875rem; flex: none; background: $color-border-default; }
+.titleGroup { display: flex; min-width: 0; flex: 1; flex-direction: column; }
+.examName { overflow: hidden; font-size: 0.9rem; font-weight: 800; white-space: nowrap; text-overflow: ellipsis; }
+.examSub { display: none; color: $color-text-tertiary; font-size: 0.75rem; }
+.timerBox { display: inline-flex; flex: none; align-items: center; gap: 0.5rem; padding: 0.5rem 0.8rem; border: 1px solid $color-primary-100; border-radius: 0.65rem; background: $color-primary-50; color: $color-primary-700; svg { width: 1.05rem; height: 1.05rem; } }
+.timerText { font-size: 0.95rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.timerWarn { border-color: $color-error-500; background: $color-error-50; color: $color-error-600; }
+.progressMini { display: none; align-items: center; gap: 0.5rem; }
+
+.body { display: grid; gap: 1rem; width: min(100%, 80rem); margin: 0 auto; padding: 1rem 0.9rem 3rem; }
+.main { min-width: 0; }
+
+.readinessAlert { margin: 0; padding: 0.75rem 1rem; background: $color-warning-50; color: $color-warning-700; font-size: 0.85rem; }
+
+.questionCard { border: 1px solid $color-border-default; border-radius: 1rem; background: $color-surface-card; padding: 1.25rem; box-shadow: 0 1px 2px rgb(15 23 42 / 4%); }
+.questionHead { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-bottom: 1rem; padding-bottom: 0.9rem; border-bottom: 1px solid $color-border-default; }
+.questionNo { margin: 0; font-size: 1.02rem; font-weight: 800; }
+.pointPill { margin-left: auto; padding: 0.2rem 0.7rem; border: 1px solid $color-primary-100; border-radius: 99px; background: $color-primary-50; color: $color-primary-700; font-size: 0.75rem; font-weight: 700; }
+.markedButton { border-color: $color-warning-500 !important; background: $color-warning-50 !important; color: $color-warning-600 !important; }
+.questionContent { margin: 0; font-size: 0.97rem; font-weight: 500; line-height: 1.7; }
+
+.options { display: grid; gap: 0.7rem; margin-top: 1.25rem; }
+.option { display: flex; align-items: center; gap: 0.85rem; min-width: 0; margin: 0 !important; padding: 0.85rem 1rem !important; border: 1.5px solid $color-border-default; border-radius: 0.8rem; transition: border-color 0.15s ease, background 0.15s ease; &:hover { border-color: $color-primary-400; } }
+.optionSelected { border-color: $color-primary-500 !important; background: $color-primary-50; box-shadow: 0 0 0 3px $color-primary-100; }
+.optionKey { display: grid; width: 1.875rem; height: 1.875rem; flex: none; place-items: center; border: 1.5px solid $color-border-default; border-radius: 99px; font-size: 0.8rem; font-weight: 700; }
+.optionSelected .optionKey { border-color: $color-primary-500; background: $color-primary-500; color: $color-neutral-0; }
+.optionText { min-width: 0; color: $color-text-primary; font-size: 0.9rem; line-height: 1.55; }
+
+.questionNav { display: flex; gap: 0.7rem; margin-top: 1.4rem; padding-top: 1.2rem; border-top: 1px dashed $color-border-default; }
+.navSpacer { flex: 1; }
+
+.palette { border: 1px solid $color-border-default; border-radius: 1rem; background: $color-surface-card; padding: 1.25rem; }
+.paletteHead { display: flex; align-items: baseline; justify-content: space-between; h2 { margin: 0; font-size: 0.95rem; font-weight: 800; } strong { color: $color-primary-600; font-size: 0.85rem; font-weight: 800; } }
+.progressBar { height: 0.5rem; margin-top: 0.7rem; overflow: hidden; border-radius: 99px; background: $color-neutral-100; i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, $color-primary-500, $color-primary-400); transition: width 0.2s ease; } }
+.legend { display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; margin: 0.9rem 0 0; padding: 0; list-style: none; color: $color-text-secondary; font-size: 0.78rem; li { display: inline-flex; align-items: center; gap: 0.35rem; } i { width: 0.875rem; height: 0.875rem; border-radius: 0.3rem; } }
+.dotAnswered { background: $color-primary-500; }
+.dotCurrent { border: 2px solid $color-primary-500; background: $color-primary-100; }
+.dotUnanswered { border: 1.5px solid $color-border-default; background: $color-neutral-0; }
+.dotMarked { background: $color-warning-500; }
+.paletteGrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.paletteCell { position: relative; width: 100%; height: 2.375rem; border: 1.5px solid $color-border-default; border-radius: 0.6rem; background: $color-neutral-0; color: $color-text-secondary; font-size: 0.78rem; font-weight: 700; font-variant-numeric: tabular-nums; cursor: pointer; &:hover { border-color: $color-primary-400; } &:focus-visible { outline: 2px solid $color-primary-400; outline-offset: 2px; } }
+.cellAnswered { border-color: $color-primary-500; background: $color-primary-500; color: $color-neutral-0; }
+.cellCurrent { border-color: $color-primary-500; background: $color-primary-50; box-shadow: 0 0 0 3px $color-primary-100; }
+.cellAnswered.cellCurrent { background: $color-primary-500; }
+.cellMarked::after { position: absolute; top: 0.3rem; right: 0.3rem; width: 0.375rem; height: 0.375rem; border-radius: 99px; background: $color-warning-500; content: ""; }
+.cellAnswered.cellMarked::after { background: $color-neutral-0; }
+.submitBlock { display: grid; gap: 0.5rem; margin-top: 1.1rem; padding-top: 1.1rem; border-top: 1px dashed $color-border-default; p { display: flex; gap: 0.45rem; margin: 0; color: $color-text-tertiary; font-size: 0.75rem; line-height: 1.55; svg { width: 1rem; height: 1rem; flex: none; color: $color-warning-500; } } }
+
+.statePage { display: grid; justify-items: center; gap: 1rem; width: min(100%, 48rem); margin: 0 auto; padding: 3rem 1.25rem; }
+.state { display: grid; justify-items: center; gap: 1rem; width: 100%; padding: 3rem 1rem; border: 1px solid $color-border-default; border-radius: 1rem; background: $color-surface-card; text-align: center; }
+.loadingHint { display: inline-flex; align-items: center; gap: 0.5rem; margin: 0; color: $color-text-secondary; font-size: 0.9rem; font-weight: 600; svg { width: 1.1rem; height: 1.1rem; color: $color-primary-600; } }
+
+@media (min-width: 52rem) {
+  .examSub { display: block; }
+  .progressMini { display: none; }
+}
+
+@media (min-width: 64rem) {
+  .topbarInner { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .body { grid-template-columns: minmax(0, 1fr) 18.75rem; align-items: start; padding: 1.5rem 1.5rem 4rem; }
+  .palette { position: sticky; top: 5.625rem; }
+  .questionCard { padding: 1.75rem; }
+}
+
+@media (max-width: 35rem) {
+  .exitLabel { display: none; }
+  .exitButton { padding-left: 0.6rem; padding-right: 0.6rem; }
+  .timerBox svg { display: none; }
+  .questionCard { padding: 1rem; }
+  .paletteGrid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .option, .paletteCell, .progressBar i { transition: none; }
+}

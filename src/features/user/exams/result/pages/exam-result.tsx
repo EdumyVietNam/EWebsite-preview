@@ -1,0 +1,110 @@
+import { Empty, Skeleton } from "antd";
+import { ApiErrorState } from "@/shared/components/api-error-state/api-error-state";
+import { Button } from "@/shared/components/button/button";
+import { SP_CONSTANT } from "@/shared/constants/localize";
+import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
+import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
+import { clearCachedPaper } from "@/features/user/exams/take/hooks/use-exam-paper";
+import { ResultHero } from "../_components/result-hero";
+import { ResultPalette } from "../_components/result-palette";
+import { useExamResult } from "../hooks/use-exam-result";
+import styles from "./exam-result.module.scss";
+
+const ExamResultPage = () => {
+  const { t } = useTranslationCustom({
+    keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.examResult,
+  });
+  const { buildPath, navigate } = useLocaleRouter();
+  const {
+    examId,
+    attemptId,
+    view,
+    mismatched,
+    isPending,
+    isError,
+    error,
+    isFetching,
+    refetch,
+  } = useExamResult();
+
+  if (examId === 0 || attemptId === 0) {
+    return (
+      <div className={styles.page}>
+        <div className={styles.state}>
+          <Empty description={t("invalidId")} />
+          <Button href={buildPath("/exams")}>{t("backToList")}</Button>
+        </div>
+      </div>
+    );
+  }
+
+  if (isPending) {
+    return (
+      <div aria-busy="true" aria-label={t("loading")} className={styles.page}>
+        <Skeleton active paragraph={{ rows: 8 }} title />
+      </div>
+    );
+  }
+
+  if (isError || view === null) {
+    return (
+      <div className={styles.page}>
+        <ApiErrorState
+          title={t("error")}
+          error={error}
+          isRetrying={isFetching}
+          onRetry={() => refetch()}
+        />
+      </div>
+    );
+  }
+
+  if (mismatched === true) {
+    return (
+      <div className={styles.page}>
+        <div className={styles.state}>
+          <Empty description={t("mismatch")} />
+          <Button href={buildPath(`/exams/${examId}/history`)}>
+            {t("backToHistory")}
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className={styles.page}>
+      <ResultHero
+        view={view}
+        onRetake={() => {
+          clearCachedPaper(examId);
+          navigate(buildPath(`/exams/${examId}/take`));
+        }}
+        onViewDetail={
+          view.isFull && view.result !== null
+            ? () =>
+                navigate(
+                  buildPath(`/exams/${examId}/attempts/${attemptId}/review`),
+                  { state: { result: view.result } },
+                )
+            : null
+        }
+        onBackToList={() => navigate(buildPath("/exams"))}
+      />
+
+      {view.isFull && (
+        <ResultPalette
+          view={view}
+          onSelect={(index) =>
+            navigate(
+              buildPath(`/exams/${examId}/attempts/${attemptId}/review`),
+              { state: { result: view.result, initialQuestion: index } },
+            )
+          }
+        />
+      )}
+    </div>
+  );
+};
+
+export default ExamResultPage;
