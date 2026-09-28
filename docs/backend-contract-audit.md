@@ -95,13 +95,15 @@ authoritative.
 - The grading-rule controller route is `/api/v2/GradingRule`, not
   `/api/v2/CatGradingRule`; the frontend keeps the domain-facing
   `catGradingRuleApi` name but uses the controller route on the wire.
-- Course `ExamController` exposes no public `GET /api/v2/Exam/:id`; the only
-  single-exam reads are `Instructor/:id` and `Review/:id`, both requiring
-  elevated rights. The user-facing exam detail page therefore resolves its
-  `ExamResponse` by finding the id inside `GetActive` (falling back to a
-  `Pagination` page) and derives ownership from `OwnExamsPagination`, with an
-  attempt-history fallback because that endpoint currently requires the
-  Instructor role.
+- Course `ExamController` exposes `GET /api/v2/Exam/:id` for public
+  Published/Active exams and active enrollees of other non-deleted exams. The
+  endpoint omits questions/answers and returns `enrolledAt` only for active
+  enrollees. The detail page uses this ID-based endpoint and the enrollment
+  timestamp instead of scanning lists or inferring ownership from attempts.
+- Course `CourseController.GetById` likewise returns non-deleted courses to
+  active enrollees after publication changes; `OwnCoursesPagination` includes
+  those courses. Public access remains limited to Published/Active courses.
+- `OwnExamsPagination` requires authentication, not the Instructor role.
 
 ## Excluded backend-only contracts
 

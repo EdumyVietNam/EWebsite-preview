@@ -147,8 +147,8 @@ File: `src/entities/apis/course-module/course.api.ts`
 | `getActive` | `GET /api/v2/Course` | Active list |
 | `pagination` | `POST /api/v2/Course/Pagination` | General paging |
 | `instructorPagination` | `POST /api/v2/Course/InstructorCoursePagination` | Instructor list |
-| `ownCoursesPagination` | `POST /api/v2/Course/OwnCoursesPagination` | Khóa học đã ghi danh của user hiện tại |
-| `getById` | `GET /api/v2/Course/:id` | Detail |
+| `ownCoursesPagination` | `POST /api/v2/Course/OwnCoursesPagination` | Khóa chưa xóa có ghi danh Active của user hiện tại, kể cả khi đã lưu trữ/ngừng xuất bản |
+| `getById` | `GET /api/v2/Course/:id` | Công khai khi Published/Active; user có ghi danh Active xem được khóa chưa xóa ở mọi trạng thái. `enrolledAt` chỉ có khi đã ghi danh |
 | `delete` | `DELETE /api/v2/Course/:id` | Command |
 | `disable` | `DELETE /api/v2/Course/Disable/:id` | Route tương đối, dùng prefix chuẩn của course module |
 | `update` | `PUT /api/v2/Course/Update` | ID nằm trong payload |
@@ -217,10 +217,11 @@ File: `src/entities/apis/course-module/exam.api.ts`
 | `addToCart` | `POST /api/v2/Exam/AddToCart/:examId` | Invalidates enrollments. Exam list reuses this for both the icon-only add-to-cart button (stays on list) and Buy now (redirects to `/cart?focus=exam:<id>` so cart pre-selects only that exam). BE already rejects course-attached, unpublished and own exams |
 | `downloadTemplate` | `GET /api/v2/Exam/DownloadTemplate` | Blob |
 | `getActive` | `GET /api/v2/Exam/GetActive` | Active list |
+| `getById` | `GET /api/v2/Exam/:id` | Công khai khi Published/Active; user có ghi danh Active xem được đề chưa xóa ở mọi trạng thái. `enrolledAt` chỉ có khi đã ghi danh; không trả câu hỏi/đáp án |
 | `importQuestions` | `POST /api/v2/Exam/ImportQuestions` | Multipart |
 | `pagination` | `POST /api/v2/Exam/Pagination` | Paging |
 | `instructorPagination` | `POST /api/v2/Exam/InstuctorPagination` | Giữ nguyên lỗi chính tả `Instuctor` của BE |
-| `ownExamsPagination` | `POST /api/v2/Exam/OwnExamsPagination` | Đề thi đã ghi danh của user hiện tại; BE hiện yêu cầu role Instructor |
+| `ownExamsPagination` | `POST /api/v2/Exam/OwnExamsPagination` | Đề thi chưa xóa có ghi danh Active của user hiện tại; yêu cầu đăng nhập, không yêu cầu role Instructor |
 | `createPaper` | `POST /api/v2/Exam/CreatePaper/:examId?count=...` | Creates attempt/paper |
 | `submit` | `POST /api/v2/Exam/SubmitExam/:attemptId` | Submit answers |
 | `delete` | `DELETE /api/v2/Exam/:id` | Command |
@@ -232,15 +233,14 @@ File: `src/entities/apis/course-module/exam.api.ts`
 
 Companion: `examQueryOptions`, `examMutationOptions`.
 `ExamVM` enrich `averageRating: number|null`, `totalReviews: number` và
-`ratingDistribution: {stars1..stars5}` trong `Pagination` và `GetActive`
-(trang detail FE resolve qua 2 nguồn này vì không có `GET /:id` public).
+`ratingDistribution: {stars1..stars5}` trong `Pagination`, `GetActive` và `getById`.
+Trang detail FE đọc trực tiếp theo ID và nhận `enrolledAt` khi đã ghi danh.
 Trang detail FE hiển thị khối Đánh giá (điểm TB + bars 1–5) và form `Rate`
 chỉ khi đã enroll; từng bình luận hiện sao của người viết khi có.
 
-Hai điểm cần lưu ý từ backend: `InstuctorPagination` yêu cầu role Instructor
-nhưng hiện không lọc theo `CreatorId` (trả mọi đề đã Published);
-`OwnExamsPagination` lọc theo đề đã ghi danh của user nhưng cũng yêu cầu role
-Instructor. FE giữ nguyên contract hiện có, không tự sửa logic phân quyền này.
+`InstuctorPagination` yêu cầu role Instructor và lọc theo `CreatorId`.
+`OwnExamsPagination` yêu cầu đăng nhập và lọc theo ghi danh Active.
+Đề không Published/Active vẫn xem được chi tiết nếu đã ghi danh nhưng không thể tạo bài làm mới.
 
 ### JobController — `jobApi`
 

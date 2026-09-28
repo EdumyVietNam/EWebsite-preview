@@ -28,6 +28,11 @@ export interface CachedExamPaper {
 }
 
 export const examQueryOptions = {
+  getById: (id: number, viewerId: string | null = null) => queryOptions({
+    queryKey: courseQueryKeys.examDetailForViewer(id, viewerId),
+    queryFn: ({ signal }) => examApi.getById(id, { signal }),
+    enabled: id > 0,
+  }),
   getActive: () =>
     queryOptions({
       queryKey: courseQueryKeys.activeExams(),

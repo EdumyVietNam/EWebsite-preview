@@ -25,6 +25,8 @@ export interface ExamResponse {
   businessStatus: BusinessStatus
   createdAt: ISODateString
   updatedAt: ISODateString | null
+  /** Present only when the current user has an active enrollment. */
+  enrolledAt?: ISODateString
   createdBy: string | null
   totalQuestions: number
   averageRating: number | null

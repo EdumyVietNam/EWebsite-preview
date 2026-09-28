@@ -58,6 +58,12 @@ export const examApi = {
       url: `${path}/GetActive`,
       signal: options?.signal,
     }),
+  getById: (id: number, options?: ApiCallOptions) =>
+    courseRequest<ExamResponse>({
+      method: "GET",
+      url: buildEndpoint(`${path}/:id`, { id }),
+      signal: options?.signal,
+    }),
   importQuestions: (file: File, options?: UploadApiCallOptions) =>
     courseRequest<QuestionImportResponse>({
       method: "POST",

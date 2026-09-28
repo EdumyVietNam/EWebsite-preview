@@ -17,6 +17,8 @@ export interface CourseResponse {
   businessStatus: BusinessStatus
   createdAt: ISODateString
   updatedAt: ISODateString | null
+  /** Present only when the current user has an active enrollment. */
+  enrolledAt?: ISODateString
   submittedAt: ISODateString | null
   reviewedAt: ISODateString | null
   reviewedBy: string | null
