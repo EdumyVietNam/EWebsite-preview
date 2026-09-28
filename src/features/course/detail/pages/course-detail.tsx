@@ -1,4 +1,5 @@
 import { Empty, Skeleton } from "antd";
+import { Link } from "react-router-dom";
 import { Button } from "@/shared/components/button/button";
 import { ApiErrorState } from "@/shared/components/api-error-state/api-error-state";
 import { SP_CONSTANT } from "@/shared/constants/localize";
@@ -210,7 +211,16 @@ const CourseDetailPage = () => {
                               <li key={lesson.id}>
                                 {lessonIcon(lesson.type)}
                                 <span className={styles.lessonText}>
-                                  <span>{lesson.title}</span>
+                                  {isOwned ? (
+                                    <Link
+                                      className={styles.lessonLink}
+                                      to={`${buildPath(`/courses/${courseId}/learn`)}?sectionId=${section.id}&lessonId=${lesson.id}`}
+                                    >
+                                      {lesson.title}
+                                    </Link>
+                                  ) : (
+                                    <span>{lesson.title}</span>
+                                  )}
                                   {lesson.description && (
                                     <small className={styles.lessonDescription}>
                                       {lesson.description}
