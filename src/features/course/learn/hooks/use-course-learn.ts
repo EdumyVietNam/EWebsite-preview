@@ -11,6 +11,7 @@ import { getApiError } from "@/shared/api/api-error";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import { toast } from "@/shared/ui/toast/toast-store";
+import { useAuthStore } from "@/shared/stores/auth";
 
 export interface SelectedLesson {
   sectionId: number;
@@ -26,8 +27,9 @@ export const useCourseLearn = () => {
   const courseId = Number(id);
   const validId = Number.isInteger(courseId) && courseId > 0 ? courseId : 0;
   const [searchParams, setSearchParams] = useSearchParams();
+  const currentUserId = useAuthStore((state) => state.currentUser?.id ?? null);
 
-  const courseQuery = useQuery(courseQueryOptions.getById(validId));
+  const courseQuery = useQuery(courseQueryOptions.getById(validId, currentUserId));
   const progressQuery = useQuery({
     ...courseProgressQueryOptions.getByCourse(validId),
     retry: false,

@@ -29,7 +29,7 @@ export const useCourseDetail = () => {
   const currentUserId = useAuthStore((state) => state.currentUser?.id ?? null);
   const isAuthenticated = sessionStatus === "authenticated";
 
-  const courseQuery = useQuery(courseQueryOptions.getById(validId));
+  const courseQuery = useQuery(courseQueryOptions.getById(validId, currentUserId));
   const courseTypesQuery = useQuery(catCourseTypeQueryOptions.getActive());
   const tagsQuery = useQuery(catTagQueryOptions.getActive());
   const subjectCategoriesQuery = useQuery(
@@ -163,11 +163,11 @@ export const useCourseDetail = () => {
     refetch: courseQuery.refetch,
     // Chủ khóa (creator) được vào học thẳng dù không có bản ghi progress.
     isOwned:
-      progressQuery.data != null ||
+      courseQuery.data?.enrolledAt != null ||
       (courseQuery.data != null &&
         currentUserId !== null &&
         courseQuery.data.creatorId === currentUserId),
-    isOwnershipLoading: progressQuery.isPending,
+    isOwnershipLoading: courseQuery.isPending,
     progress,
     nextLesson,
     adding,
