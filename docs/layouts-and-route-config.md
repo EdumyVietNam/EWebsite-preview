@@ -76,7 +76,7 @@ Các nhóm route được khai báo trong `src/app/router/route-config.tsx`:
 | Nhóm           | Route tiêu biểu                                                           | Layout       | Quyền truy cập                                         |
 | -------------- | ------------------------------------------------------------------------- | ------------ | ------------------------------------------------------ |
 | Public         | `home`, `instructors`, `help-center`, `courses`, `course-detail`, `exams` | `User`       | Không cần đăng nhập                                    |
-| User           | `cart`, `profile` và các route `profile-*`                                | `User`       | `requireAuth: true`                                    |
+| User           | `cart`, `course-learn`, `profile` và các route `profile-*`                | `User`       | `requireAuth: true`                                    |
 | Xác thực       | `login`, `register`, đặt lại mật khẩu và callback                         | `Standalone` | Không có guard mặc định                                |
 | Quản trị       | `management`, `admin-*`                                                   | `Admin`      | Admin hoặc Maintainer; một số route có policy chặt hơn |
 | Giảng viên     | `teaching`                                                                | `Instructor` | Instructor                                             |

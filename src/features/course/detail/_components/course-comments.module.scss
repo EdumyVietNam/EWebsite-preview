@@ -1,0 +1,26 @@
+@use '@/app/styles/variables' as *;
+
+.section { margin-top: 1.5rem; border: 1px solid $color-border-default; border-radius: 1rem; background: $color-surface-card; padding: 1.5rem; }
+.heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1rem; margin: 0 0 1rem; h2 { margin: 0; font-size: 1.1rem; font-weight: 750; color: $color-text-primary; } }
+.total { color: $color-text-secondary; font-size: .85rem; }
+.loginPrompt { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin: 0 0 1rem; padding: .9rem 1rem; border: 1px dashed $color-border-default; border-radius: .75rem; color: $color-text-secondary; font-size: .88rem; p { margin: 0; } }
+.form { display: grid; gap: .6rem; margin-bottom: 1.25rem; }
+.fieldError { margin: 0; color: $color-error-600; font-size: .8rem; }
+.formActions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.list { display: grid; gap: 1rem; margin: 0 0 1.25rem; padding: 0; list-style: none; }
+.item { border: 1px solid $color-border-default; border-radius: .75rem; padding: 1rem; }
+.itemHeader { display: flex; align-items: center; gap: .6rem; margin-bottom: .5rem; }
+.avatar { display: inline-grid; place-items: center; width: 2rem; height: 2rem; flex: none; overflow: hidden; border-radius: 99px; background: $color-primary-50; color: $color-primary-600; svg { width: 1.25rem; height: 1.25rem; } img { width: 100%; height: 100%; object-fit: cover; } }
+.author { font-weight: 700; font-size: .88rem; color: $color-text-primary; }
+.time { color: $color-text-tertiary; font-size: .78rem; }
+.rating { display: inline-flex; align-items: center; gap: .25rem; margin-left: auto; color: $color-text-secondary; font-size: .8rem; svg { width: .95rem; height: .95rem; } }
+.content { margin: 0 0 .6rem; color: $color-text-primary; font-size: .9rem; line-height: 1.7; white-space: pre-line; overflow-wrap: anywhere; }
+.actions { display: flex; flex-wrap: wrap; gap: .25rem .75rem; }
+.actionButton { border: 0; background: none; padding: .25rem 0; color: $color-text-secondary; font-size: .8rem; font-weight: 600; cursor: pointer; &:hover { color: $color-primary-600; } &:disabled { cursor: not-allowed; opacity: .6; } &:focus-visible { outline: 2px solid $color-primary-600; outline-offset: 2px; border-radius: .25rem; } }
+.danger { color: $color-error-600; &:hover { color: $color-error-600; } }
+.confirmRow { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .5rem; font-size: .82rem; color: $color-text-secondary; }
+.replies { margin: .75rem 0 0; padding: .25rem 0 0 .9rem; border-left: 2px solid $color-border-default; display: grid; gap: .75rem; list-style: none; }
+.replyItem { display: grid; gap: .35rem; }
+.nestedForm { margin-top: .6rem; }
+.skeletonList { display: grid; gap: 1rem; }
+.emptyWrap { padding: 1rem 0; }
