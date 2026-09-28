@@ -1623,6 +1623,7 @@
       "exams": "{{count}} exams",
       "enrolledOn": "Enrolled on {{date}}",
       "progress": "{{value}}% progress",
+      "viewDetails": "View course details",
       "pagination": "Course pages"
     },
     "profileExams": {
@@ -1639,6 +1640,8 @@
       "questions": "{{count}} questions",
       "enrolledOn": "Enrolled on {{date}}",
       "takeExam": "Take exam",
+      "viewDetails": "View exam details",
+      "examUnavailable": "New attempts are unavailable",
       "unavailable": "The exam-taking page is under development",
       "pagination": "Exam pages"
     },
@@ -2138,6 +2141,7 @@
       "inCart": "Already in your cart",
       "goToCart": "View cart",
       "startExam": "Start exam",
+      "unavailableForNewAttempt": "New attempts are currently unavailable for this exam.",
       "viewHistory": "Attempt history",
       "loginToBuy": "Sign in to buy this exam and start taking it.",
       "loginAction": "Sign in",

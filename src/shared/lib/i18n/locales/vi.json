@@ -1623,6 +1623,7 @@
       "exams": "{{count}} đề thi",
       "enrolledOn": "Đăng ký ngày {{date}}",
       "progress": "Tiến độ {{value}}%",
+      "viewDetails": "Xem chi tiết khóa học",
       "pagination": "Phân trang khóa học"
     },
     "profileExams": {
@@ -1639,6 +1640,8 @@
       "questions": "{{count}} câu hỏi",
       "enrolledOn": "Đăng ký ngày {{date}}",
       "takeExam": "Làm bài",
+      "viewDetails": "Xem chi tiết đề thi",
+      "examUnavailable": "Đề thi hiện không mở bài làm mới",
       "unavailable": "Trang làm bài đang được phát triển",
       "pagination": "Phân trang đề thi"
     },
@@ -2135,6 +2138,7 @@
       "inCart": "Đã có trong giỏ hàng",
       "goToCart": "Xem giỏ hàng",
       "startExam": "Bắt đầu làm bài",
+      "unavailableForNewAttempt": "Đề thi hiện không mở bài làm mới.",
       "viewHistory": "Lịch sử làm bài",
       "loginToBuy": "Đăng nhập để mua đề thi và làm bài.",
       "loginAction": "Đăng nhập",
