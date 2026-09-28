@@ -105,7 +105,7 @@ const ExamResultPage = () => {
                 )
             : null
         }
-        onBackToList={() => navigate(buildPath("/exams"))}
+        onBackToDetail={() => navigate(buildPath(`/exams/${examId}`))}
       />
 
       {view.isFull && (
