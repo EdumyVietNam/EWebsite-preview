@@ -1,4 +1,5 @@
 import type { ExamAttemptResponse } from "@/entities/viewmodels/exam-attempt-response";
+import type { ExamResultResponse } from "@/entities/viewmodels/exam-result-response";
 import { buildEndpoint } from "@/shared/api/endpoints";
 import { courseApiClient } from "@/shared/api/axios";
 import { createApiRequester } from "@/shared/api/request";
@@ -19,6 +20,12 @@ export const examAttemptApi = {
     courseRequest<ExamAttemptResponse>({
       method: "GET",
       url: buildEndpoint(`${path}/:id`, { id }),
+      signal: options?.signal,
+    }),
+  getResult: (id: number, options?: ApiCallOptions) =>
+    courseRequest<ExamResultResponse>({
+      method: "GET",
+      url: buildEndpoint(`${path}/:id/Result`, { id }),
       signal: options?.signal,
     }),
   pagination: (

@@ -1,0 +1,74 @@
+@use "@/app/styles/variables" as *;
+
+// Exam detail: cover hero, spec strip, 1fr/340px detail grid, sticky sidebar.
+.page { width: min(100%, 80rem); margin: 0 auto; padding: 1rem 1.25rem 3rem; }
+
+.state { display: grid; justify-items: center; gap: 1rem; padding: 3rem 1rem; border: 1px solid $color-border-default; border-radius: 1rem; background: $color-surface-card; text-align: center; }
+
+.hero { overflow: hidden; border: 1px solid $color-border-default; border-radius: 1rem; background: $color-surface-card; }
+
+.cover { position: relative; display: flex; min-height: 12.5rem; flex-direction: column; justify-content: flex-end; overflow: hidden; padding: 1.25rem; color: $color-neutral-0; img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } }
+.coverIcon { width: 3.5rem; height: 3.5rem; margin: auto; opacity: 0.9; }
+.coverPills { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+.coverText { position: relative; z-index: 1; h1 { margin: 0; font-size: 1.35rem; font-weight: 800; line-height: 1.4; text-shadow: 0 1px 8px rgb(15 23 42 / 45%); } }
+
+.grad1 { background: linear-gradient(135deg, $color-primary-500, $color-primary-900); }
+.grad2 { background: linear-gradient(135deg, $color-primary-800, $color-primary-900); }
+.grad3 { background: linear-gradient(135deg, $color-secondary-400, $color-secondary-600); }
+.grad4 { background: linear-gradient(135deg, $color-success-500, $color-success-600); }
+.grad5 { background: linear-gradient(135deg, $color-neutral-600, $color-neutral-800); }
+.grad6 { background: linear-gradient(135deg, $color-info-500, $color-primary-700); }
+
+.pillCategory, .pillType, .pillOwned { padding: 0.25rem 0.75rem; border-radius: 99px; font-size: 0.72rem; font-weight: 700; }
+.pillCategory { background: $color-secondary-500; color: $color-neutral-0; }
+.pillType { border: 1px solid rgb(255 255 255 / 45%); background: rgb(255 255 255 / 94%); color: $color-primary-700; }
+.pillOwned { background: $color-success-500; color: $color-neutral-0; }
+
+.specStrip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin: 0; padding: 1rem 1.25rem; border-top: 1px solid $color-border-default; }
+.spec { display: flex; align-items: center; gap: 0.65rem; min-width: 0; }
+.specIcon { display: grid; width: 2.5rem; height: 2.5rem; flex: none; place-items: center; border-radius: 0.65rem; background: $color-primary-50; color: $color-primary-600; svg { width: 1.2rem; height: 1.2rem; } }
+.spec div { min-width: 0; }
+.spec dt { color: $color-text-tertiary; font-size: 0.72rem; font-weight: 600; }
+.spec dd { margin: 0; color: $color-text-primary; font-size: 0.92rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+.detail { display: grid; gap: 1.25rem; margin-top: 1.25rem; }
+.main { display: grid; min-width: 0; gap: 1.25rem; align-content: start; }
+
+.block { border: 1px solid $color-border-default; border-radius: 1rem; background: $color-surface-card; padding: 1.25rem; h2 { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 0.75rem; font-size: 1.05rem; font-weight: 800; svg { width: 1.4rem; height: 1.4rem; color: $color-primary-600; } } p { margin: 0; color: $color-text-secondary; font-size: 0.9rem; line-height: 1.7; white-space: pre-line; } }
+.rules { display: grid; gap: 0.6rem; margin: 0; padding: 0; list-style: none; li { position: relative; padding-left: 1.4rem; color: $color-text-secondary; font-size: 0.88rem; line-height: 1.6; &::before { position: absolute; top: 0.45rem; left: 0.25rem; width: 0.45rem; height: 0.45rem; border-radius: 99px; background: $color-warning-500; content: ""; } } }
+
+.sidebar { display: grid; gap: 0.75rem; align-content: start; }
+.panel { border: 1px solid $color-border-default; border-radius: 1rem; background: $color-surface-card; padding: 1.25rem; }
+.priceBlock { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 0.6rem; margin: 0 0 1rem; strong { color: $color-secondary-500; font-size: 1.5rem; font-weight: 800; } s { color: $color-text-tertiary; font-size: 0.85rem; } }
+.discount { padding: 0.15rem 0.55rem; border-radius: 99px; background: $color-secondary-500; color: $color-neutral-0; font-size: 0.72rem; font-weight: 700; }
+.actions { display: grid; gap: 0.6rem; }
+.ownedSince, .inCart { margin: 0; color: $color-text-secondary; font-size: 0.83rem; font-weight: 600; }
+.inCart { color: $color-success-600; }
+.miniGrid { display: grid; gap: 0.55rem; margin: 1rem 0 0; padding-top: 1rem; border-top: 1px dashed $color-border-default; div { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; } dt { color: $color-text-secondary; font-size: 0.82rem; } dd { margin: 0; font-size: 0.85rem; font-weight: 700; text-align: right; } }
+.guarantee { display: flex; gap: 0.6rem; margin: 0; padding: 0.75rem 0.9rem; border: 1px dashed $color-border-default; border-radius: 0.75rem; background: $color-surface-card; color: $color-text-secondary; font-size: 0.78rem; line-height: 1.55; svg { width: 1.1rem; height: 1.1rem; flex: none; color: $color-primary-500; } }
+
+.relatedGrid { display: grid; gap: 1rem; }
+.skeletonCard { border: 1px solid $color-border-default; border-radius: 1rem; background: $color-surface-card; padding: 1rem; }
+.skeletonCover { width: 100% !important; height: 12.5rem !important; }
+.muted { margin: 0; color: $color-text-tertiary; font-size: 0.88rem; }
+
+.ratingSummary { display: grid; gap: 1.25rem; }
+.ratingBig { display: grid; justify-items: start; gap: 0.35rem; strong { font-size: 2.375rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; } span { color: $color-text-secondary; font-size: 0.83rem; } }
+.ratingBars { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) 2.5rem; align-items: center; gap: 0.7rem; font-size: 0.8rem; color: $color-text-secondary; } }
+.ratingTrack { display: block; height: 0.45rem; overflow: hidden; border-radius: 99px; background: $color-neutral-100; i { display: block; height: 100%; border-radius: 99px; background: $color-warning-500; } }
+.ratingBarCount { text-align: right; font-variant-numeric: tabular-nums; }
+
+@media (min-width: 48rem) {
+  .specStrip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .relatedGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 64rem) {
+  .page { padding-top: 1.5rem; }
+  .cover { min-height: 15.5rem; padding: 1.5rem; }
+  .coverText h1 { font-size: 1.6rem; }
+  .detail { grid-template-columns: minmax(0, 1fr) 21.25rem; align-items: start; }
+  .sidebar { position: sticky; top: 5.75rem; }
+  .relatedGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+

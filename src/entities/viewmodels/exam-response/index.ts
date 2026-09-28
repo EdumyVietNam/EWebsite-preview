@@ -4,6 +4,7 @@ import type {
   GeneralStatus,
 } from '@/shared/constants'
 import type { ISODateString } from '@/shared/types/iso-date-string'
+import type { ExamRatingDistributionResponse } from '../exam-rating-distribution-response'
 
 /** Backend: CourseManagement ExamVM. */
 export interface ExamResponse {
@@ -26,6 +27,9 @@ export interface ExamResponse {
   updatedAt: ISODateString | null
   createdBy: string | null
   totalQuestions: number
+  averageRating: number | null
+  totalReviews: number
+  ratingDistribution: ExamRatingDistributionResponse
   type: ExamType
   examCategoryId: number | null
   examCategoryName: string | null

@@ -10,8 +10,10 @@ export interface ExamCommentResponse {
   examId: number
   content: string
   parentCommentId: number | null
+  rating: number | null
   createdAt: ISODateString
   updatedAt: ISODateString | null
   status: GeneralStatus
+  replyCount: number
   replies: ExamCommentResponse[]
 }

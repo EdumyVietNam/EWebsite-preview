@@ -1,0 +1,55 @@
+@use "@/app/styles/variables" as *;
+
+// Exam result: narrow page, gradient hero with score donut, answer overview.
+.page { display: grid; gap: 1.25rem; width: min(100%, 67.5rem); margin: 0 auto; padding: 1rem 1.25rem 3rem; }
+
+.state { display: grid; justify-items: center; gap: 1rem; padding: 3rem 1rem; border: 1px solid $color-border-default; border-radius: 1rem; background: $color-surface-card; text-align: center; }
+
+.hero { display: grid; justify-items: center; border: 1px solid $color-border-default; border-radius: 1.375rem; background: linear-gradient(180deg, rgb(16 185 129 / 16%), $color-neutral-0 65%); padding: 2.5rem 1.5rem 2rem; box-shadow: 0 12px 32px rgb(15 23 42 / 12%); text-align: center; }
+.eyebrow { margin: 0; color: $color-text-secondary; font-size: 0.82rem; font-weight: 700; }
+.hero h1 { margin: 0.5rem 0 0; font-size: 1.3rem; font-weight: 800; }
+.heroSub { margin: 0.5rem 0 0; color: $color-text-secondary; font-size: 0.88rem; }
+
+.donut { width: 9.375rem; height: 9.375rem; transform: rotate(-90deg); }
+.donutTrack { fill: none; stroke: $color-neutral-100; stroke-width: 11; }
+.donutFillPass, .donutFillFail { fill: none; stroke-width: 11; stroke-linecap: round; transition: stroke-dashoffset 0.6s ease; }
+.donutFillPass { stroke: $color-success-500; }
+.donutFillFail { stroke: $color-error-500; }
+.scoreText { display: grid; gap: 0; margin: -5.9rem 0 2.2rem; strong { font-size: 2.1rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; } span { color: $color-text-tertiary; font-size: 0.78rem; font-weight: 600; } }
+
+.statRow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; width: 100%; margin: 1.75rem 0 0; padding: 0; }
+.stat { display: flex; align-items: center; gap: 0.7rem; border: 1px solid $color-border-default; border-radius: 0.85rem; background: $color-neutral-50; padding: 0.85rem 0.9rem; text-align: left; div { min-width: 0; } dd { margin: 0; font-size: 1.15rem; font-weight: 800; font-variant-numeric: tabular-nums; } dt { color: $color-text-tertiary; font-size: 0.75rem; } }
+.statIconTime, .statIconCorrect, .statIconWrong, .statIconSkipped { display: grid; width: 2.375rem; height: 2.375rem; flex: none; place-items: center; border-radius: 0.65rem; svg { width: 1.2rem; height: 1.2rem; } }
+.statIconTime { background: $color-info-50; color: $color-info-600; }
+.statIconCorrect { background: $color-success-50; color: $color-success-600; }
+.statIconWrong { background: $color-error-50; color: $color-error-600; }
+.statIconSkipped { background: $color-neutral-100; color: $color-text-secondary; }
+
+.certificate { display: inline-flex; align-items: center; gap: 0.5rem; margin: 1.25rem 0 0; padding: 0.5rem 1rem; border-radius: 99px; background: $color-success-50; color: $color-success-700; font-size: 0.83rem; font-weight: 700; svg { width: 1rem; height: 1rem; } }
+.actionRow { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; margin-top: 1.5rem; }
+
+.block { border: 1px solid $color-border-default; border-radius: 1rem; background: $color-surface-card; padding: 1.25rem; h2 { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 0.75rem; font-size: 1rem; font-weight: 800; svg { width: 1.35rem; height: 1.35rem; color: $color-primary-600; } } }
+.legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin: 0; padding: 0; list-style: none; color: $color-text-secondary; font-size: 0.8rem; li { display: inline-flex; align-items: center; gap: 0.4rem; } i { width: 0.875rem; height: 0.875rem; border-radius: 0.3rem; } }
+.dotCorrect { background: $color-success-500; }
+.dotWrong { background: $color-error-500; }
+.dotSkipped { border: 1.5px dashed $color-border-default; background: $color-neutral-100; }
+
+.paletteGrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.paletteCell { width: 100%; height: 2.375rem; border: 1.5px solid $color-border-default; border-radius: 0.6rem; background: $color-neutral-0; color: $color-text-secondary; font-size: 0.78rem; font-weight: 700; font-variant-numeric: tabular-nums; cursor: pointer; &:hover { border-color: $color-primary-400; } &:focus-visible { outline: 2px solid $color-primary-400; outline-offset: 2px; } }
+.cellCorrect { border-color: $color-success-500; background: $color-success-50; color: $color-success-700; }
+.cellWrong { border-color: $color-error-500; background: $color-error-50; color: $color-error-600; }
+.cellSkipped { border-style: dashed; background: $color-neutral-100; color: $color-text-secondary; }
+
+@media (min-width: 48rem) {
+  .statRow { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .paletteGrid { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+  .hero h1 { font-size: 1.5rem; }
+}
+
+@media (max-width: 35rem) {
+  .paletteGrid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .donutFillPass, .donutFillFail { transition: none; }
+}
