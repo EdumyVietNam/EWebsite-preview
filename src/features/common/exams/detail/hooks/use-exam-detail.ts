@@ -25,13 +25,50 @@ export const useExamDetail = () => {
   const examId =
     Number.isInteger(parsedId) && parsedId > 0 ? parsedId : 0;
   const sessionStatus = useAuthStore((state) => state.sessionStatus);
-  const currentUserId = useAuthStore((state) => state.currentUser?.id ?? null);
   const isAuthenticated = sessionStatus === "authenticated";
   const [addingId, setAddingId] = useState<number | null>(null);
   const [buyingId, setBuyingId] = useState<number | null>(null);
 
-  const detailQuery = useQuery(examQueryOptions.getById(examId, currentUserId));
-  const exam = detailQuery.data ?? null;
+  const primaryQuery = useQuery({
+    ...examQueryOptions.pagination({
+      pageNumber: 1,
+      pageSize: 50,
+      keyword: null,
+    }),
+    enabled: examId > 0,
+  });
+  const primaryFound =
+    (primaryQuery.data?.records ?? []).find(
+      (item) => item.id === examId,
+    ) ?? null;
+
+  const ownedQuery = useQuery({
+    ...examQueryOptions.ownExamsPagination({
+      pageNumber: 1,
+      pageSize: 50,
+      keyword: null,
+    }),
+    enabled: isAuthenticated && examId > 0,
+  });
+  const ownedRecord =
+    (ownedQuery.data?.records ?? []).find(
+      (record) => record.id === examId,
+    ) ?? null;
+
+  const needsFallback =
+    examId > 0 &&
+    primaryFound === null &&
+    ownedRecord === null &&
+    (primaryQuery.isSuccess || primaryQuery.isError);
+
+  const fallbackQuery = useQuery({
+    ...examQueryOptions.getActive(),
+    enabled: needsFallback && isAuthenticated,
+  });
+  const fallbackFound =
+    (fallbackQuery.data ?? []).find((item) => item.id === examId) ?? null;
+
+  const exam = ownedRecord ?? primaryFound ?? fallbackFound;
 
   const cartQuery = useQuery({
     ...enrollmentQueryOptions.getCart(),
@@ -50,7 +87,10 @@ export const useExamDetail = () => {
   const attemptsTotal = isAuthenticated
     ? (attemptsQuery.data?.totalRecords ?? null)
     : null;
-  const isOwned = exam?.enrolledAt != null;
+  const ownedAt = ownedRecord?.enrolledAt ?? exam?.enrolledAt ?? null;
+  const isOwned =
+    ownedAt != null ||
+    (isAuthenticated && ((attemptsTotal ?? 0) > 0 || ownedRecord != null));
   const canStartExam = exam?.status === GeneralStatus.Active &&
     exam.businessStatus === BusinessStatus.Published;
 
@@ -121,16 +161,41 @@ export const useExamDetail = () => {
     );
   };
 
+  const isPending =
+    examId > 0 &&
+    exam === null &&
+    (primaryQuery.isPending || (isAuthenticated && ownedQuery.isPending));
+
+  const isError =
+    examId > 0 &&
+    exam === null &&
+    !isPending &&
+    (primaryQuery.isError ||
+      (isAuthenticated && ownedQuery.isError) ||
+      (!needsFallback && primaryFound === null));
+
+  const error = primaryQuery.error ?? ownedQuery.error ?? fallbackQuery.error;
+  const isFetching =
+    primaryQuery.isFetching ||
+    ownedQuery.isFetching ||
+    fallbackQuery.isFetching;
+
+  const refetch = () => {
+    void primaryQuery.refetch();
+    if (isAuthenticated) void ownedQuery.refetch();
+    if (needsFallback) void fallbackQuery.refetch();
+  };
+
   return {
     examId,
     exam,
-    isPending: detailQuery.isPending,
-    isError: detailQuery.isError,
-    error: detailQuery.error,
-    isFetching: detailQuery.isFetching,
-    refetch: detailQuery.refetch,
+    isPending,
+    isError,
+    error,
+    isFetching,
+    refetch,
     isOwned,
-    ownedAt: exam?.enrolledAt ?? null,
+    ownedAt,
     canStartExam,
     isInCart,
     attemptsTotal,

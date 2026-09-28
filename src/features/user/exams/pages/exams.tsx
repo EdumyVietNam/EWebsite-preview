@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type MouseEvent as ReactMouseEvent } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Skeleton } from "antd";
 import { Link } from "react-router-dom";
@@ -36,6 +36,12 @@ const ProfileExamsPage = () => {
   );
   const exams = data?.records ?? [];
 
+  const handleCardClick =
+    (examId: number) => (event: ReactMouseEvent<HTMLElement>) => {
+      if ((event.target as HTMLElement).closest("button,a")) return;
+      navigate(buildPath(`/exams/${examId}`));
+    };
+
   return (
     <ProfileCollectionLayout title={t("title")} description={t("description")}>
       <div className={styles.toolbar}>
@@ -57,7 +63,9 @@ const ProfileExamsPage = () => {
           {Array.from({ length: 3 }, (_, index) => (
             <div className={styles.card} key={index}>
               <Skeleton.Image active className={styles.skeletonImage} />
-              <Skeleton active paragraph={{ rows: 2 }} title />
+              <div className={styles.body}>
+                <Skeleton active paragraph={{ rows: 2 }} title />
+              </div>
             </div>
           ))}
         </div>
@@ -73,7 +81,11 @@ const ProfileExamsPage = () => {
         <>
           <div className={styles.list}>
             {exams.map((exam) => (
-              <article className={styles.card} key={exam.id}>
+              <article
+                className={`${styles.card} ${styles.clickable}`}
+                key={exam.id}
+                onClick={handleCardClick(exam.id)}
+              >
                 <div className={styles.cover}>
                   <FileDocumentIcon aria-hidden focusable={false} />
                   {exam.thumbnailUrl && (
@@ -87,7 +99,14 @@ const ProfileExamsPage = () => {
                 </div>
                 <div className={styles.body}>
                   {exam.examCategoryName && <span className={styles.category}>{exam.examCategoryName}</span>}
-                  <h2>{exam.title}</h2>
+                  <h2>
+                    <Link
+                      className={styles.titleLink}
+                      to={buildPath(`/exams/${exam.id}`)}
+                    >
+                      {exam.title}
+                    </Link>
+                  </h2>
                   <p className={styles.meta}>
                     <span>{t("duration", { count: formatNumber(exam.durationMinutes, language) })}</span>
                     <span aria-hidden="true">·</span>
@@ -98,16 +117,20 @@ const ProfileExamsPage = () => {
                   </p>
                 </div>
                 <div className={styles.action}>
-                  <Link className={styles.detailLink} to={buildPath(`/exams/${exam.id}`)}>
-                    {t("viewDetails")}
-                  </Link>
                   {exam.status === GeneralStatus.Active &&
                     exam.businessStatus === BusinessStatus.Published ? (
-                      <Button onClick={() => navigate(buildPath(`/exams/${exam.id}/take`))}>
+                      <Button
+                        appearance="primary"
+                        className={styles.takeExamBtn}
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          navigate(buildPath(`/exams/${exam.id}/take`));
+                        }}
+                      >
                         {t("takeExam")}
                       </Button>
                     ) : (
-                      <span>{t("examUnavailable")}</span>
+                      <span className={styles.unavailableBadge}>{t("examUnavailable")}</span>
                     )}
                 </div>
               </article>
