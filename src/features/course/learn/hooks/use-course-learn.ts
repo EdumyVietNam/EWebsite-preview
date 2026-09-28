@@ -66,6 +66,10 @@ export const useCourseLearn = () => {
   };
 
   const refetchProgress = progressQuery.refetch;
+  const completedSectionIds = useMemo(
+    () => new Set(progressQuery.data?.completedSectionIds ?? []),
+    [progressQuery.data],
+  );
 
   const completeSection = (sectionId: number) => {
     if (validId === 0 || completeSectionMutation.isPending) return;
@@ -83,6 +87,14 @@ export const useCourseLearn = () => {
     );
   };
 
+  const selectedSection = useMemo(
+    () =>
+      selected === null
+        ? null
+        : (sections.find((item) => item.id === selected.sectionId) ?? null),
+    [sections, selected],
+  );
+
   return {
     courseId: validId,
     course: courseQuery.data ?? null,
@@ -99,7 +111,9 @@ export const useCourseLearn = () => {
     refetchProgress,
     sections,
     selected,
+    selectedSection,
     selectLesson,
+    completedSectionIds,
     completeSection,
     isCompleting: completeSectionMutation.isPending,
   };

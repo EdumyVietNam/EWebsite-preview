@@ -1,6 +1,7 @@
 import { Skeleton } from "antd";
 import type { FC } from "react";
 import { ApiErrorState } from "@/shared/components/api-error-state/api-error-state";
+import { Button } from "@/shared/components/button/button";
 import { AppPagination } from "@/shared/components/pagination/app-pagination";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
@@ -69,9 +70,10 @@ export const ExamComments: FC<ExamCommentsProps> = ({ examId, isOwned }) => {
           onRetry={() => void refetch()}
         />
       ) : comments.length === 0 ? (
-        <p className={styles.muted} role="status">
-          {t("empty")}
-        </p>
+        <div className={styles.emptyState} role="status">
+          <ChatDotsIcon aria-hidden focusable={false} />
+          <p>{t("empty")}</p>
+        </div>
       ) : (
         <>
           <ul className={styles.list}>
@@ -110,7 +112,7 @@ export const ExamComments: FC<ExamCommentsProps> = ({ examId, isOwned }) => {
         </>
       )}
 
-      {isAuthenticated && (
+      {isAuthenticated ? (
         <ExamCommentForm
           examId={examId}
           showRating={isOwned && ownRating === null && !isMinePending}
@@ -124,6 +126,13 @@ export const ExamComments: FC<ExamCommentsProps> = ({ examId, isOwned }) => {
             })
           }
         />
+      ) : (
+        <div className={styles.loginBanner}>
+          <p>{t("loginToComment")}</p>
+          <Button appearance="outline" size="small" onClick={redirectToLogin}>
+            {t("loginAction")}
+          </Button>
+        </div>
       )}
     </section>
   );

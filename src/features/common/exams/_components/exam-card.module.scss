@@ -46,14 +46,3 @@
 .coverCartButton { position: absolute; top: 0.75rem; right: 0.75rem; z-index: 3; display: grid; width: 2.25rem; height: 2.25rem; place-items: center; border: none; border-radius: 50%; background: rgb(255 255 255 / 94%); color: $color-text-secondary; box-shadow: 0 6px 16px rgb(15 23 42 / 18%); cursor: pointer; opacity: 0; transform: translateY(-4px) scale(0.9); transition: opacity 0.25s ease, transform 0.25s ease, color 0.2s ease, background 0.2s ease; svg { width: 1.05rem; height: 1.05rem; } &:hover:not(:disabled) { background: $color-neutral-0; color: $color-primary-600; transform: translateY(0) scale(1.08); } &:focus-visible { outline: 2px solid $color-primary-400; outline-offset: 2px; opacity: 1; transform: none; } &:disabled { cursor: not-allowed; opacity: 0.65; } }
 .card:hover .coverCartButton,
 .card:focus-within .coverCartButton { opacity: 1; transform: translateY(0) scale(1); }
-
-@media (prefers-reduced-motion: reduce) {
-  .card,
-  .coverCartButton {
-    transition: none;
-  }
-
-  .card:hover {
-    transform: none;
-  }
-}

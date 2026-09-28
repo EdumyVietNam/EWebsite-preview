@@ -10,6 +10,7 @@ import type { ResourceResponse } from '../resource-response'
 export interface LessonResponse {
   id: number
   title: string
+  description: string | null
   sectionId: number
   order: number
   type: LessonType
