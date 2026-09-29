@@ -111,6 +111,18 @@ authoritative.
   `completedSectionIds` response reflects this table; existing enrollment
   percentages are retained without inventing old section history.
 - `OwnExamsPagination` requires authentication, not the Instructor role.
+- `Exam/CreatePaper` and `SubmitExam` require authentication plus an active
+  enrollment (standalone exams via `ExamEnrollments`, course/lesson exams via
+  `Enrollments` resolved through `Lesson.Section`); Admin and the exam creator
+  bypass. Missing enrollment returns `403 exam_not_enrolled/course_not_enrolled`.
+  No free-price bypass: the product minimum is 10k.
+- `ExamAttempt/Pagination` requires authentication and defaults to
+  `currentUserId`; querying another `userId` returns `403 access_denied`
+  (Admin or the instructor owning the exam may view all). `GetById`, `GetResult`
+  and `Delete` check `attempt.UserId` with an Admin bypass.
+- `Exam/Pagination`, `GetActive` and `GetById` stay public via
+  `[AllowAnonymous]` (required under the global authorize filter); only
+  attempt creation, submission and attempt history are authenticated.
 
 ## Excluded backend-only contracts
 

@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState, type FC } from "react";
 import { useParams } from "react-router-dom";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Empty, Skeleton } from "antd";
 import type { ExamPaperResponse } from "@/entities/viewmodels/exam-paper-response";
 import type { ExamResultResponse } from "@/entities/viewmodels/exam-result-response";
-import { examMutationOptions } from "@/entities/queries/course-module/exam.query";
+import { examMutationOptions, examQueryOptions } from "@/entities/queries/course-module/exam.query";
 import { examAttemptMutationOptions } from "@/entities/queries/course-module/exam-attempt.query";
+import { useAuthStore } from "@/shared/stores/auth";
 import { courseQueryKeys } from "@/shared/api/query-keys/course-query-keys";
 import { getApiError } from "@/shared/api/api-error";
 import { ApiErrorState } from "@/shared/components/api-error-state/api-error-state";
@@ -46,6 +47,7 @@ const ExamTakeRunner: FC<ExamTakeRunnerProps> = ({
   });
   const { buildPath, language, navigate } = useLocaleRouter();
   const queryClient = useQueryClient();
+  const currentUserId = useAuthStore((state) => state.currentUser?.id ?? null);
   const {
     answers,
     marked,
@@ -91,7 +93,7 @@ const ExamTakeRunner: FC<ExamTakeRunnerProps> = ({
     // Drop the paper cache too: without this, going Back re-renders the
     // deleted attempt from cache and submitting it 404s.
     void queryClient.removeQueries({
-      queryKey: courseQueryKeys.examPaper(examId),
+      queryKey: courseQueryKeys.examPaper(examId, currentUserId),
     });
     deleteMutation.mutate(attemptId, {
       onSettled: () => navigate(buildPath(`/exams/${examId}`)),
@@ -286,8 +288,22 @@ const ExamTakePage = () => {
   const parsedId = Number(id);
   const examId =
     Number.isInteger(parsedId) && parsedId > 0 ? parsedId : 0;
+  const currentUserId = useAuthStore((state) => state.currentUser?.id ?? null);
+  const roles = useAuthStore((state) => state.roles);
+  const isAdmin = roles.includes("Admin");
+
+  const examDetailQuery = useQuery(
+    examQueryOptions.getById(examId, currentUserId),
+  );
+  const exam = examDetailQuery.data ?? null;
+  const isEnrolled = Boolean(
+    exam?.enrolledAt != null ||
+    (currentUserId && exam?.creatorId === currentUserId) ||
+    isAdmin
+  );
+
   const { attemptId, paper, isPending, isError, error, refetch, clearPaperCache } =
-    useExamPaper(examId);
+    useExamPaper(examId, currentUserId, Boolean(exam && isEnrolled));
 
   if (examId === 0) {
     return (
@@ -300,14 +316,32 @@ const ExamTakePage = () => {
     );
   }
 
-  if (isPending || paper === null || attemptId === null) {
-    if (isError) {
+  if (examDetailQuery.isSuccess && !isEnrolled) {
+    return (
+      <div className={styles.statePage}>
+        <div className={styles.state}>
+          <Empty description={t("notEnrolled")} />
+          <Button
+            appearance="primary"
+            onClick={() => navigate(buildPath(`/exams/${examId}`))}>
+            {t("backToDetail")}
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
+  if (examDetailQuery.isPending || isPending || paper === null || attemptId === null) {
+    if (examDetailQuery.isError || isError) {
       return (
         <div className={styles.statePage}>
           <ApiErrorState
             title={t("error")}
-            error={error}
-            onRetry={refetch}
+            error={examDetailQuery.error ?? error}
+            onRetry={() => {
+              void examDetailQuery.refetch();
+              refetch();
+            }}
           />
           <Button
             appearance="outline"

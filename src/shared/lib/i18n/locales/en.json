@@ -2161,6 +2161,7 @@
       "error": "Could not create the exam paper. Please try again.",
       "retry": "Try again",
       "notReady": "Exam is not ready",
+      "notEnrolled": "You have not enrolled in this exam.",
       "exit": "Exit",
       "exitTitle": "Leave the exam?",
       "exitDescription": "Leaving will delete this attempt and nothing will be saved. Are you sure you want to exit?",

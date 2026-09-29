@@ -2158,6 +2158,7 @@
       "error": "Không thể tạo đề thi. Vui lòng thử lại.",
       "retry": "Thử lại",
       "notReady": "Đề thi chưa sẵn sàng",
+      "notEnrolled": "Bạn chưa mua hoặc chưa ghi danh đề thi này.",
       "exit": "Thoát",
       "exitTitle": "Thoát khỏi bài thi?",
       "exitDescription": "Rời đi sẽ xóa toàn bộ bài làm này và không lưu lại. Bạn có chắc muốn thoát?",
