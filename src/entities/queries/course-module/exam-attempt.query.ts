@@ -1,9 +1,10 @@
 import { mutationOptions, queryOptions, type QueryClient } from '@tanstack/react-query'
 import { examAttemptApi, type ExamAttemptFilters } from '@/entities/apis/course-module/exam-attempt.api'
+import type { SaveProgressRequest } from '@/entities/dtos/save-progress-request'
 import { courseMutationKeys } from '@/shared/api/query-keys/course-mutation-keys'
 import { courseQueryKeys } from '@/shared/api/query-keys/course-query-keys'
 import type { PagingRequest } from '@/shared/types/paging-request'
-import { invalidateKeys } from '@/entities/queries/shared'
+import { invalidateKeys, type AttemptPayload } from '@/entities/queries/shared'
 
 export interface ExamAttemptPaginationParams {
   paging: PagingRequest
@@ -44,5 +45,11 @@ export const examAttemptMutationOptions = {
           courseQueryKeys.examAttempts(),
           courseQueryKeys.examAttemptDetail(id),
         ),
+    }),
+  saveProgress: () =>
+    mutationOptions({
+      mutationKey: courseMutationKeys.examAttempts.saveProgress(),
+      mutationFn: ({ attemptId, payload }: AttemptPayload<SaveProgressRequest>) =>
+        examAttemptApi.saveProgress(attemptId, payload),
     }),
 } as const

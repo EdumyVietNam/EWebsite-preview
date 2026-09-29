@@ -1,5 +1,6 @@
 import type { ExamAttemptResponse } from "@/entities/viewmodels/exam-attempt-response";
 import type { ExamResultResponse } from "@/entities/viewmodels/exam-result-response";
+import type { SaveProgressRequest } from "@/entities/dtos/save-progress-request";
 import { buildEndpoint } from "@/shared/api/endpoints";
 import { courseApiClient } from "@/shared/api/axios";
 import { createApiRequester } from "@/shared/api/request";
@@ -44,6 +45,17 @@ export const examAttemptApi = {
     courseRequest<void>({
       method: "DELETE",
       url: buildEndpoint(`${path}/:id`, { id }),
+      signal: options?.signal,
+    }),
+  saveProgress: (
+    id: number,
+    payload: SaveProgressRequest,
+    options?: ApiCallOptions,
+  ) =>
+    courseRequest<void>({
+      method: "PUT",
+      url: buildEndpoint(`${path}/:id/answers`, { id }),
+      data: payload,
       signal: options?.signal,
     }),
 } as const;

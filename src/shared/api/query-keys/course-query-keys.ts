@@ -124,8 +124,8 @@ export const courseQueryKeys = {
     [...courseRootKey, 'exams', 'instructor-detail', examId] as const,
   examReadiness: (examId: number) =>
     [...courseRootKey, 'exams', 'readiness', examId] as const,
-  examPaper: (examId: number) =>
-    [...courseRootKey, 'exams', 'paper', examId] as const,
+  examPaper: (examId: number, viewerId: string | null = null) =>
+    [...courseRootKey, 'exams', 'paper', examId, viewerId] as const,
 
   examAttempts: () => [...courseRootKey, 'exam-attempts'] as const,
   examAttemptLists: () =>

@@ -72,9 +72,9 @@ export const examQueryOptions = {
    * page abandon flow), so no resume cache is kept: a fresh mount always
    * means a fresh attempt.
    */
-  paper: (examId: number) =>
+  paper: (examId: number, viewerId: string | null = null) =>
     queryOptions({
-      queryKey: courseQueryKeys.examPaper(examId),
+      queryKey: courseQueryKeys.examPaper(examId, viewerId),
       queryFn: async ({ signal }) => {
         const paper = await examApi.createPaper(examId, { signal })
         const next: CachedExamPaper = { attemptId: paper.attemptId, paper }

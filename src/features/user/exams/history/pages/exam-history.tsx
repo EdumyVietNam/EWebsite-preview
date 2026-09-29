@@ -101,6 +101,7 @@ const ExamHistoryPage = () => {
             onView={(attemptId) =>
               navigate(buildPath(`/exams/${examId}/attempts/${attemptId}`))
             }
+            onContinue={() => navigate(buildPath(`/exams/${examId}/take`))}
           />
           <AppPagination
             ariaLabel={t("pagination")}

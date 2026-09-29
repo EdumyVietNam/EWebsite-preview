@@ -12,11 +12,13 @@ import styles from "../pages/exam-history.module.scss";
 interface HistoryTableProps {
   attempts: ExamAttemptResponse[];
   onView: (attemptId: number) => void;
+  onContinue: () => void;
 }
 
 export const HistoryTable: FC<HistoryTableProps> = ({
   attempts,
   onView,
+  onContinue,
 }) => {
   const { t } = useTranslationCustom({
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.examHistory,
@@ -93,15 +95,27 @@ export const HistoryTable: FC<HistoryTableProps> = ({
       key: "actions",
       title: t("colAction"),
       align: "center",
-      render: (_: unknown, record: ExamAttemptResponse) => (
-        <Button
-          appearance="outline"
-          size="small"
-          onClick={() => onView(record.id)}
-        >
-          {t("view")}
-        </Button>
-      ),
+      render: (_: unknown, record: ExamAttemptResponse) => {
+        // Unsubmitted attempts have no result to view (BE returns 400
+        // exam_attempt_not_submitted). They are resumable instead: re-entering
+        // take returns the same open attempt with saved drafts.
+        if (record.submitAt === null) {
+          return (
+            <Button appearance="primary" size="small" onClick={onContinue}>
+              {t("continue")}
+            </Button>
+          );
+        }
+        return (
+          <Button
+            appearance="outline"
+            size="small"
+            onClick={() => onView(record.id)}
+          >
+            {t("view")}
+          </Button>
+        );
+      },
     },
   ];
 
