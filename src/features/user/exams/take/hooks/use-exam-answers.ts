@@ -4,8 +4,11 @@ import type { PaperQuestionResponse } from "@/entities/viewmodels/paper-question
 export type ExamAnswers = Record<number, number | null>;
 
 /** Local answering state: selected option per question, marks and pager. */
-export const useExamAnswers = (questions: PaperQuestionResponse[]) => {
-  const [answers, setAnswers] = useState<ExamAnswers>({});
+export const useExamAnswers = (
+  questions: PaperQuestionResponse[],
+  initialAnswers: ExamAnswers = {},
+) => {
+  const [answers, setAnswers] = useState<ExamAnswers>(initialAnswers);
   const [marked, setMarked] = useState<readonly number[]>([]);
   const [current, setCurrent] = useState(0);
 

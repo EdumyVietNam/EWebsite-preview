@@ -6,4 +6,6 @@ export interface PaperQuestionResponse {
   content: string
   order: number
   options: PaperOptionResponse[]
+  /** Saved draft answer on re-entry (reuse open attempt); null when unanswered. */
+  selectedOptionId: number | null
 }

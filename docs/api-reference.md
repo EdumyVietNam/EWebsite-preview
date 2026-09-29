@@ -185,7 +185,8 @@ File: `src/entities/apis/course-module/exam-attempt.api.ts`
 | `getById` | `GET /api/v2/ExamAttempt/:id` |
 | `getResult` | `GET /api/v2/ExamAttempt/:id/Result → ExamResultVM` (đọc lại full kết quả: điểm, `passed`, đúng/sai từng câu; chỉ chủ attempt hoặc Admin; chưa nộp → `400`, sai chủ → `403`) |
 | `pagination` | `POST /api/v2/ExamAttempt/Pagination?examId=...&userId=...` | Yêu cầu đăng nhập. Mặc định lọc theo `currentUserId`; truyền `userId` người khác → `403 access_denied` (Admin hoặc Instructor là creator đề được xem hết) |
-| `delete` | `DELETE /api/v2/ExamAttempt/:id` (trang thi gọi khi thoát chưa nộp: nút Thoát chờ xong mới chuyển trang, back/reload/đóng tab dùng `fetch keepalive`; đã nộp thì không gọi) |
+| `saveProgress` | `PUT /api/v2/ExamAttempt/:id/answers` | Lưu nháp đáp án (upsert theo `AttemptId+QuestionId`, `selectedOptionId: null` = bỏ chọn). Chỉ chủ attempt chưa nộp; sai chủ → `403`, đã nộp → `400`. Nhẹ, gọi được nhiều lần (FE debounce + beacon khi thoát) |
+| `delete` | `DELETE /api/v2/ExamAttempt/:id` (chỉ dùng khi user chủ động Hủy bài; đã nộp thì không gọi) |
 
 Companion: `examAttemptQueryOptions`, `examAttemptMutationOptions`.
 Trang kết quả FE ưu tiên `ExamResultVM` forward sau khi nộp, thiếu thì gọi
@@ -227,7 +228,7 @@ File: `src/entities/apis/course-module/exam.api.ts`
 | `pagination` | `POST /api/v2/Exam/Pagination` | Paging |
 | `instructorPagination` | `POST /api/v2/Exam/InstuctorPagination` | Giữ nguyên lỗi chính tả `Instuctor` của BE |
 | `ownExamsPagination` | `POST /api/v2/Exam/OwnExamsPagination` | Đề thi chưa xóa có ghi danh Active của user hiện tại; yêu cầu đăng nhập, không yêu cầu role Instructor |
-| `createPaper` | `POST /api/v2/Exam/CreatePaper/:examId?count=...` | Yêu cầu đăng nhập + ghi danh Active (standalone → `ExamEnrollments`, gắn course/lesson → `Enrollments` theo `CourseId`); Admin/tác giả qua. Chưa mua → `403 exam_not_enrolled/course_not_enrolled` |
+| `createPaper` | `POST /api/v2/Exam/CreatePaper/:examId?count=...` | Yêu cầu đăng nhập + ghi danh Active (standalone → `ExamEnrollments`, gắn course/lesson → `Enrollments` theo `CourseId`); Admin/tác giả qua. Chưa mua → `403 exam_not_enrolled/course_not_enrolled`. Có attempt mở (`SubmitAt == null`, còn hạn `StartAt + duration`) → trả lại attempt cũ kèm đáp án nháp (`selectedOptionId`), không tạo mới; hết hạn → server tự nộp theo nháp rồi tạo mới; `duration <= 0` → `400` |
 | `submit` | `POST /api/v2/Exam/SubmitExam/:attemptId` | Yêu cầu đăng nhập + cùng gate ghi danh như `createPaper` + check `attempt.UserId`; chưa mua/sai chủ → `403` |
 | `delete` | `DELETE /api/v2/Exam/:id` | Command |
 | `update` | `PUT /api/v2/Exam/:id` | Command |

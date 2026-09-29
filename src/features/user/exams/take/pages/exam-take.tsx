@@ -1,11 +1,10 @@
-import { useEffect, useRef, useState, type FC } from "react";
+import { useEffect, useMemo, useRef, useState, type FC } from "react";
 import { useParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Empty, Skeleton } from "antd";
 import type { ExamPaperResponse } from "@/entities/viewmodels/exam-paper-response";
 import type { ExamResultResponse } from "@/entities/viewmodels/exam-result-response";
 import { examMutationOptions, examQueryOptions } from "@/entities/queries/course-module/exam.query";
-import { examAttemptMutationOptions } from "@/entities/queries/course-module/exam-attempt.query";
 import { useAuthStore } from "@/shared/stores/auth";
 import { courseQueryKeys } from "@/shared/api/query-keys/course-query-keys";
 import { getApiError } from "@/shared/api/api-error";
@@ -23,9 +22,9 @@ import { ExamTopbar } from "../_components/exam-topbar";
 import { QuestionCard } from "../_components/question-card";
 import { SubmitConfirmDialog } from "../_components/submit-confirm-dialog";
 import { useExamAnswers } from "../hooks/use-exam-answers";
+import { useExamAutosave } from "../hooks/use-exam-autosave";
 import { useExamTimer } from "../hooks/use-exam-timer";
-import { useStaleAttemptCleanup } from "../hooks/use-stale-attempt-cleanup";
-import { abandonAttemptBeacon } from "../hooks/abandon-attempt";
+import { saveProgressBeacon } from "../hooks/save-progress-beacon";
 import { useExamPaper } from "../hooks/use-exam-paper";
 import styles from "./exam-take.module.scss";
 
@@ -48,6 +47,16 @@ const ExamTakeRunner: FC<ExamTakeRunnerProps> = ({
   const { buildPath, language, navigate } = useLocaleRouter();
   const queryClient = useQueryClient();
   const currentUserId = useAuthStore((state) => state.currentUser?.id ?? null);
+  // Draft answers persisted by SaveProgress on re-entry (reuse open attempt).
+  const initialAnswers = useMemo(() => {
+    const entries: Array<[number, number]> = [];
+    for (const question of paper.questions) {
+      if (question.selectedOptionId !== null && question.selectedOptionId !== undefined) {
+        entries.push([question.questionId, question.selectedOptionId]);
+      }
+    }
+    return Object.fromEntries(entries);
+  }, [paper]);
   const {
     answers,
     marked,
@@ -57,21 +66,20 @@ const ExamTakeRunner: FC<ExamTakeRunnerProps> = ({
     selectAnswer,
     toggleMark,
     goTo,
-  } = useExamAnswers(paper.questions);
+  } = useExamAnswers(paper.questions, initialAnswers);
   const timer = useExamTimer(paper.startAt, paper.durationMinutes);
-  useStaleAttemptCleanup({
-    examId,
-    currentAttemptId: attemptId,
-    durationMinutes: paper.durationMinutes,
-  });
   const submitMutation = useMutation(examMutationOptions.submit(queryClient));
-  const deleteMutation = useMutation(
-    examAttemptMutationOptions.delete(queryClient),
-  );
   const [confirming, setConfirming] = useState(false);
   const [confirmingExit, setConfirmingExit] = useState(false);
   const submittedRef = useRef(false);
   const abandonedRef = useRef(false);
+  useExamAutosave({
+    examId,
+    attemptId,
+    viewerId: currentUserId,
+    answers,
+    submittedRef,
+  });
   const submitting = submitMutation.isPending;
   const currentQuestion = paper.questions[current];
   const averagePoint =
@@ -90,14 +98,14 @@ const ExamTakeRunner: FC<ExamTakeRunnerProps> = ({
     }
     abandonedRef.current = true;
     setConfirmingExit(false);
-    // Drop the paper cache too: without this, going Back re-renders the
-    // deleted attempt from cache and submitting it 404s.
+    // Keep the attempt for resume: persist the latest draft, then leave.
+    // Drop the paper cache so re-entry refetches (reuse returns the same
+    // attempt with the saved drafts).
+    saveProgressBeacon(attemptId, answers);
     void queryClient.removeQueries({
       queryKey: courseQueryKeys.examPaper(examId, currentUserId),
     });
-    deleteMutation.mutate(attemptId, {
-      onSettled: () => navigate(buildPath(`/exams/${examId}`)),
-    });
+    navigate(buildPath(`/exams/${examId}`));
   };
 
   const doSubmit = () => {
@@ -151,24 +159,15 @@ const ExamTakeRunner: FC<ExamTakeRunnerProps> = ({
       if (submittedRef.current) return;
       event.preventDefault();
     };
-    // Fires after the leave is committed (no cancel option), unlike
-    // beforeunload — so the attempt is only deleted on a real exit.
-    const handlePageHide = () => {
-      if (submittedRef.current || abandonedRef.current) return;
-      abandonedRef.current = true;
-      abandonAttemptBeacon(attemptId);
-    };
-    window.addEventListener("beforeunload", handleBeforeUnload);
-    window.addEventListener("pagehide", handlePageHide);
     // bfcache restores the page (and its answers) without remounting after
-    // Back — but the attempt may already be deleted, so reload for a fresh one.
+    // Back — reload for a fresh paper (reuse returns the same open attempt).
     const handlePageShow = (event: PageTransitionEvent) => {
       if (event.persisted) window.location.reload();
     };
+    window.addEventListener("beforeunload", handleBeforeUnload);
     window.addEventListener("pageshow", handlePageShow);
     return () => {
       window.removeEventListener("beforeunload", handleBeforeUnload);
-      window.removeEventListener("pagehide", handlePageHide);
       window.removeEventListener("pageshow", handlePageShow);
     };
   }, [attemptId]);
@@ -269,7 +268,6 @@ const ExamTakeRunner: FC<ExamTakeRunnerProps> = ({
         title={t("exitTitle")}
         okText={t("exitConfirm")}
         cancelText={t("exitCancel")}
-        confirmLoading={deleteMutation.isPending}
         onOk={confirmExit}
         onCancel={() => setConfirmingExit(false)}
       >

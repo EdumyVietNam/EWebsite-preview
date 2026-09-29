@@ -33,6 +33,7 @@ export const courseMutationKeys = {
   },
   examAttempts: {
     delete: () => [...resource('exam-attempts'), 'delete'] as const,
+    saveProgress: () => [...resource('exam-attempts'), 'save-progress'] as const,
   },
   examComments: {
     create: () => [...resource('exam-comments'), 'create'] as const,
