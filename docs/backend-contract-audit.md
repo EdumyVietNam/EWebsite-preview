@@ -116,6 +116,24 @@ authoritative.
   `Enrollments` resolved through `Lesson.Section`); Admin and the exam creator
   bypass. Missing enrollment returns `403 exam_not_enrolled/course_not_enrolled`.
   No free-price bypass: the product minimum is 10k.
+- `Exam/CreatePaper` takes `{ isNew?, attemptId? }`: `isNew` null/true starts a
+  new attempt and keeps old opens resumable; `isNew: false + attemptId` resumes
+  that exact attempt, auto-submits it and returns `410 exam_attempt_expired`
+  when past `StartAt + Duration`. Already submitted returns `400`, wrong owner
+  returns `403`, missing attempt returns `404`. Rate limit is `1 req/60s` per
+  user per exam (`429`). There is no cleanup worker and no `ExpiresAt` snapshot;
+  expiry is computed from the current exam `DurationMinutes`.
+- `ExamAttempt/Pagination` requires authentication and defaults to
+  `currentUserId`; querying another `userId` returns `403 access_denied`
+  (Admin or the instructor owning the exam may view all). When filtered by
+  `examId` it settles expired opens on read (grade + submit from drafts) and
+  keeps max 20 records per user per exam by soft-deleting the oldest submitted
+  ones, so a second read may flip `Chua nop` to `Da nop` and shrink `totalRecords`.
+- `ExamAttempt/Count` (`GET .../Count?examId=&userId= → { total }`) is a pure
+  read with the same `userId`/`403` gate. It counts every row for the
+  `(user, exam)` pair **including soft-deleted ones**, so it is the lifetime
+  total the detail page shows as `Lượt đã làm`. The history page notes the
+  20-record cap next to its own `totalRecords`.
 - `ExamAttempt/Pagination` requires authentication and defaults to
   `currentUserId`; querying another `userId` returns `403 access_denied`
   (Admin or the instructor owning the exam may view all). `GetById`, `GetResult`

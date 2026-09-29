@@ -2156,8 +2156,12 @@
     "examTake": {
       "invalidId": "Invalid exam.",
       "backToDetail": "Back to exam details",
+      "backToHistory": "Back to attempt history",
       "loading": "Preparing your exam",
       "creatingPaper": "Creating your exam paper, please wait...",
+      "resumingPaper": "Reopening your attempt, please wait...",
+      "expired": "This attempt expired and was auto-submitted.",
+      "expiredDescription": "The system has graded it. Please go back to history to view the result.",
       "error": "Could not create the exam paper. Please try again.",
       "retry": "Try again",
       "notReady": "Exam is not ready",
@@ -2214,6 +2218,8 @@
       "continue": "Resume",
       "submitted": "Submitted",
       "notSubmitted": "Not submitted",
+      "settling": "Settling expired attempts, data may update in a few seconds.",
+      "cappedNote": "Showing your 20 most recent attempts.",
       "notAvailable": "—"
     },
     "examResult": {

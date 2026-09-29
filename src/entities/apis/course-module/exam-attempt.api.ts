@@ -1,4 +1,5 @@
 import type { ExamAttemptResponse } from "@/entities/viewmodels/exam-attempt-response";
+import type { ExamAttemptCountResponse } from "@/entities/viewmodels/exam-attempt-count-response";
 import type { ExamResultResponse } from "@/entities/viewmodels/exam-result-response";
 import type { SaveProgressRequest } from "@/entities/dtos/save-progress-request";
 import { buildEndpoint } from "@/shared/api/endpoints";
@@ -38,6 +39,16 @@ export const examAttemptApi = {
       method: "POST",
       url: `${path}/Pagination`,
       data: payload,
+      params: filters,
+      signal: options?.signal,
+    }),
+  count: (
+    filters: ExamAttemptFilters,
+    options?: ApiCallOptions,
+  ) =>
+    courseRequest<ExamAttemptCountResponse>({
+      method: "GET",
+      url: `${path}/Count`,
       params: filters,
       signal: options?.signal,
     }),

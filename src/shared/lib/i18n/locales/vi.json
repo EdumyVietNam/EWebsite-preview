@@ -2153,8 +2153,12 @@
     "examTake": {
       "invalidId": "Đề thi không hợp lệ.",
       "backToDetail": "Về chi tiết đề thi",
+      "backToHistory": "Về lịch sử làm bài",
       "loading": "Đang chuẩn bị đề thi",
       "creatingPaper": "Đang tạo đề thi, vui lòng chờ...",
+      "resumingPaper": "Đang mở lại bài làm của bạn, vui lòng chờ...",
+      "expired": "Bài làm đã hết giờ và được tự động nộp.",
+      "expiredDescription": "Hệ thống đã chấm bài này. Vui lòng về lịch sử để xem kết quả.",
       "error": "Không thể tạo đề thi. Vui lòng thử lại.",
       "retry": "Thử lại",
       "notReady": "Đề thi chưa sẵn sàng",
@@ -2211,6 +2215,8 @@
       "continue": "Làm tiếp",
       "submitted": "Đã nộp",
       "notSubmitted": "Chưa nộp",
+      "settling": "Đang chốt các lượt hết giờ, dữ liệu có thể cập nhật sau vài giây.",
+      "cappedNote": "Chỉ hiển thị 20 bài làm mới nhất.",
       "notAvailable": "—"
     },
     "examResult": {

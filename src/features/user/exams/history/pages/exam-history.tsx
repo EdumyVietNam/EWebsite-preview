@@ -60,6 +60,7 @@ const ExamHistoryPage = () => {
             {examTitle ?? t("description")} ·{" "}
             {formatNumber(total, language)}
           </p>
+          <p>{t("cappedNote")}</p>
         </div>
         <Button
           appearance="primary"
@@ -96,12 +97,15 @@ const ExamHistoryPage = () => {
         </div>
       ) : (
         <>
+          {isFetching ? <p role="status">{t("settling")}</p> : null}
           <HistoryTable
             attempts={attempts}
             onView={(attemptId) =>
               navigate(buildPath(`/exams/${examId}/attempts/${attemptId}`))
             }
-            onContinue={() => navigate(buildPath(`/exams/${examId}/take`))}
+            onContinue={(attemptId) =>
+              navigate(buildPath(`/exams/${examId}/take?attemptId=${attemptId}`))
+            }
           />
           <AppPagination
             ariaLabel={t("pagination")}

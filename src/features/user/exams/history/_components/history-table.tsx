@@ -12,7 +12,7 @@ import styles from "../pages/exam-history.module.scss";
 interface HistoryTableProps {
   attempts: ExamAttemptResponse[];
   onView: (attemptId: number) => void;
-  onContinue: () => void;
+  onContinue: (attemptId: number) => void;
 }
 
 export const HistoryTable: FC<HistoryTableProps> = ({
@@ -97,11 +97,12 @@ export const HistoryTable: FC<HistoryTableProps> = ({
       align: "center",
       render: (_: unknown, record: ExamAttemptResponse) => {
         // Unsubmitted attempts have no result to view (BE returns 400
-        // exam_attempt_not_submitted). They are resumable instead: re-entering
-        // take returns the same open attempt with saved drafts.
+        // exam_attempt_not_submitted). They resume the exact attempt via
+        // CreatePaper IsNew false + AttemptId; expired ones auto-submit and
+        // return 410, handled on the take page.
         if (record.submitAt === null) {
           return (
-            <Button appearance="primary" size="small" onClick={onContinue}>
+            <Button appearance="primary" size="small" onClick={() => onContinue(record.id)}>
               {t("continue")}
             </Button>
           );

@@ -41,15 +41,15 @@ export const useExamDetail = () => {
   const isInCart =
     cartQuery.data?.exams.some((item) => item.examId === examId) ?? false;
 
-  const attemptsQuery = useQuery({
-    ...examAttemptQueryOptions.pagination({
-      paging: { pageNumber: 1, pageSize: 1 },
-      filters: { examId, userId: currentUserId },
-    }),
+  // True lifetime total (BE Count includes soft-deleted rows and never caps).
+  // Pure read with no settle side-effect; history reads still settle expired
+  // opens, so nothing is lost by dropping the old pageSize-1 pagination probe.
+  const attemptsCountQuery = useQuery({
+    ...examAttemptQueryOptions.count(examId, currentUserId),
     enabled: isAuthenticated && examId > 0 && currentUserId !== null,
   });
   const attemptsTotal = isAuthenticated
-    ? (attemptsQuery.data?.totalRecords ?? null)
+    ? (attemptsCountQuery.data?.total ?? null)
     : null;
   const ownedAt = exam?.enrolledAt ?? null;
   const isCreator = Boolean(currentUserId && exam?.creatorId === currentUserId);
