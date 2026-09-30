@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FC } from "react";
-import { useParams, useBlocker } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Empty, Skeleton } from "antd";
 import type { ExamPaperResponse } from "@/entities/viewmodels/exam-paper-response";
@@ -73,19 +73,6 @@ const ExamTakeRunner: FC<ExamTakeRunnerProps> = ({
   const [confirmingExit, setConfirmingExit] = useState(false);
   const submittedRef = useRef(false);
   const abandonedRef = useRef(false);
-  // Lets our own confirmed exit navigate through the blocker below.
-  const allowExitRef = useRef(false);
-  // Intercepts SPA back / in-app link navigation while the attempt is still
-  // open so it goes through the shared exit dialog. Reads refs live, so the
-  // post-submit navigation to the result page is never blocked. Same-pathname
-  // search-only replaces (the ?attemptId= URL sync below) always pass through.
-  const blocker = useBlocker(
-    ({ currentLocation, nextLocation }) => {
-      if (submittedRef.current || allowExitRef.current) return false;
-      if (nextLocation.pathname === currentLocation.pathname) return false;
-      return true;
-    },
-  );
   useExamAutosave({
     examId,
     attemptId,
@@ -106,10 +93,6 @@ const ExamTakeRunner: FC<ExamTakeRunnerProps> = ({
 
   const confirmExit = () => {
     if (abandonedRef.current) {
-      allowExitRef.current = true;
-      // Replace: the take entry must not linger below detail, otherwise a
-      // later back from detail drops back into the exam instead of going
-      // further back.
       navigate(buildPath(`/exams/${examId}`), { replace: true });
       return;
     }
@@ -119,7 +102,6 @@ const ExamTakeRunner: FC<ExamTakeRunnerProps> = ({
     // Drop this paper cache so re-entry refetches through CreatePaper
     // (Start spawns new, Continue resumes by attemptId).
     saveProgressBeacon(attemptId, answers);
-    allowExitRef.current = true;
     void queryClient.removeQueries({
       // Prefix key: drops every paper variant for this exam + viewer (Start
       // and Continue) so re-entry refetches through CreatePaper.
@@ -177,34 +159,7 @@ const ExamTakeRunner: FC<ExamTakeRunnerProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [timer.isExpired]);
 
-  // A blocked SPA navigation (browser back, in-app link) reuses the shared
-  // exit dialog through `isExitDialogOpen`: OK saves the draft and lets the
-  // navigation through via confirmExit, Cancel stays on the page.
-  const isExitDialogOpen = confirmingExit || blocker.state === "blocked";
 
-  useEffect(() => {
-    const handleBeforeUnload = (event: BeforeUnloadEvent) => {
-      if (submittedRef.current) return;
-      // preventDefault + returnValue: some Chromium builds only show the
-      // native reload/close prompt when returnValue is set. Reload/tab-close
-      // can never show our custom dialog (platform limit); the draft is saved
-      // via the pagehide beacon instead.
-      event.preventDefault();
-      event.returnValue = "";
-    };
-    // bfcache restores the page (and its answers) without remounting after
-    // Back — reload so the paper refetches through CreatePaper Continue
-    // (?attemptId= is preserved) instead of running on a stale snapshot.
-    const handlePageShow = (event: PageTransitionEvent) => {
-      if (event.persisted) window.location.reload();
-    };
-    window.addEventListener("beforeunload", handleBeforeUnload);
-    window.addEventListener("pageshow", handlePageShow);
-    return () => {
-      window.removeEventListener("beforeunload", handleBeforeUnload);
-      window.removeEventListener("pageshow", handlePageShow);
-    };
-  }, [attemptId]);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -298,15 +253,12 @@ const ExamTakeRunner: FC<ExamTakeRunnerProps> = ({
       />
 
       <Dialog
-        open={isExitDialogOpen}
+        open={confirmingExit}
         title={t("exitTitle")}
         okText={t("exitConfirm")}
         cancelText={t("exitCancel")}
         onOk={confirmExit}
-        onCancel={() => {
-          setConfirmingExit(false);
-          if (blocker.state === "blocked") blocker.reset();
-        }}
+        onCancel={() => setConfirmingExit(false)}
       >
         <p>{t("exitDescription")}</p>
       </Dialog>
