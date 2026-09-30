@@ -25,6 +25,7 @@ export const useExamPaper = (
   const paperQuery = useQuery({
     ...examQueryOptions.paper(examId, viewerId, normalizedResumeId),
     enabled: examId > 0 && enabled,
+    placeholderData: (previousData) => previousData,
   });
 
   const clearPaperCache = () => {

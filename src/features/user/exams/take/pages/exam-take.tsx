@@ -281,6 +281,9 @@ const ExamTakePage = () => {
       ? parsedAttemptId
       : null;
   const isResume = resumeAttemptId !== null;
+  // Lock the loading message to the initial entry intent so syncing ?attemptId=
+  // after Start never flips "creating" into "resuming".
+  const [initialIsResume] = useState(() => isResume);
   const currentUserId = useAuthStore((state) => state.currentUser?.id ?? null);
   const roles = useAuthStore((state) => state.roles);
   const isAdmin = roles.includes("Admin");
@@ -434,7 +437,7 @@ const ExamTakePage = () => {
       >
         <p className={styles.loadingHint}>
           <TimerIcon aria-hidden focusable={false} />
-          {isResume ? t("resumingPaper") : t("creatingPaper")}
+          {initialIsResume ? t("resumingPaper") : t("creatingPaper")}
         </p>
         <Skeleton active paragraph={{ rows: 6 }} title />
       </div>
