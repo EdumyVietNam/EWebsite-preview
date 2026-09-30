@@ -2220,6 +2220,7 @@
       "notSubmitted": "Not submitted",
       "settling": "Settling expired attempts, data may update in a few seconds.",
       "cappedNote": "Showing your 20 most recent attempts.",
+      "attemptsCount": "{{count}} attempts",
       "notAvailable": "—"
     },
     "examResult": {

@@ -6,7 +6,7 @@ import { AppPagination } from "@/shared/components/pagination/app-pagination";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
 import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
-import { ClockIcon, PlayIcon } from "@/shared/icons";
+import { ClockIcon, InfoIcon, PlayIcon } from "@/shared/icons";
 import { formatNumber } from "@/shared/lib/i18n/formatters";
 import { HistoryTable } from "../_components/history-table";
 import { useExamHistory } from "../hooks/use-exam-history";
@@ -54,13 +54,16 @@ const ExamHistoryPage = () => {
       />
 
       <header className={styles.header}>
-        <div>
-          <h1>{t("title")}</h1>
-          <p>
-            {examTitle ?? t("description")} ·{" "}
-            {formatNumber(total, language)}
-          </p>
-          <p>{t("cappedNote")}</p>
+        <div className={styles.headerContent}>
+          <h1 className={styles.title}>{t("title")}</h1>
+          <div className={styles.metaRow}>
+            <span className={styles.examTitle}>
+              {examTitle ?? t("description")}
+            </span>
+            <span className={styles.countBadge}>
+              {t("attemptsCount", { count: formatNumber(total, language) })}
+            </span>
+          </div>
         </div>
         <Button
           appearance="primary"
@@ -97,7 +100,19 @@ const ExamHistoryPage = () => {
         </div>
       ) : (
         <>
-          {isFetching ? <p role="status">{t("settling")}</p> : null}
+          {isFetching ? (
+            <p className={styles.settling} role="status">
+              {t("settling")}
+            </p>
+          ) : null}
+          <div className={styles.noticeBox} role="note">
+            <InfoIcon
+              aria-hidden
+              className={styles.noticeIcon}
+              focusable={false}
+            />
+            <span>{t("cappedNote")}</span>
+          </div>
           <HistoryTable
             attempts={attempts}
             onView={(attemptId) =>

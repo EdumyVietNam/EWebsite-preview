@@ -2217,6 +2217,7 @@
       "notSubmitted": "Chưa nộp",
       "settling": "Đang chốt các lượt hết giờ, dữ liệu có thể cập nhật sau vài giây.",
       "cappedNote": "Chỉ hiển thị 20 bài làm mới nhất.",
+      "attemptsCount": "{{count}} bài làm",
       "notAvailable": "—"
     },
     "examResult": {
