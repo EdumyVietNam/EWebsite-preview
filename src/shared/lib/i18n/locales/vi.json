@@ -2301,6 +2301,8 @@
       "anonymousName": "Người dùng",
       "edited": "Đã sửa",
       "repliesCount": "{{count}} trả lời",
+      "viewReplies": "Xem {{count}} trả lời",
+      "hideReplies": "Ẩn trả lời",
       "ratingLabel": "Đánh giá của bạn",
       "ratingValue": "{{value}} sao"
     },
