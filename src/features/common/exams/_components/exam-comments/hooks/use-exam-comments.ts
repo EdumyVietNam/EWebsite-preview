@@ -13,8 +13,8 @@ import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
 import { useAuthStore } from "@/shared/stores/auth";
 import { toast } from "@/shared/ui/toast/toast-store";
 
-/** Root comments, 5 per page; replies ride nested in each record. */
-const COMMENT_PAGE_SIZE = 5;
+/** Root comments, 10 per page; replies ride nested in each record. */
+export const examCommentsPageSize = PAGINATION_CONFIG.pageSize.default;
 export const useExamComments = (examId: number) => {
   const queryClient = useQueryClient();
   const { buildPath, navigate } = useLocaleRouter();
@@ -30,7 +30,7 @@ export const useExamComments = (examId: number) => {
     examCommentQueryOptions.pagination({
       examId,
       pageNumber: page,
-      pageSize: COMMENT_PAGE_SIZE,
+      pageSize: examCommentsPageSize,
     }),
   );
   // The backend allows a single rating per user per exam (latest wins in the
@@ -105,7 +105,7 @@ export const useExamComments = (examId: number) => {
   return {
     page,
     setPage,
-    pageSize: COMMENT_PAGE_SIZE,
+    pageSize: examCommentsPageSize,
     comments: commentsQuery.data?.records ?? [],
     total: commentsQuery.data?.totalRecords ?? 0,
     isPending: commentsQuery.isPending,

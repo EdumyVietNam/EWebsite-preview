@@ -83,8 +83,8 @@ export const useExamAutosave = ({
   useEffect(() => {
     return () => {
       // SPA back / in-app navigate: persist the final draft and drop the
-      // Infinity paper cache so re-entry refetches (reuse returns the same
-      // open attempt with the saved drafts). Skipped after submit.
+      // Infinity paper cache so re-entry refetches through CreatePaper
+      // (Start spawns new, Continue resumes by attemptId). Skipped after submit.
       // Intentionally reads the ref at cleanup time to see the latest flag.
       // eslint-disable-next-line react-hooks/exhaustive-deps
       if (submittedRef.current) return;
@@ -93,7 +93,10 @@ export const useExamAutosave = ({
         saveProgressBeacon(attemptId, current);
       }
       void queryClient.removeQueries({
-        queryKey: courseQueryKeys.examPaper(examId, viewerId),
+        // Prefix key: drops every paper variant for this exam + viewer
+        // (Start with attempt null and Continue by attemptId) so re-entry
+        // refetches through CreatePaper.
+        queryKey: [...courseQueryKeys.exams(), "paper", examId, viewerId],
       });
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps

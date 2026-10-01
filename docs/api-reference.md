@@ -184,8 +184,9 @@ File: `src/entities/apis/course-module/exam-attempt.api.ts`
 | --- | --- |
 | `getById` | `GET /api/v2/ExamAttempt/:id` |
 | `getResult` | `GET /api/v2/ExamAttempt/:id/Result → ExamResultVM` (đọc lại full kết quả: điểm, `passed`, đúng/sai từng câu; chỉ chủ attempt hoặc Admin; chưa nộp → `400`, sai chủ → `403`) |
-| `pagination` | `POST /api/v2/ExamAttempt/Pagination?examId=...&userId=...` | Yêu cầu đăng nhập. Mặc định lọc theo `currentUserId`; truyền `userId` người khác → `403 access_denied` (Admin hoặc Instructor là creator đề được xem hết) |
-| `saveProgress` | `PUT /api/v2/ExamAttempt/:id/answers` | Lưu nháp đáp án (upsert theo `AttemptId+QuestionId`, `selectedOptionId: null` = bỏ chọn). Chỉ chủ attempt chưa nộp; sai chủ → `403`, đã nộp → `400`. Nhẹ, gọi được nhiều lần (FE debounce + beacon khi thoát) |
+| `pagination` | `POST /api/v2/ExamAttempt/Pagination?examId=...&userId=...` | Yêu cầu đăng nhập. Mặc định lọc theo `currentUserId`; truyền `userId` người khác → `403 access_denied` (Admin hoặc Instructor là creator đề được xem hết). Khi đọc kèm `examId`, BE tự chốt (chấm + nộp) các lượt dở đã quá `StartAt + Duration` rồi mới phân trang, và giữ tối đa 20 bản ghi / user / exam (xóa mềm bản đã nộp cũ nhất). Trang Lịch sử FE ghi chú cap-20 này |
+| `count` | `GET /api/v2/ExamAttempt/Count?examId=...&userId=... → { total }` | Pure read, không chấm/không ghi. Đếm mọi dòng `(user, exam)` **kể cả đã xóa mềm** nên là tổng số lượt từng làm thật; trang Detail FE đọc số này cho `Lượt đã làm`. Cùng gate `userId`/`403` như `pagination`; `examId <= 0` → `400` |
+| `saveProgress` | `PUT /api/v2/ExamAttempt/:id/answers` | Lưu nháp đáp án (upsert theo `AttemptId+QuestionId`, `selectedOptionId: null` = bỏ chọn). Chỉ chủ attempt chưa nộp; sai chủ → `403`, đã nộp → `400`. Nhẹ, gọi được nhiều lần (FE debounce + beacon khi thoát). Trang `take` hiện dialog xác nhận khi bấm nút Thoát trên UI; bấm nút Back trình duyệt, tắt tab hoặc reload tự động lưu nháp qua beacon mà không cản trở người dùng; reload khôi phục bài thi nếu còn hạn |
 | `delete` | `DELETE /api/v2/ExamAttempt/:id` (chỉ dùng khi user chủ động Hủy bài; đã nộp thì không gọi) |
 
 Companion: `examAttemptQueryOptions`, `examAttemptMutationOptions`.
@@ -228,7 +229,7 @@ File: `src/entities/apis/course-module/exam.api.ts`
 | `pagination` | `POST /api/v2/Exam/Pagination` | Paging |
 | `instructorPagination` | `POST /api/v2/Exam/InstuctorPagination` | Giữ nguyên lỗi chính tả `Instuctor` của BE |
 | `ownExamsPagination` | `POST /api/v2/Exam/OwnExamsPagination` | Đề thi chưa xóa có ghi danh Active của user hiện tại; yêu cầu đăng nhập, không yêu cầu role Instructor |
-| `createPaper` | `POST /api/v2/Exam/CreatePaper/:examId?count=...` | Yêu cầu đăng nhập + ghi danh Active (standalone → `ExamEnrollments`, gắn course/lesson → `Enrollments` theo `CourseId`); Admin/tác giả qua. Chưa mua → `403 exam_not_enrolled/course_not_enrolled`. Có attempt mở (`SubmitAt == null`, còn hạn `StartAt + duration`) → trả lại attempt cũ kèm đáp án nháp (`selectedOptionId`), không tạo mới; hết hạn → server tự nộp theo nháp rồi tạo mới; `duration <= 0` → `400` |
+| `createPaper` | `POST /api/v2/Exam/CreatePaper/:examId` body `{ isNew?, attemptId? }` | Yêu cầu đăng nhập + ghi danh Active (standalone → `ExamEnrollments`, gắn course/lesson → `Enrollments` theo `CourseId`); Admin/tác giả qua. Chưa mua → `403 exam_not_enrolled/course_not_enrolled`. `isNew` null/true (Bắt đầu, FE cũ không body cũng vào nhánh này) → luôn tạo attempt mới, giữ open cũ để resume sau; `isNew: false + attemptId` (Tiếp tục từ lịch sử) → resume đúng attempt kèm nháp (`selectedOptionId`), hết hạn → server tự nộp theo nháp rồi trả `410 exam_attempt_expired`, sai chủ → `403`, đã nộp → `400`, không thấy → `404`. `1 req/60s/user/exam` → `429`. `duration <= 0` → `400` |
 | `submit` | `POST /api/v2/Exam/SubmitExam/:attemptId` | Yêu cầu đăng nhập + cùng gate ghi danh như `createPaper` + check `attempt.UserId`; chưa mua/sai chủ → `403` |
 | `delete` | `DELETE /api/v2/Exam/:id` | Command |
 | `update` | `PUT /api/v2/Exam/:id` | Command |
@@ -249,6 +250,7 @@ chỉ khi đã enroll; từng bình luận hiện sao của người viết khi 
 Đề không Published/Active vẫn xem được chi tiết nếu đã ghi danh nhưng không thể tạo bài làm mới.
 `Exam/Pagination`, `GetActive`, `GetById` giữ public (`[AllowAnonymous]`) cho khách vãng lai;
 `Exam/CreatePaper`, `SubmitExam` và `ExamAttempt/Pagination` yêu cầu đăng nhập + gate ghi danh/chủ attempt.
+FE `take` dùng `?attemptId=` để phân biệt Bắt đầu (`isNew: true`) và Tiếp tục (`isNew: false + attemptId`); sau Start, page `replace` URL với `attemptId` mới và seed cache Continue để reload/forward resume đúng bài mà không tốn thêm POST (né rate-limit). Thoát/back/tắt-tab chỉ beacon lưu nháp, không gọi `createPaper`. `410` hết giờ về lịch sử, Continue `400/404` (đã nộp nơi khác/không còn) toast rồi về lịch sử, `429` chờ hết window 60s.
 
 ### JobController — `jobApi`
 

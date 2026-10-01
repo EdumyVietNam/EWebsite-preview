@@ -32,6 +32,14 @@ export const examAttemptQueryOptions = {
       queryFn: ({ signal }) => examAttemptApi.pagination(request, normalizedFilters, { signal }),
     })
   },
+  count: (examId: number, userId: string | null = null) => {
+    const normalizedFilters: ExamAttemptFilters = { examId, userId }
+    return queryOptions({
+      queryKey: courseQueryKeys.examAttemptCount(examId, userId),
+      queryFn: ({ signal }) => examAttemptApi.count(normalizedFilters, { signal }),
+      enabled: examId > 0 && userId !== null,
+    })
+  },
 } as const
 
 export const examAttemptMutationOptions = {

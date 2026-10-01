@@ -93,19 +93,21 @@ const ExamTakeRunner: FC<ExamTakeRunnerProps> = ({
 
   const confirmExit = () => {
     if (abandonedRef.current) {
-      navigate(buildPath(`/exams/${examId}`));
+      navigate(buildPath(`/exams/${examId}`), { replace: true });
       return;
     }
     abandonedRef.current = true;
     setConfirmingExit(false);
     // Keep the attempt for resume: persist the latest draft, then leave.
-    // Drop the paper cache so re-entry refetches (reuse returns the same
-    // attempt with the saved drafts).
+    // Drop this paper cache so re-entry refetches through CreatePaper
+    // (Start spawns new, Continue resumes by attemptId).
     saveProgressBeacon(attemptId, answers);
     void queryClient.removeQueries({
-      queryKey: courseQueryKeys.examPaper(examId, currentUserId),
+      // Prefix key: drops every paper variant for this exam + viewer (Start
+      // and Continue) so re-entry refetches through CreatePaper.
+      queryKey: [...courseQueryKeys.exams(), "paper", examId, currentUserId],
     });
-    navigate(buildPath(`/exams/${examId}`));
+    navigate(buildPath(`/exams/${examId}`), { replace: true });
   };
 
   const doSubmit = () => {
@@ -124,7 +126,10 @@ const ExamTakeRunner: FC<ExamTakeRunnerProps> = ({
       {
         onSuccess: (result: ExamResultResponse) => {
           onSubmitted();
+          // Replace: back from the result lands on detail instead of
+          // re-entering the submitted attempt (which would 400-divert away).
           navigate(buildPath(`/exams/${examId}/attempts/${attemptId}`), {
+            replace: true,
             state: {
               result,
               paperOptions: paper.questions.map((question) => ({
@@ -154,23 +159,7 @@ const ExamTakeRunner: FC<ExamTakeRunnerProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [timer.isExpired]);
 
-  useEffect(() => {
-    const handleBeforeUnload = (event: BeforeUnloadEvent) => {
-      if (submittedRef.current) return;
-      event.preventDefault();
-    };
-    // bfcache restores the page (and its answers) without remounting after
-    // Back — reload for a fresh paper (reuse returns the same open attempt).
-    const handlePageShow = (event: PageTransitionEvent) => {
-      if (event.persisted) window.location.reload();
-    };
-    window.addEventListener("beforeunload", handleBeforeUnload);
-    window.addEventListener("pageshow", handlePageShow);
-    return () => {
-      window.removeEventListener("beforeunload", handleBeforeUnload);
-      window.removeEventListener("pageshow", handlePageShow);
-    };
-  }, [attemptId]);
+
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -281,11 +270,20 @@ const ExamTakePage = () => {
   const { t } = useTranslationCustom({
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.examTake,
   });
-  const { buildPath, navigate } = useLocaleRouter();
+  const { buildPath, navigate, searchParams } = useLocaleRouter();
   const { id } = useParams();
   const parsedId = Number(id);
   const examId =
     Number.isInteger(parsedId) && parsedId > 0 ? parsedId : 0;
+  const parsedAttemptId = Number(searchParams.get("attemptId"));
+  const resumeAttemptId =
+    Number.isInteger(parsedAttemptId) && parsedAttemptId > 0
+      ? parsedAttemptId
+      : null;
+  const isResume = resumeAttemptId !== null;
+  // Lock the loading message to the initial entry intent so syncing ?attemptId=
+  // after Start never flips "creating" into "resuming".
+  const [initialIsResume] = useState(() => isResume);
   const currentUserId = useAuthStore((state) => state.currentUser?.id ?? null);
   const roles = useAuthStore((state) => state.roles);
   const isAdmin = roles.includes("Admin");
@@ -301,7 +299,48 @@ const ExamTakePage = () => {
   );
 
   const { attemptId, paper, isPending, isError, error, refetch, clearPaperCache } =
-    useExamPaper(examId, currentUserId, Boolean(exam && isEnrolled));
+    useExamPaper(examId, currentUserId, Boolean(exam && isEnrolled), resumeAttemptId);
+  const queryClient = useQueryClient();
+  const syncedAttemptRef = useRef<number | null>(null);
+  const divertedRef = useRef(false);
+
+  // After a Start (bare /take URL) creates attempt N, remember it in the URL
+  // so reload / forward / bfcache restore mounts Continue and resumes the
+  // same attempt instead of spawning a new one. The Continue cache entry is
+  // seeded with the Start response, so no second POST is sent (BE rate limit
+  // is 1 req/60s/user/exam). The lifetime count grew by one, so mark it
+  // stale for the next detail visit. Guarded for StrictMode double effects.
+  useEffect(() => {
+    if (isResume || paper === null || attemptId === null) return;
+    if (searchParams.get("attemptId") !== null) return;
+    if (syncedAttemptRef.current === attemptId) return;
+    syncedAttemptRef.current = attemptId;
+    queryClient.setQueryData(
+      courseQueryKeys.examPaper(examId, currentUserId, attemptId),
+      { attemptId, paper },
+    );
+    void queryClient.invalidateQueries({
+      queryKey: courseQueryKeys.examAttemptCount(examId, currentUserId),
+    });
+    navigate(buildPath(`/exams/${examId}/take?attemptId=${attemptId}`), {
+      replace: true,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isResume, paper, attemptId]);
+
+  // A resumed attempt that is already submitted (e.g. submitted in another
+  // tab) or gone answers Continue with 400/404 and no paper. Toast once and
+  // divert to history, where Pagination shows the settled truth.
+  useEffect(() => {
+    if (!isResume || !isError || examDetailQuery.isError || paper !== null) return;
+    const divertError = getApiError(error);
+    if (divertError.status !== 400 && divertError.status !== 404) return;
+    if (divertedRef.current) return;
+    divertedRef.current = true;
+    toast.error(divertError.message);
+    navigate(buildPath(`/exams/${examId}/history`));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isResume, isError, paper]);
 
   if (examId === 0) {
     return (
@@ -331,6 +370,46 @@ const ExamTakePage = () => {
 
   if (examDetailQuery.isPending || isPending || paper === null || attemptId === null) {
     if (examDetailQuery.isError || isError) {
+      const paperError = isError && !examDetailQuery.isError ? getApiError(error) : null;
+      // Continue hit an expired attempt: BE already auto-submitted it and
+      // returns 410 without a paper. Send the user back to history, where
+      // Pagination settles the record to Submitted on read.
+      if (paperError?.status === 410) {
+        return (
+          <div className={styles.statePage}>
+            <div className={styles.state}>
+              <Empty description={t("expired")} />
+              <p className={styles.loadingHint}>{t("expiredDescription")}</p>
+              <Button
+                appearance="primary"
+                onClick={() => navigate(buildPath(`/exams/${examId}/history`))}
+              >
+                {t("backToHistory")}
+              </Button>
+            </div>
+          </div>
+        );
+      }
+      // Resume divert (400/404) is handled by the effect above; hold the
+      // loading state instead of flashing an error before navigating away.
+      if (
+        isResume &&
+        (paperError?.status === 400 || paperError?.status === 404)
+      ) {
+        return (
+          <div
+            aria-busy="true"
+            aria-label={t("loading")}
+            className={styles.statePage}
+          >
+            <p className={styles.loadingHint}>
+              <TimerIcon aria-hidden focusable={false} />
+              {t("resumingPaper")}
+            </p>
+            <Skeleton active paragraph={{ rows: 6 }} title />
+          </div>
+        );
+      }
       return (
         <div className={styles.statePage}>
           <ApiErrorState
@@ -358,7 +437,7 @@ const ExamTakePage = () => {
       >
         <p className={styles.loadingHint}>
           <TimerIcon aria-hidden focusable={false} />
-          {t("creatingPaper")}
+          {initialIsResume ? t("resumingPaper") : t("creatingPaper")}
         </p>
         <Skeleton active paragraph={{ rows: 6 }} title />
       </div>
