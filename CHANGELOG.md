@@ -1,5 +1,32 @@
 # Changelog
 
+## [1.19.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.18.0...v1.19.0) (2026-10-01)
+
+
+### Features
+
+* **api:** add exam detail endpoint with enrolledAt ([3ab7e69](https://github.com/EdumyVietNam/EWebsite/commit/3ab7e69770dd90d9c4ba407047473b6e28c404f8))
+* **exams:** autosave drafts and resume open attempts ([4d423d6](https://github.com/EdumyVietNam/EWebsite/commit/4d423d694c79e9d716c04bb583106b4d2b7314e2))
+* **exams:** expand root comments to 10 per page with collapsible replies ([568cf3c](https://github.com/EdumyVietNam/EWebsite/commit/568cf3c72af6a749ef39f8b0e5086ed80945021c))
+* **exams:** redesign exam history header and refine attempt limit hint ([cd6d960](https://github.com/EdumyVietNam/EWebsite/commit/cd6d9606144b0e00991c35ff6a7c6d73660165a5))
+* **exams:** split start/continue paper, guard exit, resume on reload, true attempt count ([3e4b570](https://github.com/EdumyVietNam/EWebsite/commit/3e4b570cf598bb77857f99269451f5e892ef297b))
+* **i18n:** add detail and unavailable strings ([a503a50](https://github.com/EdumyVietNam/EWebsite/commit/a503a507d0ac6c6cf9bfef22f340aa6c45f530f0))
+* **learn:** gate lesson content with navigation ([ff981bf](https://github.com/EdumyVietNam/EWebsite/commit/ff981bfc30abf214213d94c9a4dff19cb985a2df))
+
+
+### Bug Fixes
+
+* **cart:** invalidate caches after paid order ([fbeaf31](https://github.com/EdumyVietNam/EWebsite/commit/fbeaf310a08621ab1f6c0c0e5b3cb11d3822e417))
+* **course-card:** use cover link and stable tags ([0ac3e3e](https://github.com/EdumyVietNam/EWebsite/commit/0ac3e3e3116cbbc7f66c8081004edc7df8436120))
+* **course-detail:** link owned lessons in curriculum ([d7d915e](https://github.com/EdumyVietNam/EWebsite/commit/d7d915ed7c18b049ec0c813b030fb1803c62bd6f))
+* **course:** derive ownership from enrolledAt ([eb92710](https://github.com/EdumyVietNam/EWebsite/commit/eb927109e7101f2c01ad64c045d06d1754597346))
+* **exams:** allow natural browser back navigation and prevent reload loop ([93e250e](https://github.com/EdumyVietNam/EWebsite/commit/93e250eb41c222cff12b373367303e674f4a38f5))
+* **exams:** enforce enrollment gate and per-user cache ([eb392f5](https://github.com/EdumyVietNam/EWebsite/commit/eb392f51e0502751e0de8f4207622d58e4929f55))
+* **exams:** improve profile card layout and restore detail query fallback ([ad51f23](https://github.com/EdumyVietNam/EWebsite/commit/ad51f23b0c97674981fcc1e627580f5694c1a7e0))
+* **exams:** prevent loading message flicker on exam start ([c6cbcf1](https://github.com/EdumyVietNam/EWebsite/commit/c6cbcf185033059bbcaba0c103a2fbf134bfc05b))
+* **profile:** link enrolled lists to detail pages ([a2bcf3a](https://github.com/EdumyVietNam/EWebsite/commit/a2bcf3ad42ccd1347d437f9924df5b717d253c86))
+* trigger new version ([0976b55](https://github.com/EdumyVietNam/EWebsite/commit/0976b55160de92ea4bcae1aecd362a06a4b18f8a))
+
 ## [1.18.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.17.0...v1.18.0) (2026-09-28)
 
 
