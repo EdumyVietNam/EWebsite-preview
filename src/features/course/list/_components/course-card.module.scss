@@ -6,7 +6,7 @@
 .discount { position: absolute; top: .75rem; left: .75rem; padding: .2rem .6rem; border-radius: 99px; background: $color-secondary-500; color: $color-neutral-0; font-size: .75rem; font-weight: 700; }
 .body { display: flex; flex: 1; flex-direction: column; padding: 1.125rem; h3 { display: -webkit-box; min-height: 2.8rem; margin: 0 0 .25rem; overflow: hidden; color: $color-text-primary; font-size: .95rem; font-weight: 700; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; } }
 .titleLink { color: inherit; text-decoration: none; &:hover { color: $color-primary-600; } &:focus-visible { outline: 2px solid $color-primary-400; outline-offset: 2px; border-radius: .25rem; } }
-.clickable { cursor: pointer; }
+.coverLink { position: absolute; inset: 0; display: grid; place-items: center; &:focus-visible { outline: 3px solid $color-primary-400; outline-offset: -3px; } }
 .dividerDashed { border: none; border-top: 1px dashed $color-border-default; margin: 0 0 .8rem; }
 .dividerSolid { border: none; border-top: 1px solid $color-border-light; margin: 0; }
 .bottom { display: flex; flex-direction: column; margin-top: auto; }
@@ -21,8 +21,7 @@
 .instructorRole { color: $color-text-tertiary; font-size: .75rem; white-space: nowrap; }
 .description { display: -webkit-box; margin: 0 0 .6rem; overflow: hidden; color: $color-text-secondary; font-size: .8rem; line-height: 1.5; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .tag { overflow: hidden; max-width: 100%; min-width: 0; padding: .15rem .6rem; border-radius: 99px; background: $color-neutral-100; color: $color-text-secondary; font-size: .72rem; font-weight: 600; line-height: 1.5; white-space: nowrap; text-overflow: ellipsis; }
-// Single tag row: extra pills wrap into the clipped row, so a new random order each visit shows a different subset.
-.tags { display: flex; flex-wrap: wrap; align-content: flex-start; gap: .4rem; min-height: calc(0.72rem * 1.5 + 0.3rem); max-height: calc(0.72rem * 1.5 + 0.3rem); margin-bottom: .6rem; overflow: hidden; }
+.tags { display: flex; flex-wrap: wrap; align-content: flex-start; gap: .4rem; margin-bottom: .6rem; }
 .category { overflow: hidden; max-width: 100%; min-width: 0; padding: .15rem .6rem; border-radius: 99px; background: $color-primary-50; color: $color-primary-700; font-size: .72rem; font-weight: 650; line-height: 1.5; white-space: nowrap; text-overflow: ellipsis; }
 .meta { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: 0 0 .8rem; color: $color-text-secondary; font-size: .8rem; }
 .metaItem { display: inline-flex; align-items: center; gap: .35rem; svg { width: .85rem; height: .85rem; flex-shrink: 0; path { stroke: $color-neutral-400; } } }
@@ -32,7 +31,5 @@
 .price { display: flex; flex: 1; flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; min-width: 0; min-height: 2.5rem; margin: 0; line-height: 1.35; strong { overflow: hidden; max-width: 100%; color: $color-primary-600; font-size: 1.05rem; font-weight: 800; white-space: nowrap; text-overflow: ellipsis; } s { color: $color-text-tertiary; font-size: .8rem; white-space: nowrap; } }
 .free { color: $color-success-600 !important; }
 .footer { display: flex; align-items: center; justify-content: space-between; gap: .6rem; min-height: 3.5rem; padding-top: .9rem; }
-.actions { display: flex; flex: 0 0 auto; align-items: center; gap: .5rem; min-width: 0; }
-.actions button { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; border-radius: .65rem; font-size: .83rem; font-weight: 650; white-space: nowrap; cursor: pointer; transition: background .15s ease, opacity .15s ease; svg { width: 1rem; height: 1rem; } &:disabled { cursor: not-allowed; opacity: .65; } &:focus-visible { outline: 2px solid $color-primary-400; outline-offset: 2px; } }
-.buyButton { flex: 0 0 auto; min-width: 7rem; padding: .55rem 1rem; border: 1px solid $color-primary-600; background: $color-primary-600; color: $color-neutral-0; &:hover:not(:disabled) { background: $color-primary-700; } }
-.cartIconButton { flex: 0 0 auto; align-self: stretch; width: 2.5rem; height: auto; padding: 0; border: 1px solid $color-primary-600; background: transparent; color: $color-primary-600; &:hover:not(:disabled) { background: $color-primary-50; } }
+.buyButton { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; min-width: 7rem; padding: .55rem 1rem; border: 1px solid $color-primary-600; border-radius: .65rem; background: $color-primary-600; color: $color-neutral-0; font-size: .83rem; font-weight: 650; white-space: nowrap; cursor: pointer; transition: background .15s ease, opacity .15s ease; &:hover:not(:disabled) { background: $color-primary-700; } &:disabled { cursor: not-allowed; opacity: .65; } &:focus-visible { outline: 2px solid $color-primary-400; outline-offset: 2px; } }
+.coverCartButton { position: absolute; top: .75rem; right: .75rem; z-index: 3; display: grid; width: 2.25rem; height: 2.25rem; place-items: center; border: none; border-radius: 50%; background: rgb(255 255 255 / 94%); color: $color-text-secondary; box-shadow: 0 6px 16px rgb(15 23 42 / 18%); cursor: pointer; svg { width: 1.05rem; height: 1.05rem; } &:hover:not(:disabled) { background: $color-neutral-0; color: $color-primary-600; } &:focus-visible { outline: 2px solid $color-primary-400; outline-offset: 2px; } &:disabled { cursor: not-allowed; opacity: .65; } }

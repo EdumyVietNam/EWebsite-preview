@@ -1,5 +1,6 @@
 import { mutationOptions, queryOptions, type QueryClient } from '@tanstack/react-query'
 import type { ChangeStatusRequest } from '@/entities/dtos/change-status-request'
+import type { CreateExamPaperRequest } from '@/entities/dtos/create-exam-paper-request'
 import type { CreateExamRequest } from '@/entities/dtos/create-exam-request'
 import type { SubmitExamRequest } from '@/entities/dtos/submit-exam-request'
 import type { UpdateExamRequest } from '@/entities/dtos/update-exam-request'
@@ -20,6 +21,7 @@ import {
 
 export interface CreateExamPaperVariables {
   examId: number
+  payload?: CreateExamPaperRequest
 }
 
 export interface CachedExamPaper {
@@ -28,6 +30,11 @@ export interface CachedExamPaper {
 }
 
 export const examQueryOptions = {
+  getById: (id: number, viewerId: string | null = null) => queryOptions({
+    queryKey: courseQueryKeys.examDetailForViewer(id, viewerId),
+    queryFn: ({ signal }) => examApi.getById(id, { signal }),
+    enabled: id > 0,
+  }),
   getActive: () =>
     queryOptions({
       queryKey: courseQueryKeys.activeExams(),
@@ -58,26 +65,35 @@ export const examQueryOptions = {
     enabled: id > 0 && enabled,
   }),
   /**
-   * Creates the exam paper through a query (not a mutation) so every mount,
-   * StrictMode remount and retry shares a single underlying request by key.
-   * The backend is not idempotent — each POST spawns a new attempt — so a
-   * manual module-level guard was replaced by this key-based dedupe after it
-   * leaked and blocked paper creation with no request in flight.
-   * Leaving the page without submitting deletes the attempt (see the take
-   * page abandon flow), so no resume cache is kept: a fresh mount always
-   * means a fresh attempt.
+   * Creates or resumes the exam paper through a query (not a mutation) so
+   * every mount, StrictMode remount and retry shares a single underlying
+   * request by key.
+   * Backend contract (CourseManagementModule ExamController.CreatePaper):
+   * IsNew null/true (Start) always spawns a new attempt and keeps old opens
+   * resumable; IsNew false + AttemptId (Continue from history) resumes the
+   * exact attempt, auto-submits it and returns 410 when expired.
+   * History Pagination settles expired opens on read and keeps max 20
+   * records per user/exam, so a second history read may flip Chua nop to
+   * Da nop. Leaving take without submitting only saves a draft
+   * (PUT ExamAttempt/:id/answers) and drops this cache so re-entry refetches.
    */
-  paper: (examId: number) =>
+  paper: (examId: number, viewerId: string | null = null, attemptId?: number | null) =>
     queryOptions({
-      queryKey: courseQueryKeys.examPaper(examId),
+      queryKey: courseQueryKeys.examPaper(examId, viewerId, attemptId ?? null),
       queryFn: async ({ signal }) => {
-        const paper = await examApi.createPaper(examId, { signal })
+        const resumeId = typeof attemptId === 'number' && attemptId > 0 ? attemptId : null
+        const payload: CreateExamPaperRequest | undefined =
+          resumeId !== null ? { isNew: false, attemptId: resumeId } : { isNew: true }
+        const paper = await examApi.createPaper(examId, payload, { signal })
         const next: CachedExamPaper = { attemptId: paper.attemptId, paper }
         return next
       },
       enabled: examId > 0,
       staleTime: Infinity,
-      retry: 1,
+      // No auto-retry: Start POSTs are not idempotent (each spawns a new
+      // attempt) and a Continue 410 already auto-submitted, so a retry would
+      // flip it into a 400 already-submitted. Manual retry via ApiErrorState.
+      retry: false,
     }),
   ownExamsPagination: (params: PagingRequest) => {
     const request = { ...params }
@@ -118,7 +134,10 @@ export const examMutationOptions = {
   createPaper: (queryClient: QueryClient) =>
     mutationOptions({
       mutationKey: courseMutationKeys.exams.createPaper(),
-      mutationFn: ({ examId }: CreateExamPaperVariables) => examApi.createPaper(examId),
+      mutationFn: ({ examId, payload }: CreateExamPaperVariables) => examApi.createPaper(examId, payload),
+      // Count is a lifetime total over every row ever created, so it only
+      // grows on Start (Continue reuses). Submit/settle/cap-trim never change
+      // it. Invalidate broadly since the examId is not in the variables.
       onSuccess: async () => invalidateKeys(queryClient, courseQueryKeys.examAttempts()),
     }),
   submit: (queryClient: QueryClient) =>

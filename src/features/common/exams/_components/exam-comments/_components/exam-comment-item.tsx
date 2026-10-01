@@ -71,6 +71,13 @@ export const ExamCommentItem: FC<ExamCommentItemProps> = ({
   const [replying, setReplying] = useState(false);
   const [editing, setEditing] = useState(false);
   const [confirmingDelete, setConfirmingDelete] = useState(false);
+  const [showReplies, setShowReplies] = useState(false);
+  // Backend only allows a single reply level, so only root comments expose
+  // the reply affordance; child comments never render a reply button.
+  const isRoot = depth === 0;
+  const hasReplies =
+    comment.replyCount > 0 || comment.replies.length > 0;
+  const repliesId = `exam-comment-replies-${comment.id}`;
   const isOwner =
     currentUserId !== null && comment.userId === currentUserId;
   const canModerate =
@@ -144,20 +151,44 @@ export const ExamCommentItem: FC<ExamCommentItemProps> = ({
 
         {!editing && (
           <div className={styles.commentActions}>
-            {isAuthenticated ? (
+            {isRoot &&
+              (isAuthenticated ? (
+                <Button
+                  type="text"
+                  size="small"
+                  className={styles.actionBtn}
+                  icon={<ChatDotsIcon aria-hidden focusable={false} />}
+                  onClick={() => setReplying((current) => !current)}
+                >
+                  {t("reply")}
+                </Button>
+              ) : (
+                <Button
+                  type="text"
+                  size="small"
+                  className={styles.actionBtn}
+                  onClick={onLogin}
+                >
+                  {t("reply")}
+                </Button>
+              ))}
+            {isRoot && hasReplies && (
               <Button
                 type="text"
                 size="small"
-                icon={<ChatDotsIcon aria-hidden focusable={false} />}
-                onClick={() => setReplying((current) => !current)}
+                className={styles.actionBtn}
+                aria-expanded={showReplies}
+                aria-controls={repliesId}
+                onClick={() => setShowReplies((current) => !current)}
               >
-                {t("reply")}
-                {comment.replyCount > 0 &&
-                  ` (${formatNumber(comment.replyCount, language)})`}
-              </Button>
-            ) : (
-              <Button type="text" size="small" onClick={onLogin}>
-                {t("reply")}
+                {showReplies
+                  ? t("hideReplies")
+                  : t("viewReplies", {
+                      count: formatNumber(
+                        Math.max(comment.replyCount, comment.replies.length),
+                        language,
+                      ),
+                    })}
               </Button>
             )}
             {canModerate && (
@@ -185,7 +216,7 @@ export const ExamCommentItem: FC<ExamCommentItemProps> = ({
           </div>
         )}
 
-        {replying && !editing && (
+        {isRoot && replying && !editing && (
           isAuthenticated ? (
             <ExamCommentForm
               examId={examId}
@@ -197,7 +228,10 @@ export const ExamCommentItem: FC<ExamCommentItemProps> = ({
               onSubmit={(values) =>
                 onCreate(
                   { content: values.content, parentCommentId: comment.id },
-                  () => setReplying(false),
+                  () => {
+                    setReplying(false);
+                    setShowReplies(true);
+                  },
                 )
               }
             />
@@ -208,26 +242,34 @@ export const ExamCommentItem: FC<ExamCommentItemProps> = ({
           )
         )}
 
-        {comment.replies.length > 0 && (
-          <ul className={styles.replyList}>
-            {comment.replies.map((reply) => (
-              <ExamCommentItem
-                key={reply.id}
-                comment={reply}
-                examId={examId}
-                depth={depth + 1}
-                isAuthenticated={isAuthenticated}
-                currentUserId={currentUserId}
-                isCreating={isCreating}
-                isUpdating={isUpdating}
-                deletingId={deletingId}
-                onCreate={onCreate}
-                onUpdate={onUpdate}
-                onDelete={onDelete}
-                onLogin={onLogin}
-              />
-            ))}
-          </ul>
+        {isRoot && comment.replies.length > 0 && (
+          <div
+            id={repliesId}
+            className={`${styles.replyCollapse} ${showReplies ? styles.replyCollapseOpen : ""}`}
+            aria-hidden={!showReplies}
+          >
+            <div className={styles.replyCollapseInner}>
+              <ul className={styles.replyList}>
+                {comment.replies.map((reply) => (
+                  <ExamCommentItem
+                    key={reply.id}
+                    comment={reply}
+                    examId={examId}
+                    depth={depth + 1}
+                    isAuthenticated={isAuthenticated}
+                    currentUserId={currentUserId}
+                    isCreating={isCreating}
+                    isUpdating={isUpdating}
+                    deletingId={deletingId}
+                    onCreate={onCreate}
+                    onUpdate={onUpdate}
+                    onDelete={onDelete}
+                    onLogin={onLogin}
+                  />
+                ))}
+              </ul>
+            </div>
+          </div>
         )}
       </article>
 

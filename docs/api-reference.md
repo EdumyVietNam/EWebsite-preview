@@ -136,6 +136,11 @@ File: `src/entities/apis/course-module/course-progress.api.ts`
 
 Companion: `courseProgressQueryOptions`, `courseProgressMutationOptions`.
 
+Progress is scoped to an Active enrollment. `getByCourse` returns `completedSectionIds`
+from personal section completions; the legacy `progress` percentage remains a floor
+for enrollments created before this tracking was added. Completing a section is
+idempotent and affects only the current user.
+
 ### CourseController — `courseApi`
 
 File: `src/entities/apis/course-module/course.api.ts`
@@ -147,8 +152,8 @@ File: `src/entities/apis/course-module/course.api.ts`
 | `getActive` | `GET /api/v2/Course` | Active list |
 | `pagination` | `POST /api/v2/Course/Pagination` | General paging |
 | `instructorPagination` | `POST /api/v2/Course/InstructorCoursePagination` | Instructor list |
-| `ownCoursesPagination` | `POST /api/v2/Course/OwnCoursesPagination` | Khóa học đã ghi danh của user hiện tại |
-| `getById` | `GET /api/v2/Course/:id` | Detail |
+| `ownCoursesPagination` | `POST /api/v2/Course/OwnCoursesPagination` | Khóa chưa xóa có ghi danh Active của user hiện tại, kể cả khi đã lưu trữ/ngừng xuất bản |
+| `getById` | `GET /api/v2/Course/:id` | Công khai khi Published/Active; user có ghi danh Active xem được khóa chưa xóa ở mọi trạng thái. `enrolledAt` chỉ có khi đã ghi danh. URL tài liệu trong `sections[].lessons[].resources` chỉ có với người đã ghi danh Active hoặc người quản lý khóa |
 | `delete` | `DELETE /api/v2/Course/:id` | Command |
 | `disable` | `DELETE /api/v2/Course/Disable/:id` | Route tương đối, dùng prefix chuẩn của course module |
 | `update` | `PUT /api/v2/Course/Update` | ID nằm trong payload |
@@ -179,8 +184,10 @@ File: `src/entities/apis/course-module/exam-attempt.api.ts`
 | --- | --- |
 | `getById` | `GET /api/v2/ExamAttempt/:id` |
 | `getResult` | `GET /api/v2/ExamAttempt/:id/Result → ExamResultVM` (đọc lại full kết quả: điểm, `passed`, đúng/sai từng câu; chỉ chủ attempt hoặc Admin; chưa nộp → `400`, sai chủ → `403`) |
-| `pagination` | `POST /api/v2/ExamAttempt/Pagination?examId=...&userId=...` |
-| `delete` | `DELETE /api/v2/ExamAttempt/:id` (trang thi gọi khi thoát chưa nộp: nút Thoát chờ xong mới chuyển trang, back/reload/đóng tab dùng `fetch keepalive`; đã nộp thì không gọi) |
+| `pagination` | `POST /api/v2/ExamAttempt/Pagination?examId=...&userId=...` | Yêu cầu đăng nhập. Mặc định lọc theo `currentUserId`; truyền `userId` người khác → `403 access_denied` (Admin hoặc Instructor là creator đề được xem hết). Khi đọc kèm `examId`, BE tự chốt (chấm + nộp) các lượt dở đã quá `StartAt + Duration` rồi mới phân trang, và giữ tối đa 20 bản ghi / user / exam (xóa mềm bản đã nộp cũ nhất). Trang Lịch sử FE ghi chú cap-20 này |
+| `count` | `GET /api/v2/ExamAttempt/Count?examId=...&userId=... → { total }` | Pure read, không chấm/không ghi. Đếm mọi dòng `(user, exam)` **kể cả đã xóa mềm** nên là tổng số lượt từng làm thật; trang Detail FE đọc số này cho `Lượt đã làm`. Cùng gate `userId`/`403` như `pagination`; `examId <= 0` → `400` |
+| `saveProgress` | `PUT /api/v2/ExamAttempt/:id/answers` | Lưu nháp đáp án (upsert theo `AttemptId+QuestionId`, `selectedOptionId: null` = bỏ chọn). Chỉ chủ attempt chưa nộp; sai chủ → `403`, đã nộp → `400`. Nhẹ, gọi được nhiều lần (FE debounce + beacon khi thoát). Trang `take` hiện dialog xác nhận khi bấm nút Thoát trên UI; bấm nút Back trình duyệt, tắt tab hoặc reload tự động lưu nháp qua beacon mà không cản trở người dùng; reload khôi phục bài thi nếu còn hạn |
+| `delete` | `DELETE /api/v2/ExamAttempt/:id` (chỉ dùng khi user chủ động Hủy bài; đã nộp thì không gọi) |
 
 Companion: `examAttemptQueryOptions`, `examAttemptMutationOptions`.
 Trang kết quả FE ưu tiên `ExamResultVM` forward sau khi nộp, thiếu thì gọi
@@ -217,12 +224,13 @@ File: `src/entities/apis/course-module/exam.api.ts`
 | `addToCart` | `POST /api/v2/Exam/AddToCart/:examId` | Invalidates enrollments. Exam list reuses this for both the icon-only add-to-cart button (stays on list) and Buy now (redirects to `/cart?focus=exam:<id>` so cart pre-selects only that exam). BE already rejects course-attached, unpublished and own exams |
 | `downloadTemplate` | `GET /api/v2/Exam/DownloadTemplate` | Blob |
 | `getActive` | `GET /api/v2/Exam/GetActive` | Active list |
+| `getById` | `GET /api/v2/Exam/:id` | Công khai khi Published/Active; user có ghi danh Active xem được đề chưa xóa ở mọi trạng thái. `enrolledAt` chỉ có khi đã ghi danh; không trả câu hỏi/đáp án |
 | `importQuestions` | `POST /api/v2/Exam/ImportQuestions` | Multipart |
 | `pagination` | `POST /api/v2/Exam/Pagination` | Paging |
 | `instructorPagination` | `POST /api/v2/Exam/InstuctorPagination` | Giữ nguyên lỗi chính tả `Instuctor` của BE |
-| `ownExamsPagination` | `POST /api/v2/Exam/OwnExamsPagination` | Đề thi đã ghi danh của user hiện tại; BE hiện yêu cầu role Instructor |
-| `createPaper` | `POST /api/v2/Exam/CreatePaper/:examId?count=...` | Creates attempt/paper |
-| `submit` | `POST /api/v2/Exam/SubmitExam/:attemptId` | Submit answers |
+| `ownExamsPagination` | `POST /api/v2/Exam/OwnExamsPagination` | Đề thi chưa xóa có ghi danh Active của user hiện tại; yêu cầu đăng nhập, không yêu cầu role Instructor |
+| `createPaper` | `POST /api/v2/Exam/CreatePaper/:examId` body `{ isNew?, attemptId? }` | Yêu cầu đăng nhập + ghi danh Active (standalone → `ExamEnrollments`, gắn course/lesson → `Enrollments` theo `CourseId`); Admin/tác giả qua. Chưa mua → `403 exam_not_enrolled/course_not_enrolled`. `isNew` null/true (Bắt đầu, FE cũ không body cũng vào nhánh này) → luôn tạo attempt mới, giữ open cũ để resume sau; `isNew: false + attemptId` (Tiếp tục từ lịch sử) → resume đúng attempt kèm nháp (`selectedOptionId`), hết hạn → server tự nộp theo nháp rồi trả `410 exam_attempt_expired`, sai chủ → `403`, đã nộp → `400`, không thấy → `404`. `1 req/60s/user/exam` → `429`. `duration <= 0` → `400` |
+| `submit` | `POST /api/v2/Exam/SubmitExam/:attemptId` | Yêu cầu đăng nhập + cùng gate ghi danh như `createPaper` + check `attempt.UserId`; chưa mua/sai chủ → `403` |
 | `delete` | `DELETE /api/v2/Exam/:id` | Command |
 | `update` | `PUT /api/v2/Exam/:id` | Command |
 | `changeStatus` | `PUT /api/v2/Exam/ChangeStatus` | Command |
@@ -232,15 +240,17 @@ File: `src/entities/apis/course-module/exam.api.ts`
 
 Companion: `examQueryOptions`, `examMutationOptions`.
 `ExamVM` enrich `averageRating: number|null`, `totalReviews: number` và
-`ratingDistribution: {stars1..stars5}` trong `Pagination` và `GetActive`
-(trang detail FE resolve qua 2 nguồn này vì không có `GET /:id` public).
+`ratingDistribution: {stars1..stars5}` trong `Pagination`, `GetActive` và `getById`.
+Trang detail FE đọc trực tiếp theo ID và nhận `enrolledAt` khi đã ghi danh.
 Trang detail FE hiển thị khối Đánh giá (điểm TB + bars 1–5) và form `Rate`
 chỉ khi đã enroll; từng bình luận hiện sao của người viết khi có.
 
-Hai điểm cần lưu ý từ backend: `InstuctorPagination` yêu cầu role Instructor
-nhưng hiện không lọc theo `CreatorId` (trả mọi đề đã Published);
-`OwnExamsPagination` lọc theo đề đã ghi danh của user nhưng cũng yêu cầu role
-Instructor. FE giữ nguyên contract hiện có, không tự sửa logic phân quyền này.
+`InstuctorPagination` yêu cầu role Instructor và lọc theo `CreatorId`.
+`OwnExamsPagination` yêu cầu đăng nhập và lọc theo ghi danh Active.
+Đề không Published/Active vẫn xem được chi tiết nếu đã ghi danh nhưng không thể tạo bài làm mới.
+`Exam/Pagination`, `GetActive`, `GetById` giữ public (`[AllowAnonymous]`) cho khách vãng lai;
+`Exam/CreatePaper`, `SubmitExam` và `ExamAttempt/Pagination` yêu cầu đăng nhập + gate ghi danh/chủ attempt.
+FE `take` dùng `?attemptId=` để phân biệt Bắt đầu (`isNew: true`) và Tiếp tục (`isNew: false + attemptId`); sau Start, page `replace` URL với `attemptId` mới và seed cache Continue để reload/forward resume đúng bài mà không tốn thêm POST (né rate-limit). Thoát/back/tắt-tab chỉ beacon lưu nháp, không gọi `createPaper`. `410` hết giờ về lịch sử, Continue `400/404` (đã nộp nơi khác/không còn) toast rồi về lịch sử, `429` chờ hết window 60s.
 
 ### JobController — `jobApi`
 
@@ -258,8 +268,8 @@ File: `src/entities/apis/course-module/lesson.api.ts`
 
 | Method | Endpoint |
 | --- | --- |
-| `getBySection` | `GET /api/v2/Lesson?sectionId=...` |
-| `getById` | `GET /api/v2/Lesson/:id` |
+| `getBySection` | `GET /api/v2/Lesson?sectionId=...` — yêu cầu đăng nhập; chỉ metadata bài Published/Active |
+| `getById` | `GET /api/v2/Lesson/:id` — yêu cầu đăng nhập; nội dung video/article/tài liệu chỉ trả về cho người ghi danh Active, giảng viên sở hữu hoặc admin |
 | `create` | `POST /api/v2/Lesson` |
 | `update` | `PUT /api/v2/Lesson/:id` |
 | `changeStatus` | `PUT /api/v2/Lesson/ChangeStatus` |

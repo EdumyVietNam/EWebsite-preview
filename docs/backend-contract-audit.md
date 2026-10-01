@@ -95,13 +95,52 @@ authoritative.
 - The grading-rule controller route is `/api/v2/GradingRule`, not
   `/api/v2/CatGradingRule`; the frontend keeps the domain-facing
   `catGradingRuleApi` name but uses the controller route on the wire.
-- Course `ExamController` exposes no public `GET /api/v2/Exam/:id`; the only
-  single-exam reads are `Instructor/:id` and `Review/:id`, both requiring
-  elevated rights. The user-facing exam detail page therefore resolves its
-  `ExamResponse` by finding the id inside `GetActive` (falling back to a
-  `Pagination` page) and derives ownership from `OwnExamsPagination`, with an
-  attempt-history fallback because that endpoint currently requires the
-  Instructor role.
+- Course `ExamController` exposes `GET /api/v2/Exam/:id` for public
+  Published/Active exams and active enrollees of other non-deleted exams. The
+  endpoint omits questions/answers and returns `enrolledAt` only for active
+  enrollees. The detail page uses this ID-based endpoint and the enrollment
+  timestamp instead of scanning lists or inferring ownership from attempts.
+- Course `CourseController.GetById` likewise returns non-deleted courses to
+  active enrollees after publication changes; `OwnCoursesPagination` includes
+  those courses. Public access remains limited to Published/Active courses.
+  Public course list/detail metadata omits resource URLs. `Lesson/:id` now
+  requires an active enrollment, course owner, or admin; learners can only
+  retrieve Published/Active lessons in Published/Active sections.
+- Course progress now records completed sections per enrollment in
+  `EnrollmentSectionCompletions`, migrated by SystemManagementModule. The
+  `completedSectionIds` response reflects this table; existing enrollment
+  percentages are retained without inventing old section history.
+- `OwnExamsPagination` requires authentication, not the Instructor role.
+- `Exam/CreatePaper` and `SubmitExam` require authentication plus an active
+  enrollment (standalone exams via `ExamEnrollments`, course/lesson exams via
+  `Enrollments` resolved through `Lesson.Section`); Admin and the exam creator
+  bypass. Missing enrollment returns `403 exam_not_enrolled/course_not_enrolled`.
+  No free-price bypass: the product minimum is 10k.
+- `Exam/CreatePaper` takes `{ isNew?, attemptId? }`: `isNew` null/true starts a
+  new attempt and keeps old opens resumable; `isNew: false + attemptId` resumes
+  that exact attempt, auto-submits it and returns `410 exam_attempt_expired`
+  when past `StartAt + Duration`. Already submitted returns `400`, wrong owner
+  returns `403`, missing attempt returns `404`. Rate limit is `1 req/60s` per
+  user per exam (`429`). There is no cleanup worker and no `ExpiresAt` snapshot;
+  expiry is computed from the current exam `DurationMinutes`.
+- `ExamAttempt/Pagination` requires authentication and defaults to
+  `currentUserId`; querying another `userId` returns `403 access_denied`
+  (Admin or the instructor owning the exam may view all). When filtered by
+  `examId` it settles expired opens on read (grade + submit from drafts) and
+  keeps max 20 records per user per exam by soft-deleting the oldest submitted
+  ones, so a second read may flip `Chua nop` to `Da nop` and shrink `totalRecords`.
+- `ExamAttempt/Count` (`GET .../Count?examId=&userId= → { total }`) is a pure
+  read with the same `userId`/`403` gate. It counts every row for the
+  `(user, exam)` pair **including soft-deleted ones**, so it is the lifetime
+  total the detail page shows as `Lượt đã làm`. The history page notes the
+  20-record cap next to its own `totalRecords`.
+- `ExamAttempt/Pagination` requires authentication and defaults to
+  `currentUserId`; querying another `userId` returns `403 access_denied`
+  (Admin or the instructor owning the exam may view all). `GetById`, `GetResult`
+  and `Delete` check `attempt.UserId` with an Admin bypass.
+- `Exam/Pagination`, `GetActive` and `GetById` stay public via
+  `[AllowAnonymous]` (required under the global authorize filter); only
+  attempt creation, submission and attempt history are authenticated.
 
 ## Excluded backend-only contracts
 

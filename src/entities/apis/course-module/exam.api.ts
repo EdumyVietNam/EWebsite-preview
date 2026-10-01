@@ -1,4 +1,5 @@
 import type { ChangeStatusRequest } from "@/entities/dtos/change-status-request";
+import type { CreateExamPaperRequest } from "@/entities/dtos/create-exam-paper-request";
 import type { CreateExamRequest } from "@/entities/dtos/create-exam-request";
 import type { SubmitExamRequest } from "@/entities/dtos/submit-exam-request";
 import type { UpdateExamRequest } from "@/entities/dtos/update-exam-request";
@@ -56,6 +57,12 @@ export const examApi = {
     courseRequest<ExamResponse[]>({
       method: "GET",
       url: `${path}/GetActive`,
+      signal: options?.signal,
+    }),
+  getById: (id: number, options?: ApiCallOptions) =>
+    courseRequest<ExamResponse>({
+      method: "GET",
+      url: buildEndpoint(`${path}/:id`, { id }),
       signal: options?.signal,
     }),
   importQuestions: (file: File, options?: UploadApiCallOptions) =>
@@ -150,10 +157,15 @@ export const examApi = {
       data: payload,
       signal: options?.signal,
     }),
-  createPaper: (examId: number, options?: ApiCallOptions) =>
+  createPaper: (
+    examId: number,
+    payload?: CreateExamPaperRequest,
+    options?: ApiCallOptions,
+  ) =>
     courseRequest<ExamPaperResponse>({
       method: "POST",
       url: buildEndpoint(`${path}/CreatePaper/:examId`, { examId }),
+      data: payload,
       signal: options?.signal,
     }),
   submit: (

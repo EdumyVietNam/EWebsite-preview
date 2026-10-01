@@ -8,6 +8,7 @@ import { Button } from "@/shared/components/button/button";
 import { AppInput } from "@/shared/components/input/app-input";
 import { AppPagination } from "@/shared/components/pagination/app-pagination";
 import { PAGINATION_CONFIG } from "@/shared/constants/pagination";
+import { BusinessStatus, GeneralStatus } from "@/shared/constants";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
 import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
@@ -62,7 +63,9 @@ const ProfileExamsPage = () => {
           {Array.from({ length: 3 }, (_, index) => (
             <div className={styles.card} key={index}>
               <Skeleton.Image active className={styles.skeletonImage} />
-              <Skeleton active paragraph={{ rows: 2 }} title />
+              <div className={styles.body}>
+                <Skeleton active paragraph={{ rows: 2 }} title />
+              </div>
             </div>
           ))}
         </div>
@@ -98,8 +101,8 @@ const ProfileExamsPage = () => {
                   {exam.examCategoryName && <span className={styles.category}>{exam.examCategoryName}</span>}
                   <h2>
                     <Link
-                      to={buildPath(`/exams/${exam.id}`)}
                       className={styles.titleLink}
+                      to={buildPath(`/exams/${exam.id}`)}
                     >
                       {exam.title}
                     </Link>
@@ -114,13 +117,21 @@ const ProfileExamsPage = () => {
                   </p>
                 </div>
                 <div className={styles.action}>
-                  <Button
-                    onClick={() =>
-                      navigate(buildPath(`/exams/${exam.id}/take`))
-                    }
-                  >
-                    {t("takeExam")}
-                  </Button>
+                  {exam.status === GeneralStatus.Active &&
+                    exam.businessStatus === BusinessStatus.Published ? (
+                      <Button
+                        appearance="primary"
+                        className={styles.takeExamBtn}
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          navigate(buildPath(`/exams/${exam.id}/take`));
+                        }}
+                      >
+                        {t("takeExam")}
+                      </Button>
+                    ) : (
+                      <span className={styles.unavailableBadge}>{t("examUnavailable")}</span>
+                    )}
                 </div>
               </article>
             ))}

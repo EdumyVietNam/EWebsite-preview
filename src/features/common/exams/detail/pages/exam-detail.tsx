@@ -30,6 +30,7 @@ const ExamDetailPage = () => {
     refetch,
     isOwned,
     ownedAt,
+    canStartExam,
     isInCart,
     attemptsTotal,
     addingId,
@@ -152,6 +153,7 @@ const ExamDetailPage = () => {
           exam={exam}
           isOwned={isOwned}
           ownedAt={ownedAt}
+          canStartExam={canStartExam}
           isInCart={isInCart}
           attemptsTotal={attemptsTotal}
           adding={adding}

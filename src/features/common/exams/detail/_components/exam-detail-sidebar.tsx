@@ -23,6 +23,7 @@ interface ExamDetailSidebarProps {
   exam: ExamResponse;
   isOwned: boolean;
   ownedAt: ISODateString | null;
+  canStartExam: boolean;
   isInCart: boolean;
   attemptsTotal: number | null;
   adding: boolean;
@@ -38,6 +39,7 @@ export const ExamDetailSidebar: FC<ExamDetailSidebarProps> = ({
   exam,
   isOwned,
   ownedAt,
+  canStartExam,
   isInCart,
   attemptsTotal,
   adding,
@@ -101,14 +103,14 @@ export const ExamDetailSidebar: FC<ExamDetailSidebarProps> = ({
                 })}
               </p>
             )}
-            <Button
-              appearance="primary"
-              block
-              onClick={onStartExam}
-            >
-              <PlayIcon aria-hidden focusable={false} />
-              {t("startExam")}
-            </Button>
+            {canStartExam ? (
+              <Button appearance="primary" block onClick={onStartExam}>
+                <PlayIcon aria-hidden focusable={false} />
+                {t("startExam")}
+              </Button>
+            ) : (
+              <p className={styles.ownedSince}>{t("unavailableForNewAttempt")}</p>
+            )}
             <Button
               appearance="outline"
               block

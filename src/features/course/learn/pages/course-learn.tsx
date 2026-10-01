@@ -5,6 +5,7 @@ import { getApiError } from "@/shared/api/api-error";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
 import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
+import { CourseComments } from "../../detail/_components/course-comments";
 import { CourseCurriculum } from "../_components/course-curriculum";
 import { CourseProgressHeader } from "../_components/course-progress-header";
 import { LessonViewer } from "../_components/lesson-viewer";
@@ -32,6 +33,14 @@ const CourseLearnPage = () => {
     refetchProgress,
     sections,
     selected,
+    lesson,
+    isLessonPending,
+    isLessonError,
+    lessonError,
+    isLessonFetching,
+    refetchLesson,
+    previousLesson,
+    nextLesson,
     selectLesson,
     completeSection,
     isCompleting,
@@ -65,6 +74,14 @@ const CourseLearnPage = () => {
           isRetrying={isCourseFetching}
           onRetry={() => void refetchCourse()}
         />
+      </div>
+    );
+  }
+
+  if (isProgressPending) {
+    return (
+      <div aria-busy="true" aria-label={t("learn.loading")} className={styles.page}>
+        <Skeleton active paragraph={{ rows: 5 }} title />
       </div>
     );
   }
@@ -110,8 +127,6 @@ const CourseLearnPage = () => {
         <h1>{course.title}</h1>
       </header>
 
-      <CourseProgressHeader progress={progress} isPending={isProgressPending} />
-
       {sections.length === 0 ? (
         <div className={styles.state}>
           <Empty description={t("learn.lessonEmpty")} />
@@ -120,19 +135,57 @@ const CourseLearnPage = () => {
           </Button>
         </div>
       ) : (
-        <div className={styles.layout}>
-          <CourseCurriculum
-            sections={sections}
-            selectedSectionId={selected?.sectionId ?? null}
-            selectedLessonId={selected?.lesson.id ?? null}
-            isCompleting={isCompleting}
-            onSelect={selectLesson}
-            onCompleteSection={completeSection}
-          />
-          <div className={styles.content}>
-            <LessonViewer lesson={selected?.lesson ?? null} />
+          <div className={styles.layout}>
+            <div className={styles.main}>
+              <div
+                aria-label={t("learn.lessonContent")}
+                className={styles.lessonViewport}
+                role="region"
+              >
+                {isLessonError ? (
+                  <ApiErrorState
+                    title={t("learn.error")}
+                    error={lessonError}
+                    isRetrying={isLessonFetching}
+                    onRetry={() => void refetchLesson()}
+                  />
+                ) : isLessonPending && selected !== null ? (
+                  <Skeleton active paragraph={{ rows: 4 }} title />
+                ) : (
+                  <LessonViewer lesson={lesson} />
+                )}
+              </div>
+              <nav aria-label={t("learn.lessonNavigation")} className={styles.lessonNavigation}>
+                <Button
+                  disabled={previousLesson === null}
+                  onClick={() => previousLesson && selectLesson(previousLesson.sectionId, previousLesson.lessonId)}
+                >
+                  {t("learn.previousLesson")}
+                </Button>
+                <Button
+                  appearance="primary"
+                  disabled={nextLesson === null}
+                  onClick={() => nextLesson && selectLesson(nextLesson.sectionId, nextLesson.lessonId)}
+                >
+                  {t("learn.nextLesson")}
+                </Button>
+              </nav>
+              <div className={styles.reviewsWrap}>
+                <CourseComments courseId={course.id} />
+              </div>
+            </div>
+            <aside className={styles.rail}>
+              <CourseProgressHeader progress={progress} isPending={isProgressPending} />
+              <CourseCurriculum
+                sections={sections}
+                selectedSectionId={selected?.sectionId ?? null}
+                selectedLessonId={selected?.lesson.id ?? null}
+                isCompleting={isCompleting}
+                onSelect={selectLesson}
+                onCompleteSection={completeSection}
+              />
+            </aside>
           </div>
-        </div>
       )}
     </div>
   );

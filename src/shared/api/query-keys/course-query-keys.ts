@@ -32,6 +32,8 @@ export const courseQueryKeys = {
   courseDetails: () => [...courseRootKey, 'courses', 'detail'] as const,
   courseDetail: (courseId: number) =>
     [...courseRootKey, 'courses', 'detail', courseId] as const,
+  courseDetailForViewer: (courseId: number, viewerId: string | null) =>
+    [...courseQueryKeys.courseDetail(courseId), viewerId] as const,
   instructorCourseDetail: (courseId: number) =>
     [...courseRootKey, 'courses', 'instructor-detail', courseId] as const,
   courseReadiness: (courseId: number) =>
@@ -116,14 +118,18 @@ export const courseQueryKeys = {
   examDetails: () => [...courseRootKey, 'exams', 'detail'] as const,
   examDetail: (examId: number) =>
     [...courseRootKey, 'exams', 'detail', examId] as const,
+  examDetailForViewer: (examId: number, viewerId: string | null) =>
+    [...courseQueryKeys.examDetail(examId), viewerId] as const,
   instructorExamDetail: (examId: number) =>
     [...courseRootKey, 'exams', 'instructor-detail', examId] as const,
   examReadiness: (examId: number) =>
     [...courseRootKey, 'exams', 'readiness', examId] as const,
-  examPaper: (examId: number) =>
-    [...courseRootKey, 'exams', 'paper', examId] as const,
+  examPaper: (examId: number, viewerId: string | null = null, attemptId?: number | null) =>
+    [...courseRootKey, 'exams', 'paper', examId, viewerId, attemptId ?? null] as const,
 
   examAttempts: () => [...courseRootKey, 'exam-attempts'] as const,
+  examAttemptCount: (examId: number, userId: string | null = null) =>
+    [...courseRootKey, 'exam-attempts', 'count', examId, userId] as const,
   examAttemptLists: () =>
     [...courseRootKey, 'exam-attempts', 'list'] as const,
   examAttemptList: (

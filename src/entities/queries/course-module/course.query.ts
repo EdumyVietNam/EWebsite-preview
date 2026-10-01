@@ -41,9 +41,9 @@ export const courseQueryOptions = {
       queryFn: ({ signal }) => courseApi.ownCoursesPagination(request, { signal }),
     })
   },
-  getById: (id: number) =>
+  getById: (id: number, viewerId: string | null = null) =>
     queryOptions({
-      queryKey: courseQueryKeys.courseDetail(id),
+      queryKey: courseQueryKeys.courseDetailForViewer(id, viewerId),
       queryFn: ({ signal }) => courseApi.getById(id, { signal }),
       enabled: id > 0,
     }),

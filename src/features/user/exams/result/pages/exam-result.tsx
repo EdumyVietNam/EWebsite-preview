@@ -7,6 +7,7 @@ import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
 import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import { courseQueryKeys } from "@/shared/api/query-keys/course-query-keys";
+import { useAuthStore } from "@/shared/stores/auth";
 import { ResultHero } from "../_components/result-hero";
 import { ResultPalette } from "../_components/result-palette";
 import {
@@ -21,6 +22,7 @@ const ExamResultPage = () => {
   });
   const { buildPath, navigate } = useLocaleRouter();
   const queryClient = useQueryClient();
+  const currentUserId = useAuthStore((state) => state.currentUser?.id ?? null);
   const location = useLocation();
   const incomingPaperOptions =
     (location.state as ResultLocationState | null)?.paperOptions ?? null;
@@ -87,7 +89,7 @@ const ExamResultPage = () => {
         view={view}
         onRetake={() => {
           void queryClient.removeQueries({
-            queryKey: courseQueryKeys.examPaper(examId),
+            queryKey: courseQueryKeys.examPaper(examId, currentUserId),
           });
           navigate(buildPath(`/exams/${examId}/take`));
         }}
