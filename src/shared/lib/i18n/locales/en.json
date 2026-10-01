@@ -2241,7 +2241,6 @@
       "skippedCount": "Skipped",
       "retake": "Retake",
       "viewDetail": "View details",
-      "backToDetail": "Back to exam details",
       "backToList": "Back to exam list",
       "overviewTitle": "Answer overview",
       "legendCorrect": "Correct",
@@ -2539,13 +2538,12 @@
         "invalidId": "Invalid course.",
         "backToList": "Back to course list",
         "unknownInstructor": "Edumy instructor",
-        "lastUpdated": "Updated {{date}}",
-        "continueLesson": "Continue: {{title}}",
-        "lifetimeAccess": "Full lifetime access",
         "ratingValue": "{{value}} ({{count}} reviews)",
         "durationValue": "{{value}} minutes",
         "curriculum": "Course content",
-        "learnNow": "Start learning"
+        "learnNow": "Start learning",
+        "lastUpdated": "Last updated {{date}}",
+        "lifetimeAccess": "Lifetime access"
       },
       "learn": {
         "loading": "Loading learning content",
@@ -2596,7 +2594,6 @@
         "loginToComment": "Sign in to join the discussion.",
         "login": "Sign in",
         "placeholder": "Write your comment...",
-        "rating": "Your rating (optional)",
         "replyPlaceholder": "Write a reply...",
         "submit": "Post comment",
         "reply": "Reply",

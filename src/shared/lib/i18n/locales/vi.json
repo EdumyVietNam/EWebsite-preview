@@ -2238,7 +2238,6 @@
       "skippedCount": "Bỏ trống",
       "retake": "Làm lại",
       "viewDetail": "Xem chi tiết",
-      "backToDetail": "Về chi tiết đề thi",
       "backToList": "Về danh sách đề thi",
       "overviewTitle": "Tổng quan đáp án",
       "legendCorrect": "Đúng",
@@ -2536,13 +2535,12 @@
         "invalidId": "Khóa học không hợp lệ.",
         "backToList": "Về danh sách khóa học",
         "unknownInstructor": "Giảng viên Edumy",
-        "lastUpdated": "Cập nhật {{date}}",
-        "continueLesson": "Học tiếp: {{title}}",
-        "lifetimeAccess": "Truy cập trọn đời",
         "ratingValue": "{{value}} ({{count}} đánh giá)",
         "durationValue": "{{value}} phút",
         "curriculum": "Nội dung khóa học",
-        "learnNow": "Vào học ngay"
+        "learnNow": "Vào học ngay",
+        "lastUpdated": "Cập nhật lần cuối {{date}}",
+        "lifetimeAccess": "Truy cập trọn đời"
       },
       "learn": {
         "loading": "Đang tải nội dung học",
@@ -2593,7 +2591,6 @@
         "loginToComment": "Đăng nhập để tham gia bình luận.",
         "login": "Đăng nhập",
         "placeholder": "Viết bình luận của bạn...",
-        "rating": "Đánh giá của bạn (tùy chọn)",
         "replyPlaceholder": "Viết trả lời...",
         "submit": "Gửi bình luận",
         "reply": "Trả lời",

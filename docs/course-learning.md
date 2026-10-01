@@ -18,10 +18,9 @@
   The lesson area starts at 78% of the viewport height and stays within a
   centered 102rem learning layout. Its white wrapper never scrolls: videos
   and Markdown expand with the page, while PDFs scroll in the browser viewer.
-- A learner can mark a Published/Active section complete. The backend stores
-  each completion for that enrollment, returns `completedSectionIds`, and
-  recalculates progress from published lessons. Old enrollment percentages are
-  kept as a floor; old section completions are not guessed.
+- A learner can mark a Published/Active section complete. The progress response
+  reports completed section and lesson counts and the overall percentage; it
+  does not include individual completed section IDs.
 
 The lesson API checks enrollment or course management permission. Existing
 public storage URLs remain accessible to someone who already has the URL;

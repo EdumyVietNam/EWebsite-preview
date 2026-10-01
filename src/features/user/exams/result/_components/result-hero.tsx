@@ -21,14 +21,14 @@ interface ResultHeroProps {
   view: ExamResultView;
   onRetake: () => void;
   onViewDetail: (() => void) | null;
-  onBackToDetail: () => void;
+  onBackToList: () => void;
 }
 
 export const ResultHero: FC<ResultHeroProps> = ({
   view,
   onRetake,
   onViewDetail,
-  onBackToDetail,
+  onBackToList,
 }) => {
   const { t } = useTranslationCustom({
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.examResult,
@@ -175,8 +175,8 @@ export const ResultHero: FC<ResultHeroProps> = ({
             {t("viewDetail")}
           </Button>
         )}
-        <Button appearance="outline" onClick={onBackToDetail}>
-          {t("backToDetail")}
+        <Button appearance="outline" onClick={onBackToList}>
+          {t("backToList")}
         </Button>
       </div>
     </section>

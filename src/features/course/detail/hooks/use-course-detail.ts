@@ -93,63 +93,18 @@ export const useCourseDetail = () => {
     if (sectionId !== undefined) params.set("sectionId", String(sectionId));
     if (lessonId !== undefined) params.set("lessonId", String(lessonId));
     const query = params.toString();
-    navigate(
-      buildPath(`/courses/${validId}/learn${query ? `?${query}` : ""}`),
-    );
+    navigate(`${buildPath(`/courses/${validId}/learn`)}${query ? `?${query}` : ""}`);
   };
 
   const progress = progressQuery.data ?? null;
-  const nextLesson = useMemo(() => {
-    const course = courseQuery.data;
-    if (!course) return null;
-    const done = new Set(progress?.completedSectionIds ?? []);
-    const ordered = [...(course.sections ?? [])].sort(
-      (left, right) => left.order - right.order,
-    );
-    for (const section of ordered) {
-      if (done.has(section.id)) continue;
-      const lessons = [...(section.lessons ?? [])].sort(
-        (left, right) => left.order - right.order,
-      );
-      if (lessons.length === 0) continue;
-      return {
-        sectionId: section.id,
-        lessonId: lessons[0].id,
-        title: lessons[0].title,
-      };
-    }
-    const first = ordered
-      .flatMap((section) =>
-        [...(section.lessons ?? [])].map((lesson) => ({
-          sectionId: section.id,
-          lessonId: lesson.id,
-          title: lesson.title,
-          order: section.order * 100000 + lesson.order,
-        })),
-      )
-      .sort((left, right) => left.order - right.order)[0];
-    return first
-      ? { sectionId: first.sectionId, lessonId: first.lessonId, title: first.title }
-      : null;
-  }, [courseQuery.data, progress]);
-
   const catalogNames = useMemo(() => {
     const course = courseQuery.data;
-    const findName = (
-      items: ReadonlyArray<{ id: number; name: string }> | undefined,
-      id: number | null,
-    ) =>
-      id === null
-        ? null
-        : (items?.find((item) => item.id === id)?.name ?? null);
+    const findName = (items: ReadonlyArray<{ id: number; name: string }> | undefined, id: number | null) =>
+      id === null ? null : (items?.find((item) => item.id === id)?.name ?? null);
     return {
-      courseTypeName: course
-        ? findName(courseTypesQuery.data, course.courseTypeId)
-        : null,
+      courseTypeName: course ? findName(courseTypesQuery.data, course.courseTypeId) : null,
       tagName: course ? findName(tagsQuery.data, course.tagId) : null,
-      subjectCategoryName: course
-        ? findName(subjectCategoriesQuery.data, course.subjectCategoryId)
-        : null,
+      subjectCategoryName: course ? findName(subjectCategoriesQuery.data, course.subjectCategoryId) : null,
     };
   }, [courseQuery.data, courseTypesQuery.data, tagsQuery.data, subjectCategoriesQuery.data]);
 
@@ -164,19 +119,17 @@ export const useCourseDetail = () => {
     // Chủ khóa (creator) được vào học thẳng dù không có bản ghi progress.
     isOwned:
       courseQuery.data?.enrolledAt != null ||
+      progressQuery.data != null ||
       (courseQuery.data != null &&
         currentUserId !== null &&
         courseQuery.data.creatorId === currentUserId),
     isOwnershipLoading: courseQuery.isPending,
     progress,
-    nextLesson,
     adding,
     buying,
     addToCart,
     buyNow,
     goToLearn,
-    courseTypeName: catalogNames.courseTypeName,
-    tagName: catalogNames.tagName,
-    subjectCategoryName: catalogNames.subjectCategoryName,
+    ...catalogNames,
   };
 };

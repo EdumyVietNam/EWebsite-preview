@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Empty, Rate, Skeleton } from "antd";
+import { Empty, Skeleton } from "antd";
 import { Controller, useForm } from "react-hook-form";
 import { z } from "zod";
 import type { CourseCommentResponse } from "@/entities/viewmodels/course-comment-response";
@@ -17,6 +17,7 @@ import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import {
   ChatDotsIcon,
   EditPencil01Icon,
+  StarIcon,
   TrashEmptyIcon,
   User01Icon,
 } from "@/shared/icons";
@@ -26,7 +27,7 @@ import {
   courseCommentsPageSize,
   useCourseComments,
   type UseCourseCommentsReturn,
-} from "../../hooks/use-course-comments";
+} from "../hooks/use-course-comments";
 import styles from "./course-comments.module.scss";
 
 interface CourseCommentsProps {
@@ -190,12 +191,8 @@ const CommentNode = ({ comment, store }: CommentNodeProps) => {
         </span>
         {comment.rating !== null && (
           <span className={styles.rating}>
-            <Rate
-              aria-label={t("comments.rating")}
-              disabled
-              value={comment.rating}
-            />
-            <span>{formatNumber(comment.rating, language)}</span>
+            <StarIcon aria-hidden focusable={false} />
+            {formatNumber(comment.rating, language)}
           </span>
         )}
       </div>
@@ -375,27 +372,6 @@ export const CourseComments = ({ courseId }: CourseCommentsProps) => {
               {errors.content.message}
             </p>
           )}
-          <Controller
-            control={control}
-            name="rating"
-            render={({ field }) => (
-              <div className={styles.ratingRow}>
-                <span id="course-comment-rating-label">
-                  {t("comments.rating")}
-                </span>
-                <Rate
-                  allowClear
-                  aria-labelledby="course-comment-rating-label"
-                  count={5}
-                  disabled={store.isCreating}
-                  value={field.value ?? 0}
-                  onChange={(value) =>
-                    field.onChange(value === 0 ? null : value)
-                  }
-                />
-              </div>
-            )}
-          />
           <div className={styles.formActions}>
             <Button
               appearance="primary"

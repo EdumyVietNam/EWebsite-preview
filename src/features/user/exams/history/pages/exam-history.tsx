@@ -127,6 +127,7 @@ const ExamHistoryPage = () => {
             current={page}
             onChange={setPage}
             pageSize={pageSize}
+            showTotal={() => null}
             total={total}
           />
         </>

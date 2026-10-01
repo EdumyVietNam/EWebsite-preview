@@ -2,7 +2,9 @@ import { useEffect } from "react";
 import { Pagination as AntPagination, type PaginationProps } from "antd";
 import { PAGINATION_CONFIG } from "@/shared/constants/pagination";
 import { SP_CONSTANT } from "@/shared/constants/localize";
+import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
 import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
+import { formatNumber } from "@/shared/lib/i18n/formatters";
 import styles from "./app-pagination.module.scss";
 
 export interface AppPaginationProps extends PaginationProps {
@@ -30,6 +32,7 @@ export const AppPagination = ({
   total = 0,
   ...props
 }: AppPaginationProps) => {
+  const { language } = useLocaleRouter();
   const { t } = useTranslationCustom({
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.common,
   });
@@ -69,7 +72,12 @@ export const AppPagination = ({
         pageSizeOptions={pageSizeOptions}
         responsive={responsive}
         showSizeChanger={showSizeChanger}
-        showTotal={showTotal}
+        showTotal={showTotal ?? ((count, [from, to]) =>
+          t("components.pagination.total", {
+            from: formatNumber(from, language),
+            to: formatNumber(to, language),
+            total: formatNumber(count, language),
+          }))}
         total={total}
       />
     </nav>

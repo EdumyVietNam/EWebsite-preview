@@ -21,7 +21,7 @@ import {
   formatNumber,
 } from "@/shared/lib/i18n/formatters";
 import { LessonType } from "@/shared/constants";
-import { CourseComments } from "../../_components/course-comments/course-comments";
+import { CourseComments } from "../_components/course-comments";
 import { useCourseDetail } from "../hooks/use-course-detail";
 import styles from "./course-detail.module.scss";
 
@@ -49,7 +49,6 @@ const CourseDetailPage = () => {
     isOwned,
     isOwnershipLoading,
     progress,
-    nextLesson,
     adding,
     buying,
     addToCart,
@@ -221,11 +220,6 @@ const CourseDetailPage = () => {
                                   ) : (
                                     <span>{lesson.title}</span>
                                   )}
-                                  {lesson.description && (
-                                    <small className={styles.lessonDescription}>
-                                      {lesson.description}
-                                    </small>
-                                  )}
                                 </span>
                                 {lesson.duration !== null && lesson.duration > 0 && (
                                   <small>
@@ -298,14 +292,6 @@ const CourseDetailPage = () => {
                     <BookOpenIcon aria-hidden focusable={false} />
                     {t("detail.learnNow")}
                   </Button>
-                  {nextLesson !== null &&
-                    (progress === null || progress.progress < 100) && (
-                      <Button
-                        onClick={() => goToLearn(nextLesson.sectionId, nextLesson.lessonId)}
-                      >
-                        {t("detail.continueLesson", { title: nextLesson.title })}
-                      </Button>
-                    )}
                 </>
               ) : isOwnershipLoading ? (
                 <Button appearance="primary" disabled loading>

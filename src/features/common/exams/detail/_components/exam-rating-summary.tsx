@@ -42,7 +42,7 @@ export const ExamRatingSummary: FC<ExamRatingSummaryProps> = ({ exam }) => {
       ) : (
         <div className={styles.ratingSummary}>
           <div className={styles.ratingBig}>
-            <strong className={styles.ratingScore}>
+            <strong>
               {exam.averageRating === null
                 ? "—"
                 : formatNumber(exam.averageRating, language, {
@@ -54,7 +54,6 @@ export const ExamRatingSummary: FC<ExamRatingSummaryProps> = ({ exam }) => {
                 disabled
                 allowHalf
                 value={exam.averageRating}
-                className={styles.ratingStars}
                 aria-label={t("ratingAverage", {
                   value: formatNumber(exam.averageRating, language, {
                     maximumFractionDigits: 1,
@@ -62,7 +61,7 @@ export const ExamRatingSummary: FC<ExamRatingSummaryProps> = ({ exam }) => {
                 })}
               />
             )}
-            <span className={styles.ratingCount}>
+            <span>
               {t("ratingCount", {
                 count: formatNumber(total, language),
               })}
