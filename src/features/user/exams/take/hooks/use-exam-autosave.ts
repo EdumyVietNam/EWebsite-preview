@@ -52,6 +52,9 @@ export const useExamAutosave = ({
     // Skip the initial empty state; nothing to persist yet.
     if (savedRef.current === "" && snapshot === '{"answers":[]}') return;
     const timerId = window.setTimeout(() => {
+      // Re-check at fire time: a submit may have started during the debounce
+      // window, and PUT answers must not race the final POST SubmitExam.
+      if (submittedRef.current) return;
       savedRef.current = snapshot;
       saveMutation.mutate(
         {

@@ -11,6 +11,7 @@ import {
   ListChecklistIcon,
   ShieldCheckIcon,
   ShoppingCart01Icon,
+  User01Icon,
 } from "@/shared/icons";
 import { formatCurrency, formatNumber } from "@/shared/lib/i18n/formatters";
 import styles from "./exam-card.module.scss";
@@ -26,6 +27,21 @@ interface ExamCardProps {
 const gradientVariant = (exam: ExamResponse) => {
   const seed = exam.examCategoryId ?? exam.id;
   return (Math.abs(seed) % 6) + 1;
+};
+
+const getInitials = (name: string) => {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+};
+
+const getAvatarVariant = (name: string) => {
+  let hash = 0;
+  for (let i = 0; i < name.length; i += 1) {
+    hash = (hash * 31 + name.charCodeAt(i)) % 997;
+  }
+  return (hash % 4) + 1;
 };
 
 export const ExamCard: FC<ExamCardProps> = ({
@@ -53,6 +69,18 @@ export const ExamCard: FC<ExamCardProps> = ({
   const discount = hasPromotion
     ? Math.round((1 - effectivePrice / exam.price) * 100)
     : 0;
+  // Chỉ dùng field thật từ BE: instructorName/instructorAvatarUrl trong ExamVM.
+  // Không hardcode tên hay URL ảnh mẫu. Null => fallback trung thực bên dưới.
+  const rawInstructor = exam.instructorName ?? null;
+  const instructor =
+    rawInstructor !== null &&
+    rawInstructor !== undefined &&
+    rawInstructor.trim() !== ""
+      ? rawInstructor.trim()
+      : null;
+  const instructorAvatar = exam.instructorAvatarUrl ?? null;
+  const displayInstructor = instructor ?? t("card.unknownInstructor");
+  const avatarVariant = getAvatarVariant(displayInstructor);
 
   const handleCardClick = (event: ReactMouseEvent<HTMLElement>) => {
     if ((event.target as HTMLElement).closest("button,a")) return;
@@ -167,6 +195,31 @@ export const ExamCard: FC<ExamCardProps> = ({
                   })}
             </span>
           </p>
+
+          <div className={styles.instructorRow}>
+            <span
+              className={`${styles.avatar} ${styles[`av${avatarVariant}`]}`}
+            >
+              {instructorAvatar ? (
+                <img
+                  alt={displayInstructor}
+                  loading="lazy"
+                  onError={(event) => {
+                    event.currentTarget.hidden = true;
+                  }}
+                  src={instructorAvatar}
+                />
+              ) : instructor ? (
+                getInitials(instructor)
+              ) : (
+                <User01Icon aria-hidden focusable={false} />
+              )}
+            </span>
+            <span className={styles.instructorName}>{displayInstructor}</span>
+            <span className={styles.instructorRole}>
+              {t("card.instructorRole")}
+            </span>
+          </div>
 
           <div className={styles.footer}>
             {isStandalone ? (
