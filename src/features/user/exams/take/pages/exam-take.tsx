@@ -35,6 +35,11 @@ interface ExamTakeRunnerProps {
   onSubmitted: () => void;
 }
 
+// Cross-mount guard for the expiry autosubmit: StrictMode double-mounts the
+// runner in dev, and both mounts can observe isExpired on first paint.
+// submittedRef is per-mount, so this module-level set dedups by attempt.
+const autoSubmittedAttemptIds = new Set<number>();
+
 const ExamTakeRunner: FC<ExamTakeRunnerProps> = ({
   examId,
   attemptId,
@@ -98,6 +103,13 @@ const ExamTakeRunner: FC<ExamTakeRunnerProps> = ({
     }
     abandonedRef.current = true;
     setConfirmingExit(false);
+    // A submit is in flight (or already sent): it owns the outcome. Skip the
+    // draft beacon so PUT answers cannot race the final POST SubmitExam
+    // (unique AttemptAnswers per question).
+    if (submittedRef.current || submitting) {
+      navigate(buildPath(`/exams/${examId}`), { replace: true });
+      return;
+    }
     // Keep the attempt for resume: persist the latest draft, then leave.
     // Drop this paper cache so re-entry refetches through CreatePaper
     // (Start spawns new, Continue resumes by attemptId).
@@ -143,6 +155,18 @@ const ExamTakeRunner: FC<ExamTakeRunnerProps> = ({
           });
         },
         onError: (error) => {
+          // 409 = loser of a concurrent submit race (timer autosubmit vs manual
+          // submit vs history settle): the winner already committed, so show
+          // the settled result instead of an error loop. Keep submittedRef so
+          // no further submit can fire. The result page refetches by attemptId.
+          if (getApiError(error).status === 409) {
+            onSubmitted();
+            toast.success(t("alreadySubmitted"));
+            navigate(buildPath(`/exams/${examId}/attempts/${attemptId}`), {
+              replace: true,
+            });
+            return;
+          }
           submittedRef.current = false;
           setConfirming(false);
           toast.error(getApiError(error).message || t("submitError"));
@@ -152,12 +176,13 @@ const ExamTakeRunner: FC<ExamTakeRunnerProps> = ({
   };
 
   useEffect(() => {
-    if (timer.isExpired && !submittedRef.current) {
-      toast.success(t("autoSubmitted"));
-      doSubmit();
-    }
+    if (!timer.isExpired || submittedRef.current) return;
+    if (autoSubmittedAttemptIds.has(attemptId)) return;
+    autoSubmittedAttemptIds.add(attemptId);
+    toast.success(t("autoSubmitted"));
+    doSubmit();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [timer.isExpired]);
+  }, [timer.isExpired, attemptId]);
 
 
 

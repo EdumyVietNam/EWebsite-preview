@@ -230,7 +230,7 @@ File: `src/entities/apis/course-module/exam.api.ts`
 | `instructorPagination` | `POST /api/v2/Exam/InstuctorPagination` | Giữ nguyên lỗi chính tả `Instuctor` của BE |
 | `ownExamsPagination` | `POST /api/v2/Exam/OwnExamsPagination` | Đề thi chưa xóa có ghi danh Active của user hiện tại; yêu cầu đăng nhập, không yêu cầu role Instructor |
 | `createPaper` | `POST /api/v2/Exam/CreatePaper/:examId` body `{ isNew?, attemptId? }` | Yêu cầu đăng nhập + ghi danh Active (standalone → `ExamEnrollments`, gắn course/lesson → `Enrollments` theo `CourseId`); Admin/tác giả qua. Chưa mua → `403 exam_not_enrolled/course_not_enrolled`. `isNew` null/true (Bắt đầu, FE cũ không body cũng vào nhánh này) → luôn tạo attempt mới, giữ open cũ để resume sau; `isNew: false + attemptId` (Tiếp tục từ lịch sử) → resume đúng attempt kèm nháp (`selectedOptionId`), hết hạn → server tự nộp theo nháp rồi trả `410 exam_attempt_expired`, sai chủ → `403`, đã nộp → `400`, không thấy → `404`. `1 req/60s/user/exam` → `429`. `duration <= 0` → `400` |
-| `submit` | `POST /api/v2/Exam/SubmitExam/:attemptId` | Yêu cầu đăng nhập + cùng gate ghi danh như `createPaper` + check `attempt.UserId`; chưa mua/sai chủ → `403` |
+| `submit` | `POST /api/v2/Exam/SubmitExam/:attemptId` | Yêu cầu đăng nhập + cùng gate ghi danh như `createPaper` + check `attempt.UserId`; chưa mua/sai chủ → `403`. Single-choice: DB unique 1 dòng/`(AttemptId,QuestionId)`, body quá 1 option/câu → `400`; đã nộp → `409 exam_attempt_already_submitted` (kể cả request thua race autosubmit: timer/manual/history-settle cùng lúc, bên thua nhận `409` rồi FE mở trang kết quả, không còn `500` `23505`) |
 | `delete` | `DELETE /api/v2/Exam/:id` | Command |
 | `update` | `PUT /api/v2/Exam/:id` | Command |
 | `changeStatus` | `PUT /api/v2/Exam/ChangeStatus` | Command |
@@ -241,6 +241,11 @@ File: `src/entities/apis/course-module/exam.api.ts`
 Companion: `examQueryOptions`, `examMutationOptions`.
 `ExamVM` enrich `averageRating: number|null`, `totalReviews: number` và
 `ratingDistribution: {stars1..stars5}` trong `Pagination`, `GetActive` và `getById`.
+`ExamVM` enrich `instructorName: string|null`, `instructorAvatarUrl: string|null`
+(join `CreatorId` → user, đúng pattern `CourseVM`) trên mọi endpoint trả `ExamVM`
+(`Pagination`, `GetActive`, `getById`, `Instructor`, `Review`, `*Pagination`,
+create/approve/archive); exam card render hàng instructor như course card,
+null → fallback tên chung + avatar initials.
 Trang detail FE đọc trực tiếp theo ID và nhận `enrolledAt` khi đã ghi danh.
 Trang detail FE hiển thị khối Đánh giá (điểm TB + bars 1–5) và form `Rate`
 chỉ khi đã enroll; từng bình luận hiện sao của người viết khi có.

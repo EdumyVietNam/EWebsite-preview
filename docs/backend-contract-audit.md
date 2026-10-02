@@ -123,6 +123,14 @@ authoritative.
   returns `403`, missing attempt returns `404`. Rate limit is `1 req/60s` per
   user per exam (`429`). There is no cleanup worker and no `ExpiresAt` snapshot;
   expiry is computed from the current exam `DurationMinutes`.
+- `Exam/SubmitExam` is single-choice: at most one distinct option per question
+  (DB unique on `(AttemptId, QuestionId)`), more in one body returns `400
+  invalid_request`. An already-submitted attempt returns `409
+  exam_attempt_already_submitted`, including the loser of a concurrent submit
+  race (expiry autosubmit vs manual submit vs history settle); concurrent expiry
+  settle on `CreatePaper`-continue still answers `410`, and on
+  `ExamAttempt/Pagination` is best-effort (a lost race only logs, the read
+  still succeeds).
 - `ExamAttempt/Pagination` requires authentication and defaults to
   `currentUserId`; querying another `userId` returns `403 access_denied`
   (Admin or the instructor owning the exam may view all). When filtered by
