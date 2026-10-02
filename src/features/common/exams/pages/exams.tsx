@@ -234,7 +234,7 @@ const ExamsPage = () => {
             aria-label={t("loading")}
             className={styles.grid}
           >
-            {Array.from({ length: 6 }, (_, index) => (
+            {Array.from({ length: PAGE_SIZE }, (_, index) => (
               <div className={styles.skeletonCard} key={index}>
                 <Skeleton.Image active className={styles.skeletonImage} />
                 <div className={styles.skeletonBody}>

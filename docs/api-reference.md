@@ -241,6 +241,11 @@ File: `src/entities/apis/course-module/exam.api.ts`
 Companion: `examQueryOptions`, `examMutationOptions`.
 `ExamVM` enrich `averageRating: number|null`, `totalReviews: number` và
 `ratingDistribution: {stars1..stars5}` trong `Pagination`, `GetActive` và `getById`.
+`ExamVM` enrich `instructorName: string|null`, `instructorAvatarUrl: string|null`
+(join `CreatorId` → user, đúng pattern `CourseVM`) trên mọi endpoint trả `ExamVM`
+(`Pagination`, `GetActive`, `getById`, `Instructor`, `Review`, `*Pagination`,
+create/approve/archive); exam card render hàng instructor như course card,
+null → fallback tên chung + avatar initials.
 Trang detail FE đọc trực tiếp theo ID và nhận `enrolledAt` khi đã ghi danh.
 Trang detail FE hiển thị khối Đánh giá (điểm TB + bars 1–5) và form `Rate`
 chỉ khi đã enroll; từng bình luận hiện sao của người viết khi có.

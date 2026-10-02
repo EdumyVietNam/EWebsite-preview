@@ -2086,7 +2086,9 @@
         "buying": "Đang xử lý...",
         "addToCart": "Thêm vào giỏ hàng",
         "addToCartWithTitle": "Thêm {{title}} vào giỏ hàng",
-        "buyNowWithTitle": "Mua ngay {{title}}"
+        "buyNowWithTitle": "Mua ngay {{title}}",
+        "instructorRole": "Giảng viên",
+        "unknownInstructor": "Giảng viên Edumy"
       },
       "clearSearch": "Xóa tìm kiếm",
       "pagination": "Phân trang đề thi"

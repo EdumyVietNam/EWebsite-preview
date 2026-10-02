@@ -2089,7 +2089,9 @@
         "buying": "Processing...",
         "addToCart": "Add to cart",
         "addToCartWithTitle": "Add {{title}} to cart",
-        "buyNowWithTitle": "Buy {{title}} now"
+        "buyNowWithTitle": "Buy {{title}} now",
+        "instructorRole": "Instructor",
+        "unknownInstructor": "Edumy instructor"
       },
       "clearSearch": "Clear search",
       "pagination": "Exam pages"

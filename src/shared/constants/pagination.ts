@@ -3,7 +3,7 @@ export const PAGINATION_CONFIG = {
   pageSize: {
     compactCollection: 6,
     default: 10,
-    examGrid: 9,
+    examGrid: 12,
     courseGrid: 12,
     messages: 30,
   },

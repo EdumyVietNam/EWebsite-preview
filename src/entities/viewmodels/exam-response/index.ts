@@ -32,6 +32,8 @@ export interface ExamResponse {
   averageRating: number | null
   totalReviews: number
   ratingDistribution: ExamRatingDistributionResponse
+  instructorName: string | null
+  instructorAvatarUrl: string | null
   type: ExamType
   examCategoryId: number | null
   examCategoryName: string | null
