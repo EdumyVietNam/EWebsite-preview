@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.20.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.19.0...v1.20.0) (2026-10-02)
+
+
+### Features
+
+* **exams:** show instructor on exam card and use 4-col 12-per-page grid ([9ab4d89](https://github.com/EdumyVietNam/EWebsite/commit/9ab4d89359932536a6f7c7613c92fa777e60dc93))
+
+
+### Bug Fixes
+
+* **exams:** guard autosubmit double-submit and handle 409 already submitted ([2deca5a](https://github.com/EdumyVietNam/EWebsite/commit/2deca5ac868492e70a6ce7a588603ae2a30357a6))
+* **exams:** harmonize hover lift effect with course card ([3cd3be5](https://github.com/EdumyVietNam/EWebsite/commit/3cd3be543d3749488418e5c619916e4b829b5e51))
+
 ## [1.19.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.18.0...v1.19.0) (2026-10-01)
 
 
