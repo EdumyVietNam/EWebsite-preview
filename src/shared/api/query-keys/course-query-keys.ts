@@ -17,8 +17,16 @@ interface ExamCommentUserFilters {
 
 const courseRootKey = ['course'] as const
 
+interface GlobalSearchFilters {
+  keyword: string
+}
+
 export const courseQueryKeys = {
   all: courseRootKey,
+
+  globalSearches: () => [...courseRootKey, 'global-search', 'list'] as const,
+  globalSearch: (params: Readonly<GlobalSearchFilters>) =>
+    [...courseQueryKeys.globalSearches(), params] as const,
 
   courses: () => [...courseRootKey, 'courses'] as const,
   activeCourses: () => [...courseRootKey, 'courses', 'active'] as const,

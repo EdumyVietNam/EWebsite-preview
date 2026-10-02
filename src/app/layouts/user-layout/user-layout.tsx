@@ -1,15 +1,16 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Link, NavLink, Outlet, useMatches } from "react-router-dom";
+import { generatePath, Link, NavLink, Outlet, useLocation, useMatches } from "react-router-dom";
 import { Avatar, Dropdown, Grid, type MenuProps } from "antd";
 import { authApi } from "@/entities/apis/authen-module/auth.api";
 import { enrollmentQueryOptions } from "@/entities/queries/course-module/enrollment.query";
 import { AppBreadcrumb } from "@/shared/components/breadcrumb/app-breadcrumb";
 import { Button } from "@/shared/components/button/button";
 import { Drawer } from "@/shared/components/drawer/drawer";
-import { AppInput } from "@/shared/components/input/app-input";
 import { LanguageSwitcher } from "@/shared/components/language/change-language/ui/language-switcher";
 import { NotificationBell } from "@/widgets/notifications/notification-bell";
+import { GlobalSearch } from "@/widgets/global-search/global-search";
+import { GlobalSearchResultType, type GlobalSearchItemResponse } from "@/entities/viewmodels/global-search-response";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
 import { useLogout } from "@/shared/hooks/use-logout";
@@ -19,13 +20,13 @@ import {
   LogOutIcon,
   MailIcon,
   MenuAlt01Icon,
-  SearchMagnifyingGlassIcon,
   ShoppingCart01Icon,
   UserCircleIcon,
 } from "@/shared/icons";
 import { useAuthStore } from "@/shared/stores/auth";
 import type { AppRouteHandle } from "@/app/router/config/route-types";
 import { useRouteBreadcrumbs } from "@/app/router/config/route-navigation";
+import { getAppRouteById, getAppRoutePath } from "@/app/router/route-config";
 import styles from "./user-layout.module.scss";
 
 const getUserInitials = (name: string) =>
@@ -39,6 +40,7 @@ const getUserInitials = (name: string) =>
 
 export const UserLayout = () => {
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const location = useLocation();
   const breadcrumbs = useRouteBreadcrumbs();
   const matches = useMatches();
   const routeMetadata = matches
@@ -50,6 +52,12 @@ export const UserLayout = () => {
   const screens = Grid.useBreakpoint();
   const isDesktop = Boolean(screens.xl);
   const { buildPath } = useLocaleRouter();
+  const getSearchResultPath = (item: GlobalSearchItemResponse) => {
+    const routeId = item.type === GlobalSearchResultType.Course ? "course-detail" : "exam-detail";
+    const route = getAppRouteById(routeId);
+    if (!route) throw new Error(`Missing route: ${routeId}`);
+    return buildPath(generatePath(getAppRoutePath(route), { id: String(item.id) }));
+  };
   const { t } = useTranslationCustom({
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.layouts,
   });
@@ -147,15 +155,8 @@ export const UserLayout = () => {
           {renderNavigation()}
 
           <div className={styles.actions}>
-            <label className={styles.searchBox} title={t("public.comingSoon")}>
-              <SearchMagnifyingGlassIcon aria-hidden focusable={false} />
-              <AppInput
-                aria-label={t("public.search")}
-                disabled
-                placeholder={t("public.search")}
-                type="search"
-              />
-            </label>
+            <GlobalSearch key={location.key} getResultPath={getSearchResultPath}
+              onOpen={() => setDrawerOpen(false)} />
 
             <div className={styles.quickActions}>
               <Button
