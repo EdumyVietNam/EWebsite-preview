@@ -2173,6 +2173,7 @@
       "timeLeft": "Thời gian còn lại {{time}}",
       "timeUp": "Hết giờ",
       "autoSubmitted": "Hết giờ, hệ thống đã tự động nộp bài.",
+      "alreadySubmitted": "Bài thi đã được nộp, đang mở kết quả.",
       "questionOf": "Câu {{current}}/{{total}}",
       "averagePoint": "{{value}} điểm",
       "mark": "Đánh dấu",

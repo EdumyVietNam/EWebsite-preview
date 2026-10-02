@@ -2176,6 +2176,7 @@
       "timeLeft": "{{time}} left",
       "timeUp": "Time is up",
       "autoSubmitted": "Time is up. Your answers were submitted automatically.",
+      "alreadySubmitted": "Already submitted, opening your result.",
       "questionOf": "Question {{current}}/{{total}}",
       "averagePoint": "{{value}} points",
       "mark": "Mark",
