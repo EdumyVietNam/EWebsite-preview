@@ -1,0 +1,72 @@
+@use '@/app/styles/variables' as *;
+
+.root { position: relative; min-width: 0; flex: none; }
+.input { width: 100%; min-width: 0; border-radius: 0.625rem; }
+.input :global(.ant-input-prefix) svg { width: 1rem; height: 1rem; color: $color-text-tertiary; }
+.input input { min-width: 0; }
+.trigger { width: 2.625rem; height: 2.625rem; flex: none; }
+.trigger svg { width: 1.25rem; height: 1.25rem; }
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 0.625rem);
+  right: 0;
+  box-sizing: border-box;
+  width: min(26rem, calc(100vw - 2rem));
+  max-height: min(32rem, calc(100dvh - 6rem));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.5rem;
+  border: 1px solid $color-border-default;
+  border-radius: 0.875rem;
+  background: $color-surface-card;
+  box-shadow: 0 0.75rem 2rem rgba($color-neutral-900, 0.12);
+}
+
+.hint, .loading { padding: 1rem; margin: 0; color: $color-text-secondary; font-size: $font-size-body-small; }
+.loading > span { display: block; margin-bottom: 0.75rem; }
+.results { display: grid; padding: 0; margin: 0; gap: 0.25rem; list-style: none; }
+.results li { min-width: 0; }
+.item {
+  display: flex;
+  min-width: 0;
+  padding: 0.625rem;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 0.625rem;
+  color: $color-text-primary;
+  text-decoration: none;
+  &:hover { background: $color-primary-50; color: $color-primary-700; }
+  &:focus-visible { outline: 2px solid $color-border-focus; outline-offset: -2px; }
+}
+.thumbnail {
+  position: relative;
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: $color-primary-50;
+  color: $color-primary-600;
+  > svg { width: 1.5rem; height: 1.5rem; }
+  img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  img[hidden] { display: none; }
+}
+.examThumbnail { background: $color-neutral-100; color: $color-text-secondary; }
+.itemText { display: grid; min-width: 0; flex: 1; gap: 0.375rem; }
+.title { overflow: hidden; font-size: $font-size-body-small; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.typeLabel { display: flex; align-items: center; gap: 0.25rem; color: $color-text-tertiary; font-size: 0.75rem; }
+.typeLabel svg { width: 0.875rem; height: 0.875rem; flex: none; }
+.drawer :global(.ant-drawer-body) { min-width: 0; padding: 1rem; }
+.drawerContent { display: flex; width: 100%; min-width: 0; height: 100%; flex-direction: column; gap: 1rem; }
+.drawerResults { min-width: 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+
+@media (min-width: 1400px) {
+  .root { width: 16rem; flex: 0 1 16rem; }
+  .input { min-height: 2.625rem; background: $color-neutral-50; }
+}
+@media (max-width: 479px) {
+  .trigger { width: 2.25rem; height: 2.25rem; }
+}

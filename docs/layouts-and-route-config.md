@@ -112,6 +112,47 @@ luồng logout hiện có. Header và vùng content dùng chung gutter ngang; kh
 route bật `leftSide`/`rightSide`, ba vùng nội dung vẫn nằm trong gutter này.
 Route `/instructors` giới thiệu chương trình giảng viên cho khách/học viên;
 người có role `Instructor` được chuyển tới `/instructor-panel`.
+
+Header dùng `src/widgets/global-search/global-search.tsx` để tìm Course + Exam.
+Từ 1400px, input và dropdown nằm trong header; dưới 1400px, nút tìm kiếm mở
+Drawer phía trên (bao gồm khoảng laptop 1200–1399px). Drawer và danh sách có
+giới hạn viewport, cuộn dọc; tiêu đề dài có ellipsis.
+Widget debounce 350ms bằng effect/timer; keyword trim rỗng không request và
+không hiện dropdown desktop. Khi nhập keyword mới, kết quả cũ bị ẩn ngay;
+TanStack Query truyền AbortSignal để hủy request không còn observer.
+Các trạng thái gồm Initial, Typing, Loading (Skeleton), Results, Empty và
+Error (ApiErrorState compact với retry keyword hiện tại). Search không slice
+kết quả; backend bảo đảm tổng tối đa 10.
+`UserLayout` resolve route ID `course-detail`/`exam-detail` bằng
+`getAppRouteById`, `getAppRoutePath`, `generatePath` và
+`useLocaleRouter().buildPath()`, rồi truyền resolver xuống widget.
+Widget không import app/router. Chọn kết quả đóng search và reset input;
+navigation/đổi locale remount search bằng location key.
+
+Checklist kiểm tra thủ công sau `npm run dev` (repository chưa có browser/E2E
+test framework):
+
+1. Mở `/vi` và `/en`; focus/mở search khi rỗng hoặc nhập toàn whitespace.
+   Network không có request `/api/v2/Search`; desktop không hiện dropdown rỗng.
+2. Nhập nhanh nhiều ký tự; chỉ request keyword cuối sau khoảng 350ms. Dùng
+   network throttling để kiểm tra Typing, Skeleton Loading; đổi keyword phải
+   ẩn kết quả cũ, response cũ không được ghi đè keyword mới.
+3. Tìm Course, Exam và keyword khớp cả hai; kiểm tra title, thumbnail/icon dự
+   phòng, nhãn từng loại, tổng không vượt 10. Thử hoa/thường, tiếng Việt có/không
+   dấu, trim, whitespace, `C#`, `.NET` bằng dữ liệu backend thực tế.
+4. Tìm keyword không tồn tại để thấy Empty. Block riêng Search request trong
+   DevTools để thấy Error; bỏ block và Retry phải dùng keyword hiện tại.
+   Clear input trở về Initial ngay; cancellation không hiện lỗi.
+5. Click Course/Exam và kiểm tra URL đúng `/vi` hoặc `/en` cùng route detail,
+   search đóng/reset. Nếu hai loại cùng numeric ID, vẫn có hai item/link riêng.
+   Thử Tab, ArrowUp/ArrowDown, Enter và Escape.
+6. Kiểm tra 1920/1440/1400px (input/dropdown), 1366/1280/1200px (nút/Drawer),
+   1024/768px và 390/375/320px. Thử cả anonymous và signed-in với tên dài,
+   tiêu đề dài và 10 kết quả; Header không đổi chiều cao, overlay không bị che,
+   danh sách cuộn dọc, không xuất hiện thanh cuộn ngang. Trong DevTools,
+   `document.documentElement.scrollWidth <= document.documentElement.clientWidth`
+   phải đúng ở trạng thái mở/đóng search; đổi breakpoint khi search đang mở.
+
 `AdminLayout` và `InstructorLayout` dùng cùng kiểu shell: sidebar trên desktop,
 drawer trên mobile, vùng breadcrumb tùy chọn trong `main`, language switcher và footer. Admin sidebar có
 các nhóm quyền, 12 danh mục `CAT_` từ SystemManagementModule, khóa học, đề thi

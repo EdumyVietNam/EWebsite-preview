@@ -4,8 +4,10 @@
 
 Catalog này phản ánh API objects đã khai báo trong `src/entities/apis` sau lần
 audit bốn backend modules. Các controller nội bộ, webhook, test và controller đã
-comment toàn bộ không thuộc catalog ứng dụng. Tổng cộng: 39 controllers, 223
-endpoints được khai báo ở frontend.
+comment toàn bộ không thuộc catalog ứng dụng. Snapshot audit lịch sử ghi nhận
+39 controllers, 223 endpoints; bảng dưới là số liệu của snapshot, không phải
+thống kê mọi method hiện tại. Global Search được xác minh riêng trong mục
+`SearchController` bên dưới.
 
 | Module | Controllers | Methods | Base URL env |
 | --- | ---: | ---: | --- |
@@ -94,6 +96,24 @@ Companion: `userQueryOptions`, `userMutationOptions`. Không dùng response phâ
 trang trên production UI trước khi backend chuyển sang safe user DTO.
 
 ## Course Management module
+
+### SearchController — `searchApi`
+
+File: `src/entities/apis/course-module/search.api.ts`
+
+| Method | Endpoint | Ghi chú |
+| --- | --- | --- |
+| `search` | `GET /api/v2/Search?keyword=...` | Public Global Search Course + Exam; tối đa 10 kết quả tổng |
+
+Gateway route là `/course-module/api/v2/Search`. Request dùng Axios `params`
+và nhận `ApiCallOptions.signal`. Payload sau unwrap là
+`GlobalSearchResponse`: `{ id: number; type: 0 | 1; title: string; thumbnailUrl: string | null }[]`.
+`GlobalSearchResultType.Course = 0`, `Exam = 1`; không chuyển discriminator sang string.
+Backend sở hữu normalize, visibility, ordering và giới hạn tổng; frontend không chia quota/slice.
+
+Companion: `searchQueryOptions.search({ keyword })`, key từ
+`courseQueryKeys.globalSearch`. Keyword được trim; query rỗng disabled,
+`staleTime: 0`, `gcTime: 60_000`, lỗi dùng retry thủ công.
 
 ### CertificateController — `certificateApi`
 
