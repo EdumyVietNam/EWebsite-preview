@@ -33,6 +33,7 @@ export const SP_CONSTANT = {
     profileInformation: "pages.profileInformation",
     profileCourses: "pages.profileCourses",
     profileExams: "pages.profileExams",
+    profileCertificates: "pages.profileCertificates",
     profileInstructorApplication: "pages.profileInstructorApplication",
     profileDocuments: "pages.profileDocuments",
     adminCatalog: "pages.adminCatalog",

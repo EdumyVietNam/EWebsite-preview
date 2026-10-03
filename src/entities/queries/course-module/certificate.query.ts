@@ -6,6 +6,13 @@ import { courseQueryKeys } from '@/shared/api/query-keys/course-query-keys'
 import { invalidateKeys } from '@/entities/queries/shared'
 
 export const certificateQueryOptions = {
+  // User identity scopes the private cache only; it is never sent to the API.
+  getMyCourseCertificates: (sessionUserId: string) =>
+    queryOptions({
+      queryKey: courseQueryKeys.myCourseCertificates(sessionUserId),
+      queryFn: ({ signal }) => certificateApi.getMyCourseCertificates({ signal }),
+      enabled: Boolean(sessionUserId),
+    }),
   getMine: () =>
     queryOptions({
       queryKey: courseQueryKeys.myCertificates(),
@@ -26,6 +33,14 @@ export const certificateQueryOptions = {
 } as const
 
 export const certificateMutationOptions = {
+  getMyCourseCertificatePdf: () =>
+    mutationOptions({
+      mutationKey: courseMutationKeys.certificates.getMyCourseCertificatePdf(),
+      mutationFn: ({ id, signal }: { id: number; signal?: AbortSignal }) =>
+        certificateApi.getMyCourseCertificatePdf(id, { signal }),
+      gcTime: 0,
+      retry: false,
+    }),
   generate: (queryClient: QueryClient) =>
     mutationOptions({
       mutationKey: courseMutationKeys.certificates.generate(),
