@@ -33,7 +33,9 @@ owner of the shared database schema.
 
 ## API coverage
 
-The frontend declares 222 active application endpoints across 39 controllers:
+The historical audit snapshot records 222 active application endpoints across
+39 controllers. These baseline counts do not include later additions;
+the completed Global Search contract is recorded separately below.
 
 | Gateway module | Controllers | Endpoints |
 | --- | ---: | ---: |
@@ -64,6 +66,19 @@ a string or array. This decoding is only a UI gate; backend authorization remain
 authoritative.
 
 ## Confirmed backend drift
+
+### Global Search contract
+
+The completed `CourseManagementModule` Search controller (sibling repository,
+not the historical `BE/` audit snapshot) exposes public
+`GET /course-module/api/v2/Search?keyword=...`. The unwrapped payload is an array
+of `{ id: number; type: 0 | 1; title: string; thumbnailUrl: string | null }`.
+The backend returns at most 10 combined matches, with numeric Course = 0 and
+Exam = 1. Course and Exam IDs can coincide; frontend identity includes both type
+and ID. Both types require Active + Published; the completed backend follows
+the standalone Exam catalog (`CourseId` and `LessonId` null).
+Normalization and visibility remain backend responsibilities. Header search
+does not access private, owned, or admin listings.
 
 - Payment `PaymentOrderController.history` trả danh sách phân trang chỉ cho chủ đơn, với bản chụp sản phẩm từ thời điểm tạo đơn. Migration ở System Management khôi phục các liên kết sản phẩm cũ còn tồn tại; `itemsComplete: false` báo dữ liệu cũ có thể thiếu. API trạng thái theo mã cũng kiểm tra chủ đơn.
 
