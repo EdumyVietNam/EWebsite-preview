@@ -89,6 +89,37 @@ theo từng route khi cần.
 
 ## Các layout
 
+User Profile certificates: route ID `profile-certificates`, relative path
+`profile/certificates`, `AppLayout.User`, `requireAuth: true`, with localized
+`RouteTitleKey.ProfileCertificates`. Lazy page:
+`features/user/certificates/list/pages/certificates.tsx`. It reuses
+ProfileCollectionLayout/ProfileSidebar and remains in UserLayout's public header
+and footer. Existing RequireAuth/LoginRedirect preserves path/query/hash in
+returnUrl for anonymous deep links; no Public policy or new auth guard is used.
+
+Sidebar order is Exams → Certificates → Payment history. The certificate list
+has Skeleton/aria-busy, ProfileEmptyState and ApiErrorState/retry. Preview uses the
+shared Dialog; keyed PDF content unmounts on selection/close/account change,
+aborts its request and revokes Object URLs. Retry hides previous results, and
+late aborted responses never create a URL. Dialog stays mounted so its normal
+focus restoration/Escape behavior remains available.
+
+Responsive uses the existing Profile 900px layout switch, card stacking at
+700px and compact preview at 640px. Widths are fluid with min-width: 0 and
+overflow-wrap; iframe is 100% wide with viewport-relative height. Browser-native
+PDF rendering varies on mobile; iframe onLoad/onError cannot diagnose every
+failure inside a browser's PDF engine.
+
+Manual verification (both vi/en): 1440×900, 1366×768, 1024×768, 768×1024,
+390×844, 375×812 and 320×568. Check document horizontal overflow, long course
+titles/certificate numbers, touch actions, keyboard focus/Escape/return focus,
+and dialog scrolling. Test authenticated list/PDF, loading/empty/list error,
+404/500/retry, close during download, A→B with A finishing last, tab navigation,
+deep-link reload, anonymous returnUrl, expired token recovery and logout cleanup.
+Local Course base URL is configured with VITE_COURSE_API_BASE_URL; no credentials
+or fixture IDs belong in production code. The repository has no automated UI
+test framework; use existing build/lint plus local browser integration.
+
 | Giá trị                | Component            | Dùng cho            | Guard mặc định      |
 | ---------------------- | -------------------- | ------------------- | ------------------- |
 | `AppLayout.User`       | `UserLayout`         | Trang public/user   | Không               |

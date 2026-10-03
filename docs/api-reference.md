@@ -123,11 +123,30 @@ File: `src/entities/apis/course-module/certificate.api.ts`
 | --- | --- |
 | `generate` | `POST /api/v2/Certificate/Generate` |
 | `getMine` | `GET /api/v2/Certificate/MyCertificates` |
+| `getMyCourseCertificates` | `GET /api/v2/Certificate/MyCourseCertificates` |
+| `getMyCourseCertificatePdf` | `GET /api/v2/Certificate/MyCourseCertificates/:id/Pdf` |
 | `getById` | `GET /api/v2/Certificate/:id` |
 | `verify` | `GET /api/v2/Certificate/Verify/:number` |
 | `delete` | `DELETE /api/v2/Certificate/:id` |
 
 Companion: `certificateQueryOptions`, `certificateMutationOptions`.
+
+User Profile certificates use `getMyCourseCertificates(options?)`, returning the
+unwrapped `MyCourseCertificateResponse[]`: `id`, `courseId`, `courseTitle`,
+`thumbnailUrl: string | null`, `examId: number | null`, `certificateNumber`,
+`issuedAt: ISODateString`, `completedAt: ISODateString | null`. Empty is `[]`.
+Both new endpoints require JWT; neither accepts userId/courseId/storage URL.
+The private list query key includes session user identity for cache isolation,
+which is never sent to the backend. It inherits provider stale/retry defaults.
+
+PDF download uses the existing Course Axios client with `responseType: blob`
+and AbortSignal. Success is binary `application/pdf`, outside the JSON envelope,
+with `Cache-Control: private, no-store`. The download mutation has retry disabled
+and `gcTime: 0`; UI resets its observer and owns a short-lived Blob URL. Never
+iframe the authenticated endpoint or a public storage URL directly.
+404 means missing/ineligible/foreign certificate or unavailable file; 500/network
+uses compact ApiErrorState and explicit retry. No optimistic removal on PDF 404:
+the backend list deliberately does not check storage for each record.
 
 ### CourseCommentController — `courseCommentApi`
 

@@ -269,6 +269,7 @@
     "profileInformation": "Thông tin cá nhân",
     "profileCourses": "Khóa học của tôi",
     "profileExams": "Đề thi của tôi",
+    "profileCertificates": "Chứng chỉ của tôi",
     "profilePayments": "Lịch sử thanh toán",
     "profileInstructorApplication": "Trở thành giảng viên",
     "profileDocuments": "Hồ sơ minh chứng",
@@ -1574,6 +1575,7 @@
         "information": "Thông tin cá nhân",
         "courses": "Khóa học của tôi",
         "exams": "Đề thi của tôi",
+        "certificates": "Chứng chỉ của tôi",
         "payments": "Lịch sử thanh toán",
         "documents": "Hồ sơ minh chứng",
         "becomeInstructor": "Trở thành giảng viên"
@@ -1591,6 +1593,27 @@
       "enrolledOn": "Đăng ký ngày {{date}}",
       "progress": "Tiến độ {{value}}%",
       "examMeta": "{{date}} · {{minutes}} phút"
+    },
+    "profileCertificates": {
+      "title": "Chứng chỉ của tôi",
+      "description": "Xem các chứng chỉ bạn đã nhận khi hoàn thành khóa học.",
+      "certificateNumber": "Mã chứng chỉ",
+      "issuedAt": "Ngày cấp",
+      "completedAt": "Ngày hoàn thành",
+      "viewCertificate": "Xem chứng chỉ",
+      "viewCertificateFor": "Xem chứng chỉ khóa học {{course}}",
+      "loading": "Đang tải danh sách chứng chỉ",
+      "empty": "Bạn chưa có chứng chỉ khóa học nào.",
+      "error": "Không thể tải danh sách chứng chỉ.",
+      "pdf": {
+        "title": "Xem chứng chỉ",
+        "frameTitle": "Chứng chỉ khóa học {{course}}",
+        "loading": "Đang tải PDF chứng chỉ…",
+        "unavailable": "Chứng chỉ không khả dụng",
+        "unavailableDescription": "Chứng chỉ hoặc file PDF không còn khả dụng. Bạn có thể thử tải lại.",
+        "failed": "Không thể tải PDF chứng chỉ",
+        "failedDescription": "Vui lòng kiểm tra kết nối và thử lại."
+      }
     },
     "profilePayments": {
       "title": "Lịch sử thanh toán",

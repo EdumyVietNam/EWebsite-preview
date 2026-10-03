@@ -269,6 +269,7 @@
     "profileInformation": "Personal information",
     "profileCourses": "My courses",
     "profileExams": "My exams",
+    "profileCertificates": "My certificates",
     "profilePayments": "Payment history",
     "profileInstructorApplication": "Become an instructor",
     "profileDocuments": "Supporting documents",
@@ -1574,6 +1575,7 @@
         "information": "Personal information",
         "courses": "My courses",
         "exams": "My exams",
+        "certificates": "My certificates",
         "payments": "Payment history",
         "documents": "Instructor documents",
         "becomeInstructor": "Become an instructor"
@@ -1591,6 +1593,27 @@
       "enrolledOn": "Enrolled on {{date}}",
       "progress": "{{value}}% progress",
       "examMeta": "{{date}} · {{minutes}} min"
+    },
+    "profileCertificates": {
+      "title": "My certificates",
+      "description": "View the certificates you have earned for completing courses.",
+      "certificateNumber": "Certificate number",
+      "issuedAt": "Issued on",
+      "completedAt": "Completed on",
+      "viewCertificate": "View certificate",
+      "viewCertificateFor": "View certificate for {{course}}",
+      "loading": "Loading your certificates",
+      "empty": "You haven't received a course certificate yet.",
+      "error": "Could not load your certificates.",
+      "pdf": {
+        "title": "Certificate preview",
+        "frameTitle": "Certificate for {{course}}",
+        "loading": "Loading certificate PDF…",
+        "unavailable": "Certificate unavailable",
+        "unavailableDescription": "This certificate or its PDF is no longer available. You can try again.",
+        "failed": "Could not load certificate PDF",
+        "failedDescription": "Please check your connection and try again."
+      }
     },
     "profilePayments": {
       "title": "Payment history",

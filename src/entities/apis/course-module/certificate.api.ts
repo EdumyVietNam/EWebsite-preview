@@ -1,6 +1,7 @@
 import type { CertificateVerifyResponse } from "@/entities/dtos/certificate-verify-response";
 import type { GenerateCertificateRequest } from "@/entities/dtos/generate-certificate-request";
 import type { CertificateResponse } from "@/entities/viewmodels/certificate-response";
+import type { MyCourseCertificateResponse } from "@/entities/viewmodels/my-course-certificate-response";
 import { buildEndpoint } from "@/shared/api/endpoints";
 import { courseApiClient } from "@/shared/api/axios";
 import { createApiRequester } from "@/shared/api/request";
@@ -10,6 +11,19 @@ const courseRequest = createApiRequester(courseApiClient);
 const path = "/api/v2/Certificate";
 
 export const certificateApi = {
+  getMyCourseCertificates: (options?: ApiCallOptions) =>
+    courseRequest<MyCourseCertificateResponse[]>({
+      method: "GET",
+      url: `${path}/MyCourseCertificates`,
+      signal: options?.signal,
+    }),
+  getMyCourseCertificatePdf: (id: number, options?: ApiCallOptions) =>
+    courseRequest<Blob>({
+      method: "GET",
+      url: buildEndpoint(`${path}/MyCourseCertificates/:id/Pdf`, { id }),
+      responseType: "blob",
+      signal: options?.signal,
+    }),
   generate: (payload: GenerateCertificateRequest, options?: ApiCallOptions) =>
     courseRequest<CertificateResponse>({
       method: "POST",

@@ -121,6 +121,21 @@ export const ProfileSidebar = () => {
           </NavLink>
         </Tooltip>
         <Tooltip
+          title={t("sidebar.certificates")}
+          placement="top"
+          mouseEnterDelay={0.1}
+        >
+          <NavLink
+            className={({ isActive }) =>
+              isActive ? styles.activeNavItem : styles.navItem
+            }
+            to={buildPath("/profile/certificates")}
+          >
+            <FileCheckIcon aria-hidden focusable={false} />
+            <span className={styles.navText}>{t("sidebar.certificates")}</span>
+          </NavLink>
+        </Tooltip>
+        <Tooltip
           title={t("sidebar.payments")}
           placement="top"
           mouseEnterDelay={0.1}

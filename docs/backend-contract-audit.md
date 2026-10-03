@@ -67,6 +67,30 @@ authoritative.
 
 ## Confirmed backend drift
 
+### User Profile course certificates
+
+The completed sibling CourseManagementModule provides authenticated
+`GET /course-module/api/v2/Certificate/MyCourseCertificates` and
+`GET /course-module/api/v2/Certificate/MyCourseCertificates/{id}/Pdf`.
+Current user comes from JWT, never a frontend userId. The list contract is
+`MyCourseCertificateResponse[]` (see API reference), with no userId or
+certificateUrl. The PDF is binary application/pdf, not a JSON envelope or redirect.
+
+Backend eligibility requires an Active certificate record, its existing course,
+and enrollment for the same user/course with Progress >= 100. CompletedAt can be
+null; IsCertificateIssued and current catalog/enrollment statuses are not gates.
+Exams resolve directly by CourseId or through Lesson → Section → Course; both
+relationships must agree when present. Manual certificates with ExamId null are
+valid if the course has a valid exam. Frontend displays backend results without
+reimplementing these rules or requiring ExamId/CompletedAt.
+
+The PDF endpoint rechecks eligibility and strict ownership, including for Admin.
+Foreign and unknown IDs both return 404. Missing files remain possible in the
+list and are handled by preview UI. Legacy GetById now permits owner or Admin
+and keeps its old contract; the new screen does not consume that legacy detail.
+Public objects already exposed on Supabase remain reachable by previously leaked
+URLs; API authorization cannot revoke those URLs.
+
 ### Global Search contract
 
 The completed `CourseManagementModule` Search controller (sibling repository,

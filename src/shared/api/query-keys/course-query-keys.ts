@@ -75,6 +75,8 @@ export const courseQueryKeys = {
     ] as const,
 
   certificates: () => [...courseRootKey, 'certificates'] as const,
+  myCourseCertificates: (sessionUserId: string) =>
+    [...courseRootKey, 'certificates', 'my-courses', sessionUserId] as const,
   myCertificates: () =>
     [...courseRootKey, 'certificates', 'my'] as const,
   certificateDetails: () =>
