@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.21.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.20.0...v1.21.0) (2026-10-03)
+
+
+### Features
+
+* **search:** add header global search with debounce, course/exam results, responsive UI, and navigation ([37c6097](https://github.com/EdumyVietNam/EWebsite/commit/37c6097fc237053d719882d9db6a6998cf4059ae))
+
 ## [1.20.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.19.0...v1.20.0) (2026-10-02)
 
 
