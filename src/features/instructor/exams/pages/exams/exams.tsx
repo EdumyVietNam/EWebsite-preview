@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { Empty, Skeleton, Tag } from 'antd'
+import { Empty, Segmented, Skeleton, Tag } from 'antd'
 import { useLocation } from 'react-router-dom'
 import { examApi } from '@/entities/apis/course-module/exam.api'
 import { examQueryOptions } from '@/entities/queries/course-module/exam.query'
@@ -32,6 +32,7 @@ const InstructorExamsPage = () => {
   const [search, setSearch] = useState('')
   const [keyword, setKeyword] = useState('')
   const [deleteTarget, setDeleteTarget] = useState<ExamResponse | null>(null)
+  const [typeFilter, setTypeFilter] = useState<'all' | 'standalone' | 'course'>('all')
   const filter = location.pathname.endsWith('/draft')
     ? BusinessStatus.Draft
     : location.pathname.endsWith('/published') ? BusinessStatus.Published : undefined
@@ -41,9 +42,22 @@ const InstructorExamsPage = () => {
     return () => window.clearTimeout(timer)
   }, [search])
 
+  // Reset về trang 1 khi đổi bộ lọc (điều chỉnh state trong render thay vì
+  // effect để tránh cascading render — pattern React khuyến nghị).
+  const [prevFilters, setPrevFilters] = useState({ typeFilter, filter })
+  if (prevFilters.typeFilter !== typeFilter || prevFilters.filter !== filter) {
+    setPrevFilters({ typeFilter, filter })
+    setPage(1)
+  }
+
   const request = useMemo(() => ({ pageNumber: page, pageSize: PAGE_SIZE, keyword: keyword || null, businessStatus: filter }), [filter, keyword, page])
   const query = useQuery(examQueryOptions.instructorPagination(request))
-  const records = query.data?.records ?? []
+  const records = useMemo(() => {
+    const all = query.data?.records ?? []
+    if (typeFilter === 'standalone') return all.filter((exam) => exam.courseId == null && exam.lessonId == null)
+    if (typeFilter === 'course') return all.filter((exam) => exam.courseId != null || exam.lessonId != null)
+    return all
+  }, [query.data?.records, typeFilter])
   const remove = useMutation({
     mutationFn: (id: number) => examApi.delete(id),
     onSuccess: async () => { await client.invalidateQueries({ queryKey: ['course', 'exams'] }); setDeleteTarget(null); toast.success(t('list.deleted')) },
@@ -60,7 +74,16 @@ const InstructorExamsPage = () => {
     </header>
     <div className={styles.toolbar}>
       <AppInput allowClear prefix={<SearchMagnifyingGlassIcon />} placeholder={t('list.search')} value={search} onChange={(event) => setSearch(event.target.value)} />
-      <span>{t('list.total', { count: query.data?.totalRecords ?? 0 })}</span>
+      <Segmented
+        options={[
+          { label: t('list.filterAll'), value: 'all' },
+          { label: t('list.filterStandalone'), value: 'standalone' },
+          { label: t('list.filterCourse'), value: 'course' },
+        ]}
+        value={typeFilter}
+        onChange={(value) => setTypeFilter(value as 'all' | 'standalone' | 'course')}
+      />
+      <span>{t('list.total', { count: typeFilter === 'all' ? (query.data?.totalRecords ?? 0) : records.length })}</span>
     </div>
     {query.isLoading ? <div className={styles.grid}>{[1, 2, 3].map((item) => <div className={styles.card} key={item}><Skeleton active /></div>)}</div>
       : query.isError ? <ApiErrorState title={t('common.loadError')} error={query.error} isRetrying={query.isFetching} onRetry={() => void query.refetch()} />
@@ -69,6 +92,9 @@ const InstructorExamsPage = () => {
         <div className={styles.cover}>{exam.thumbnailUrl ? <img alt="" src={exam.thumbnailUrl} /> : <span>EDUMY EXAM</span>}<Tag color={exam.businessStatus === BusinessStatus.Published ? 'success' : exam.businessStatus === BusinessStatus.PendingReview ? 'processing' : 'default'}>{statusLabel(exam.businessStatus)}</Tag></div>
         <div className={styles.cardBody}>
           <div className={styles.meta}><span>{t('list.questions', { count: exam.totalQuestions })}</span><span>{t('list.minutes', { count: exam.durationMinutes })}</span></div>
+          {(exam.courseId != null || exam.lessonId != null)
+            ? <Tag color="blue">{exam.courseTitle ? t('list.attachedCourse', { title: exam.courseTitle }) : t('list.courseExam')}</Tag>
+            : <Tag>{t('list.standaloneExam')}</Tag>}
           <h2>{exam.title}</h2><p>{exam.description || t('list.noDescription')}</p>
           <strong>{exam.price > 0 ? formatCurrency(exam.promotionPrice ?? exam.price, language) : t('list.free')}</strong>
           {exam.status !== GeneralStatus.Active && <Tag color="error">{t('status.disabled')}</Tag>}

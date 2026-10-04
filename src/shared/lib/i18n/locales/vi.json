@@ -269,6 +269,7 @@
     "profileInformation": "Thông tin cá nhân",
     "profileCourses": "Khóa học của tôi",
     "profileExams": "Đề thi của tôi",
+    "profileCertificates": "Chứng chỉ của tôi",
     "profilePayments": "Lịch sử thanh toán",
     "profileInstructorApplication": "Trở thành giảng viên",
     "profileDocuments": "Hồ sơ minh chứng",
@@ -626,7 +627,8 @@
         "noDescription": "Chưa có mô tả",
         "sectionsCount": "{{count}} chương",
         "lessonsCount": "{{count}} bài học",
-        "studentsCount": "{{count}} học viên"
+        "studentsCount": "{{count}} học viên",
+        "cancel": "Hủy"
       },
       "forms": {
         "section": {
@@ -784,6 +786,23 @@
           "emptyDescription": "Mỗi chương nhóm các bài học theo một mục tiêu kiến thức.",
           "createSection": "Tạo chương",
           "sectionMeta": "{{count}} bài học · {{description}}"
+        },
+        "exams": {
+          "eyebrow": "Kiểm tra",
+          "title": "Đề thi của khóa học",
+          "addExam": "Tạo đề thi",
+          "emptyTitle": "Chưa có đề thi",
+          "emptyDescription": "Tạo đề thi đi kèm khóa học. Đề thi ăn theo giá khóa học và chỉ thi được sau khi học xong 100%.",
+          "createExam": "Tạo đề thi",
+          "loadError": "Không tải được đề thi",
+          "loadErrorHint": "Hãy thử tải lại danh sách đề thi của khóa học.",
+          "meta": "{{count}} câu hỏi · {{duration}} phút",
+          "draftShort": "Nháp",
+          "pendingShort": "Chờ duyệt",
+          "publishedShort": "Đã xuất bản",
+          "cardKind": "Đề thi",
+          "mediaTitle": "Nội dung đề thi",
+          "mediaHint": "Tải ảnh bìa, nhập câu hỏi rồi quay lại gửi duyệt khóa học."
         },
         "metadataDialog": {
           "editTitle": "Sửa thông tin khóa học",
@@ -1574,6 +1593,7 @@
         "information": "Thông tin cá nhân",
         "courses": "Khóa học của tôi",
         "exams": "Đề thi của tôi",
+        "certificates": "Chứng chỉ của tôi",
         "payments": "Lịch sử thanh toán",
         "documents": "Hồ sơ minh chứng",
         "becomeInstructor": "Trở thành giảng viên"
@@ -1591,6 +1611,27 @@
       "enrolledOn": "Đăng ký ngày {{date}}",
       "progress": "Tiến độ {{value}}%",
       "examMeta": "{{date}} · {{minutes}} phút"
+    },
+    "profileCertificates": {
+      "title": "Chứng chỉ của tôi",
+      "description": "Xem các chứng chỉ bạn đã nhận khi hoàn thành khóa học.",
+      "certificateNumber": "Mã chứng chỉ",
+      "issuedAt": "Ngày cấp",
+      "completedAt": "Ngày hoàn thành",
+      "viewCertificate": "Xem chứng chỉ",
+      "viewCertificateFor": "Xem chứng chỉ khóa học {{course}}",
+      "loading": "Đang tải danh sách chứng chỉ",
+      "empty": "Bạn chưa có chứng chỉ khóa học nào.",
+      "error": "Không thể tải danh sách chứng chỉ.",
+      "pdf": {
+        "title": "Xem chứng chỉ",
+        "frameTitle": "Chứng chỉ khóa học {{course}}",
+        "loading": "Đang tải PDF chứng chỉ…",
+        "unavailable": "Chứng chỉ không khả dụng",
+        "unavailableDescription": "Chứng chỉ hoặc file PDF không còn khả dụng. Bạn có thể thử tải lại.",
+        "failed": "Không thể tải PDF chứng chỉ",
+        "failedDescription": "Vui lòng kiểm tra kết nối và thử lại."
+      }
     },
     "profilePayments": {
       "title": "Lịch sử thanh toán",
@@ -2254,6 +2295,8 @@
       "retake": "Làm lại",
       "viewDetail": "Xem chi tiết",
       "backToList": "Về danh sách đề thi",
+      "backToCourse": "Về khóa học",
+      "viewCertificate": "Xem chứng chỉ",
       "overviewTitle": "Tổng quan đáp án",
       "legendCorrect": "Đúng",
       "legendWrong": "Sai",
@@ -2555,7 +2598,17 @@
         "curriculum": "Nội dung khóa học",
         "learnNow": "Vào học ngay",
         "lastUpdated": "Cập nhật lần cuối {{date}}",
-        "lifetimeAccess": "Truy cập trọn đời"
+        "lifetimeAccess": "Truy cập trọn đời",
+        "examsTitle": "Đề thi của khóa học",
+        "examsEmpty": "Khóa học chưa có đề thi.",
+        "examsLoadError": "Không tải được đề thi của khóa học.",
+        "examsLockedTitle": "Hoàn thành 100% để mở đề thi",
+        "examsLockedDescription": "Bạn cần học xong toàn bộ bài học mới được làm đề thi của khóa này.",
+        "takeExam": "Làm bài",
+        "examLocked": "Chưa mở",
+        "examNote": "Hoàn thành khóa học để làm bài và cấp chứng chỉ",
+        "ownedSince": "Đã mua ngày {{date}}",
+        "examHistory": "Lịch sử làm bài"
       },
       "learn": {
         "loading": "Đang tải nội dung học",
@@ -2581,6 +2634,8 @@
         "sectionsProgress": "{{completed}}/{{total}} chương",
         "lessonsProgress": "{{completed}}/{{total}} bài học",
         "completedOn": "Hoàn thành ngày {{date}}",
+        "courseExamsTitle": "Đề thi của khóa học",
+        "takeExam": "Thi: {{title}}",
         "markSectionComplete": "Đánh dấu hoàn thành chương",
         "sectionCompleted": "Đã cập nhật tiến độ chương.",
         "completing": "Đang lưu...",
@@ -2713,12 +2768,12 @@
     "instructorExams": {
       "common": { "loadError": "Không thể tải dữ liệu", "notFound": "Không tìm thấy đề thi", "back": "Quay lại danh sách đề thi", "cancel": "Hủy", "save": "Lưu thay đổi", "edit": "Chỉnh sửa", "delete": "Xóa", "close": "Đóng", "retry": "Thử lại" },
       "status": { "draft": "Bản nháp", "pending": "Chờ duyệt", "published": "Đã xuất bản", "archived": "Đã lưu trữ", "disabled": "Quản trị viên đã vô hiệu hóa" },
-      "list": { "eyebrow": "Không gian giảng dạy", "headings": { "all": "Tất cả đề thi", "draft": "Đề thi bản nháp", "published": "Đề thi đã xuất bản" }, "description": "Xây dựng, kiểm tra và theo dõi vòng đời các đề thi độc lập của bạn.", "create": "Tạo đề thi", "search": "Tìm theo tên đề thi...", "total": "{{count}} đề thi", "empty": "Chưa có đề thi phù hợp", "questions": "{{count}} câu hỏi", "minutes": "{{count}} phút", "noDescription": "Chưa có mô tả", "free": "Miễn phí", "reviewNote": "Phản hồi kiểm duyệt: {{note}}", "view": "Xem", "edit": "Biên soạn", "delete": "Xóa", "deleteTitle": "Xóa đề thi bản nháp?", "deleteDescription": "Đề thi “{{title}}” sẽ bị xóa khỏi danh sách.", "deleted": "Đã xóa đề thi." },
+      "list": { "eyebrow": "Không gian giảng dạy", "headings": { "all": "Tất cả đề thi", "draft": "Đề thi bản nháp", "published": "Đề thi đã xuất bản" }, "description": "Xây dựng, kiểm tra và theo dõi vòng đời các đề thi độc lập của bạn.", "create": "Tạo đề thi", "search": "Tìm theo tên đề thi...", "total": "{{count}} đề thi", "empty": "Chưa có đề thi phù hợp", "questions": "{{count}} câu hỏi", "minutes": "{{count}} phút", "noDescription": "Chưa có mô tả", "free": "Miễn phí", "reviewNote": "Phản hồi kiểm duyệt: {{note}}", "view": "Xem", "edit": "Biên soạn", "delete": "Xóa", "deleteTitle": "Xóa đề thi bản nháp?", "deleteDescription": "Đề thi “{{title}}” sẽ bị xóa khỏi danh sách.", "deleted": "Đã xóa đề thi.", "filterAll": "Tất cả", "filterStandalone": "Đề lẻ", "filterCourse": "Theo khóa học", "standaloneExam": "Đề lẻ", "courseExam": "Đề của khóa học", "attachedCourse": "Khóa: {{title}}" },
       "fields": { "title": "Tên đề thi", "description": "Mô tả", "category": "Danh mục đề thi", "duration": "Thời lượng (phút)", "questionsPerAttempt": "Số câu mỗi lượt thi", "price": "Giá bán", "promotionPrice": "Giá khuyến mãi", "passingScore": "Điểm đạt (thang 10)" },
-      "placeholders": { "title": "Ví dụ: Kiểm tra nền tảng React", "description": "Mô tả mục tiêu, phạm vi kiến thức và đối tượng phù hợp...", "category": "Chọn danh mục", "duration": "Ví dụ: 60", "questionsPerAttempt": "Ví dụ: 10", "price": "Nhập giá bán", "promotion": "Nhập giá ưu đãi", "passing": "Nhập điểm từ 0 đến 10", "question": "Soạn nội dung câu hỏi bằng Markdown..." },
+      "placeholders": { "title": "Ví dụ: Kiểm tra nền tảng React", "description": "Mô tả mục tiêu, phạm vi kiến thức và đối tượng phù hợp...", "category": "Chọn danh mục", "duration": "Ví dụ: 60", "questionsPerAttempt": "Ví dụ: 10", "price": "Nhập giá bán", "coursePrice": "Theo giá khóa học", "promotion": "Nhập giá ưu đãi", "passing": "Nhập điểm từ 0 đến 10", "question": "Soạn nội dung câu hỏi bằng Markdown..." },
        "validation": { "title": "Vui lòng nhập tên đề thi.", "titleMin": "Tên đề thi cần ít nhất 8 ký tự.", "description": "Vui lòng nhập mô tả.", "category": "Vui lòng chọn danh mục.", "duration": "Vui lòng nhập thời lượng.", "questionsPerAttempt": "Vui lòng nhập số câu mỗi lượt thi.", "priceRequired": "Vui lòng nhập giá đề thi.", "priceMin": "Giá phải từ 10.000 VNĐ.", "promotionNotAllowed": "Giá 10.000 VNĐ không áp dụng khuyến mãi.", "promotionInvalid": "Giá khuyến mãi phải nhỏ hơn giá bán." },
-      "create": { "eyebrow": "Khởi tạo đề thi", "title": "Bắt đầu bằng thông tin nền tảng", "description": "Đề thi được lưu dưới dạng bản nháp để bạn tiếp tục thêm câu hỏi trước khi gửi duyệt.", "basic": "Thông tin cơ bản", "basicHint": "Những thông tin học viên sẽ thấy khi khám phá đề thi.", "submit": "Tạo và biên soạn", "created": "Đã tạo đề thi bản nháp.", "guideTitle": "Quy trình xuất bản", "guide1": "Hoàn thiện thông tin và ảnh bìa.", "guide2": "Xây dựng ngân hàng câu hỏi và đáp án.", "guide3": "Kiểm tra điều kiện rồi gửi quản trị viên duyệt.", "guideHint": "Trong giai đoạn chờ duyệt, nội dung sẽ được khóa để bảo đảm tính nhất quán." },
-      "builder": { "eyebrow": "Biên soạn đề thi", "summary": "Ngân hàng {{bankQuestions}} câu · Mỗi lượt {{attemptQuestions}} câu · Thang {{maxScore}}", "saved": "Đã lưu thông tin đề thi.", "statusUpdated": "Đã cập nhật trạng thái đề thi.", "information": "Thông tin đề thi", "informationHint": "Thiết lập thời lượng, danh mục, số câu mỗi lượt và chính sách giá.", "questions": "Ngân hàng câu hỏi", "questionsHint": "Hệ thống lấy ngẫu nhiên đúng số câu đã cấu hình cho mỗi lượt thi; thứ tự đáp án được giữ nguyên.", "searchQuestions": "Tìm theo nội dung câu hỏi...", "questionTotal": "{{count}} câu hỏi", "questionLoadError": "Không thể tải danh sách câu hỏi", "noQuestions": "Chưa có câu hỏi", "noMatchingQuestions": "Không tìm thấy câu hỏi phù hợp", "addQuestion": "Thêm câu hỏi", "publishTitle": "Hoàn thiện và xuất bản", "publishHint": "Ngân hàng phải có đủ số câu hợp lệ cho mỗi lượt thi. Kết quả luôn được quy đổi về thang 10.", "noThumbnail": "Chưa có ảnh bìa", "uploadThumbnail": "Tải ảnh bìa", "uploading": "Đang tải và xử lý ảnh...", "uploadAccepted": "Ảnh bìa đã được tiếp nhận và đang xử lý.", "thumbnailMissingJob": "Máy chủ không trả về mã theo dõi ảnh bìa.", "thumbnailUpdated": "Ảnh bìa đã được cập nhật.", "thumbnailFailed": "Xử lý ảnh bìa thất bại.", "thumbnailJob": "Đang cập nhật ảnh bìa", "downloadWordTemplate": "Tải mẫu Word", "downloadExcelTemplate": "Tải mẫu Excel", "importWord": "Import từ Word", "importExcel": "Import từ Excel", "importing": "Đang tải và xử lý file...", "importAccepted": "File đã được tiếp nhận và đang xử lý.", "importMissingJob": "Máy chủ không trả về mã theo dõi import.", "importCompleted": "Import câu hỏi hoàn tất.", "importFailed": "Import câu hỏi thất bại.", "wordImportJob": "Đang import câu hỏi từ Word", "excelImportJob": "Đang import câu hỏi từ Excel", "jobPending": "Đang chờ", "jobProcessing": "Đang xử lý", "trackingFailed": "Không thể theo dõi tiến độ xử lý.", "totalQuestions": "Câu trong ngân hàng", "questionsPerAttempt": "Câu mỗi lượt", "maxScore": "Thang điểm", "submitReview": "Kiểm tra và gửi duyệt", "withdraw": "Rút khỏi hàng chờ duyệt", "moveDraft": "Chuyển về bản nháp", "archive": "Lưu trữ đề thi", "reviewNote": "Phản hồi từ người kiểm duyệt" },
+      "create": { "eyebrow": "Khởi tạo đề thi", "title": "Bắt đầu bằng thông tin nền tảng", "description": "Đề thi được lưu dưới dạng bản nháp để bạn tiếp tục thêm câu hỏi trước khi gửi duyệt.", "basic": "Thông tin cơ bản", "basicHint": "Những thông tin học viên sẽ thấy khi khám phá đề thi.", "submit": "Tạo và biên soạn", "created": "Đã tạo đề thi bản nháp.", "attachedToCourse": "Đề thi sẽ thuộc khóa học: {{title}}", "attachedPriceHint": "Giá đề thi ăn theo giá khóa học và được khóa lại để tránh bán lẻ nhầm.", "guideTitle": "Quy trình xuất bản", "guide1": "Hoàn thiện thông tin và ảnh bìa.", "guide2": "Xây dựng ngân hàng câu hỏi và đáp án.", "guide3": "Kiểm tra điều kiện rồi gửi quản trị viên duyệt.", "guideHint": "Trong giai đoạn chờ duyệt, nội dung sẽ được khóa để bảo đảm tính nhất quán." },
+      "builder": { "eyebrow": "Biên soạn đề thi", "summary": "Ngân hàng {{bankQuestions}} câu · Mỗi lượt {{attemptQuestions}} câu · Thang {{maxScore}}", "saved": "Đã lưu thông tin đề thi.", "statusUpdated": "Đã cập nhật trạng thái đề thi.", "information": "Thông tin đề thi", "informationHint": "Thiết lập thời lượng, danh mục, số câu mỗi lượt và chính sách giá.", "attachedToCourse": "Đề thi thuộc khóa học: {{title}}", "attachedPriceHint": "Giá ăn theo khóa học và được khóa lại để tránh bán lẻ nhầm.", "jointReviewTitle": "Duyệt chung theo khóa học", "jointReviewHint": "Đề thi này được duyệt và xuất bản cùng khóa học, không gửi duyệt riêng.", "questions": "Ngân hàng câu hỏi", "questionsHint": "Hệ thống lấy ngẫu nhiên đúng số câu đã cấu hình cho mỗi lượt thi; thứ tự đáp án được giữ nguyên.", "searchQuestions": "Tìm theo nội dung câu hỏi...", "questionTotal": "{{count}} câu hỏi", "questionLoadError": "Không thể tải danh sách câu hỏi", "noQuestions": "Chưa có câu hỏi", "noMatchingQuestions": "Không tìm thấy câu hỏi phù hợp", "addQuestion": "Thêm câu hỏi", "publishTitle": "Hoàn thiện và xuất bản", "publishHint": "Ngân hàng phải có đủ số câu hợp lệ cho mỗi lượt thi. Kết quả luôn được quy đổi về thang 10.", "noThumbnail": "Chưa có ảnh bìa", "uploadThumbnail": "Tải ảnh bìa", "uploading": "Đang tải và xử lý ảnh...", "uploadAccepted": "Ảnh bìa đã được tiếp nhận và đang xử lý.", "thumbnailMissingJob": "Máy chủ không trả về mã theo dõi ảnh bìa.", "thumbnailUpdated": "Ảnh bìa đã được cập nhật.", "thumbnailFailed": "Xử lý ảnh bìa thất bại.", "thumbnailJob": "Đang cập nhật ảnh bìa", "downloadWordTemplate": "Tải mẫu Word", "downloadExcelTemplate": "Tải mẫu Excel", "importWord": "Import từ Word", "importExcel": "Import từ Excel", "importing": "Đang tải và xử lý file...", "importAccepted": "File đã được tiếp nhận và đang xử lý.", "importMissingJob": "Máy chủ không trả về mã theo dõi import.", "importCompleted": "Import câu hỏi hoàn tất.", "importFailed": "Import câu hỏi thất bại.", "wordImportJob": "Đang import câu hỏi từ Word", "excelImportJob": "Đang import câu hỏi từ Excel", "jobPending": "Đang chờ", "jobProcessing": "Đang xử lý", "trackingFailed": "Không thể theo dõi tiến độ xử lý.", "totalQuestions": "Câu trong ngân hàng", "questionsPerAttempt": "Câu mỗi lượt", "maxScore": "Thang điểm", "submitReview": "Kiểm tra và gửi duyệt", "withdraw": "Rút khỏi hàng chờ duyệt", "moveDraft": "Chuyển về bản nháp", "archive": "Lưu trữ đề thi", "reviewNote": "Phản hồi từ người kiểm duyệt" },
       "readiness": { "readyTitle": "Đề thi đã sẵn sàng", "readyDescription": "Sau khi gửi, nội dung sẽ bị khóa cho đến khi có kết quả kiểm duyệt.", "confirm": "Gửi kiểm duyệt", "invalidTitle": "Cần hoàn thiện thêm" },
       "question": { "number": "Câu {{number}}", "correct": "Đáp án đúng", "moveUp": "Di chuyển lên", "moveDown": "Di chuyển xuống", "deleted": "Đã xóa câu hỏi.", "deleteTitle": "Xóa câu hỏi?", "deleteDescription": "Câu hỏi và các lựa chọn trả lời sẽ bị xóa khỏi đề thi.", "back": "Quay lại đề thi", "editEyebrow": "Chỉnh sửa câu hỏi", "createEyebrow": "Câu hỏi mới", "editTitle": "Cập nhật câu hỏi", "createTitle": "Thêm câu hỏi trắc nghiệm", "description": "Mỗi câu hỏi có từ 2 đến 5 lựa chọn và đúng một đáp án đúng.", "editMode": "Soạn thảo", "previewMode": "Xem trước", "emptyPreview": "Nhập nội dung để xem trước.", "answers": "Các lựa chọn trả lời", "answersHint": "Chọn nút tròn cạnh đáp án đúng.", "answerPlaceholder": "Nội dung lựa chọn {{number}}", "removeAnswer": "Xóa lựa chọn", "addAnswer": "Thêm lựa chọn", "saved": "Đã lưu câu hỏi." }
     },

@@ -32,6 +32,7 @@ interface ExamTakeRunnerProps {
   examId: number;
   attemptId: number;
   paper: ExamPaperResponse;
+  courseId: number | null;
   onSubmitted: () => void;
 }
 
@@ -44,6 +45,7 @@ const ExamTakeRunner: FC<ExamTakeRunnerProps> = ({
   examId,
   attemptId,
   paper,
+  courseId,
   onSubmitted,
 }) => {
   const { t } = useTranslationCustom({
@@ -96,9 +98,11 @@ const ExamTakeRunner: FC<ExamTakeRunnerProps> = ({
           }),
         });
 
+  const exitTarget =
+    courseId != null ? `/courses/${courseId}` : `/exams/${examId}`;
   const confirmExit = () => {
     if (abandonedRef.current) {
-      navigate(buildPath(`/exams/${examId}`), { replace: true });
+      navigate(buildPath(exitTarget), { replace: true });
       return;
     }
     abandonedRef.current = true;
@@ -107,7 +111,7 @@ const ExamTakeRunner: FC<ExamTakeRunnerProps> = ({
     // draft beacon so PUT answers cannot race the final POST SubmitExam
     // (unique AttemptAnswers per question).
     if (submittedRef.current || submitting) {
-      navigate(buildPath(`/exams/${examId}`), { replace: true });
+      navigate(buildPath(exitTarget), { replace: true });
       return;
     }
     // Keep the attempt for resume: persist the latest draft, then leave.
@@ -119,7 +123,7 @@ const ExamTakeRunner: FC<ExamTakeRunnerProps> = ({
       // and Continue) so re-entry refetches through CreatePaper.
       queryKey: [...courseQueryKeys.exams(), "paper", examId, currentUserId],
     });
-    navigate(buildPath(`/exams/${examId}`), { replace: true });
+    navigate(buildPath(exitTarget), { replace: true });
   };
 
   const doSubmit = () => {
@@ -140,19 +144,23 @@ const ExamTakeRunner: FC<ExamTakeRunnerProps> = ({
           onSubmitted();
           // Replace: back from the result lands on detail instead of
           // re-entering the submitted attempt (which would 400-divert away).
-          navigate(buildPath(`/exams/${examId}/attempts/${attemptId}`), {
-            replace: true,
-            state: {
-              result,
-              paperOptions: paper.questions.map((question) => ({
-                questionId: question.questionId,
-                options: question.options.map((option) => ({
-                  id: option.id,
-                  content: option.content,
+          const resultSuffix = courseId != null ? `?courseId=${courseId}` : "";
+          navigate(
+            buildPath(`/exams/${examId}/attempts/${attemptId}${resultSuffix}`),
+            {
+              replace: true,
+              state: {
+                result,
+                paperOptions: paper.questions.map((question) => ({
+                  questionId: question.questionId,
+                  options: question.options.map((option) => ({
+                    id: option.id,
+                    content: option.content,
+                  })),
                 })),
-              })),
+              },
             },
-          });
+          );
         },
         onError: (error) => {
           // 409 = loser of a concurrent submit race (timer autosubmit vs manual
@@ -162,9 +170,13 @@ const ExamTakeRunner: FC<ExamTakeRunnerProps> = ({
           if (getApiError(error).status === 409) {
             onSubmitted();
             toast.success(t("alreadySubmitted"));
-            navigate(buildPath(`/exams/${examId}/attempts/${attemptId}`), {
-              replace: true,
-            });
+            const resultSuffix = courseId != null ? `?courseId=${courseId}` : "";
+            navigate(
+              buildPath(`/exams/${examId}/attempts/${attemptId}${resultSuffix}`),
+              {
+                replace: true,
+              },
+            );
             return;
           }
           submittedRef.current = false;
@@ -300,6 +312,11 @@ const ExamTakePage = () => {
   const parsedId = Number(id);
   const examId =
     Number.isInteger(parsedId) && parsedId > 0 ? parsedId : 0;
+  const parsedCourseId = Number(searchParams.get("courseId"));
+  const courseId =
+    Number.isInteger(parsedCourseId) && parsedCourseId > 0
+      ? parsedCourseId
+      : null;
   const parsedAttemptId = Number(searchParams.get("attemptId"));
   const resumeAttemptId =
     Number.isInteger(parsedAttemptId) && parsedAttemptId > 0
@@ -347,9 +364,13 @@ const ExamTakePage = () => {
     void queryClient.invalidateQueries({
       queryKey: courseQueryKeys.examAttemptCount(examId, currentUserId),
     });
-    navigate(buildPath(`/exams/${examId}/take?attemptId=${attemptId}`), {
-      replace: true,
-    });
+    const takeSuffix = courseId != null ? `&courseId=${courseId}` : "";
+    navigate(
+      buildPath(`/exams/${examId}/take?attemptId=${attemptId}${takeSuffix}`),
+      {
+        replace: true,
+      },
+    );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isResume, paper, attemptId]);
 
@@ -475,6 +496,7 @@ const ExamTakePage = () => {
       examId={examId}
       attemptId={attemptId}
       paper={paper}
+      courseId={courseId}
       onSubmitted={clearPaperCache}
     />
   );

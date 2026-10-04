@@ -269,6 +269,7 @@
     "profileInformation": "Personal information",
     "profileCourses": "My courses",
     "profileExams": "My exams",
+    "profileCertificates": "My certificates",
     "profilePayments": "Payment history",
     "profileInstructorApplication": "Become an instructor",
     "profileDocuments": "Supporting documents",
@@ -626,7 +627,8 @@
         "noDescription": "No description",
         "sectionsCount": "{{count}} sections",
         "lessonsCount": "{{count}} lessons",
-        "studentsCount": "{{count}} learners"
+        "studentsCount": "{{count}} learners",
+        "cancel": "Cancel"
       },
       "forms": {
         "section": {
@@ -784,6 +786,23 @@
           "emptyDescription": "Each section groups lessons around one learning goal.",
           "createSection": "Create section",
           "sectionMeta": "{{count}} lessons · {{description}}"
+        },
+        "exams": {
+          "eyebrow": "Assessment",
+          "title": "Course exams",
+          "addExam": "Create exam",
+          "emptyTitle": "No exams yet",
+          "emptyDescription": "Create an exam for this course. The price follows the course and students can take it after 100% completion.",
+          "createExam": "Create exam",
+          "loadError": "Unable to load exams",
+          "loadErrorHint": "Please retry loading the course exams.",
+          "meta": "{{count}} questions · {{duration}} min",
+          "draftShort": "Draft",
+          "pendingShort": "Pending",
+          "publishedShort": "Published",
+          "cardKind": "Exam",
+          "mediaTitle": "Exam content",
+          "mediaHint": "Upload the cover, import questions, then go back to submit the course."
         },
         "metadataDialog": {
           "editTitle": "Edit course information",
@@ -1574,6 +1593,7 @@
         "information": "Personal information",
         "courses": "My courses",
         "exams": "My exams",
+        "certificates": "My certificates",
         "payments": "Payment history",
         "documents": "Instructor documents",
         "becomeInstructor": "Become an instructor"
@@ -1591,6 +1611,27 @@
       "enrolledOn": "Enrolled on {{date}}",
       "progress": "{{value}}% progress",
       "examMeta": "{{date}} · {{minutes}} min"
+    },
+    "profileCertificates": {
+      "title": "My certificates",
+      "description": "View the certificates you have earned for completing courses.",
+      "certificateNumber": "Certificate number",
+      "issuedAt": "Issued on",
+      "completedAt": "Completed on",
+      "viewCertificate": "View certificate",
+      "viewCertificateFor": "View certificate for {{course}}",
+      "loading": "Loading your certificates",
+      "empty": "You haven't received a course certificate yet.",
+      "error": "Could not load your certificates.",
+      "pdf": {
+        "title": "Certificate preview",
+        "frameTitle": "Certificate for {{course}}",
+        "loading": "Loading certificate PDF…",
+        "unavailable": "Certificate unavailable",
+        "unavailableDescription": "This certificate or its PDF is no longer available. You can try again.",
+        "failed": "Could not load certificate PDF",
+        "failedDescription": "Please check your connection and try again."
+      }
     },
     "profilePayments": {
       "title": "Payment history",
@@ -2257,6 +2298,8 @@
       "retake": "Retake",
       "viewDetail": "View details",
       "backToList": "Back to exam list",
+      "backToCourse": "Back to course",
+      "viewCertificate": "View certificate",
       "overviewTitle": "Answer overview",
       "legendCorrect": "Correct",
       "legendWrong": "Wrong",
@@ -2558,7 +2601,17 @@
         "curriculum": "Course content",
         "learnNow": "Start learning",
         "lastUpdated": "Last updated {{date}}",
-        "lifetimeAccess": "Lifetime access"
+        "lifetimeAccess": "Lifetime access",
+        "examsTitle": "Course exams",
+        "examsEmpty": "This course has no exams yet.",
+        "examsLoadError": "Unable to load course exams.",
+        "examsLockedTitle": "Complete 100% to unlock exams",
+        "examsLockedDescription": "Finish all lessons before taking this course's exams.",
+        "takeExam": "Take exam",
+        "examLocked": "Locked",
+        "examNote": "Complete the course to take the exam and earn the certificate",
+        "ownedSince": "Purchased on {{date}}",
+        "examHistory": "Attempt history"
       },
       "learn": {
         "loading": "Loading learning content",
@@ -2584,6 +2637,8 @@
         "sectionsProgress": "{{completed}}/{{total}} sections",
         "lessonsProgress": "{{completed}}/{{total}} lessons",
         "completedOn": "Completed on {{date}}",
+        "courseExamsTitle": "Course exams",
+        "takeExam": "Take: {{title}}",
         "markSectionComplete": "Mark section as completed",
         "sectionCompleted": "Section progress updated.",
         "completing": "Saving...",
@@ -2716,12 +2771,12 @@
     "instructorExams": {
       "common": { "loadError": "Unable to load data", "notFound": "Exam not found", "back": "Back to exams", "cancel": "Cancel", "save": "Save changes", "edit": "Edit", "delete": "Delete", "close": "Close", "retry": "Retry" },
       "status": { "draft": "Draft", "pending": "Pending review", "published": "Published", "archived": "Archived", "disabled": "Disabled by administrator" },
-      "list": { "eyebrow": "Teaching workspace", "headings": { "all": "All exams", "draft": "Draft exams", "published": "Published exams" }, "description": "Build, review, and manage the lifecycle of your standalone exams.", "create": "Create exam", "search": "Search exams...", "total": "{{count}} exams", "empty": "No matching exams", "questions": "{{count}} questions", "minutes": "{{count}} minutes", "noDescription": "No description yet", "free": "Free", "reviewNote": "Review feedback: {{note}}", "view": "View", "edit": "Build", "delete": "Delete", "deleteTitle": "Delete draft exam?", "deleteDescription": "“{{title}}” will be removed.", "deleted": "Exam deleted." },
+      "list": { "eyebrow": "Teaching workspace", "headings": { "all": "All exams", "draft": "Draft exams", "published": "Published exams" }, "description": "Build, review, and manage the lifecycle of your standalone exams.", "create": "Create exam", "search": "Search exams...", "total": "{{count}} exams", "empty": "No matching exams", "questions": "{{count}} questions", "minutes": "{{count}} minutes", "noDescription": "No description yet", "free": "Free", "reviewNote": "Review feedback: {{note}}", "view": "View", "edit": "Build", "delete": "Delete", "deleteTitle": "Delete draft exam?", "deleteDescription": "“{{title}}” will be removed.", "deleted": "Exam deleted.", "filterAll": "All", "filterStandalone": "Standalone", "filterCourse": "By course", "standaloneExam": "Standalone", "courseExam": "Course exam", "attachedCourse": "Course: {{title}}" },
       "fields": { "title": "Exam title", "description": "Description", "category": "Exam category", "duration": "Duration (minutes)", "questionsPerAttempt": "Questions per attempt", "price": "Price", "promotionPrice": "Promotion price", "passingScore": "Passing score (out of 10)" },
-      "placeholders": { "title": "Example: React fundamentals assessment", "description": "Describe the goals, scope, and target learners...", "category": "Select a category", "duration": "Example: 60", "questionsPerAttempt": "Example: 10", "price": "Enter price", "promotion": "Enter promotion price", "passing": "Enter a score from 0 to 10", "question": "Write the question in Markdown..." },
+      "placeholders": { "title": "Example: React fundamentals assessment", "description": "Describe the goals, scope, and target learners...", "category": "Select a category", "duration": "Example: 60", "questionsPerAttempt": "Example: 10", "price": "Enter price", "coursePrice": "Follows course price", "promotion": "Enter promotion price", "passing": "Enter a score from 0 to 10", "question": "Write the question in Markdown..." },
        "validation": { "title": "Please enter an exam title.", "titleMin": "The title must contain at least 8 characters.", "description": "Please enter a description.", "category": "Please select a category.", "duration": "Please enter the duration.", "questionsPerAttempt": "Please enter the number of questions per attempt.", "priceRequired": "Please enter the exam price.", "priceMin": "Price must be at least VND 10,000.", "promotionNotAllowed": "No promotion is allowed at VND 10,000.", "promotionInvalid": "Promotional price must be lower than the price." },
-      "create": { "eyebrow": "Create an exam", "title": "Start with the essentials", "description": "The exam is saved as a draft so you can add questions before submitting it for review.", "basic": "Basic information", "basicHint": "The information learners see while discovering the exam.", "submit": "Create and continue", "created": "Draft exam created.", "guideTitle": "Publishing flow", "guide1": "Complete the information and cover image.", "guide2": "Build a question bank and answer keys.", "guide3": "Validate readiness and submit for review.", "guideHint": "Content is locked while pending review to keep the reviewed version consistent." },
-      "builder": { "eyebrow": "Exam builder", "summary": "{{bankQuestions}} in bank · {{attemptQuestions}} per attempt · Scale {{maxScore}}", "saved": "Exam information saved.", "statusUpdated": "Exam status updated.", "information": "Exam information", "informationHint": "Configure duration, category, questions per attempt, and pricing.", "questions": "Question bank", "questionsHint": "The configured number of questions is selected randomly for each attempt; answer order is preserved.", "searchQuestions": "Search question content...", "questionTotal": "{{count}} questions", "questionLoadError": "Unable to load questions", "noQuestions": "No questions yet", "noMatchingQuestions": "No matching questions", "addQuestion": "Add question", "publishTitle": "Complete and publish", "publishHint": "The bank must contain enough valid questions for each attempt. Results are always converted to a 10-point scale.", "noThumbnail": "No cover image", "uploadThumbnail": "Upload cover image", "uploading": "Uploading and processing image...", "uploadAccepted": "The cover image was accepted and is being processed.", "thumbnailMissingJob": "The server did not return a cover image tracking ID.", "thumbnailUpdated": "The cover image has been updated.", "thumbnailFailed": "Cover image processing failed.", "thumbnailJob": "Updating cover image", "downloadWordTemplate": "Download Word template", "downloadExcelTemplate": "Download Excel template", "importWord": "Import from Word", "importExcel": "Import from Excel", "importing": "Uploading and processing file...", "importAccepted": "The file was accepted and is being processed.", "importMissingJob": "The server did not return an import tracking ID.", "importCompleted": "Question import completed.", "importFailed": "Question import failed.", "wordImportJob": "Importing questions from Word", "excelImportJob": "Importing questions from Excel", "jobPending": "Pending", "jobProcessing": "Processing", "trackingFailed": "Unable to track processing progress.", "totalQuestions": "Questions in bank", "questionsPerAttempt": "Per attempt", "maxScore": "Score scale", "submitReview": "Validate and submit", "withdraw": "Withdraw review", "moveDraft": "Move to draft", "archive": "Archive exam", "reviewNote": "Reviewer feedback" },
+      "create": { "eyebrow": "Create an exam", "title": "Start with the essentials", "description": "The exam is saved as a draft so you can add questions before submitting it for review.", "basic": "Basic information", "basicHint": "The information learners see while discovering the exam.", "submit": "Create and continue", "created": "Draft exam created.", "attachedToCourse": "This exam will belong to: {{title}}", "attachedPriceHint": "The exam price follows the course price and is locked to avoid standalone selling.", "guideTitle": "Publishing flow", "guide1": "Complete the information and cover image.", "guide2": "Build a question bank and answer keys.", "guide3": "Validate readiness and submit for review.", "guideHint": "Content is locked while pending review to keep the reviewed version consistent." },
+      "builder": { "eyebrow": "Exam builder", "summary": "{{bankQuestions}} in bank · {{attemptQuestions}} per attempt · Scale {{maxScore}}", "saved": "Exam information saved.", "statusUpdated": "Exam status updated.", "information": "Exam information", "informationHint": "Configure duration, category, questions per attempt, and pricing.", "attachedToCourse": "This exam belongs to: {{title}}", "attachedPriceHint": "The price follows the course and is locked to avoid standalone selling.", "jointReviewTitle": "Joint review with the course", "jointReviewHint": "This exam is reviewed and published together with its course, no separate submission needed.", "questions": "Question bank", "questionsHint": "The configured number of questions is selected randomly for each attempt; answer order is preserved.", "searchQuestions": "Search question content...", "questionTotal": "{{count}} questions", "questionLoadError": "Unable to load questions", "noQuestions": "No questions yet", "noMatchingQuestions": "No matching questions", "addQuestion": "Add question", "publishTitle": "Complete and publish", "publishHint": "The bank must contain enough valid questions for each attempt. Results are always converted to a 10-point scale.", "noThumbnail": "No cover image", "uploadThumbnail": "Upload cover image", "uploading": "Uploading and processing image...", "uploadAccepted": "The cover image was accepted and is being processed.", "thumbnailMissingJob": "The server did not return a cover image tracking ID.", "thumbnailUpdated": "The cover image has been updated.", "thumbnailFailed": "Cover image processing failed.", "thumbnailJob": "Updating cover image", "downloadWordTemplate": "Download Word template", "downloadExcelTemplate": "Download Excel template", "importWord": "Import from Word", "importExcel": "Import from Excel", "importing": "Uploading and processing file...", "importAccepted": "The file was accepted and is being processed.", "importMissingJob": "The server did not return an import tracking ID.", "importCompleted": "Question import completed.", "importFailed": "Question import failed.", "wordImportJob": "Importing questions from Word", "excelImportJob": "Importing questions from Excel", "jobPending": "Pending", "jobProcessing": "Processing", "trackingFailed": "Unable to track processing progress.", "totalQuestions": "Questions in bank", "questionsPerAttempt": "Per attempt", "maxScore": "Score scale", "submitReview": "Validate and submit", "withdraw": "Withdraw review", "moveDraft": "Move to draft", "archive": "Archive exam", "reviewNote": "Reviewer feedback" },
       "readiness": { "readyTitle": "Exam is ready", "readyDescription": "After submission, content is locked until the review is complete.", "confirm": "Submit for review", "invalidTitle": "More work is required" },
       "question": { "number": "Question {{number}}", "correct": "Correct answer", "moveUp": "Move up", "moveDown": "Move down", "deleted": "Question deleted.", "deleteTitle": "Delete question?", "deleteDescription": "The question and its answer choices will be removed from the exam.", "back": "Back to exam", "editEyebrow": "Edit question", "createEyebrow": "New question", "editTitle": "Update question", "createTitle": "Add a multiple-choice question", "description": "Each question has 2 to 5 choices and exactly one correct answer.", "editMode": "Edit", "previewMode": "Preview", "emptyPreview": "Enter content to preview it.", "answers": "Answer choices", "answersHint": "Select the radio beside the correct answer.", "answerPlaceholder": "Choice {{number}}", "removeAnswer": "Remove choice", "addAnswer": "Add choice", "saved": "Question saved." }
     },

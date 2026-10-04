@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Skeleton } from "antd";
-import { Link } from "react-router-dom";
 import { ApiErrorState } from "@/shared/components/api-error-state/api-error-state";
 import { courseQueryOptions } from "@/entities/queries/course-module/course.query";
 import { AppInput } from "@/shared/components/input/app-input";
@@ -22,7 +21,7 @@ const ProfileCoursesPage = () => {
   const { t } = useTranslationCustom({
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.profileCourses,
   });
-  const { language, buildPath } = useLocaleRouter();
+  const { language, buildPath, navigate } = useLocaleRouter();
   const [page, setPage] = useState(PAGINATION_CONFIG.initialPage);
   const [keyword, setKeyword] = useState("");
   const { data, isPending, isError, isFetching, error, refetch } = useQuery(
@@ -78,7 +77,14 @@ const ProfileCoursesPage = () => {
               ) ?? 0;
 
               return (
-                <article className={styles.card} key={course.id}>
+                <article
+                  className={`${styles.card} ${styles.clickableCard}`}
+                  key={course.id}
+                  onClick={(event) => {
+                    if ((event.target as HTMLElement).closest("a")) return;
+                    navigate(buildPath(`/courses/${course.id}`));
+                  }}
+                >
                   <div className={styles.cover}>
                     <BookOpenIcon aria-hidden focusable={false} />
                     {course.thumbnailUrl && (
@@ -113,9 +119,6 @@ const ProfileCoursesPage = () => {
                     <span className={styles.progressLabel}>
                       {t("progress", { value: Math.round(progress) })}
                     </span>
-                    <Link className={styles.detailLink} to={buildPath(`/courses/${course.id}`)}>
-                      {t("viewDetails")}
-                    </Link>
                   </div>
                 </article>
               );

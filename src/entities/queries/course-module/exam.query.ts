@@ -59,6 +59,12 @@ export const examQueryOptions = {
     queryFn: ({ signal }) => examApi.getInstructorById(id, { signal }),
     enabled: id > 0,
   }),
+  byCourse: (courseId: number) => queryOptions({
+    queryKey: courseQueryKeys.examByCourse(courseId),
+    queryFn: ({ signal }) => examApi.getByCourse(courseId, { signal }),
+    enabled: courseId > 0,
+    retry: false,
+  }),
   readiness: (id: number, enabled = true) => queryOptions({
     queryKey: courseQueryKeys.examReadiness(id),
     queryFn: ({ signal }) => examApi.readiness(id, { signal }),

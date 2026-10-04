@@ -4,6 +4,7 @@ const resource = (name: string) => [...root, name] as const
 export const courseMutationKeys = {
   all: root,
   certificates: {
+    getMyCourseCertificatePdf: () => [...resource('certificates'), 'my-course-pdf'] as const,
     generate: () => [...resource('certificates'), 'generate'] as const,
     delete: () => [...resource('certificates'), 'delete'] as const,
   },

@@ -67,6 +67,30 @@ authoritative.
 
 ## Confirmed backend drift
 
+### User Profile course certificates
+
+The completed sibling CourseManagementModule provides authenticated
+`GET /course-module/api/v2/Certificate/MyCourseCertificates` and
+`GET /course-module/api/v2/Certificate/MyCourseCertificates/{id}/Pdf`.
+Current user comes from JWT, never a frontend userId. The list contract is
+`MyCourseCertificateResponse[]` (see API reference), with no userId or
+certificateUrl. The PDF is binary application/pdf, not a JSON envelope or redirect.
+
+Backend eligibility requires an Active certificate record, its existing course,
+and enrollment for the same user/course with Progress >= 100. CompletedAt can be
+null; IsCertificateIssued and current catalog/enrollment statuses are not gates.
+Exams resolve directly by CourseId or through Lesson → Section → Course; both
+relationships must agree when present. Manual certificates with ExamId null are
+valid if the course has a valid exam. Frontend displays backend results without
+reimplementing these rules or requiring ExamId/CompletedAt.
+
+The PDF endpoint rechecks eligibility and strict ownership, including for Admin.
+Foreign and unknown IDs both return 404. Missing files remain possible in the
+list and are handled by preview UI. Legacy GetById now permits owner or Admin
+and keeps its old contract; the new screen does not consume that legacy detail.
+Public objects already exposed on Supabase remain reachable by previously leaked
+URLs; API authorization cannot revoke those URLs.
+
 ### Global Search contract
 
 The completed `CourseManagementModule` Search controller (sibling repository,
@@ -111,10 +135,16 @@ does not access private, owned, or admin listings.
   `/api/v2/CatGradingRule`; the frontend keeps the domain-facing
   `catGradingRuleApi` name but uses the controller route on the wire.
 - Course `ExamController` exposes `GET /api/v2/Exam/:id` for public
-  Published/Active exams and active enrollees of other non-deleted exams. The
-  endpoint omits questions/answers and returns `enrolledAt` only for active
-  enrollees. The detail page uses this ID-based endpoint and the enrollment
-  timestamp instead of scanning lists or inferring ownership from attempts.
+  standalone Published/Active exams; course-attached exams require Admin/owner
+  or an Active course enrollment. `enrolledAt` resolves via `ExamEnrollments`
+  (standalone) or `Enrollments` (course). New `GET /api/v2/Exam/ByCourse/:courseId`
+  returns the single exam of a course (1 course - 1 exam, direct `CourseId` or via
+  `Lesson.Section`) for owners and Active enrollees, otherwise `404` (no exam or
+  no permission). `InstructorPagination`/`Instructor/:id` now include
+  course-attached exams owned by the instructor plus `courseTitle`.
+  `Create`/`Update` validate `CourseId` tồn tại + cùng creator/Admin +
+  `Lesson.Section.CourseId == CourseId` + mỗi course tối đa 1 đề
+  (trùng → `400`). Đề thi bóc ngẫu nhiên `QuestionsPerAttempt` mỗi lượt nên 1 đề/khóa là đủ.
 - Course `CourseController.GetById` likewise returns non-deleted courses to
   active enrollees after publication changes; `OwnCoursesPagination` includes
   those courses. Public access remains limited to Published/Active courses.
@@ -129,14 +159,19 @@ does not access private, owned, or admin listings.
 - `Exam/CreatePaper` and `SubmitExam` require authentication plus an active
   enrollment (standalone exams via `ExamEnrollments`, course/lesson exams via
   `Enrollments` resolved through `Lesson.Section`); Admin and the exam creator
-  bypass. Missing enrollment returns `403 exam_not_enrolled/course_not_enrolled`.
-  No free-price bypass: the product minimum is 10k.
+  bypass. Course exams additionally require `Enrollment.Progress >= 100`,
+  otherwise `403 course_not_completed`. Missing enrollment returns
+  `403 exam_not_enrolled/course_not_enrolled`.
+  No free-price bypass: the product minimum is 10k (course exam price follows
+  the course price, FE locks the field). Pass + `Progress >= 100` auto-issues
+  one certificate per `(user, course)` and flags `Enrollment.IsCertificateIssued`.
 - `Exam/CreatePaper` takes `{ isNew?, attemptId? }`: `isNew` null/true starts a
   new attempt and keeps old opens resumable; `isNew: false + attemptId` resumes
   that exact attempt, auto-submits it and returns `410 exam_attempt_expired`
   when past `StartAt + Duration`. Already submitted returns `400`, wrong owner
   returns `403`, missing attempt returns `404`. Rate limit is `1 req/60s` per
-  user per exam (`429`). There is no cleanup worker and no `ExpiresAt` snapshot;
+  user per exam (`429`) for new attempts only (checked in-action via DB;
+  resuming with `isNew: false` is exempt). There is no cleanup worker and no `ExpiresAt` snapshot;
   expiry is computed from the current exam `DurationMinutes`.
 - `Exam/SubmitExam` is single-choice: at most one distinct option per question
   (DB unique on `(AttemptId, QuestionId)`), more in one body returns `400

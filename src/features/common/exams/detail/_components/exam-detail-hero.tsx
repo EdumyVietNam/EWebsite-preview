@@ -40,13 +40,16 @@ export const ExamDetailHero: FC<ExamDetailHeroProps> = ({
     <section aria-labelledby="exam-detail-title" className={styles.hero}>
       <div className={`${styles.cover} ${styles[`grad${gradientVariant(exam)}`]}`}>
         {exam.thumbnailUrl ? (
-          <img
-            alt={t("thumbnailAlt", { title: exam.title })}
-            onError={(event) => {
-              event.currentTarget.hidden = true;
-            }}
-            src={exam.thumbnailUrl}
-          />
+          <>
+            <img
+              alt={t("thumbnailAlt", { title: exam.title })}
+              onError={(event) => {
+                event.currentTarget.hidden = true;
+              }}
+              src={exam.thumbnailUrl}
+            />
+            <div aria-hidden="true" className={styles.coverOverlay} />
+          </>
         ) : (
           <FileDocumentIcon
             aria-hidden
