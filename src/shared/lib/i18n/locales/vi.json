@@ -2605,7 +2605,10 @@
         "examsLockedTitle": "Hoàn thành 100% để mở đề thi",
         "examsLockedDescription": "Bạn cần học xong toàn bộ bài học mới được làm đề thi của khóa này.",
         "takeExam": "Làm bài",
-        "examLocked": "Chưa mở"
+        "examLocked": "Chưa mở",
+        "examNote": "Hoàn thành khóa học để làm bài và cấp chứng chỉ",
+        "ownedSince": "Đã mua ngày {{date}}",
+        "examHistory": "Lịch sử làm bài"
       },
       "learn": {
         "loading": "Đang tải nội dung học",

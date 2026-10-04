@@ -2608,7 +2608,10 @@
         "examsLockedTitle": "Complete 100% to unlock exams",
         "examsLockedDescription": "Finish all lessons before taking this course's exams.",
         "takeExam": "Take exam",
-        "examLocked": "Locked"
+        "examLocked": "Locked",
+        "examNote": "Complete the course to take the exam and earn the certificate",
+        "ownedSince": "Purchased on {{date}}",
+        "examHistory": "Attempt history"
       },
       "learn": {
         "loading": "Loading learning content",

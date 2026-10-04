@@ -16,7 +16,11 @@ const ExamHistoryPage = () => {
   const { t } = useTranslationCustom({
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.examHistory,
   });
-  const { buildPath, language, navigate } = useLocaleRouter();
+  const { buildPath, language, navigate, searchParams } = useLocaleRouter();
+  const courseIdParam = Number(searchParams.get("courseId"));
+  const courseId =
+    Number.isInteger(courseIdParam) && courseIdParam > 0 ? courseIdParam : null;
+  const courseSuffix = courseId != null ? `?courseId=${courseId}` : "";
   const {
     examId,
     examTitle,
@@ -37,7 +41,11 @@ const ExamHistoryPage = () => {
       <div className={styles.page}>
         <div className={styles.state}>
           <Empty description={t("invalidId")} />
-          <Button href={buildPath("/exams")}>{t("backToDetail")}</Button>
+          <Button
+            href={buildPath(courseId != null ? `/courses/${courseId}` : "/exams")}
+          >
+            {t("backToDetail")}
+          </Button>
         </div>
       </div>
     );
@@ -68,7 +76,9 @@ const ExamHistoryPage = () => {
         <Button
           appearance="primary"
           icon={<PlayIcon aria-hidden focusable={false} />}
-          onClick={() => navigate(buildPath(`/exams/${examId}/take`))}
+          onClick={() =>
+            navigate(buildPath(`/exams/${examId}/take${courseSuffix}`))
+          }
         >
           {t("startExam")}
         </Button>
@@ -93,7 +103,9 @@ const ExamHistoryPage = () => {
           <p>{t("empty")}</p>
           <Button
             appearance="primary"
-            onClick={() => navigate(buildPath(`/exams/${examId}/take`))}
+            onClick={() =>
+              navigate(buildPath(`/exams/${examId}/take${courseSuffix}`))
+            }
           >
             {t("startExam")}
           </Button>
@@ -116,10 +128,18 @@ const ExamHistoryPage = () => {
           <HistoryTable
             attempts={attempts}
             onView={(attemptId) =>
-              navigate(buildPath(`/exams/${examId}/attempts/${attemptId}`))
+              navigate(
+                buildPath(
+                  `/exams/${examId}/attempts/${attemptId}${courseSuffix}`,
+                ),
+              )
             }
             onContinue={(attemptId) =>
-              navigate(buildPath(`/exams/${examId}/take?attemptId=${attemptId}`))
+              navigate(
+                buildPath(
+                  `/exams/${examId}/take?attemptId=${attemptId}${courseId != null ? `&courseId=${courseId}` : ""}`,
+                ),
+              )
             }
           />
           <AppPagination

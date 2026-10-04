@@ -10,6 +10,7 @@ import {
   CheckIcon,
   ClockIcon,
   FileDocumentIcon,
+  InfoIcon,
   PlayCircleIcon,
   ShoppingCart01Icon,
   StarIcon,
@@ -22,7 +23,6 @@ import {
 } from "@/shared/lib/i18n/formatters";
 import { LessonType } from "@/shared/constants";
 import { CourseComments } from "../_components/course-comments";
-import { CourseExams } from "../_components/course-exams";
 import { useCourseDetail } from "../hooks/use-course-detail";
 import styles from "./course-detail.module.scss";
 
@@ -50,6 +50,9 @@ const CourseDetailPage = () => {
     isOwned,
     isOwnershipLoading,
     progress,
+    courseExam,
+    isCourseExamLoading,
+    attemptTotal,
     adding,
     buying,
     addToCart,
@@ -59,6 +62,8 @@ const CourseDetailPage = () => {
     tagName,
     subjectCategoryName,
   } = useCourseDetail();
+  const { navigate } = useLocaleRouter();
+  const examCompleted = (progress?.progress ?? 0) >= 100;
 
   if (courseId === 0) {
     return (
@@ -96,9 +101,6 @@ const CourseDetailPage = () => {
     hasPromotion && promotionPrice !== null
       ? promotionPrice
       : course.price;
-  const discount = hasPromotion
-    ? Math.round((1 - effectivePrice / course.price) * 100)
-    : 0;
   const lessonCount =
     course.sections?.reduce(
       (total, section) => total + (section.lessons?.length ?? 0),
@@ -112,7 +114,15 @@ const CourseDetailPage = () => {
 
   return (
     <div className={styles.page}>
-      <section className={styles.hero}>
+      <section
+        className={styles.hero}
+        style={
+          course.thumbnailUrl
+            ? { backgroundImage: `url("${course.thumbnailUrl}")` }
+            : undefined
+        }
+      >
+        <div aria-hidden="true" className={styles.heroOverlay} />
         <div className={styles.heroMain}>
           {breadcrumbs.length > 0 && (
             <p className={styles.tags}>
@@ -239,43 +249,31 @@ const CourseDetailPage = () => {
             </section>
           )}
 
-          <CourseExams courseId={course.id} isOwned={isOwned} progress={progress} />
           <CourseComments courseId={course.id} />
         </div>
 
         <aside className={styles.side}>
           <div className={styles.purchaseCard}>
-            <div className={styles.cover}>
-              {course.thumbnailUrl ? (
-                <img
-                  alt={course.title}
-                  onError={(event) => {
-                    event.currentTarget.hidden = true;
-                  }}
-                  src={course.thumbnailUrl}
-                />
-              ) : (
-                <BookOpenIcon aria-hidden focusable={false} />
-              )}
-              {discount > 0 && (
-                <span className={styles.discount}>
-                  {t("card.discount", {
-                    value: formatNumber(discount, language),
-                  })}
-                </span>
-              )}
-            </div>
             <div className={styles.purchaseBody}>
               {isOwned ? (
                 <>
+                  {course.enrolledAt && (
+                    <p className={styles.ownedSince}>
+                      {t("detail.ownedSince", {
+                        date: formatDate(course.enrolledAt, language, {
+                          dateStyle: "medium",
+                        }),
+                      })}
+                    </p>
+                  )}
                   {progress !== null && (
                     <>
                       <div
                         aria-label={t("learn.progress", {
                           value: formatNumber(Math.round(progress.progress), language),
                         })}
-                        aria-valuemax={100}
                         aria-valuemin={0}
+                        aria-valuemax={100}
                         aria-valuenow={Math.round(progress.progress)}
                         className={styles.miniTrack}
                         role="progressbar"
@@ -294,6 +292,43 @@ const CourseDetailPage = () => {
                     <BookOpenIcon aria-hidden focusable={false} />
                     {t("detail.learnNow")}
                   </Button>
+                  {(isCourseExamLoading || courseExam !== null) && (
+                    <>
+                      <Button
+                        appearance="outline"
+                        disabled={!examCompleted || courseExam === null}
+                        loading={isCourseExamLoading}
+                        onClick={() =>
+                          courseExam &&
+                          navigate(
+                            `${buildPath(`/exams/${courseExam.id}/take`)}?courseId=${courseId}`,
+                          )
+                        }
+                      >
+                        {t("detail.takeExam")}
+                      </Button>
+                      {attemptTotal > 0 && courseExam && (
+                        <Button
+                          appearance="outline"
+                          onClick={() =>
+                            navigate(
+                              `${buildPath(`/exams/${courseExam.id}/history`)}?courseId=${courseId}`,
+                            )
+                          }
+                        >
+                          {t("detail.examHistory")}
+                        </Button>
+                      )}
+                      <p className={styles.examNote}>
+                        <InfoIcon
+                          aria-hidden
+                          className={styles.noteIcon}
+                          focusable={false}
+                        />
+                        <span>{t("detail.examNote")}</span>
+                      </p>
+                    </>
+                  )}
                 </>
               ) : isOwnershipLoading ? (
                 <Button appearance="primary" disabled loading>

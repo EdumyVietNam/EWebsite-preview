@@ -3,6 +3,8 @@ import { useLocation, useParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { courseMutationOptions, courseQueryOptions } from "@/entities/queries/course-module/course.query";
 import { courseProgressQueryOptions } from "@/entities/queries/course-module/course-progress.query";
+import { examQueryOptions } from "@/entities/queries/course-module/exam.query";
+import { examAttemptQueryOptions } from "@/entities/queries/course-module/exam-attempt.query";
 import { catCourseTypeQueryOptions } from "@/entities/queries/system-module/cat-course-type.query";
 import { catSubjectCategoryQueryOptions } from "@/entities/queries/system-module/cat-subject-category.query";
 import { catTagQueryOptions } from "@/entities/queries/system-module/cat-tag.query";
@@ -108,6 +110,32 @@ export const useCourseDetail = () => {
     };
   }, [courseQuery.data, courseTypesQuery.data, tagsQuery.data, subjectCategoriesQuery.data]);
 
+  // Chủ khóa (creator) được vào học thẳng dù không có bản ghi progress.
+  const isOwned =
+    courseQuery.data?.enrolledAt != null ||
+    progressQuery.data != null ||
+    (courseQuery.data != null &&
+      currentUserId !== null &&
+      courseQuery.data.creatorId === currentUserId);
+  // Đề thi duy nhất của khóa (404 = chưa gắn đề). Chỉ gọi khi đã sở hữu.
+  const courseExamQuery = useQuery({
+    ...examQueryOptions.byCourse(validId),
+    enabled: isAuthenticated && validId > 0 && isOwned,
+    retry: false,
+  });
+  // Tổng lượt thi của user cho đề của khóa. Chỉ hiện nút lịch sử khi > 0.
+  const courseExamId = courseExamQuery.data?.id ?? 0;
+  const attemptCountQuery = useQuery({
+    ...examAttemptQueryOptions.count(courseExamId, currentUserId),
+    enabled:
+      isAuthenticated &&
+      validId > 0 &&
+      isOwned &&
+      courseExamId > 0 &&
+      currentUserId !== null,
+    retry: false,
+  });
+
   return {
     courseId: validId,
     course: courseQuery.data ?? null,
@@ -116,15 +144,12 @@ export const useCourseDetail = () => {
     error: courseQuery.error,
     isFetching: courseQuery.isFetching,
     refetch: courseQuery.refetch,
-    // Chủ khóa (creator) được vào học thẳng dù không có bản ghi progress.
-    isOwned:
-      courseQuery.data?.enrolledAt != null ||
-      progressQuery.data != null ||
-      (courseQuery.data != null &&
-        currentUserId !== null &&
-        courseQuery.data.creatorId === currentUserId),
+    isOwned,
     isOwnershipLoading: courseQuery.isPending,
     progress,
+    courseExam: courseExamQuery.data ?? null,
+    isCourseExamLoading: courseExamQuery.isLoading,
+    attemptTotal: attemptCountQuery.data?.total ?? 0,
     adding,
     buying,
     addToCart,

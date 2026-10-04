@@ -175,7 +175,7 @@ const CourseLearnPage = () => {
               </div>
             </div>
             <aside className={styles.rail}>
-              <CourseProgressHeader courseId={courseId} progress={progress} isPending={isProgressPending} />
+              <CourseProgressHeader progress={progress} isPending={isProgressPending} />
               <CourseCurriculum
                 sections={sections}
                 selectedSectionId={selected?.sectionId ?? null}
