@@ -170,7 +170,8 @@ does not access private, owned, or admin listings.
   that exact attempt, auto-submits it and returns `410 exam_attempt_expired`
   when past `StartAt + Duration`. Already submitted returns `400`, wrong owner
   returns `403`, missing attempt returns `404`. Rate limit is `1 req/60s` per
-  user per exam (`429`). There is no cleanup worker and no `ExpiresAt` snapshot;
+  user per exam (`429`) for new attempts only (checked in-action via DB;
+  resuming with `isNew: false` is exempt). There is no cleanup worker and no `ExpiresAt` snapshot;
   expiry is computed from the current exam `DurationMinutes`.
 - `Exam/SubmitExam` is single-choice: at most one distinct option per question
   (DB unique on `(AttemptId, QuestionId)`), more in one body returns `400
