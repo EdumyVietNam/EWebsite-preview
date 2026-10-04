@@ -232,16 +232,18 @@ export const ExamQuestionBank = ({ editable, examId }: ExamQuestionBankProps) =>
       />
 
       {editable && (
-        <Button
-          appearance="primary"
-          className={styles.primaryButton}
-          icon={<AddPlusIcon />}
-          onClick={() =>
-            navigate(buildPath(`/instructor-panel/exams/${examId}/questions/create`))
-          }
-        >
-          {t('builder.addQuestion')}
-        </Button>
+        <div className={styles.questionAdd}>
+          <Button
+            appearance="primary"
+            className={styles.primaryButton}
+            icon={<AddPlusIcon />}
+            onClick={() =>
+              navigate(buildPath(`/instructor-panel/exams/${examId}/questions/create`))
+            }
+          >
+            {t('builder.addQuestion')}
+          </Button>
+        </div>
       )}
 
       <Dialog

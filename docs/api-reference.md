@@ -263,13 +263,14 @@ File: `src/entities/apis/course-module/exam.api.ts`
 | `addToCart` | `POST /api/v2/Exam/AddToCart/:examId` | Invalidates enrollments. Exam list reuses this for both the icon-only add-to-cart button (stays on list) and Buy now (redirects to `/cart?focus=exam:<id>` so cart pre-selects only that exam). BE already rejects course-attached, unpublished and own exams |
 | `downloadTemplate` | `GET /api/v2/Exam/DownloadTemplate` | Blob |
 | `getActive` | `GET /api/v2/Exam/GetActive` | Active list |
-| `getById` | `GET /api/v2/Exam/:id` | Công khai khi Published/Active; user có ghi danh Active xem được đề chưa xóa ở mọi trạng thái. `enrolledAt` chỉ có khi đã ghi danh; không trả câu hỏi/đáp án |
+| `getById` | `GET /api/v2/Exam/:id` | Đề lẻ công khai khi Published/Active; đề gắn course chỉ cho Admin/chủ đề/user đã ghi danh Active khóa học đó. `enrolledAt` theo `ExamEnrollments` (đề lẻ) hoặc `Enrollments` (đề gắn course); không trả câu hỏi/đáp án |
+| `getByCourse` | `GET /api/v2/Exam/ByCourse/:courseId` | Đề thi duy nhất của khóa học (1 course - 1 exam: trực tiếp `CourseId` hoặc gián tiếp `Lesson.Section`). Yêu cầu đăng nhập; chủ khóa/Admin hoặc user ghi danh Active, chưa mua/chưa có đề → `404`. Không phân trang, không kèm câu hỏi |
 | `importQuestions` | `POST /api/v2/Exam/ImportQuestions` | Multipart |
-| `pagination` | `POST /api/v2/Exam/Pagination` | Paging |
-| `instructorPagination` | `POST /api/v2/Exam/InstuctorPagination` | Giữ nguyên lỗi chính tả `Instuctor` của BE |
+| `pagination` | `POST /api/v2/Exam/Pagination` | Paging, chỉ đề lẻ Published/Active |
+| `instructorPagination` | `POST /api/v2/Exam/InstuctorPagination` | Giữ nguyên lỗi chính tả `Instuctor` của BE. Trả cả đề lẻ + đề gắn course do instructor tạo, kèm `courseTitle` để hiện pill |
 | `ownExamsPagination` | `POST /api/v2/Exam/OwnExamsPagination` | Đề thi chưa xóa có ghi danh Active của user hiện tại; yêu cầu đăng nhập, không yêu cầu role Instructor |
-| `createPaper` | `POST /api/v2/Exam/CreatePaper/:examId` body `{ isNew?, attemptId? }` | Yêu cầu đăng nhập + ghi danh Active (standalone → `ExamEnrollments`, gắn course/lesson → `Enrollments` theo `CourseId`); Admin/tác giả qua. Chưa mua → `403 exam_not_enrolled/course_not_enrolled`. `isNew` null/true (Bắt đầu, FE cũ không body cũng vào nhánh này) → luôn tạo attempt mới, giữ open cũ để resume sau; `isNew: false + attemptId` (Tiếp tục từ lịch sử) → resume đúng attempt kèm nháp (`selectedOptionId`), hết hạn → server tự nộp theo nháp rồi trả `410 exam_attempt_expired`, sai chủ → `403`, đã nộp → `400`, không thấy → `404`. `1 req/60s/user/exam` → `429`. `duration <= 0` → `400` |
-| `submit` | `POST /api/v2/Exam/SubmitExam/:attemptId` | Yêu cầu đăng nhập + cùng gate ghi danh như `createPaper` + check `attempt.UserId`; chưa mua/sai chủ → `403`. Single-choice: DB unique 1 dòng/`(AttemptId,QuestionId)`, body quá 1 option/câu → `400`; đã nộp → `409 exam_attempt_already_submitted` (kể cả request thua race autosubmit: timer/manual/history-settle cùng lúc, bên thua nhận `409` rồi FE mở trang kết quả, không còn `500` `23505`) |
+| `createPaper` | `POST /api/v2/Exam/CreatePaper/:examId` body `{ isNew?, attemptId? }` | Yêu cầu đăng nhập + ghi danh Active (standalone → `ExamEnrollments`, gắn course/lesson → `Enrollments` theo `CourseId`); Admin/tác giả qua. Đề gắn course thêm gate `Progress >= 100`, chưa xong → `403 course_not_completed`. Chưa mua → `403 exam_not_enrolled/course_not_enrolled`. `isNew` null/true (Bắt đầu, FE cũ không body cũng vào nhánh này) → luôn tạo attempt mới, giữ open cũ để resume sau; `isNew: false + attemptId` (Tiếp tục từ lịch sử) → resume đúng attempt kèm nháp (`selectedOptionId`), hết hạn → server tự nộp theo nháp rồi trả `410 exam_attempt_expired`, sai chủ → `403`, đã nộp → `400`, không thấy → `404`. `1 req/60s/user/exam` → `429`. `duration <= 0` → `400` |
+| `submit` | `POST /api/v2/Exam/SubmitExam/:attemptId` | Yêu cầu đăng nhập + cùng gate ghi danh + `Progress >= 100` (đề gắn course) như `createPaper` + check `attempt.UserId`; chưa mua/sai chủ/chưa xong → `403`. Single-choice: DB unique 1 dòng/`(AttemptId,QuestionId)`, body quá 1 option/câu → `400`; đã nộp → `409 exam_attempt_already_submitted` (kể cả request thua race autosubmit: timer/manual/history-settle cùng lúc, bên thua nhận `409` rồi FE mở trang kết quả, không còn `500` `23505`). Đạt + `Progress >= 100` → auto-cấp cert, set `Enrollment.IsCertificateIssued=true` |
 | `delete` | `DELETE /api/v2/Exam/:id` | Command |
 | `update` | `PUT /api/v2/Exam/:id` | Command |
 | `changeStatus` | `PUT /api/v2/Exam/ChangeStatus` | Command |
@@ -285,6 +286,18 @@ Companion: `examQueryOptions`, `examMutationOptions`.
 (`Pagination`, `GetActive`, `getById`, `Instructor`, `Review`, `*Pagination`,
 create/approve/archive); exam card render hàng instructor như course card,
 null → fallback tên chung + avatar initials.
+`ExamVM` enrich `courseTitle: string|null` (join `CourseId` → `Course.Title`,
+null khi đề lẻ) trên `InstructorPagination`, `Instructor/:id`, `ByCourse/:courseId`,
+create/update để panel hiện pill `Đề lẻ / Khóa: {title}`.
+Tạo đề gắn course: `POST /Exam { courseId, ... }` verify course tồn tại + cùng creator/Admin
++ `Lesson.Section.CourseId == CourseId` + mỗi course tối đa 1 đề; giá đề ăn theo giá course
+(FE disabled ô giá). FE nhúng `ExamBasicForm` inline trong builder khóa chứng chỉ
+(không chuyển trang), `lessonId` luôn null nên tạo trước/sau chương đều được.
+Duyệt chung: đề gắn course không `SubmitForReview/Approve/Reject` lẻ (400 hướng về
+duyệt course); `Course Readiness` cộng thêm check đề, `Course Approve` cascade
+`Published` đề đủ điều kiện cùng transaction. Đề lẻ giữ flow duyệt riêng.
+Trang detail/learn của course đọc `GET ByCourse/:courseId` khi `isOwned`, nút thi
+disabled khi `progress < 100` (BE chặn `403 course_not_completed`).
 Trang detail FE đọc trực tiếp theo ID và nhận `enrolledAt` khi đã ghi danh.
 Trang detail FE hiển thị khối Đánh giá (điểm TB + bars 1–5) và form `Rate`
 chỉ khi đã enroll; từng bình luận hiện sao của người viết khi có.

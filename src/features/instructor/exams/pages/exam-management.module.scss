@@ -29,6 +29,7 @@
 .threeColumns { grid-template-columns: repeat(3, 1fr); }
 .formActions { justify-content: flex-end; padding-top: .5rem; }
 .questionList { display: grid; gap: 1rem; margin-bottom: 1rem; }
+.questionAdd { display: flex; margin-top: 1rem; }
 .questionToolbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; > :first-child { width: min(100%, 28rem); } > span { flex: 0 0 auto; color: $color-text-secondary; font-size: .875rem; font-weight: 600; } }
 .questionState { min-height: 15rem; padding: 1rem 0; }
 .questionCard { padding: 1rem; border: 1px solid $color-border-light; border-radius: .8rem; }

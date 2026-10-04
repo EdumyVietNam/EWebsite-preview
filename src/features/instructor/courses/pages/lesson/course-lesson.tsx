@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Alert, Form, Tag } from "antd";
+import { Form, Tag } from "antd";
 import type { UploadProps } from "antd";
 import { useParams } from "react-router-dom";
 import { courseApi } from "@/entities/apis/course-module/course.api";
@@ -277,15 +277,6 @@ const InstructorCourseLessonPage = () => {
           {editable ? t("status.editable") : t("status.readOnly")}
         </Tag>
       </header>
-
-      {!editable && (
-        <Alert
-          showIcon
-          type="info"
-          message={t("lesson.lockedTitle")}
-          description={t("lesson.lockedDescription")}
-        />
-      )}
 
       <div className={styles.columns}>
         <LessonInformationCard

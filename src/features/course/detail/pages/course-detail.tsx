@@ -22,6 +22,7 @@ import {
 } from "@/shared/lib/i18n/formatters";
 import { LessonType } from "@/shared/constants";
 import { CourseComments } from "../_components/course-comments";
+import { CourseExams } from "../_components/course-exams";
 import { useCourseDetail } from "../hooks/use-course-detail";
 import styles from "./course-detail.module.scss";
 
@@ -238,6 +239,7 @@ const CourseDetailPage = () => {
             </section>
           )}
 
+          <CourseExams courseId={course.id} isOwned={isOwned} progress={progress} />
           <CourseComments courseId={course.id} />
         </div>
 
