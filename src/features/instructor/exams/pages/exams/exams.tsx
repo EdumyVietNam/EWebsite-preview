@@ -42,7 +42,13 @@ const InstructorExamsPage = () => {
     return () => window.clearTimeout(timer)
   }, [search])
 
-  useEffect(() => { setPage(1) }, [typeFilter, filter])
+  // Reset về trang 1 khi đổi bộ lọc (điều chỉnh state trong render thay vì
+  // effect để tránh cascading render — pattern React khuyến nghị).
+  const [prevFilters, setPrevFilters] = useState({ typeFilter, filter })
+  if (prevFilters.typeFilter !== typeFilter || prevFilters.filter !== filter) {
+    setPrevFilters({ typeFilter, filter })
+    setPage(1)
+  }
 
   const request = useMemo(() => ({ pageNumber: page, pageSize: PAGE_SIZE, keyword: keyword || null, businessStatus: filter }), [filter, keyword, page])
   const query = useQuery(examQueryOptions.instructorPagination(request))
