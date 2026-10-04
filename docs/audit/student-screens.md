@@ -1,73 +1,211 @@
-# Bản đồ màn hình và trạng thái student
+# Bản đồ màn hình và dữ liệu student
 
-Đọc [phạm vi audit](./README.md) trước khi dùng bảng này. Route được viết không kèm `/vi` hoặc `/en`. **Công khai** nghĩa là khách chưa đăng nhập cũng mở được; hành động ghi dữ liệu trong trang công khai có thể yêu cầu đăng nhập.
+Đọc [phạm vi và quy ước](./README.md) trước khi dùng tài liệu này. Route không kèm `/vi` hoặc `/en`. **Công khai** nghĩa là khách chưa đăng nhập mở được trang; hành động ghi dữ liệu trên trang đó vẫn có thể yêu cầu phiên. Mỗi mục nêu dữ liệu **được render**, không phải toàn bộ field mà API trả về.
 
-## Điều hướng và thành phần xuất hiện nhiều nơi
+## Bề mặt dùng chung
 
-| Khu vực              | Student có thể làm gì                                                                                                                                       | Trạng thái/giới hạn cần thể hiện                                                                                                           | Nguồn                                                                                                        |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
-| Header user          | Mở Trang chủ, Khóa học, Đề thi, Giảng viên, Trợ giúp; đổi `vi/en`; mở giỏ; mở hồ sơ/đăng xuất khi đã đăng nhập, hoặc đi login. Mobile web dùng drawer menu. | Số món trong giỏ chỉ tải khi đã đăng nhập. Ô tìm kiếm header **bị vô hiệu hóa**.                                                           | [UserLayout](../../src/app/layouts/user-layout/user-layout.tsx)                                              |
-| Chuông thông báo     | Xem số chưa đọc, danh sách có phân trang, đánh dấu từng mục hoặc tất cả đã đọc; chạm một mục để mở đường dẫn nội bộ nếu có.                                 | Chỉ hiện khi xác thực; có tải, trống, lỗi/thử lại. Dữ liệu làm mới qua SignalR; không có toast riêng khi sự kiện tới.                      | [NotificationBell](../../src/widgets/notifications/notification-bell.tsx)                                    |
-| Điều hướng hồ sơ     | Từ avatar/menu vào tổng quan; từ sidebar đi Thông tin, Khóa học, Đề thi, Thanh toán, Giấy tờ, Đăng ký instructor.                                           | Các trang hồ sơ cần đăng nhập. Một số mục là nhánh chuyển vai trò, không phải công cụ dạy học.                                             | [ProfileSidebar](../../src/features/user/_components/navigation/profile-sidebar.tsx)                         |
-| Xác thực và ngôn ngữ | Chọn tiếng Việt/Anh; truy cập route được bảo vệ sẽ chuyển login, giữ `returnUrl`. Đăng xuất xóa phiên và về login.                                          | Trong lúc khôi phục phiên, guard hiển thị trạng thái đang kiểm tra; URL không hợp lệ hoặc không an toàn không được dùng làm đích quay lại. | [route guards](../../src/app/router/config/route-guards.tsx), [logout](../../src/shared/hooks/use-logout.ts) |
+### Header, điều hướng và tìm kiếm
+
+- **Dữ liệu:** logo; menu Trang chủ, Khóa học, Đề thi, Giảng viên, Trợ giúp; locale `vi/en`; số món giỏ (chỉ khi đăng nhập); tên/ảnh đại diện hoặc chữ viết tắt của user; chuông với số chưa đọc. Mobile web dùng drawer menu. Breadcrumb xuất hiện theo cấu hình route.
+- **Hành động:** đổi ngôn ngữ, mở giỏ, hồ sơ hoặc login, đăng xuất. Tìm kiếm toàn cục từ header: gõ từ khóa, đợi 350 ms, thấy kết quả **khóa học/đề thi** với ảnh, tiêu đề, loại; chọn kết quả để vào chi tiết. Header rộng dùng dropdown, viewport hẹp dùng drawer trên cùng.
+- **Trạng thái:** gợi ý trước khi gõ, đang nhập, đang tải, không có kết quả, lỗi/thử lại; ảnh lỗi có biểu tượng thay thế; drawer/menu mở hoặc đóng. Rời/đóng tìm kiếm xóa từ khóa. Giỏ và chuông chỉ lấy dữ liệu riêng khi có phiên.
+- **Nguồn:** [UserLayout](../../src/app/layouts/user-layout/user-layout.tsx), [GlobalSearch](../../src/widgets/global-search/global-search.tsx), [search hook](../../src/widgets/global-search/hooks/use-global-search.ts).
+
+### Chuông thông báo · chỉ khi đăng nhập
+
+- **Dữ liệu:** số chưa đọc; mỗi mục có nội dung theo loại thông báo, thời điểm và trạng thái đã/chưa đọc; danh sách chia trang 10 mục. Loại liên quan student gồm thanh toán thành công, trả lời bình luận và trạng thái đơn instructor.
+- **Hành động:** mở chuông, chọn mục để đánh dấu đã đọc và đi tới URL nội bộ nếu có; đánh dấu tất cả; trang trước/sau. SignalR làm mới số đếm và danh sách khi có sự kiện.
+- **Trạng thái:** tải, trống, lỗi/thử lại, lỗi đánh dấu tất cả, đang gửi. Thông báo không có URL chỉ được đánh dấu đọc. Mã `CHAT_MESSAGE_RECEIVED` có template nhưng không có màn chat student.
+- **Nguồn:** [NotificationBell](../../src/widgets/notifications/notification-bell.tsx), [notification model](../../src/entities/viewmodels/user-notification-response/index.ts).
+
+### Footer trên các trang User
+
+- **Dữ liệu:** giới thiệu thương hiệu, nhóm thông tin/khóa học/hỗ trợ, địa chỉ và liên hệ. Các nhãn About, nghề nghiệp, danh mục, FAQ, điều khoản, riêng tư, hoàn tiền và biểu tượng Facebook/YouTube/Zalo/TikTok chỉ là chữ/placeholder “sắp ra mắt”.
+- **Hành động thật:** logo về Trang chủ; link tới trang instructor/Help Center; số điện thoại mở `tel:`, email mở `mailto:`. Dòng tên miền ở footer cũng link về Trang chủ trong web hiện tại.
+- **Nguồn:** [UserLayout](../../src/app/layouts/user-layout/user-layout.tsx).
+
+### Hồ sơ và trạng thái hệ thống
+
+- Sidebar hồ sơ hiển thị avatar, tên, email và lối tới tổng quan, thông tin, khóa học, đề thi, chứng chỉ, thanh toán, giấy tờ, đơn instructor. [Nguồn](../../src/features/user/_components/navigation/profile-sidebar.tsx).
+- Route cần phiên có trạng thái **đang kiểm tra phiên** rồi chuyển khách tới login với `returnUrl`. Đăng xuất xóa phiên/cache riêng và về login. URL sai/không được hỗ trợ có trang 404; ID sai, không tìm thấy, không sở hữu hoặc đối tượng không còn khả dụng có trạng thái và lối thoát theo từng trang. [Nguồn](../../src/app/router/config/route-guards.tsx), [NotFound](../../src/features/common/not-found/pages/not-found.tsx).
 
 ## Khám phá và hỗ trợ
 
-| Route · quyền              | Nội dung, thao tác và điểm ra                                                                                                                                                                                                            | Trạng thái riêng cho thiết kế                                                                                                                                                                                                    | Nguồn                                                                                                                                                             |
-| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/` · Công khai            | Trang chủ giới thiệu Edumy, carousel, các lợi ích, khối giới thiệu và CTA tới đăng ký, trang giới thiệu instructor hoặc danh mục khóa học.                                                                                               | Phần lớn nội dung là tĩnh; ảnh chat/đánh giá không dẫn tới một chức năng chat student.                                                                                                                                           | [Home](../../src/features/common/home/pages/home.tsx)                                                                                                             |
-| `/courses` · Công khai     | Danh mục khóa học: tìm theo từ khóa, lọc loại khóa học/tag/chủ đề/khoảng giá, đổi thứ tự mới/cũ và giá tăng/giảm, phân trang; mở chi tiết; thêm giỏ hoặc Mua ngay.                                                                       | Loading/skeleton, lỗi/thử lại, không có kết quả, reset bộ lọc, trạng thái đang thêm/mua. Mua từ khách chuyển login rồi quay lại.                                                                                                 | [Courses](../../src/features/course/list/pages/courses.tsx), [filter và mua](../../src/features/course/list/hooks/use-courses.ts)                                 |
-| `/courses/:id` · Công khai | Chi tiết: tiêu đề, mô tả, giảng viên, số bài/đề thi/học viên, đánh giá, thời lượng, giá/khuyến mãi, đề cương phần học và bình luận. Student chưa sở hữu thêm giỏ/Mua ngay; đã sở hữu xem tiến độ, vào học hoặc mở thẳng bài từ đề cương. | ID sai, loading, lỗi/thử lại; trạng thái kiểm tra sở hữu trước khi hiện CTA. Nội dung bài chỉ mở khi đã có quyền học.                                                                                                            | [CourseDetail](../../src/features/course/detail/pages/course-detail.tsx), [hook](../../src/features/course/detail/hooks/use-course-detail.ts)                     |
-| `/exams` · Công khai       | Danh mục đề thi: tìm từ khóa, xóa tìm kiếm, phân trang, mở chi tiết, thêm giỏ/Mua ngay. Thẻ cho thấy thời lượng, câu hỏi, điểm đạt, giá nếu là đề thi độc lập; đề thi kèm khóa học có nhãn quyền truy cập theo khóa học.                 | Loading, lỗi/thử lại, rỗng/không khớp tìm kiếm, pending thêm giỏ/mua. Ảnh xem trước trong hero chỉ là minh họa.                                                                                                                  | [Exams](../../src/features/common/exams/pages/exams.tsx), [ExamCard](../../src/features/common/exams/_components/exam-card.tsx)                                   |
-| `/exams/:id` · Công khai   | Chi tiết đề thi: thông tin bài, mô tả/cấu trúc, tổng hợp đánh giá, bình luận, đề liên quan. Chưa sở hữu thì thêm giỏ/Mua ngay hoặc tới giỏ; đã sở hữu thì Bắt đầu làm bài (nếu đề Active/Published) và xem lịch sử.                      | ID sai, loading, lỗi/thử lại, chưa sở hữu/đã trong giỏ/đã sở hữu, không thể bắt đầu lượt mới.                                                                                                                                    | [ExamDetail](../../src/features/common/exams/detail/pages/exam-detail.tsx), [sidebar](../../src/features/common/exams/detail/_components/exam-detail-sidebar.tsx) |
-| `/instructors` · Công khai | Trang giới thiệu trở thành instructor; khách đi đăng ký, student đi hồ sơ nộp đơn; liên kết đến trợ giúp và mục quy trình trên cùng trang.                                                                                               | Đây là trang giới thiệu, không phải khu vực Instructor.                                                                                                                                                                          | [Instructors](../../src/features/common/instructors/pages/instructors.tsx)                                                                                        |
-| `/help-center` · Công khai | Tìm FAQ theo từ khóa, chọn chủ đề, mở từng câu hỏi, lọc “tất cả”, xóa bộ lọc; đi login/đăng ký khi chưa đăng nhập; gửi email hỗ trợ bằng `mailto:`.                                                                                      | Danh sách FAQ viết sẵn, mỗi bài có nhãn available/planned; có trạng thái không có kết quả. FAQ có cả chủ đề admin/instructor/AI nhưng đó là nội dung thông tin, không phải quyền student. Không có form/ticket hỗ trợ trong web. | [HelpCenter](../../src/features/common/help-center/pages/help-center.tsx)                                                                                         |
+### `/` · Trang chủ · công khai
+
+- **Dữ liệu:** hero/carousel, lời giới thiệu, lợi ích, khối giảng viên, đánh giá, thống kê và hình minh họa. Đây chủ yếu là nội dung tĩnh, không phải số liệu tài khoản hay chat trực tiếp.
+- **Hành động:** CTA tới đăng ký, trang giới thiệu instructor hoặc danh mục khóa học; điều hướng chung ở header/footer.
+- **Nguồn:** [Home](../../src/features/common/home/pages/home.tsx).
+
+### `/courses` · Danh mục khóa học · công khai
+
+- **Dữ liệu:** tổng số kết quả và số loại khóa học; mỗi thẻ có ảnh bìa, tên, mô tả nếu có, loại/tag/chủ đề khi tra được, điểm sao và số đánh giá hoặc nhãn chưa có đánh giá, số bài/đề/học viên, giảng viên/ảnh đại diện hoặc fallback, giá/giá gốc khi khuyến mãi. Danh mục loại, tag, chủ đề lấy từ API riêng.
+- **Hành động:** gửi từ khóa; lọc loại, tag, chủ đề, các khoảng giá định sẵn; sắp xếp mới/cũ hoặc giá tăng/giảm; reset; phân trang; mở chi tiết; thêm giỏ hoặc Mua ngay. Mua ngay thêm giỏ rồi đến `/cart?focus=course:<id>`.
+- **Trạng thái:** skeleton, lỗi danh sách/thử lại, lỗi tải bộ lọc/thử lại, rỗng hoặc không khớp, đang thêm/mua. Khách bấm mua được chuyển login rồi quay lại trang; hành động mua cần bấm lại.
+- **Nguồn:** [Courses](../../src/features/course/list/pages/courses.tsx), [CourseCard](../../src/features/course/list/_components/course-card.tsx), [useCourses](../../src/features/course/list/hooks/use-courses.ts).
+
+### `/courses/:id` · Chi tiết khóa học · công khai
+
+- **Dữ liệu:** ảnh bìa nền, loại/tag/chủ đề, tên, mô tả, giảng viên/ảnh, số bài/đề/học viên, điểm và số đánh giá nếu có, tổng thời lượng, ngày cập nhật. Đề cương gồm phần (tên/mô tả) và bài (tên, loại, thời lượng). Khối mua hiện giá/khuyến mãi; khối đã sở hữu hiện ngày ghi danh và tiến độ phần học. Bình luận ở cuối trang.
+- **Hành động:** chưa sở hữu: thêm giỏ hoặc Mua ngay. Đã sở hữu: Học ngay, mở trực tiếp bài trong đề cương; nếu khóa có đề gắn, có nút làm đề và xem lịch sử khi đã có lượt. Nút làm đề chỉ bật khi `progress >= 100%` và đã tải được đề.
+- **Trạng thái:** ID sai, tải/lỗi/thử lại, đang xác định quyền, chưa/đã sở hữu, đang thêm giỏ, chưa có đề gắn, đề đang tải, tiến độ chưa đủ để thi. Quyền sở hữu học dựa trên ghi danh/progress; backend vẫn kiểm tra quyền khi mở nội dung.
+- **Nguồn:** [CourseDetail](../../src/features/course/detail/pages/course-detail.tsx), [detail hook](../../src/features/course/detail/hooks/use-course-detail.ts).
+
+### `/exams` · Danh mục đề thi · công khai
+
+- **Dữ liệu:** hero giới thiệu/ảnh đề mẫu tĩnh; số kết quả; thẻ đề có ảnh, tên, mô tả, danh mục, giảng viên/ảnh hoặc fallback, số câu mỗi lượt, tổng số câu, thời lượng, điểm đạt nếu có và giá với đề độc lập. Đề gắn khóa có nhãn quyền truy cập theo khóa học.
+- **Hành động:** gửi/xóa từ khóa, phân trang, mở chi tiết, thêm giỏ trên mọi thẻ; Mua ngay nằm trên thẻ đề độc lập. Khách được đưa tới login trước khi thêm.
+- **Trạng thái:** đang tải, lỗi/thử lại, không có đề/không khớp, đang thêm/mua. Thẻ đề gắn khóa vẫn có CTA thêm giỏ trong UI; không suy ra backend cho mua lẻ.
+- **Nguồn:** [Exams](../../src/features/common/exams/pages/exams.tsx), [ExamCard](../../src/features/common/exams/_components/exam-card.tsx).
+
+### `/exams/:id` · Chi tiết đề thi · công khai
+
+- **Dữ liệu:** ảnh, tên, danh mục, mô tả, loại đề, giảng viên, thời lượng, số câu mỗi lượt/tổng số câu, điểm tối đa, điểm đạt nếu có, số lượt đã làm của user, giá/khuyến mãi đối với đề độc lập, tổng hợp đánh giá và phân bố sao, bình luận, đề liên quan.
+- **Hành động:** chưa sở hữu: thêm giỏ/Mua ngay hoặc tới giỏ nếu món đã trong giỏ. Đã sở hữu: bắt đầu nếu Active và Published; xem lịch sử. Mở đề liên quan hoặc bình luận.
+- **Trạng thái:** ID sai, tải/lỗi/thử lại, chưa/đã sở hữu, trong giỏ, đề không khả dụng cho lượt mới, dữ liệu đánh giá/đề liên quan trống. Với đề gắn khóa, CTA mua khi chưa sở hữu vẫn có thể hiện; backend có thể từ chối. Chi tiết đề không tự kiểm tra tiến độ khóa học trước khi hiện nút Bắt đầu như chi tiết khóa học.
+- **Nguồn:** [ExamDetail](../../src/features/common/exams/detail/pages/exam-detail.tsx), [sidebar](../../src/features/common/exams/detail/_components/exam-detail-sidebar.tsx), [hero](../../src/features/common/exams/detail/_components/exam-detail-hero.tsx).
+
+### `/instructors` · Giới thiệu trở thành instructor · công khai
+
+- **Dữ liệu:** nội dung giới thiệu và quy trình dạng tĩnh.
+- **Hành động:** khách tới đăng ký; student tới `/profile/instructor-application`; tới mục quy trình trong trang hoặc Help Center.
+- **Nguồn:** [Instructors](../../src/features/common/instructors/pages/instructors.tsx).
+
+### `/help-center` · Trợ giúp · công khai
+
+- **Dữ liệu:** FAQ viết sẵn theo chủ đề, câu hỏi/đáp án, nhãn `available`/`planned`; CTA tài khoản cho khách và địa chỉ email hỗ trợ.
+- **Hành động:** tìm từ khóa, chọn chủ đề/tất cả, mở câu hỏi, xóa bộ lọc, tới login/đăng ký, mở ứng dụng email qua `mailto:`.
+- **Trạng thái:** không có kết quả. Nhãn và nội dung FAQ không phải phép kiểm tra tự động về chức năng đang hoạt động; không có form/ticket hỗ trợ hay chat student.
+- **Nguồn:** [HelpCenter](../../src/features/common/help-center/pages/help-center.tsx).
 
 ## Tài khoản và khôi phục truy cập
 
-| Route · quyền                         | Nội dung, thao tác và điểm ra                                                                                                                                 | Trạng thái riêng cho thiết kế                                                                                                       | Nguồn                                                                                                                                           |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/register` · Công khai               | Tạo tài khoản với họ, tên, email, mật khẩu/xác nhận, ngày sinh, giới tính, tỉnh/phường và địa chỉ; chấp nhận điều khoản; đi login nếu đã có tài khoản.        | Lỗi kiểm tra từng field, lỗi tải danh mục tỉnh/thử lại, pending gửi, lỗi API. Thành công tới `/check-email`, **chưa tự đăng nhập**. | [register form](../../src/features/auth/register/_components/register-form.tsx), [hook](../../src/features/auth/register/hooks/use-register.ts) |
-| `/check-email` · Công khai            | Thông báo kiểm tra hộp thư sau đăng ký, hiện email nếu có trong state điều hướng; link về login.                                                              | Màn hình thông tin, không có nút gửi lại email kích hoạt.                                                                           | [CheckEmail](../../src/features/auth/register/pages/check-email.tsx)                                                                            |
-| `/active-account?token=…` · Công khai | Mở link email để kích hoạt tài khoản, thành công đi login.                                                                                                    | Đang kích hoạt, thành công, thiếu token, lỗi và thử lại.                                                                            | [ActiveAccount](../../src/features/auth/register/pages/active-account.tsx)                                                                      |
-| `/login` · Công khai                  | Email/mật khẩu, hiện/ẩn mật khẩu, login Google, đi quên mật khẩu hoặc đăng ký. Sau xác thực lấy hồ sơ hiện tại rồi về `returnUrl` hợp lệ hoặc trang mặc định. | Sai field, lỗi API, đang đăng nhập/đang lấy hồ sơ; nếu đã xác thực thì tự chuyển khỏi trang.                                        | [LoginPage](../../src/features/auth/login/pages/login.tsx), [useLogin](../../src/features/auth/login/hooks/use-login.ts)                        |
-| `/auth/callback` · Công khai          | Nhận kết quả Google OAuth và hoàn tất phiên.                                                                                                                  | Đang xử lý, bị từ chối/hết giao dịch/mã không hợp lệ/lỗi API; lỗi cho về login.                                                     | [GoogleCallback](../../src/features/auth/google/pages/google-callback.tsx)                                                                      |
-| `/forgot-password` · Công khai        | Nhập email yêu cầu link đặt lại mật khẩu, thành công tới `/reset-email`.                                                                                      | Lỗi email, pending, lỗi API.                                                                                                        | [ForgotPassword](../../src/features/auth/password/pages/forgot-password.tsx)                                                                    |
-| `/reset-email` · Công khai            | Hướng dẫn kiểm tra email, quay lại yêu cầu link hoặc login.                                                                                                   | Màn hình thông tin.                                                                                                                 | [ResetEmail](../../src/features/auth/password/pages/reset-email.tsx)                                                                            |
-| `/reset-password?token=…` · Công khai | Mở link email, nhập mật khẩu mới và xác nhận.                                                                                                                 | Thiếu token, mật khẩu không hợp lệ/không khớp, pending, lỗi API/link không dùng được. Thành công tới `/reset-success`.              | [ResetPassword](../../src/features/auth/password/pages/reset-password.tsx)                                                                      |
-| `/reset-success` · Công khai          | Xác nhận đã đặt lại mật khẩu, đi login.                                                                                                                       | Nếu vào trực tiếp không có trạng thái hoàn tất, tự về `/forgot-password`.                                                           | [ResetSuccess](../../src/features/auth/password/pages/reset-success.tsx)                                                                        |
+### `/register` · Đăng ký · công khai
 
-## Mua và sở hữu nội dung
+- **Dữ liệu nhập:** họ, tên, email, mật khẩu và xác nhận, ngày sinh, giới tính, tỉnh/phường và địa chỉ, chấp nhận điều khoản. Tỉnh/phường là lựa chọn phụ thuộc nhau; đổi tỉnh đặt lại phường.
+- **Hành động:** hiện/ẩn từng mật khẩu, gửi form, tới login. Thành công tới `/check-email`; chưa có phiên.
+- **Trạng thái:** lỗi từng trường, lỗi tải tỉnh/thử lại, đang gửi/lỗi API. [Nguồn form](../../src/features/auth/register/_components/register-form.tsx), [hook](../../src/features/auth/register/hooks/use-register.ts).
 
-| Route · quyền                       | Nội dung, thao tác và điểm ra                                                                                                                                         | Trạng thái riêng cho thiết kế                                                                                                                                                                      | Nguồn                                                                                                                                                                  |
-| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/cart` · Cần đăng nhập             | Xem khóa học và đề thi trong giỏ; chọn từng món hoặc cả nhóm; bỏ món; xem giá từng nhóm, giảm giá, tổng; nhập/xóa voucher; tạo đơn; xem QR và thông tin chuyển khoản. | Loading/lỗi/trống; chưa chọn món; voucher thiếu/không hợp lệ/đang tính lại; tạo đơn pending; QR thiếu/lỗi ảnh thì hiện thông tin chuyển khoản thủ công; đơn Pending/Paid/Expired/Cancelled/Failed. | [Cart](../../src/features/user/cart/pages/cart.tsx)                                                                                                                    |
-| `/profile/payments` · Cần đăng nhập | Danh sách đơn phân trang với mã, ngày, sản phẩm, giá, chiết khấu, tổng, thời điểm trả; mở lại QR của đơn còn Pending.                                                 | Loading/lỗi/trống; sản phẩm thiếu hoặc chưa đủ thông tin; trạng thái Pending/Paid/Failed/Cancelled/Expired.                                                                                        | [PaymentHistory](../../src/features/user/payments/history/pages/history.tsx), [OrderCard](../../src/features/user/payments/history/_components/payment-order-card.tsx) |
+### `/check-email` và `/active-account?token=…` · Kích hoạt · công khai
 
-## Học tập và thi cử
+- **Dữ liệu:** trang kiểm tra email có địa chỉ email nếu được truyền từ bước đăng ký; trang kích hoạt nhận token từ link email.
+- **Hành động:** về login; kích hoạt thành công dẫn tới login. Không có nút gửi lại email kích hoạt trên màn kiểm tra.
+- **Trạng thái:** đang kích hoạt, thành công, thiếu token, lỗi/thử lại nếu token còn trong URL. [Nguồn](../../src/features/auth/register/pages/check-email.tsx), [ActiveAccount](../../src/features/auth/register/pages/active-account.tsx).
 
-| Route · quyền                                           | Nội dung, thao tác và điểm ra                                                                                                                                                         | Trạng thái riêng cho thiết kế                                                                                                     | Nguồn                                                                                                                                                            |
-| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/profile` · Cần đăng nhập                              | Tổng quan: số khóa học/đề thi đã đăng ký, số món trong giỏ, khóa học gần đây với tiến độ và đề thi gần đây.                                                                           | Loading/lỗi, danh sách gần đây trống.                                                                                             | [ProfileOverview](../../src/features/user/overview/pages/overview.tsx)                                                                                           |
-| `/profile/courses` · Cần đăng nhập                      | Danh sách khóa học sở hữu: tìm, phân trang, xem ngày ghi danh/số bài/số đề/tiến độ; mở chi tiết rồi vào học.                                                                          | Loading/lỗi, chưa có khóa học, tìm không khớp.                                                                                    | [ProfileCourses](../../src/features/user/courses/pages/courses.tsx)                                                                                              |
-| `/courses/:id/learn` · Cần đăng nhập và có quyền học    | Xem phần học/bài theo đề cương; chọn bài, bài trước/sau; nội dung video YouTube hoặc file video, tài liệu/PDF, bài viết Markdown; đánh dấu **phần học** hoàn thành; xem tiến độ tổng. | ID sai, chưa ghi danh, lỗi khóa học/tiến độ/bài, chưa có phần/bài, video đang xử lý hoặc thất bại, tài liệu không xem trước được. | [CourseLearn](../../src/features/course/learn/pages/course-learn.tsx), [LessonViewer](../../src/features/course/learn/_components/lesson-viewer.tsx)             |
-| `/profile/exams` · Cần đăng nhập                        | Danh sách đề thi đã sở hữu: tìm, phân trang, xem thông tin; mở chi tiết hoặc Bắt đầu làm bài nếu Active/Published.                                                                    | Loading/lỗi, chưa sở hữu, tìm không khớp, đề không khả dụng cho lượt mới.                                                         | [ProfileExams](../../src/features/user/exams/pages/exams.tsx)                                                                                                    |
-| `/exams/:id/take` · Cần đăng nhập và sở hữu đề          | Bắt đầu lượt mới hoặc tiếp tục `?attemptId=`; chọn đáp án từng câu, đánh dấu để xem lại, dùng bảng câu hỏi/chuyển trước-sau, xem đồng hồ, nộp bài hoặc xác nhận thoát.                | Đang tạo/khôi phục đề, chưa sở hữu, hết giờ, tự nộp, xác nhận nộp/thoát, lỗi lưu/nộp, lượt tiếp tục đã hết hạn/không còn tồn tại. | [ExamTake](../../src/features/user/exams/take/pages/exam-take.tsx), [autosave](../../src/features/user/exams/take/hooks/use-exam-autosave.ts)                    |
-| `/exams/:id/history` · Cần đăng nhập                    | Danh sách lượt làm phân trang: thời điểm, điểm, số đúng, trạng thái; tiếp tục lượt chưa nộp hoặc mở kết quả lượt đã nộp; có CTA bắt đầu lượt mới.                                     | ID sai, loading/lỗi/trống, đang cập nhật lượt hết hạn.                                                                            | [ExamHistory](../../src/features/user/exams/history/pages/exam-history.tsx), [HistoryTable](../../src/features/user/exams/history/_components/history-table.tsx) |
-| `/exams/:id/attempts/:attemptId` · Cần đăng nhập        | Kết quả: điểm, đạt/chưa đạt, thời gian, số đúng/sai/bỏ qua, mã chứng chỉ nếu có; làm lại, xem câu hỏi chi tiết, về danh mục.                                                          | ID sai, loading/lỗi, kết quả không khớp exam; khi thiếu dữ liệu câu hỏi thì chỉ có tóm tắt, không hiện CTA xem chi tiết.          | [ExamResult](../../src/features/user/exams/result/pages/exam-result.tsx), [ResultHero](../../src/features/user/exams/result/_components/result-hero.tsx)         |
-| `/exams/:id/attempts/:attemptId/review` · Cần đăng nhập | Xem từng câu và đáp án đã chọn/đáp án đúng; chuyển câu bằng nút hoặc bảng câu, quay về kết quả/danh mục.                                                                              | Loading/lỗi/kết quả chưa đủ hoặc không khớp; có thể chỉ hiện ID đáp án nếu không lấy được nội dung đáp án.                        | [ExamReview](../../src/features/user/exams/result/pages/exam-review.tsx)                                                                                         |
+### `/login` và `/auth/callback` · Đăng nhập · công khai
 
-## Hồ sơ cá nhân và đơn instructor của student
+- **Dữ liệu nhập:** email, mật khẩu; callback Google nhận code/state từ OAuth.
+- **Hành động:** hiện/ẩn mật khẩu, đăng nhập bằng email hoặc Google, tới đăng ký/quên mật khẩu. Sau xác thực, frontend tải hồ sơ hiện tại rồi quay lại `returnUrl` hợp lệ hoặc trang mặc định.
+- **Trạng thái:** lỗi trường/API, đang đăng nhập/đang tải hồ sơ, phiên đã có thì tự rời login; Google bị từ chối, giao dịch không hợp lệ/hết hạn hoặc lỗi đổi mã có link về login. [Nguồn](../../src/features/auth/login/pages/login.tsx), [form](../../src/features/auth/login/_components/login-form.tsx), [callback](../../src/features/auth/google/pages/google-callback.tsx).
 
-| Route · quyền                                                         | Nội dung, thao tác và điểm ra                                                                                                                                | Trạng thái riêng cho thiết kế                                                                                                                                                                                                                     | Nguồn                                                                                          |
-| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `/profile/information` · Cần đăng nhập                                | Xem/sửa họ tên, ngày sinh, giới tính, địa chỉ, tỉnh/phường, nghề nghiệp, trình độ; chọn ảnh đại diện để tải lên.                                             | Kiểm tra form và danh mục, nút lưu chỉ bật khi có thay đổi, pending/lỗi API; ảnh tải lên có giai đoạn xử lý rồi làm mới hồ sơ. Email không sửa ở màn hình này.                                                                                    | [ProfileInformation](../../src/features/user/information/pages/information.tsx)                |
-| `/profile/documents` · Cần đăng nhập                                  | Xem loại giấy tờ đang được yêu cầu, tiến độ, tải lên/thay thế, mở file, xóa có xác nhận; xem giấy tờ cũ.                                                     | Chưa có yêu cầu, chưa có file, định dạng/kích thước không hợp lệ, upload/job đang xử lý, job lỗi hoặc quá thời gian chờ, lỗi tải danh sách.                                                                                                       | [ProfileDocuments](../../src/features/user/documents/pages/documents.tsx)                      |
-| `/profile/instructor-application` · Cần đăng nhập, khi còn là student | Kiểm tra mức đầy đủ của thông tin/giấy tờ, đi sửa hồ sơ hoặc giấy tờ, xác nhận gửi đơn; xem danh sách đơn Pending/Approved/Denied và ghi chú từ chối nếu có. | Loading/lỗi; không thể gửi khi có đơn Pending/Approved hoặc đã đủ 3 lần; gửi có thể lỗi từ backend dù UI chỉ hiển thị khuyến nghị hoàn thiện hồ sơ. Sau khi đã mang vai trò Instructor trang chuyển sang instructor panel và nằm ngoài audit này. | [Application](../../src/features/user/instructor-application/pages/instructor-application.tsx) |
+### `/forgot-password` → `/reset-email` → `/reset-password?token=…` → `/reset-success` · Công khai
 
-## Trạng thái dùng chung cần đưa vào bộ thiết kế
+- **Dữ liệu nhập:** email ở bước yêu cầu link; mật khẩu mới và xác nhận ở bước đặt lại. Các trang giữa/cuối là hướng dẫn hoặc xác nhận.
+- **Hành động:** gửi yêu cầu, mở link trong email, đặt lại mật khẩu, trở về login hoặc xin link mới.
+- **Trạng thái:** email/mật khẩu không hợp lệ, đang gửi, lỗi API, thiếu/hết hiệu lực token. Mở trực tiếp `/reset-success` khi chưa có trạng thái hoàn tất sẽ trở về quên mật khẩu. [Nguồn](../../src/features/auth/password/pages/forgot-password.tsx), [ResetPassword](../../src/features/auth/password/pages/reset-password.tsx).
 
-- **Không có phiên:** chuyển login với `returnUrl` khi vào route bảo vệ; thao tác thêm giỏ/mua trên trang công khai cũng yêu cầu login. Sau logout, dữ liệu theo tài khoản được xóa khỏi cache.
-- **Dữ liệu bất thường:** ID không hợp lệ, đối tượng không tìm thấy, chưa sở hữu, không còn khả dụng hoặc kết quả không khớp phải có đường quay lại an toàn.
-- **Phản hồi bất đồng bộ:** skeleton lúc đọc; nút pending/chặn bấm lặp khi ghi; lỗi API với thử lại khi trang hỗ trợ; thông báo thành công/lỗi bằng toast ở nhiều nghiệp vụ.
-- **Nội dung dài và mobile:** đề cương, file PDF/video, bảng lịch sử bài thi, bảng chọn câu hỏi, form dài, modal QR và menu thông báo cần đủ chỗ cho thao tác chạm. Đây là danh sách bề mặt cần thiết kế, không áp đặt layout mới.
+## Mua và thanh toán
+
+### `/cart` · Giỏ hàng · cần đăng nhập
+
+- **Dữ liệu:** nhóm khóa học và đề thi; từng món có tên, ảnh/thông tin và giá; số món, các món được chọn, tổng tạm tính, mã voucher/giảm giá/tổng phải trả. Với `?order=<paymentCode>`, dialog hiện trạng thái đơn, thời gian còn lại, QR nếu có, mã thanh toán, ngân hàng, số tài khoản và số tiền.
+- **Hành động:** chọn từng món/cả nhóm; bỏ món; nhập, áp dụng hoặc xóa voucher; tạo đơn cho món đã chọn; ẩn/mở lại dialog đơn Pending. `?focus=course:<id>` hoặc `exam:<id>` từ Mua ngay chỉ chọn sẵn món đó, vào giỏ bình thường chọn tất cả.
+- **Trạng thái:** tải/lỗi/trống, chưa chọn món, voucher trống/sai/đang tính lại, đang xóa/tạo đơn, QR thiếu/hỏng thì hiện chuyển khoản thủ công. Đơn Pending, Paid, Expired, Cancelled, Failed. Nút tạo đơn bị khóa nếu tổng `<= 0` hoặc có đơn Pending; không có checkout miễn phí trên UI này.
+- **Nguồn:** [Cart](../../src/features/user/cart/pages/cart.tsx), [payment status](../../src/entities/viewmodels/payment-order-response/index.ts).
+
+### `/profile/payments` · Lịch sử thanh toán · cần đăng nhập
+
+- **Dữ liệu:** danh sách đơn phân trang; mã, ngày tạo, trạng thái, từng sản phẩm với loại/tiêu đề, tạm tính, giảm giá, tổng, thời điểm trả nếu có.
+- **Hành động:** đơn Pending có nút mở lại QR ở `/cart?order=…`; chuyển trang.
+- **Trạng thái:** tải/lỗi/thử lại/trống; sản phẩm thiếu hoặc dữ liệu item chưa đầy đủ; Pending có thể được hiển thị là Expired khi đã quá giờ. [Nguồn](../../src/features/user/payments/history/pages/history.tsx), [OrderCard](../../src/features/user/payments/history/_components/payment-order-card.tsx).
+
+## Học tập, thi cử và chứng chỉ
+
+### `/profile` · Tổng quan cá nhân · cần đăng nhập
+
+- **Dữ liệu:** số khóa học/đề thi đã ghi danh, số khóa học/đề thi trong giỏ; tối đa 5 khóa học gần đây (tên, ảnh, ngày ghi danh, tiến độ) và 5 đề thi gần đây (tên, ảnh, ngày ghi danh, thời lượng).
+- **Hành động:** mở khóa học/đề gần đây, tới bộ sưu tập tương ứng hoặc giỏ. **Trạng thái:** tải/lỗi/trống từng danh sách. [Nguồn](../../src/features/user/overview/pages/overview.tsx), [dashboard response](../../src/entities/viewmodels/profile-dashboard-response/index.ts).
+
+### `/profile/courses` · Khóa học của tôi · cần đăng nhập
+
+- **Dữ liệu:** tổng số; mỗi thẻ có ảnh, tên, số bài/đề, ngày ghi danh, thanh và phần trăm tiến độ.
+- **Hành động:** tìm trong khóa đã sở hữu, phân trang, mở chi tiết. **Trạng thái:** tải/lỗi/thử lại, chưa sở hữu khóa nào, tìm không khớp. [Nguồn](../../src/features/user/courses/pages/courses.tsx).
+
+### `/courses/:id/learn` · Học khóa học · cần đăng nhập và quyền học
+
+- **Dữ liệu:** tên khóa; đề cương phần/bài theo thứ tự, bài đang chọn, tiến độ tổng số phần/bài hoàn thành và phần trăm. Bài video có YouTube embed hoặc video URL; bài tài liệu có danh sách tài nguyên, preview PDF nếu hỗ trợ và link mở file; bài viết hiển thị Markdown. Tên bài, loại, thời lượng xuất hiện khi có dữ liệu.
+- **Hành động:** chọn bài, trước/sau; URL có thể giữ `sectionId`/`lessonId`; đánh dấu **phần học** hoàn thành; đọc/gửi bình luận khóa học.
+- **Trạng thái:** ID sai, chưa ghi danh, tải/lỗi khóa/progress/bài, khóa chưa có phần hoặc bài, video đang xử lý/thất bại, file không xem trước được. Progress response không cung cấp ID từng phần đã hoàn thành nên UI chỉ hiển thị tổng và không đánh dấu từng phần đã xong.
+- **Nguồn:** [CourseLearn](../../src/features/course/learn/pages/course-learn.tsx), [LessonViewer](../../src/features/course/learn/_components/lesson-viewer.tsx), [CourseCurriculum](../../src/features/course/learn/_components/course-curriculum.tsx).
+
+### `/profile/exams` · Đề thi của tôi · cần đăng nhập
+
+- **Dữ liệu:** tổng số; mỗi thẻ có ảnh, danh mục nếu có, tên, thời lượng, tổng số câu, ngày ghi danh.
+- **Hành động:** tìm trong đề đã sở hữu, phân trang, mở chi tiết; bắt đầu làm bài nếu Active/Published. **Trạng thái:** tải/lỗi/thử lại, chưa có đề, tìm không khớp, đề không khả dụng cho lượt mới. Nút trên thẻ không tự kiểm tra tiến độ khóa học nếu đề gắn khóa; lỗi điều kiện có thể xuất hiện khi tạo lượt. [Nguồn](../../src/features/user/exams/pages/exams.tsx).
+
+### `/exams/:id/take` · Làm bài · cần đăng nhập và sở hữu đề
+
+- **Dữ liệu:** tên đề, thời gian còn lại, số câu đã trả lời; một câu mỗi lần với nội dung/lựa chọn, bảng câu, câu được đánh dấu xem lại. `?attemptId=…` tiếp tục đúng lượt; `?courseId=…` giữ ngữ cảnh khi vào từ khóa học.
+- **Hành động:** chọn đáp án, đánh dấu câu, chuyển câu, xác nhận nộp với số đã/chưa trả lời, xác nhận thoát để giữ bài dở. Thay đổi được lưu nền; hết giờ tự nộp.
+- **Trạng thái:** đang tạo/khôi phục đề, chưa sở hữu, lượt hết hạn/đã nộp/không tồn tại, lỗi lưu hoặc nộp, đang nộp, hết giờ. Dấu xem lại là trạng thái UI của lượt hiện tại, không được mô tả như dữ liệu lịch sử bền vững.
+- **Nguồn:** [ExamTake](../../src/features/user/exams/take/pages/exam-take.tsx), [autosave](../../src/features/user/exams/take/hooks/use-exam-autosave.ts).
+
+### `/exams/:id/history` · Lịch sử làm bài · cần đăng nhập
+
+- **Dữ liệu:** tên đề, tổng số lượt, bảng phân trang gồm lúc bắt đầu, lúc nộp, điểm, số đúng, trạng thái đã/chưa nộp. Trang ghi chú chỉ hiển thị 20 bài làm mới nhất dù số tổng lượt có thể lớn hơn.
+- **Hành động:** bắt đầu lượt mới; lượt chưa nộp **Tiếp tục** đúng `attemptId`; lượt đã nộp **Xem kết quả**. `courseId` trong URL giữ lối quay về khóa học.
+- **Trạng thái:** ID sai, tải/lỗi/thử lại/trống, backend đang chốt lượt hết hạn, tiếp tục lượt không còn hợp lệ. [Nguồn](../../src/features/user/exams/history/pages/exam-history.tsx), [HistoryTable](../../src/features/user/exams/history/_components/history-table.tsx).
+
+### `/exams/:id/attempts/:attemptId` · Kết quả bài thi · cần đăng nhập
+
+- **Dữ liệu:** tên đề, điểm/tối đa, đạt/chưa đạt, thời gian làm, số đúng/sai/bỏ qua, mã chứng chỉ nếu backend trả về.
+- **Hành động:** làm lại, xem chi tiết từng câu khi có dữ liệu, về danh mục đề; nếu có `courseId`, về khóa học và khi có mã chứng chỉ có nút tới danh sách chứng chỉ.
+- **Trạng thái:** ID sai, tải/lỗi/thử lại, kết quả không thuộc đề, thiếu dữ liệu câu hỏi thì chỉ xem được tóm tắt. [Nguồn](../../src/features/user/exams/result/pages/exam-result.tsx), [ResultHero](../../src/features/user/exams/result/_components/result-hero.tsx).
+
+### `/exams/:id/attempts/:attemptId/review` · Xem đáp án · cần đăng nhập
+
+- **Dữ liệu:** từng câu, phương án của mình và đáp án đúng, trạng thái đúng/sai/bỏ qua; bảng câu để nhảy nhanh.
+- **Hành động:** câu trước/sau, chọn câu trong bảng, về kết quả hoặc danh mục đề. Link từ màn kết quả sang review hiện không giữ `courseId`, nên trở về kết quả từ review cũng mất lối về khóa học theo query này. **Trạng thái:** tải/lỗi/thử lại, kết quả chưa đủ hoặc không khớp; có thể chỉ hiện ID phương án nếu dữ liệu không có chữ đáp án. [Nguồn](../../src/features/user/exams/result/pages/exam-review.tsx), [ReviewQuestionCard](../../src/features/user/exams/result/_components/review-question-card.tsx).
+
+### `/profile/certificates` · Chứng chỉ khóa học · cần đăng nhập
+
+- **Dữ liệu:** danh sách thẻ gồm ảnh khóa học, tên khóa, mã chứng chỉ, ngày cấp và ngày hoàn thành nếu có. Không có bộ lọc/phân trang trên màn này.
+- **Hành động:** mở dialog **Xem chứng chỉ**; PDF tải qua API có xác thực và hiển thị trong iframe; đóng dialog.
+- **Trạng thái:** tải/lỗi/thử lại/trống danh sách; PDF đang tải, không có (404), dữ liệu không phải PDF hoặc iframe lỗi, thử lại. Dialog đóng khi chứng chỉ đang chọn không còn trong danh sách sau lần tải lại. UI hiện không có nút tải file PDF riêng.
+- **Nguồn:** [Certificates](../../src/features/user/certificates/list/pages/certificates.tsx), [CertificateCard](../../src/features/user/certificates/list/_components/certificate-card.tsx), [PDF preview](../../src/features/user/certificates/list/_components/certificate-pdf-preview.tsx).
+
+## Hồ sơ và chuyển vai trò khi còn là student
+
+### `/profile/information` · Thông tin cá nhân · cần đăng nhập
+
+- **Dữ liệu:** avatar, tên, email; form họ/tên, ngày sinh, giới tính, địa chỉ, tỉnh/phường, nghề nghiệp, trình độ. Khối tài khoản hiển thị email và số điện thoại dạng chỉ đọc.
+- **Hành động:** sửa form rồi lưu khi có thay đổi; chọn ảnh đại diện để tải riêng. Đổi tỉnh đặt lại phường.
+- **Trạng thái:** danh mục đang tải/lỗi, kiểm tra field, đang lưu/lỗi API, upload avatar đang xử lý qua job rồi làm mới hồ sơ. Không có form đổi email, điện thoại hoặc mật khẩu ở màn này.
+- **Nguồn:** [Information](../../src/features/user/information/pages/information.tsx).
+
+### `/profile/documents` · Giấy tờ cá nhân · cần đăng nhập
+
+- **Dữ liệu:** danh sách loại giấy tờ yêu cầu và tiến độ; loại nào thiếu/đã tải, tên file/ngày tải, link xem nếu có URL; lịch sử giấy tờ cũ.
+- **Hành động:** tải mới/thay thế file, mở file, xác nhận xóa. Chấp nhận JPG/JPEG/PNG/WEBP/BMP/PDF/DOC/DOCX tối đa 20 MB.
+- **Trạng thái:** chưa có yêu cầu, chưa có file, sai loại/quá dung lượng, upload đang xử lý/hoàn tất/thất bại/quá thời gian chờ, lỗi tải danh sách hoặc xóa. [Nguồn](../../src/features/user/documents/pages/documents.tsx).
+
+### `/profile/instructor-application` · Nộp đơn instructor khi còn là student · cần đăng nhập
+
+- **Dữ liệu:** mức đầy đủ thông tin cá nhân, số loại giấy tờ đã có/tổng yêu cầu; danh sách đơn Pending/Approved/Denied với tên đơn, ngày nộp và ghi chú từ chối nếu có.
+- **Hành động:** tới thông tin/giấy tờ để bổ sung, mở xác nhận và nộp đơn. UI khóa nộp khi đang có đơn Pending/Approved hoặc đã có 3 đơn.
+- **Trạng thái:** tải/lỗi dữ liệu/thử lại, đang nộp/lỗi backend. Các chỉ số hồ sơ/giấy tờ là hướng dẫn chuẩn bị; backend mới quyết định cuối cùng việc nộp có hợp lệ. Sau khi đã mang vai trò Instructor, trang chuyển tới panel ngoài phạm vi audit.
+- **Nguồn:** [Application](../../src/features/user/instructor-application/pages/instructor-application.tsx).
+
+## Tương tác nhúng trong trang chi tiết
+
+| Thành phần                   | Dữ liệu và thao tác                                                                                                                                                       | Trạng thái/điều kiện                                                                                           | Nguồn                                                                                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Bình luận khóa học           | Nội dung, tác giả, thời điểm, trả lời theo luồng; gửi bình luận gốc/trả lời, xem/ẩn trả lời, sửa/xóa bình luận của mình, phân trang. Không gửi điểm sao từ form khóa học. | Khách đọc được; ghi cần đăng nhập. Có tải/trống/lỗi/thử lại và pending ghi; backend kiểm tra quyền/trạng thái. | [CourseComments](../../src/features/course/detail/_components/course-comments.tsx)                                                                                                           |
+| Bình luận và đánh giá đề thi | Cùng thao tác bình luận; form gốc có chọn sao khi đã sở hữu và chưa có điểm đánh giá trước đó; chi tiết đề hiển thị điểm trung bình, số lượt và phân bố sao.              | Không thể suy ra sửa điểm sao từ sửa bình luận; điểm đánh giá chỉ được lấy một lần theo UI.                    | [ExamComments](../../src/features/common/exams/_components/exam-comments/exam-comments.tsx), [ExamRatingSummary](../../src/features/common/exams/detail/_components/exam-rating-summary.tsx) |
+
+## Checklist trạng thái chung cho thiết kế
+
+- **Điều hướng:** khách, đang khôi phục phiên, đã đăng nhập; `returnUrl`, đổi ngôn ngữ, 404/deep link, đăng xuất.
+- **Dữ liệu:** skeleton, rỗng thực sự, không khớp tìm kiếm, lỗi/thử lại; trường null hoặc ảnh/file không tải được.
+- **Ghi dữ liệu:** nút đang gửi/chặn bấm lặp, lỗi field/API, toast thành công/lỗi, dialog xác nhận, trạng thái xử lý bất đồng bộ.
+- **Bề mặt cần chỗ thao tác trên mobile:** drawer tìm kiếm/menu, bộ lọc, form dài, đề cương, video/PDF, giỏ và QR, bảng câu hỏi/lịch sử, chuông thông báo.

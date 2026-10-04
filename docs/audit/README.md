@@ -1,63 +1,53 @@
 # Audit chức năng student — đầu vào thiết kế mobile
 
-**Ngày đối chiếu:** 03/10/2026 · **Frontend commit:** `07ae43e` · **Đối tượng:** khách truy cập và tài khoản có vai trò User (student).
+**Đối chiếu:** 04/10/2026, frontend commit `4734f8a`. **Đối tượng:** khách truy cập và tài khoản User (student).
 
-Đây là bản kiểm kê **hành vi hiện có** của EWebsite, để người thiết kế mobile biết người học có thể đi đâu, làm gì, gặp trạng thái nào và quay lại luồng ra sao. Tài liệu không quy định bố cục mobile, không mô tả tính năng chỉ tồn tại ở backend và không xem nội dung tiếp thị là chức năng đã vận hành.
+Tài liệu ghi lại những gì người học **thực sự có thể thấy và thao tác trên EWebsite hiện tại**. Mục đích là cung cấp thông tin nghiệp vụ cho thiết kế mobile: màn hình nào cần có, dữ liệu nào xuất hiện, hành động dẫn đi đâu, và những trạng thái nào phải được thể hiện. Đây không phải đặc tả bố cục mobile hoặc cam kết về tính năng chỉ có trong backend.
 
-## Đọc tài liệu
+## Cách đọc
 
-1. [Bản đồ màn hình và trạng thái](./student-screens.md): tra route, điểm vào, thao tác, dữ liệu và trạng thái cần thể hiện.
-2. [Flow nghiệp vụ student](./student-flows.md): xem tuần tự các nhánh thành công, bị chặn, lỗi và quay lại.
+1. [Bản đồ màn hình student](./student-screens.md): tra màn hình, trường dữ liệu, hành động, điều kiện và trạng thái.
+2. [Flow nghiệp vụ student](./student-flows.md): theo dõi hành trình và các nhánh thành công, bị chặn, lỗi, quay lại.
 
-Các đường dẫn trong tài liệu viết **không kèm locale**; website thực tế thêm `/vi` hoặc `/en`. `:id` và `:attemptId` là tham số đường dẫn. Những màn hình ghi **Cần đăng nhập** tự chuyển khách tới login với `returnUrl`, rồi quay lại sau khi đăng nhập thành công. Đây là mô tả web hiện tại, không mặc định là cơ chế điều hướng của ứng dụng mobile.
+Route trong hai tài liệu bỏ tiền tố locale; web thực tế dùng `/vi` hoặc `/en`. `:id`, `:attemptId` là tham số. Route cần đăng nhập chuyển khách tới `/login?returnUrl=…`; đăng nhập thành công quay lại URL hợp lệ. Cơ chế URL này là hành vi web, không áp đặt cách điều hướng cho app mobile.
 
-## Ranh giới audit
+## Phạm vi và quy ước
 
-| Bao gồm | Không bao gồm |
-| --- | --- |
-| Trang công khai mà student đi qua; đăng ký, kích hoạt, đăng nhập, khôi phục mật khẩu | `/system-admin/*`, `/instructor-panel/*`, thao tác của Admin/Maintainer/Instructor |
-| Tìm khóa học/đề thi, giỏ hàng, thanh toán, học, làm bài, bình luận, thông báo, hồ sơ | Trang `/typography` dùng để xem thử component; 404 chỉ là trạng thái điều hướng chung |
-| Tải giấy tờ và gửi/theo dõi đơn xin trở thành instructor **khi tài khoản vẫn là student** | Quy trình làm việc sau khi được cấp vai trò Instructor |
+| Bao gồm                                                                                     | Ngoài phạm vi                                                                                   |
+| ------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Trang công khai student có thể đi qua; đăng ký, đăng nhập, Google OAuth, khôi phục truy cập | `/system-admin/*`, `/instructor-panel/*` và thao tác sau khi đã chuyển sang vai trò Instructor  |
+| Khám phá, tìm kiếm, mua, học, thi, chứng chỉ, hồ sơ, bình luận, thông báo, trợ giúp         | `/typography` là trang preview của developer; API chưa được nối với màn hình student            |
+| Giấy tờ và **nộp đơn trở thành instructor khi tài khoản vẫn là student**                    | Nội dung tiếp thị hoặc FAQ nói về khả năng tương lai không được tính là chức năng đang vận hành |
 
-Tài liệu lấy route và guard từ [route config](../../src/app/router/route-config.tsx), hành vi từ page/component/hook trong `src/features`, thanh điều hướng từ [UserLayout](../../src/app/layouts/user-layout/user-layout.tsx), và đối chiếu contract với `src/entities` cùng tài liệu hiện có trong `docs/`. Khi UI và nội dung giới thiệu không khớp, tài liệu ghi rõ giới hạn của UI. Chưa thực hiện kiểm thử với dữ liệu production hoặc xác nhận trải nghiệm trên một ứng dụng mobile riêng.
+- **Dữ liệu động:** giá, quyền sở hữu, tiến độ, đơn hàng, kết quả, thông báo… đến từ API. Chỉ mô tả trường được UI dùng, không lấy mọi trường của response làm yêu cầu hiển thị.
+- **Dữ liệu tĩnh:** banner, ví dụ, lợi ích, FAQ và ảnh minh họa được viết sẵn trong frontend. Chúng có thể cần thiết kế nội dung nhưng không phải dữ liệu tài khoản.
+- **Điều kiện UI:** việc có CTA không bảo đảm backend chấp nhận hành động. Khi UI và backend có thể lệch nhau, tài liệu ghi rõ giới hạn thay vì tự đặt chính sách mới.
+- **Trạng thái:** skeleton/đang tải, trống, lỗi/thử lại, đang gửi, thành công, hết hạn, không có quyền và dữ liệu thiếu là các biến thể của màn hình cần tính đến.
 
-## Hành trình tổng quát
+## Hành trình chính
 
 ```text
-Khách → Trang chủ / Khóa học / Đề thi / Trợ giúp
-      → Đăng ký → Kiểm tra email → Kích hoạt → Đăng nhập
-      ↘ Đăng nhập Google / Quên mật khẩu
-
-Student → Chọn khóa học hoặc đề thi → Giỏ hàng → Tạo đơn → QR chuyển khoản
-        → Thanh toán thành công → Khóa học của tôi / Đề thi của tôi
-        → Học và đánh dấu hoàn thành phần học / Làm bài và xem kết quả
-        → Hồ sơ, lịch sử đơn, thông báo, bình luận
-        → (tùy chọn) Hồ sơ cá nhân + giấy tờ → Đơn xin làm instructor
+Khách → Trang chủ / tìm kiếm / khóa học / đề thi / trợ giúp
+      → Đăng ký → email kích hoạt → Đăng nhập (hoặc Google / quên mật khẩu)
+Student → Chọn nội dung → Giỏ hàng → Voucher → Đơn hàng → QR chuyển khoản
+        → Đơn Paid → Khóa học / đề thi đã sở hữu
+        → Học và cập nhật tiến độ → Đề thi gắn khóa sau 100% tiến độ
+        → Làm bài → Kết quả / lịch sử → Chứng chỉ (khi được cấp)
+        → Hồ sơ / thông báo / bình luận / giấy tờ / đơn trở thành instructor
 ```
 
-## Quy ước bàn giao cho designer
+## Điểm cần chú ý khi thiết kế
 
-- **Có UI:** người dùng thực sự có thể thấy hoặc thao tác trong frontend, dù API còn có thể từ chối theo quyền và trạng thái dữ liệu.
-- **Nội dung tĩnh:** banner, thống kê, ví dụ hoặc bài trợ giúp được viết sẵn trong frontend; không coi là dữ liệu tài khoản.
-- **Chưa hoạt động:** control bị vô hiệu hóa, chỉ là chữ/ảnh, hoặc API chưa được nối vào một màn hình student.
-- Các trạng thái **đang tải, trống, lỗi/thử lại, đang gửi, thành công, hết hạn, không có quyền** là một phần của flow. [Bản đồ màn hình](./student-screens.md) ghi chúng theo từng cụm để thiết kế đủ trạng thái.
-- `docs/audit` ghi nhận hiện trạng, không tự bổ sung chính sách mới (ví dụ hoàn tiền, cấp chứng chỉ, chat hoặc thanh toán bằng phương thức khác).
+| Chủ đề                | Hành vi hiện tại                                                                                                                                                                                           |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Tìm kiếm              | Header có tìm kiếm toàn cục **đang hoạt động** cho khóa học và đề thi. Các danh mục và bộ sưu tập cá nhân còn có tìm kiếm riêng với phạm vi khác nhau.                                                     |
+| Trang chủ và trợ giúp | Nhiều khối trang chủ là nội dung tĩnh. FAQ cũng là nội dung biên tập, có bài nói “planned” dù một số giao diện tương ứng đã hoạt động; hãy đối chiếu flow thực tế.                                         |
+| Mua nội dung          | Giỏ dùng voucher, tạo đơn và QR/chuyển khoản. Không có luồng thanh toán thẻ; nút tạo đơn bị khóa khi tổng tiền được chọn bằng 0.                                                                           |
+| Đề thi gắn khóa học   | Chi tiết khóa học đã sở hữu có nút làm đề gắn khóa chỉ khi tiến độ học đạt 100%. UI danh mục/chi tiết đề vẫn có thể hiện CTA mua khi chưa sở hữu; không suy ra chắc chắn rằng backend cho mua lẻ loại này. |
+| Chứng chỉ             | Student có `/profile/certificates`: xem danh sách chứng chỉ khóa học và mở PDF trong dialog có xác thực. Kết quả thi cũng hiện mã chứng chỉ nếu backend trả về; không có nút tải PDF trực tiếp ở màn này.  |
+| Chat                  | Ảnh minh họa và mã loại thông báo chat không tạo thành màn chat student trong router hiện tại.                                                                                                             |
+| Đơn instructor        | Student có thể chuẩn bị hồ sơ, giấy tờ và nộp đơn. Giao diện quản lý của Instructor sau khi được cấp quyền không nằm trong audit.                                                                          |
 
-## Những điểm cần đọc kỹ trước khi vẽ mobile
+## Nguồn và giới hạn kiểm chứng
 
-| Điểm | Hiện trạng có thể kiểm chứng |
-| --- | --- |
-| Tìm kiếm | Ô search ở header bị disabled; tìm khóa học, đề thi, khóa học/đề thi của tôi và FAQ hoạt động trong trang tương ứng. |
-| Trang chủ | Carousel, đánh giá, hình minh họa chat, các số liệu và nhiều khối giới thiệu là nội dung tĩnh. CTA chính đi tới đăng ký; không có màn hình chat student trong router. |
-| Trợ giúp | Có nhãn “available/planned” trên từng bài FAQ. Nhãn của bài FAQ không phải kiểm chứng rằng toàn bộ nghiệp vụ tương ứng đã hoặc chưa được làm; cần tra [flow](./student-flows.md). Liên hệ hỗ trợ mở ứng dụng email qua `mailto:`. |
-| Thanh toán | UI dùng đơn hàng và QR/chuyển khoản ngân hàng; không có màn hình thẻ hay cổng thanh toán khác. Nút tạo đơn bị khóa khi tổng tiền được chọn bằng 0. |
-| Chứng chỉ | Màn hình kết quả có thể hiển thị **mã chứng chỉ** nếu backend trả về; không có màn hình tải chứng chỉ riêng cho student trong router. |
-| Hồ sơ instructor | Student thấy tiến độ hồ sơ và giấy tờ; nút nộp chỉ xét tình trạng đơn đã có và giới hạn số đơn ở UI. Việc đủ hồ sơ/giấy tờ còn do backend quyết định khi gửi. |
-| Bình luận | Khóa học gửi bình luận không kèm điểm đánh giá; đề thi có thể cho chấm sao khi đã sở hữu và chưa có điểm đánh giá trước đó. Các thao tác ghi có thể bị backend từ chối theo trạng thái đối tượng. |
-| Đề thi kèm khóa học | Thẻ danh mục ghi quyền truy cập theo khóa học nhưng vẫn render nút thêm giỏ; chi tiết cũng có CTA mua khi chưa sở hữu. Đây là UI hiện có, không đủ căn cứ để khẳng định student có thể mua lẻ loại đề này. |
-
-## Nguồn chính
-
-- [Route, layout và quyền](../../src/app/router/route-config.tsx), [route builder](../../src/app/router/config/route-builder.tsx), [UserLayout](../../src/app/layouts/user-layout/user-layout.tsx).
-- [Tài liệu xác thực](../authentication.md), [khóa học và luồng học](../course-learning.md), [thông báo](../notifications.md), [API reference](../api-reference.md).
-- Mỗi nhóm trong [bản đồ màn hình](./student-screens.md) và [flow](./student-flows.md) dẫn tiếp tới file triển khai cụ thể.
+Đối chiếu [route config](../../src/app/router/route-config.tsx), các page/component trong `src/features`, [UserLayout](../../src/app/layouts/user-layout/user-layout.tsx), widget tìm kiếm và thông báo, contract trong `src/entities` và các tài liệu kỹ thuật liên quan. Code frontend là nguồn sự thật cho **khả năng nhìn thấy/thao tác**; API contract dùng để giải thích dữ liệu và trạng thái. Audit không kiểm thử với tài khoản hay dữ liệu production và không xác nhận trải nghiệm của một app mobile riêng.
