@@ -22,8 +22,10 @@ import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import { toast } from "@/shared/ui/toast/toast-store";
 import { CourseBackButton } from "../../_components/course-back-button";
 import type { SectionFormValues } from "../../_components/course-form-fields";
+import { isCertificateCourseType } from "@/entities/lib/course-type/certificate-course-type";
 import { CourseBuilderHeader } from "./components/course-builder-header";
 import { CourseCurriculum } from "./components/course-curriculum";
+import { CourseExams } from "./components/course-exams";
 import { CourseMetadataDialog } from "./components/course-metadata-dialog";
 import { CourseOverview } from "./components/course-overview";
 import { CreateSectionDialog } from "./components/create-section-dialog";
@@ -233,6 +235,10 @@ const InstructorCourseBuilderPage = () => {
     lessonCount > 0,
   ].filter(Boolean).length;
   const thumbnailProcessing = upload.isPending || thumbnailJobId.length > 0;
+  const selectedTypeName =
+    courseTypes.data?.find((item) => item.id === course.courseTypeId)?.name ??
+    null;
+  const isCertificateCourse = isCertificateCourseType(selectedTypeName);
 
   return (
     <section className={styles.page}>
@@ -264,20 +270,6 @@ const InstructorCourseBuilderPage = () => {
         onSubmitReview={handleOpenReadiness}
         onWithdrawReview={() => withdraw.mutate()}
       />
-      {!editable && (
-        <Alert
-          showIcon
-          type="info"
-          message={
-            course.status !== GeneralStatus.Active
-              ? t("builder.readOnly.disabled")
-              : course.businessStatus === BusinessStatus.PendingReview
-                ? t("builder.readOnly.reviewing")
-                : t("builder.readOnly.default")
-          }
-          description={t("builder.readOnly.description")}
-        />
-      )}
       {course.reviewNote && (
         <Alert
           showIcon
@@ -308,6 +300,9 @@ const InstructorCourseBuilderPage = () => {
           )
         }
       />
+      {isCertificateCourse && (
+        <CourseExams courseId={id} editable={editable} />
+      )}
       <CourseMetadataDialog
         course={course}
         courseTypes={courseTypes.data ?? []}

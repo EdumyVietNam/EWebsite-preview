@@ -14,6 +14,8 @@ export interface ExamResponse {
   creatorId: string
   courseId: number | null
   lessonId: number | null
+  /** Tên khóa học chứa đề thi (BE ExamVM.CourseTitle, null khi đề lẻ). */
+  courseTitle: string | null
   price: number
   promotionPrice: number | null
   thumbnailUrl: string | null

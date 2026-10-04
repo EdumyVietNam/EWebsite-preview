@@ -112,7 +112,17 @@ const ProfileOverviewPage = () => {
                   ) : (
                     <ul className={styles.recentList}>
                       {data.recentCourses.map((course) => (
-                        <li className={styles.recentRow} key={course.courseId}>
+                        <li
+                          className={`${styles.recentRow} ${styles.clickableRow}`}
+                          key={course.courseId}
+                          onClick={(event) => {
+                            if (
+                              (event.target as HTMLElement).closest("a")
+                            )
+                              return;
+                            navigate(buildPath(`/courses/${course.courseId}`));
+                          }}
+                        >
                           <span className={styles.thumbnail}>
                             <BookOpenIcon aria-hidden focusable={false} />
                             {course.thumbnailUrl && (
@@ -127,7 +137,14 @@ const ProfileOverviewPage = () => {
                             )}
                           </span>
                           <div className={styles.rowContent}>
-                            <strong title={course.title}>{course.title}</strong>
+                            <strong title={course.title}>
+                              <Link
+                                to={buildPath(`/courses/${course.courseId}`)}
+                                className={styles.rowLink}
+                              >
+                                {course.title}
+                              </Link>
+                            </strong>
                             <span>
                               {t("enrolledOn", {
                                 date: formatDate(course.enrolledAt, language),

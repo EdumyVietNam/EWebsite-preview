@@ -20,10 +20,13 @@ const ExamResultPage = () => {
   const { t } = useTranslationCustom({
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.examResult,
   });
-  const { buildPath, navigate } = useLocaleRouter();
+  const { buildPath, navigate, searchParams } = useLocaleRouter();
   const queryClient = useQueryClient();
   const currentUserId = useAuthStore((state) => state.currentUser?.id ?? null);
   const location = useLocation();
+  const courseIdParam = Number(searchParams.get("courseId"));
+  const courseId =
+    Number.isInteger(courseIdParam) && courseIdParam > 0 ? courseIdParam : null;
   const incomingPaperOptions =
     (location.state as ResultLocationState | null)?.paperOptions ?? null;
   const {
@@ -87,11 +90,16 @@ const ExamResultPage = () => {
     <div className={styles.page}>
       <ResultHero
         view={view}
+        courseId={courseId}
         onRetake={() => {
           void queryClient.removeQueries({
             queryKey: courseQueryKeys.examPaper(examId, currentUserId),
           });
-          navigate(buildPath(`/exams/${examId}/take`));
+          navigate(
+            buildPath(
+              `/exams/${examId}/take${courseId != null ? `?courseId=${courseId}` : ""}`,
+            ),
+          );
         }}
         onViewDetail={
           view.isFull && view.result !== null
@@ -107,7 +115,16 @@ const ExamResultPage = () => {
                 )
             : null
         }
-        onBackToList={() => navigate(buildPath("/exams"))}
+        onBackToList={() =>
+          navigate(
+            buildPath(courseId != null ? `/courses/${courseId}` : "/exams"),
+          )
+        }
+        onBackToCourse={
+          courseId != null
+            ? () => navigate(buildPath(`/courses/${courseId}`))
+            : null
+        }
       />
 
       {view.isFull && (

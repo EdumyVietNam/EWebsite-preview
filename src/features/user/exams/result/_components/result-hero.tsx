@@ -19,21 +19,25 @@ const DONUT_CIRCUMFERENCE = 2 * Math.PI * 54;
 
 interface ResultHeroProps {
   view: ExamResultView;
+  courseId?: number | null;
   onRetake: () => void;
   onViewDetail: (() => void) | null;
   onBackToList: () => void;
+  onBackToCourse?: (() => void) | null;
 }
 
 export const ResultHero: FC<ResultHeroProps> = ({
   view,
+  courseId = null,
   onRetake,
   onViewDetail,
   onBackToList,
+  onBackToCourse = null,
 }) => {
   const { t } = useTranslationCustom({
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.examResult,
   });
-  const { language } = useLocaleRouter();
+  const { buildPath, language, navigate } = useLocaleRouter();
   const na = t("notAvailable");
   const ratio =
     view.score !== null &&
@@ -175,9 +179,25 @@ export const ResultHero: FC<ResultHeroProps> = ({
             {t("viewDetail")}
           </Button>
         )}
-        <Button appearance="outline" onClick={onBackToList}>
-          {t("backToList")}
-        </Button>
+        {onBackToCourse != null && courseId != null ? (
+          <>
+            <Button appearance="outline" onClick={onBackToCourse}>
+              {t("backToCourse")}
+            </Button>
+            {view.certificateNumber && (
+              <Button
+                appearance="outline"
+                onClick={() => navigate(buildPath("/profile/certificates"))}
+              >
+                {t("viewCertificate")}
+              </Button>
+            )}
+          </>
+        ) : (
+          <Button appearance="outline" onClick={onBackToList}>
+            {t("backToList")}
+          </Button>
+        )}
       </div>
     </section>
   );

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Alert, Form } from "antd";
+import { Form } from "antd";
 import { useParams } from "react-router-dom";
 import { courseQueryOptions } from "@/entities/queries/course-module/course.query";
 import { lessonMutationOptions } from "@/entities/queries/course-module/lesson.query";
@@ -177,14 +177,6 @@ const InstructorCourseSectionPage = () => {
           </div>
         )}
       </header>
-      {!editable && (
-        <Alert
-          showIcon
-          type="info"
-          message={t("section.readOnlyTitle")}
-          description={t("section.readOnlyDescription")}
-        />
-      )}
       <div className={styles.lessonHeader}>
         <div>
           <span>{t("section.contentEyebrow")}</span>

@@ -104,6 +104,12 @@ export const examApi = {
       url: buildEndpoint(`${path}/Instructor/:id`, { id }),
       signal: options?.signal,
     }),
+  getByCourse: (courseId: number, options?: ApiCallOptions) =>
+    courseRequest<ExamResponse>({
+      method: "GET",
+      url: buildEndpoint(`${path}/ByCourse/:courseId`, { courseId }),
+      signal: options?.signal,
+    }),
   getReviewById: (id: number, options?: ApiCallOptions) =>
     courseRequest<ExamResponse>({
       method: "GET",
