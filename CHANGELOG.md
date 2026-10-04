@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.22.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.21.0...v1.22.0) (2026-10-04)
+
+
+### Features
+
+* **certificate:** add user profile certificate list and authenticated PDF preview ([9b6fc8b](https://github.com/EdumyVietNam/EWebsite/commit/9b6fc8b16a046df38b7edfc033bfde12b720df3c))
+* **course:** redesign detail hero with cover background and inline exam actions ([a114b3d](https://github.com/EdumyVietNam/EWebsite/commit/a114b3d643625fd64e1c0710ec27ae557fd1bdc1))
+* **exam:** attach exam to course 1-1 with inline builder and joint review ([be47ca3](https://github.com/EdumyVietNam/EWebsite/commit/be47ca3acd15421df16c38d0ac6b0dad0f249fee))
+* **profile:** link overview courses and make course cards clickable ([5f2a000](https://github.com/EdumyVietNam/EWebsite/commit/5f2a000dd1ab83be821a4ff3e64c49c67d301388))
+
+
+### Bug Fixes
+
+* **exams:** reset to first page without setState in effect ([f54f74c](https://github.com/EdumyVietNam/EWebsite/commit/f54f74cda7358c053ab85fa8d0c2c847a1582045))
+
 ## [1.21.0](https://github.com/EdumyVietNam/EWebsite/compare/v1.20.0...v1.21.0) (2026-10-03)
 
 
