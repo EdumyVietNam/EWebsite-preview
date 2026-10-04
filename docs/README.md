@@ -60,6 +60,7 @@ runtime, pull request phải cập nhật tài liệu liên quan trong cùng tha
 | [Form và validation](./forms-and-validation.md) | React Hook Form, Zod và backend field errors |
 | [Toast notification](./toast.md) | Hiển thị lỗi form API bằng toast toàn cục |
 | [Thông báo](./notifications.md) | SignalR, chuông thông báo và trạng thái đã đọc |
+| [Audit chức năng student](./audit/README.md) | Bản đồ màn hình, flow nghiệp vụ và trạng thái để bàn giao thiết kế mobile |
 | [Khóa học và luồng học](./course-learning.md) | Danh mục, nội dung bài học, media và tiến độ cá nhân |
 | [Internationalization](./internationalization.md) | Cấu hình i18next và thêm bản dịch an toàn |
 | [Xử lý lỗi](./error-handling.md) | Hiển thị lỗi HTTP nhất quán |
