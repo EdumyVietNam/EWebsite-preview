@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Alert, Checkbox, Descriptions, Empty, Form, Skeleton, Tag } from 'antd'
 import { examMutationOptions, examQueryOptions } from '@/entities/queries/course-module/exam.query'
-import type { CreatorResponse } from '@/entities/viewmodels/creator-response'
+import { examApi } from '@/entities/apis/course-module/exam.api'
+import { CreatorSelect } from '@/features/admin/_components/creator-select/creator-select'
 import { getApiError } from '@/shared/api/api-error'
 import { courseQueryKeys } from '@/shared/api/query-keys/course-query-keys'
 import { Button } from '@/shared/components/button/button'
@@ -23,11 +24,6 @@ const PAGE_SIZE = PAGINATION_CONFIG.pageSize.default
 
 type SortKey = 'latest' | 'titleAsc' | 'titleDesc'
 
-const formatCreatorLabel = (creator: Pick<CreatorResponse, 'creatorName' | 'email' | 'creatorId'>): string => {
-  const name = creator.creatorName?.trim() ? creator.creatorName : (creator.email ?? creator.creatorId)
-  return creator.email && creator.creatorName?.trim() ? `${creator.creatorName} (${creator.email})` : name
-}
-
 const sortToRequest = (sort: SortKey): { sortBy: string; isDescending: boolean } => {
   switch (sort) {
     case 'titleAsc':
@@ -46,16 +42,12 @@ const AdminExamsPage = () => {
   const [page, setPage] = useState(1); const [search, setSearch] = useState(''); const [keyword, setKeyword] = useState('')
   const [status, setStatus] = useState<number | null>(BusinessStatus.PendingReview)
   const [creatorId, setCreatorId] = useState<string | null>(null)
-  const [selectedCreator, setSelectedCreator] = useState<CreatorResponse | null>(null)
-  const [creatorSearch, setCreatorSearch] = useState(''); const [creatorKeyword, setCreatorKeyword] = useState('')
   const [sort, setSort] = useState<SortKey>('latest')
   const [includeAttached, setIncludeAttached] = useState(true)
   const [selectedId, setSelectedId] = useState<number | null>(null); const [rejecting, setRejecting] = useState(false)
   const [form] = Form.useForm<{ note: string }>()
   const labels: Record<number, string> = { [BusinessStatus.PendingReview]: t('status.pending'), [BusinessStatus.Published]: t('status.published'), [BusinessStatus.Draft]: t('status.draft'), [BusinessStatus.Archived]: t('status.archived') }
   useEffect(() => { const timer = window.setTimeout(() => { setPage(1); setKeyword(search.trim()) }, 350); return () => window.clearTimeout(timer) }, [search])
-  useEffect(() => { const timer = window.setTimeout(() => { setCreatorKeyword(creatorSearch.trim()) }, 300); return () => window.clearTimeout(timer) }, [creatorSearch])
-  const creators = useQuery(examQueryOptions.creators({ keyword: creatorKeyword || null, take: 50 }))
   const sortRequest = sortToRequest(sort)
   const list = useQuery(examQueryOptions.reviewPagination({ pageNumber: page, pageSize: PAGE_SIZE, keyword: keyword || null, businessStatus: status as 0 | 1 | 2 | 3 | null, creatorId: creatorId || null, sortBy: sortRequest.sortBy, isDescending: sortRequest.isDescending, includeAttached }))
   const detail = useQuery(examQueryOptions.getReviewById(selectedId ?? 0))
@@ -69,18 +61,9 @@ const AdminExamsPage = () => {
   }
   const hasActiveFilter = keyword !== '' || creatorId != null || status != null || !includeAttached
   const clearFilters = () => {
-    setPage(1); setSearch(''); setKeyword(''); setCreatorId(null); setSelectedCreator(null); setCreatorSearch(''); setCreatorKeyword('')
+    setPage(1); setSearch(''); setKeyword(''); setCreatorId(null)
     setStatus(null); setSort('latest'); setIncludeAttached(true); setSelectedId(null)
   }
-  const selectedFromList = (creators.data ?? []).find((creator) => creator.creatorId === creatorId)
-  const pinnedCreator = creatorId != null && !selectedFromList ? selectedCreator : null
-  const creatorOptions = [
-    { value: null as string | null, label: t('creatorAll') },
-    ...(creators.data ?? []).map((creator) => ({ value: creator.creatorId as string | null, label: formatCreatorLabel(creator) })),
-    ...(pinnedCreator && pinnedCreator.creatorId === creatorId
-      ? [{ value: pinnedCreator.creatorId as string | null, label: formatCreatorLabel(pinnedCreator) }]
-      : []),
-  ]
   const exam = detail.data
   const records = list.data?.records ?? []
   return <section className={styles.page}>
@@ -92,7 +75,7 @@ const AdminExamsPage = () => {
       </div>
       <div className={styles.toolbarFilters}>
       <AppSelect allowClear showSearch={false} value={status} onChange={(value) => { setPage(1); setSelectedId(null); setStatus(value ?? null) }} placeholder={t('status.all')} options={[{ value: null as number | null, label: t('status.all') }, ...Object.entries(labels).map(([value, label]) => ({ value: Number(value) as number | null, label }))]} />
-      <AppSelect<string | null> allowClear showSearch value={creatorId} onSearch={setCreatorSearch} onChange={(value) => { setPage(1); setSelectedId(null); setCreatorId(value ?? null); if (value == null) { setSelectedCreator(null) } else { const found = (creators.data ?? []).find((creator) => creator.creatorId === value); if (found) setSelectedCreator(found) } }} placeholder={t('creatorPlaceholder')} loading={creators.isFetching} options={creatorOptions} />
+      <CreatorSelect value={creatorId} onChange={(next) => { setPage(1); setSelectedId(null); setCreatorId(next) }} allLabel={t('creatorAll')} placeholder={t('creatorPlaceholder')} buildQueryKey={(params) => courseQueryKeys.adminExamCreators(params)} fetchCreators={(params, options) => examApi.getCreators(params, options)} />
       <AppSelect<SortKey> showSearch={false} value={sort} onChange={(value) => { setPage(1); setSort(value ?? 'latest') }} placeholder={t('sortPlaceholder')} options={[{ value: 'latest' as SortKey, label: t('sortLatest') }, { value: 'titleAsc' as SortKey, label: t('sortTitleAsc') }, { value: 'titleDesc' as SortKey, label: t('sortTitleDesc') }]} />
       <span className={styles.toolbarCheck}><Checkbox checked={includeAttached} onChange={(event) => { setPage(1); setIncludeAttached(event.target.checked) }}>{t('includeAttached')}</Checkbox></span>
       </div>

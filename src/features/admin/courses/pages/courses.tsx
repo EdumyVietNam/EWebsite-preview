@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Descriptions, Empty, Form, Skeleton, Tag } from "antd";
 import { courseMutationOptions, courseQueryOptions } from "@/entities/queries/course-module/course.query";
-import type { CreatorResponse } from "@/entities/viewmodels/creator-response";
+import { courseApi } from "@/entities/apis/course-module/course.api";
+import { CreatorSelect } from "@/features/admin/_components/creator-select/creator-select";
 import { getApiError } from "@/shared/api/api-error";
 import { courseQueryKeys } from "@/shared/api/query-keys/course-query-keys";
 import { Button } from "@/shared/components/button/button";
@@ -24,11 +25,6 @@ import styles from "./courses.module.scss";
 const PAGE_SIZE = PAGINATION_CONFIG.pageSize.default;
 
 type SortKey = "latest" | "titleAsc" | "titleDesc";
-
-const formatCreatorLabel = (creator: Pick<CreatorResponse, "creatorName" | "email" | "creatorId">): string => {
-  const name = creator.creatorName?.trim() ? creator.creatorName : (creator.email ?? creator.creatorId);
-  return creator.email && creator.creatorName?.trim() ? `${creator.creatorName} (${creator.email})` : name;
-};
 
 const sortToRequest = (sort: SortKey): { sortBy: string; isDescending: boolean } => {
   switch (sort) {
@@ -53,9 +49,6 @@ const AdminCoursesPage = () => {
   const [keyword, setKeyword] = useState("");
   const [status, setStatus] = useState<number | null>(BusinessStatus.PendingReview);
   const [creatorId, setCreatorId] = useState<string | null>(null);
-  const [selectedCreator, setSelectedCreator] = useState<CreatorResponse | null>(null);
-  const [creatorSearch, setCreatorSearch] = useState("");
-  const [creatorKeyword, setCreatorKeyword] = useState("");
   const [sort, setSort] = useState<SortKey>("latest");
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [expandedSections, setExpandedSections] = useState<ReadonlySet<number>>(new Set());
@@ -75,18 +68,6 @@ const AdminCoursesPage = () => {
     }, 350);
     return () => window.clearTimeout(timer);
   }, [search]);
-  useEffect(() => {
-    const timer = window.setTimeout(() => {
-      setCreatorKeyword(creatorSearch.trim());
-    }, 300);
-    return () => window.clearTimeout(timer);
-  }, [creatorSearch]);
-  const creators = useQuery(
-    courseQueryOptions.creators({
-      keyword: creatorKeyword || null,
-      take: 50,
-    }),
-  );
   const sortRequest = sortToRequest(sort);
   const list = useQuery(
     courseQueryOptions.reviewPagination({
@@ -133,32 +114,9 @@ const AdminCoursesPage = () => {
     setSearch("");
     setKeyword("");
     setCreatorId(null);
-    setSelectedCreator(null);
-    setCreatorSearch("");
-    setCreatorKeyword("");
     setStatus(null);
     setSort("latest");
   };
-  const selectedFromList = (creators.data ?? []).find(
-    (creator) => creator.creatorId === creatorId,
-  );
-  const pinnedCreator =
-    creatorId != null && !selectedFromList ? selectedCreator : null;
-  const creatorOptions = [
-    { value: null as string | null, label: t("creatorAll") },
-    ...(creators.data ?? []).map((creator) => ({
-      value: creator.creatorId as string | null,
-      label: formatCreatorLabel(creator),
-    })),
-    ...(pinnedCreator && pinnedCreator.creatorId === creatorId
-      ? [
-          {
-            value: pinnedCreator.creatorId as string | null,
-            label: formatCreatorLabel(pinnedCreator),
-          },
-        ]
-      : []),
-  ];
   const records = list.data?.records ?? [];
   const course = detail.data;
   return (
@@ -206,27 +164,17 @@ const AdminCoursesPage = () => {
               })),
             ]}
           />
-          <AppSelect<string | null>
-            allowClear
-            showSearch
+          <CreatorSelect
             value={creatorId}
-            onSearch={setCreatorSearch}
-            onChange={(value) => {
+            onChange={(next) => {
               setPage(1);
               setSelectedId(null);
-              setCreatorId(value ?? null);
-              if (value == null) {
-                setSelectedCreator(null);
-              } else {
-                const found = (creators.data ?? []).find(
-                  (creator) => creator.creatorId === value,
-                );
-                if (found) setSelectedCreator(found);
-              }
+              setCreatorId(next);
             }}
+            allLabel={t("creatorAll")}
             placeholder={t("creatorPlaceholder")}
-            loading={creators.isFetching}
-            options={creatorOptions}
+            buildQueryKey={(params) => courseQueryKeys.adminCourseCreators(params)}
+            fetchCreators={(params, options) => courseApi.getCreators(params, options)}
           />
           <AppSelect<SortKey>
             showSearch={false}
