@@ -1440,6 +1440,7 @@
     },
     "adminCourses": {
       "status": {
+        "all": "Tất cả trạng thái",
         "pendingReview": "Chờ duyệt",
         "published": "Đã xuất bản",
         "draft": "Bản nháp",
@@ -1456,12 +1457,21 @@
       "title": "Quản lý khóa học",
       "description": "Duyệt nội dung trước khi xuất bản và kiểm soát trạng thái hoạt động trên toàn hệ thống.",
       "searchPlaceholder": "Tìm theo tên khóa học",
+      "creatorPlaceholder": "Lọc theo người tạo",
+      "creatorAll": "Tất cả người tạo",
+      "sortPlaceholder": "Sắp xếp",
+      "sortLatest": "Mới gửi duyệt nhất",
+      "sortTitleAsc": "Tên A-Z",
+      "sortTitleDesc": "Tên Z-A",
+      "clearFilters": "Xóa bộ lọc",
       "loadError": "Không thể tải danh sách kiểm duyệt",
       "empty": "Không có khóa học trong trạng thái này",
+      "emptyFiltered": "Không tìm thấy khóa học phù hợp",
       "missingDescription": "Chưa có mô tả",
       "counts": {
         "sections": "{{count}} chương",
-        "lessons": "{{count}} bài học"
+        "lessons": "{{count}} bài học",
+        "exams": "{{count}} đề thi"
       },
       "review": {
         "title": "Hồ sơ kiểm duyệt khóa học",
@@ -1469,7 +1479,9 @@
         "price": "Giá",
         "structure": "Cấu trúc",
         "structureValue": "{{sections}} chương / {{lessons}} bài",
-        "submittedAt": "Gửi duyệt"
+        "submittedAt": "Gửi duyệt",
+        "attachedExams": "Đề thi gắn với khóa học",
+        "examQuestions": "{{count}} câu hỏi"
       },
       "rejection": {
         "label": "Lý do từ chối",
@@ -2778,10 +2790,10 @@
       "question": { "number": "Câu {{number}}", "correct": "Đáp án đúng", "moveUp": "Di chuyển lên", "moveDown": "Di chuyển xuống", "deleted": "Đã xóa câu hỏi.", "deleteTitle": "Xóa câu hỏi?", "deleteDescription": "Câu hỏi và các lựa chọn trả lời sẽ bị xóa khỏi đề thi.", "back": "Quay lại đề thi", "editEyebrow": "Chỉnh sửa câu hỏi", "createEyebrow": "Câu hỏi mới", "editTitle": "Cập nhật câu hỏi", "createTitle": "Thêm câu hỏi trắc nghiệm", "description": "Mỗi câu hỏi có từ 2 đến 5 lựa chọn và đúng một đáp án đúng.", "editMode": "Soạn thảo", "previewMode": "Xem trước", "emptyPreview": "Nhập nội dung để xem trước.", "answers": "Các lựa chọn trả lời", "answersHint": "Chọn nút tròn cạnh đáp án đúng.", "answerPlaceholder": "Nội dung lựa chọn {{number}}", "removeAnswer": "Xóa lựa chọn", "addAnswer": "Thêm lựa chọn", "saved": "Đã lưu câu hỏi." }
     },
     "adminExams": {
-      "eyebrow": "Kiểm soát chất lượng", "title": "Kiểm duyệt đề thi", "description": "Đánh giá nội dung, đáp án và điều kiện xuất bản trước khi đề thi đến với học viên.", "search": "Tìm đề thi...", "loadError": "Không thể tải danh sách đề thi", "empty": "Không có đề thi phù hợp", "questions": "{{count}} câu hỏi", "missingDescription": "Chưa có mô tả",
-      "status": { "pending": "Chờ duyệt", "published": "Đã xuất bản", "draft": "Bản nháp", "archived": "Đã lưu trữ", "disabled": "Vô hiệu hóa" },
+      "eyebrow": "Kiểm soát chất lượng", "title": "Kiểm duyệt đề thi", "description": "Đánh giá nội dung, đáp án và điều kiện xuất bản trước khi đề thi đến với học viên.", "search": "Tìm đề thi...", "creatorPlaceholder": "Lọc theo người tạo", "creatorAll": "Tất cả người tạo", "sortPlaceholder": "Sắp xếp", "sortLatest": "Mới gửi duyệt nhất", "sortTitleAsc": "Tên A-Z", "sortTitleDesc": "Tên Z-A", "clearFilters": "Xóa bộ lọc", "includeAttached": "Gồm đề đi kèm khóa học", "standalone": "Không đi kèm khóa học", "standaloneExam": "Đề lẻ", "loadError": "Không thể tải danh sách đề thi", "empty": "Không có đề thi phù hợp", "emptyFiltered": "Không tìm thấy đề thi phù hợp", "questions": "{{count}} câu hỏi", "missingDescription": "Chưa có mô tả",
+      "status": { "all": "Tất cả trạng thái", "pending": "Chờ duyệt", "published": "Đã xuất bản", "draft": "Bản nháp", "archived": "Đã lưu trữ", "disabled": "Vô hiệu hóa" },
       "toasts": { "approved": "Đã phê duyệt và xuất bản đề thi.", "rejected": "Đã gửi yêu cầu chỉnh sửa.", "activated": "Đã kích hoạt đề thi.", "deactivated": "Đã vô hiệu hóa đề thi." },
-      "review": { "title": "Chi tiết kiểm duyệt", "category": "Danh mục", "duration": "Thời lượng", "minutes": "{{count}} phút", "questionsPerAttempt": "Số câu mỗi lượt", "maxScore": "Thang điểm", "passing": "Điểm đạt", "question": "Câu {{number}}", "correct": "đáp án đúng", "previousNote": "Phản hồi trước đó", "rejectReason": "Nội dung cần chỉnh sửa", "rejectRequired": "Vui lòng nhập lý do.", "rejectPlaceholder": "Nêu rõ nội dung cần giảng viên điều chỉnh...", "cancel": "Hủy", "confirmReject": "Gửi yêu cầu chỉnh sửa", "reject": "Yêu cầu chỉnh sửa", "approve": "Phê duyệt", "deactivate": "Vô hiệu hóa", "activate": "Kích hoạt" }
+      "review": { "title": "Chi tiết kiểm duyệt", "creator": "Người tạo", "course": "Khóa học", "category": "Danh mục", "duration": "Thời lượng", "minutes": "{{count}} phút", "questionsPerAttempt": "Số câu mỗi lượt", "maxScore": "Thang điểm", "passing": "Điểm đạt", "question": "Câu {{number}}", "correct": "đáp án đúng", "previousNote": "Phản hồi trước đó", "rejectReason": "Nội dung cần chỉnh sửa", "rejectRequired": "Vui lòng nhập lý do.", "rejectPlaceholder": "Nêu rõ nội dung cần giảng viên điều chỉnh...", "cancel": "Hủy", "confirmReject": "Gửi yêu cầu chỉnh sửa", "reject": "Yêu cầu chỉnh sửa", "approve": "Phê duyệt", "deactivate": "Vô hiệu hóa", "activate": "Kích hoạt" }
     },
     "adminPaymentOrders": {
       "title": "Đơn thanh toán",

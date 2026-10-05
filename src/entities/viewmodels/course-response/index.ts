@@ -30,6 +30,23 @@ export interface CourseResponse {
   totalDurationMinutes: number | null
   instructorName: string | null
   instructorAvatarUrl: string | null
+  /** Alias của instructorName, đúng tên contract Admin (BE CourseVM.CreatorName). */
+  creatorName?: string | null
+  /** Số chương (BE đếm từ Sections). */
+  sectionCount?: number
+  /** Tổng số bài học (BE đếm từ Sections[].Lessons). */
+  lessonCount?: number
+  /** Đề thi gắn khóa học (tối đa 20, BE enrich). */
+  attachedExams?: CourseAttachedExamResponse[]
   description: string | null
   sections: CourseSectionResponse[]
+}
+
+export interface CourseAttachedExamResponse {
+  id: number
+  title: string
+  lessonId: number | null
+  lessonName: string | null
+  businessStatus: BusinessStatus
+  totalQuestions: number
 }

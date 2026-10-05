@@ -108,6 +108,26 @@ export const examQueryOptions = {
       queryFn: ({ signal }) => examApi.ownExamsPagination(request, { signal }),
     })
   },
+  reviewPagination: (params: ExamPagingRequest) => {
+    const request = { ...params }
+    return queryOptions({
+      queryKey: courseQueryKeys.adminExamReviewList(request),
+      queryFn: ({ signal }) => examApi.reviewPagination(request, { signal }),
+    })
+  },
+  getReviewById: (id: number) =>
+    queryOptions({
+      queryKey: courseQueryKeys.adminExamReviewDetail(id),
+      queryFn: ({ signal }) => examApi.getReviewById(id, { signal }),
+      enabled: id > 0,
+    }),
+  creators: (params: Readonly<{ keyword?: string | null; take?: number | null }> = {}) => {
+    const request = { keyword: params.keyword ?? null, take: params.take ?? null }
+    return queryOptions({
+      queryKey: courseQueryKeys.adminExamCreators(request),
+      queryFn: ({ signal }) => examApi.getCreators(request, { signal }),
+    })
+  },
 } as const
 
 export const examMutationOptions = {
@@ -179,6 +199,29 @@ export const examMutationOptions = {
       mutationFn: (payload: ChangeStatusRequest) => examApi.changeStatus(payload),
       onSuccess: async (_, payload) =>
         invalidateKeys(queryClient, courseQueryKeys.exams(), courseQueryKeys.examDetail(payload.id)),
+    }),
+  approve: (queryClient: QueryClient) =>
+    mutationOptions({
+      mutationKey: courseMutationKeys.exams.approve(),
+      mutationFn: (id: number) => examApi.approve(id),
+      onSuccess: async () =>
+        invalidateKeys(queryClient, courseQueryKeys.adminExamReviewLists()),
+    }),
+  reject: (queryClient: QueryClient) =>
+    mutationOptions({
+      mutationKey: courseMutationKeys.exams.reject(),
+      mutationFn: ({ id, note }: { id: number; note: string }) =>
+        examApi.reject(id, note),
+      onSuccess: async () =>
+        invalidateKeys(queryClient, courseQueryKeys.adminExamReviewLists()),
+    }),
+  setActivation: (queryClient: QueryClient) =>
+    mutationOptions({
+      mutationKey: courseMutationKeys.exams.setActivation(),
+      mutationFn: ({ id, active }: { id: number; active: boolean }) =>
+        examApi.setActivation(id, active),
+      onSuccess: async () =>
+        invalidateKeys(queryClient, courseQueryKeys.adminExamReviewLists()),
     }),
   disable: (queryClient: QueryClient) =>
     mutationOptions({

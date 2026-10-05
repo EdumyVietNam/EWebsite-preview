@@ -6,6 +6,7 @@ import type { UpdateExamRequest } from "@/entities/dtos/update-exam-request";
 import type { ExamEnrollment } from "@/entities/models/examEnrollment.type";
 import type { ExamPaperResponse } from "@/entities/viewmodels/exam-paper-response";
 import type { ExamResponse } from "@/entities/viewmodels/exam-response";
+import type { CreatorResponse } from "@/entities/viewmodels/creator-response";
 import type { OwnExamResponse } from "@/entities/viewmodels/own-exam-response";
 import type { ExamResultResponse } from "@/entities/viewmodels/exam-result-response";
 import type { QuestionImportResponse } from "@/entities/viewmodels/question-import-response";
@@ -127,6 +128,16 @@ export const examApi = {
       method: "POST",
       url: `${path}/ReviewPagination`,
       data: payload,
+      signal: options?.signal,
+    }),
+  getCreators: (
+    params?: { keyword?: string | null; take?: number | null },
+    options?: ApiCallOptions,
+  ) =>
+    courseRequest<CreatorResponse[]>({
+      method: "GET",
+      url: `${path}/Creators`,
+      params: { keyword: params?.keyword ?? null, take: params?.take ?? null },
       signal: options?.signal,
     }),
   submitForReview: (id: number, options?: ApiCallOptions) =>

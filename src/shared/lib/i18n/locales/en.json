@@ -1440,6 +1440,7 @@
     },
     "adminCourses": {
       "status": {
+        "all": "All statuses",
         "pendingReview": "Pending review",
         "published": "Published",
         "draft": "Draft",
@@ -1456,12 +1457,21 @@
       "title": "Course management",
       "description": "Review content before publication and control course availability across the platform.",
       "searchPlaceholder": "Search by course name",
+      "creatorPlaceholder": "Filter by creator",
+      "creatorAll": "All creators",
+      "sortPlaceholder": "Sort",
+      "sortLatest": "Recently submitted",
+      "sortTitleAsc": "Name A-Z",
+      "sortTitleDesc": "Name Z-A",
+      "clearFilters": "Clear all filters",
       "loadError": "Could not load the review queue",
       "empty": "No courses have this status",
+      "emptyFiltered": "No matching courses found",
       "missingDescription": "No description available",
       "counts": {
         "sections": "{{count}} sections",
-        "lessons": "{{count}} lessons"
+        "lessons": "{{count}} lessons",
+        "exams": "{{count}} exams"
       },
       "review": {
         "title": "Course review details",
@@ -1469,7 +1479,9 @@
         "price": "Price",
         "structure": "Structure",
         "structureValue": "{{sections}} sections / {{lessons}} lessons",
-        "submittedAt": "Submitted for review"
+        "submittedAt": "Submitted for review",
+        "attachedExams": "Attached exams",
+        "examQuestions": "{{count}} questions"
       },
       "rejection": {
         "label": "Rejection reason",
@@ -2781,10 +2793,10 @@
       "question": { "number": "Question {{number}}", "correct": "Correct answer", "moveUp": "Move up", "moveDown": "Move down", "deleted": "Question deleted.", "deleteTitle": "Delete question?", "deleteDescription": "The question and its answer choices will be removed from the exam.", "back": "Back to exam", "editEyebrow": "Edit question", "createEyebrow": "New question", "editTitle": "Update question", "createTitle": "Add a multiple-choice question", "description": "Each question has 2 to 5 choices and exactly one correct answer.", "editMode": "Edit", "previewMode": "Preview", "emptyPreview": "Enter content to preview it.", "answers": "Answer choices", "answersHint": "Select the radio beside the correct answer.", "answerPlaceholder": "Choice {{number}}", "removeAnswer": "Remove choice", "addAnswer": "Add choice", "saved": "Question saved." }
     },
     "adminExams": {
-      "eyebrow": "Quality control", "title": "Exam review", "description": "Review content, answer keys, and publishing requirements before exams reach learners.", "search": "Search exams...", "loadError": "Unable to load exams", "empty": "No matching exams", "questions": "{{count}} questions", "missingDescription": "No description",
-      "status": { "pending": "Pending review", "published": "Published", "draft": "Draft", "archived": "Archived", "disabled": "Disabled" },
+      "eyebrow": "Quality control", "title": "Exam review", "description": "Review content, answer keys, and publishing requirements before exams reach learners.", "search": "Search exams...", "creatorPlaceholder": "Filter by creator", "creatorAll": "All creators", "sortPlaceholder": "Sort", "sortLatest": "Recently submitted", "sortTitleAsc": "Name A-Z", "sortTitleDesc": "Name Z-A", "clearFilters": "Clear all filters", "includeAttached": "Include course exams", "standalone": "Not attached to a course", "standaloneExam": "Standalone", "loadError": "Unable to load exams", "empty": "No matching exams", "emptyFiltered": "No matching exams found", "questions": "{{count}} questions", "missingDescription": "No description",
+      "status": { "all": "All statuses", "pending": "Pending review", "published": "Published", "draft": "Draft", "archived": "Archived", "disabled": "Disabled" },
       "toasts": { "approved": "Exam approved and published.", "rejected": "Revision request sent.", "activated": "Exam activated.", "deactivated": "Exam deactivated." },
-      "review": { "title": "Review details", "category": "Category", "duration": "Duration", "minutes": "{{count}} minutes", "questionsPerAttempt": "Questions per attempt", "maxScore": "Score scale", "passing": "Passing score", "question": "Question {{number}}", "correct": "correct answer", "previousNote": "Previous feedback", "rejectReason": "Required revisions", "rejectRequired": "Please provide a reason.", "rejectPlaceholder": "Explain what the instructor needs to revise...", "cancel": "Cancel", "confirmReject": "Send revision request", "reject": "Request revisions", "approve": "Approve", "deactivate": "Deactivate", "activate": "Activate" }
+      "review": { "title": "Review details", "creator": "Creator", "course": "Course", "category": "Category", "duration": "Duration", "minutes": "{{count}} minutes", "questionsPerAttempt": "Questions per attempt", "maxScore": "Score scale", "passing": "Passing score", "question": "Question {{number}}", "correct": "correct answer", "previousNote": "Previous feedback", "rejectReason": "Required revisions", "rejectRequired": "Please provide a reason.", "rejectPlaceholder": "Explain what the instructor needs to revise...", "cancel": "Cancel", "confirmReject": "Send revision request", "reject": "Request revisions", "approve": "Approve", "deactivate": "Deactivate", "activate": "Activate" }
     },
     "adminPaymentOrders": {
       "title": "Payment orders",
