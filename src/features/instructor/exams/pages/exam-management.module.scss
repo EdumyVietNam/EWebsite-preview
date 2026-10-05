@@ -80,6 +80,31 @@
   > span {
     color: $color-text-secondary;
   }
+  :global(.ant-segmented) {
+    flex: none;
+    border: 1px solid $color-primary-100;
+    background-color: $color-primary-50;
+  }
+  :global(.ant-segmented .ant-segmented-item-label) {
+    color: $color-text-secondary;
+    font-weight: 600;
+  }
+  :global(.ant-segmented .ant-segmented-item-selected .ant-segmented-item-label) {
+    color: $color-primary-700;
+  }
+}
+.courseTag {
+  flex: 0 1 auto;
+  justify-self: start;
+  min-width: 0;
+  max-width: 100%;
+}
+.courseTagLabel {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .grid {
   display: grid;
@@ -117,6 +142,16 @@
     top: 0.75rem;
     right: 0.75rem;
   }
+}
+.coverTags {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  left: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem;
 }
 .cardBody {
   display: grid;
