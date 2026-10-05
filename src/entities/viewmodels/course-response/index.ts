@@ -23,6 +23,8 @@ export interface CourseResponse {
   reviewedAt: ISODateString | null
   reviewedBy: string | null
   reviewNote: string | null
+  /** Khóa học có cấp chứng chỉ hay không (BE suy từ CourseTypeId lúc tạo/sửa). */
+  hasCertificate: boolean
   totalExams: number
   averageRating: number | null
   totalReviews: number

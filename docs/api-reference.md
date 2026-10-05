@@ -186,7 +186,7 @@ File: `src/entities/apis/course-module/course.api.ts`
 
 | Method | Endpoint | Ghi chú |
 | --- | --- | --- |
-| `create` | `POST /api/v2/Course` | Command |
+| `create` | `POST /api/v2/Course` | Command. BE tự suy `CourseVM.hasCertificate` từ `CourseTypeId` (id loại chứng chỉ, xem `CertificateCourseTypeIds`) — client không truyền |
 | `addToCart` | `POST /api/v2/Course/AddToCart/:courseId` | Invalidates enrollments. Course list reuses this for both the icon-only add-to-cart button (stays on list) and Buy now (redirects to `/cart?focus=course:<id>` so cart pre-selects only that course) |
 | `getActive` | `GET /api/v2/Course` | Active list |
 | `pagination` | `POST /api/v2/Course/Pagination` | General paging |
@@ -195,7 +195,7 @@ File: `src/entities/apis/course-module/course.api.ts`
 | `getById` | `GET /api/v2/Course/:id` | Công khai khi Published/Active; user có ghi danh Active xem được khóa chưa xóa ở mọi trạng thái. `enrolledAt` chỉ có khi đã ghi danh. URL tài liệu trong `sections[].lessons[].resources` chỉ có với người đã ghi danh Active hoặc người quản lý khóa |
 | `delete` | `DELETE /api/v2/Course/:id` | Command |
 | `disable` | `DELETE /api/v2/Course/Disable/:id` | Route tương đối, dùng prefix chuẩn của course module |
-| `update` | `PUT /api/v2/Course/Update` | ID nằm trong payload |
+| `update` | `PUT /api/v2/Course/Update` | ID nằm trong payload. Đổi `CourseTypeId` khi Draft suy lại `hasCertificate`; khóa chứng chỉ thiếu đề thi thì readiness chặn gửi duyệt |
 | `changeStatus` | `PUT /api/v2/Course/ChangeStatus` | ID/status nằm trong payload |
 | `uploadVideo` | `POST /api/v2/Course/UploadVideo/:lessonId` | Multipart; optional `encoderPreset` query |
 | `uploadThumbnail` | `POST /api/v2/Course/UploadThumbnail/:courseId` | Multipart |
