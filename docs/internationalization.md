@@ -174,6 +174,39 @@ error code. Luôn có fallback cho code chưa biết.
 
 ## Dates, numbers và timezone
 
+Hook `useRender` tại `src/shared/hooks/use-render.ts` cung cấp `renderGender`,
+`renderTranslation`, `valueOrEmptyChar`, `renderCurrency`, `renderDate`,
+`isStatusActive`, `forceUpdate`, `renderDayOfTheWeek` và `renderEnumText`.
+Types nằm tại `src/shared/types/render.ts`; import trực tiếp bằng alias `@/`.
+Hook theo dõi ngôn ngữ của i18next qua `useTranslationCustom`.
+
+```ts
+import { useRender } from '@/shared/hooks/use-render'
+
+const { renderCurrency, renderDate, renderEnumText } = useRender({
+  exampleStatus: { vi: { 1: 'Đang hoạt động' }, en: { 1: 'Active' } },
+})
+renderCurrency({ value: 150000, showUnit: true })
+renderDate(new Date(), { dateStyle: 'short' })
+renderEnumText('exampleStatus', 1)
+```
+
+`renderDate` nhận `Date`, ISO date string hoặc timestamp (milliseconds), cùng
+`Intl.DateTimeFormatOptions` thay cho chuỗi format từ thư viện khác. Ngày không
+hợp lệ và tiền không hữu hạn trả `-`. Currency mặc định làm tròn tới đồng;
+`showUnit` mặc định `false`. Khi không truyền `separator`, dùng formatter theo
+locale; `separator: '.' | ','` ghi đè dấu phân cách hàng nghìn, và khi đó
+`showUnit: true` thêm hậu tố `VND`.
+
+`renderTranslation` nhận JSON string hoặc object `{ vi: { field: value }, en: ... }`,
+trả scalar theo locale hoặc fallback khi JSON/field không hợp lệ.
+`valueOrEmptyChar` chỉ thay `null`, `undefined`, chuỗi rỗng, giữ `0` và `false`.
+`renderGender` dùng `Gender` và `common.gender`; `isStatusActive` dùng
+`GeneralStatus.Active`. `renderEnumText` nhận bảng mô tả qua tham số hook từ
+caller, fallback sang chuỗi số khi thiếu mô tả và chuỗi rỗng khi giá trị nullish.
+Hỗ trợ key có prefix `cat` khi tra bảng không chứa prefix. Hook không gọi API
+hoặc hook khác bên trong các hàm render; caller quản lý query tại layer phù hợp.
+
 - Wire date vẫn là `ISODateString` bất kể locale.
 - Parse thành `Date` ở UI rồi format bằng `Intl.DateTimeFormat`.
 - Xác định rõ timezone dùng để hiển thị; không cắt chuỗi ISO thủ công.
