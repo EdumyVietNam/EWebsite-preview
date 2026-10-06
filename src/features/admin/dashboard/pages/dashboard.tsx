@@ -11,7 +11,8 @@ import { systemDashboardQueryOptions } from "@/entities/queries/system-module/sy
 import type { SystemDashboardTransactionResponse } from "@/entities/viewmodels/system-dashboard-response";
 import { Button } from "@/shared/components/button/button";
 import { ApiErrorState } from "@/shared/components/api-error-state/api-error-state";
-import { MetricCard, type MetricCardItem } from "@/shared/components/metric-card/metric-card";
+import { MetricCard } from "@/shared/components/metric-card/metric-card";
+import type { MetricCardItem } from "@/shared/components/metric-card/metric-card-props";
 import { AppSelect } from "@/shared/components/select/app-select";
 import { Table, type TableProps } from "@/shared/components/table/table";
 import { TransactionProcessStatus } from "@/shared/constants";

@@ -5,7 +5,8 @@ import { ProfileSidebar } from "@/features/user/_components/navigation/profile-s
 import { ProfileEmptyState } from "@/features/user/_components/feedback/profile-empty-state";
 import { profileQueryOptions } from "@/entities/queries/system-module/profile.query";
 import { ApiErrorState } from "@/shared/components/api-error-state/api-error-state";
-import { MetricCard, type MetricCardItem } from "@/shared/components/metric-card/metric-card";
+import { MetricCard } from "@/shared/components/metric-card/metric-card";
+import type { MetricCardItem } from "@/shared/components/metric-card/metric-card-props";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
 import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
