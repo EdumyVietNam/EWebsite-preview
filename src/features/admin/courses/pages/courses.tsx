@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Descriptions, Empty, Form, Skeleton, Tag } from "antd";
-import type { CourseResponse } from "@/entities/viewmodels/course-response";
+import { courseMutationOptions, courseQueryOptions } from "@/entities/queries/course-module/course.query";
 import { courseApi } from "@/entities/apis/course-module/course.api";
+import { CreatorSelect } from "@/features/admin/_components/creator-select/creator-select";
 import { getApiError } from "@/shared/api/api-error";
+import { courseQueryKeys } from "@/shared/api/query-keys/course-query-keys";
 import { Button } from "@/shared/components/button/button";
 import { ApiErrorState } from "@/shared/components/api-error-state/api-error-state";
 import { Dialog } from "@/shared/components/dialog/dialog";
@@ -15,24 +17,42 @@ import { SP_CONSTANT } from "@/shared/constants/localize";
 import { PAGINATION_CONFIG } from "@/shared/constants/pagination";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
 import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
-import { SearchMagnifyingGlassIcon } from "@/shared/icons";
+import { SearchMagnifyingGlassIcon, ChevronDownIcon } from "@/shared/icons";
 import { formatCurrency, formatDate } from "@/shared/lib/i18n/formatters";
 import { toast } from "@/shared/ui/toast/toast-store";
 import styles from "./courses.module.scss";
 
 const PAGE_SIZE = PAGINATION_CONFIG.pageSize.default;
 
+type SortKey = "latest" | "titleAsc" | "titleDesc";
+
+const sortToRequest = (sort: SortKey): { sortBy: string; isDescending: boolean } => {
+  switch (sort) {
+    case "titleAsc":
+      return { sortBy: "title", isDescending: false };
+    case "titleDesc":
+      return { sortBy: "title", isDescending: true };
+    case "latest":
+    default:
+      return { sortBy: "submittedAt", isDescending: true };
+  }
+};
+
 const AdminCoursesPage = () => {
   const { t } = useTranslationCustom({
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.adminCourses,
   });
   const { language } = useLocaleRouter();
-  const client = useQueryClient();
+  const queryClient = useQueryClient();
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
   const [keyword, setKeyword] = useState("");
-  const [status, setStatus] = useState<number>(BusinessStatus.PendingReview);
-  const [selected, setSelected] = useState<CourseResponse | null>(null);
+  const [status, setStatus] = useState<number | null>(BusinessStatus.PendingReview);
+  const [creatorId, setCreatorId] = useState<string | null>(null);
+  const [sort, setSort] = useState<SortKey>("latest");
+  const [selectedId, setSelectedId] = useState<number | null>(null);
+  const [expandedSections, setExpandedSections] = useState<ReadonlySet<number>>(new Set());
+  const [examsExpanded, setExamsExpanded] = useState(false);
   const [rejecting, setRejecting] = useState(false);
   const [form] = Form.useForm<{ note: string }>();
   const labels: Record<number, string> = {
@@ -48,68 +68,57 @@ const AdminCoursesPage = () => {
     }, 350);
     return () => window.clearTimeout(timer);
   }, [search]);
-  const list = useQuery({
-    queryKey: ["admin-course-review", page, keyword, status],
-    queryFn: ({ signal }) =>
-      courseApi.reviewPagination(
-        {
-          pageNumber: page,
-          pageSize: PAGE_SIZE,
-          keyword: keyword || null,
-          businessStatus: status as 0 | 1 | 2 | 3,
-        },
-        { signal },
-      ),
-  });
-  const detail = useQuery({
-    queryKey: ["admin-course-review-detail", selected?.id],
-    queryFn: ({ signal }) => courseApi.getReviewById(selected!.id, { signal }),
-    enabled: selected != null,
-  });
-  const refresh = async () => {
-    await client.invalidateQueries({ queryKey: ["admin-course-review"] });
-    if (selected)
-      await client.invalidateQueries({
-        queryKey: ["admin-course-review-detail", selected.id],
+  const sortRequest = sortToRequest(sort);
+  const list = useQuery(
+    courseQueryOptions.reviewPagination({
+      pageNumber: page,
+      pageSize: PAGE_SIZE,
+      keyword: keyword || null,
+      businessStatus: status as 0 | 1 | 2 | 3 | null,
+      creatorId: creatorId || null,
+      sortBy: sortRequest.sortBy,
+      isDescending: sortRequest.isDescending,
+    }),
+  );
+  const detail = useQuery(courseQueryOptions.getReviewById(selectedId ?? 0));
+  const approveMutation = useMutation(courseMutationOptions.approve(queryClient));
+  const rejectMutation = useMutation(courseMutationOptions.reject(queryClient));
+  const activationMutation = useMutation(courseMutationOptions.setActivation(queryClient));
+  const refreshDetail = async (id: number | null) => {
+    if (id != null) {
+      await queryClient.invalidateQueries({
+        queryKey: courseQueryKeys.adminCourseReviewDetail(id),
       });
+    }
   };
-  const approve = useMutation({
-    mutationFn: (id: number) => courseApi.approve(id),
-    onSuccess: async () => {
-      await refresh();
-      setSelected(null);
-      toast.success(t("toasts.approved"));
-    },
-    onError: (error) => toast.error(getApiError(error).message),
-  });
-  const reject = useMutation({
-    mutationFn: ({ id, note }: { id: number; note: string }) =>
-      courseApi.reject(id, note),
-    onSuccess: async () => {
-      await refresh();
-      setSelected(null);
-      setRejecting(false);
-      form.resetFields();
-      toast.success(t("toasts.rejected"));
-    },
-    onError: (error) => toast.error(getApiError(error).message),
-  });
-  const activation = useMutation({
-    mutationFn: ({ id, active }: { id: number; active: boolean }) =>
-      courseApi.setActivation(id, active),
-    onSuccess: async (course) => {
-      await refresh();
-      setSelected(course);
-      toast.success(
-        course.status === GeneralStatus.Active
-          ? t("toasts.activated")
-          : t("toasts.deactivated"),
-      );
-    },
-    onError: (error) => toast.error(getApiError(error).message),
-  });
+  const toggleSection = (sectionId: number) => {
+    setExpandedSections((previous) => {
+      const next = new Set(previous);
+      if (next.has(sectionId)) {
+        next.delete(sectionId);
+      } else {
+        next.add(sectionId);
+      }
+      return next;
+    });
+  };
+  const resetDetailUi = () => {
+    setSelectedId(null);
+    setRejecting(false);
+    setExpandedSections(new Set());
+    setExamsExpanded(false);
+  };
+  const hasActiveFilter = keyword !== "" || creatorId != null || status != null;
+  const clearFilters = () => {
+    setPage(1);
+    setSearch("");
+    setKeyword("");
+    setCreatorId(null);
+    setStatus(null);
+    setSort("latest");
+  };
   const records = list.data?.records ?? [];
-  const course = detail.data ?? selected;
+  const course = detail.data;
   return (
     <section className={styles.page}>
       <header className={styles.header}>
@@ -120,28 +129,68 @@ const AdminCoursesPage = () => {
         </div>
         <div className={styles.summary}>
           <strong>{list.data?.totalRecords ?? 0}</strong>
-          <span>{labels[status]?.toLowerCase()}</span>
+          <span>{status == null ? t("status.all") : labels[status]?.toLowerCase()}</span>
         </div>
       </header>
       <div className={styles.toolbar}>
-        <AppInput
-          allowClear
-          prefix={<SearchMagnifyingGlassIcon />}
-          placeholder={t("searchPlaceholder")}
-          value={search}
-          onChange={(event) => setSearch(event.target.value)}
-        />
-        <AppSelect
-          value={status}
-          onChange={(value) => {
-            setPage(1);
-            setStatus(value);
-          }}
-          options={Object.entries(labels).map(([value, label]) => ({
-            value: Number(value),
-            label,
-          }))}
-        />
+        <div className={styles.toolbarSearch}>
+          <AppInput
+            allowClear
+            prefix={<SearchMagnifyingGlassIcon />}
+            placeholder={t("searchPlaceholder")}
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+          />
+          <Button appearance="outline" onClick={clearFilters} disabled={!hasActiveFilter}>
+            {t("clearFilters")}
+          </Button>
+        </div>
+        <div className={styles.toolbarFilters}>
+          <AppSelect
+            allowClear
+            showSearch={false}
+            value={status}
+            onChange={(value) => {
+              setPage(1);
+              setSelectedId(null);
+              setStatus(value ?? null);
+            }}
+            placeholder={t("status.all")}
+            options={[
+              { value: null as number | null, label: t("status.all") },
+              ...Object.entries(labels).map(([value, label]) => ({
+                value: Number(value) as number | null,
+                label,
+              })),
+            ]}
+          />
+          <CreatorSelect
+            value={creatorId}
+            onChange={(next) => {
+              setPage(1);
+              setSelectedId(null);
+              setCreatorId(next);
+            }}
+            allLabel={t("creatorAll")}
+            placeholder={t("creatorPlaceholder")}
+            buildQueryKey={(params) => courseQueryKeys.adminCourseCreators(params)}
+            fetchCreators={(params, options) => courseApi.getCreators(params, options)}
+          />
+          <AppSelect<SortKey>
+            showSearch={false}
+            value={sort}
+            onChange={(value) => {
+              setPage(1);
+              setSort(value ?? "latest");
+            }}
+            placeholder={t("sortPlaceholder")}
+            options={[
+              { value: "latest" as SortKey, label: t("sortLatest") },
+              { value: "titleAsc" as SortKey, label: t("sortTitleAsc") },
+              { value: "titleDesc" as SortKey, label: t("sortTitleDesc") },
+            ]}
+          />
+        </div>
       </div>
       {list.isLoading ? (
         <div className={styles.list}>
@@ -152,7 +201,7 @@ const AdminCoursesPage = () => {
         <ApiErrorState title={t("loadError")} error={list.error} isRetrying={list.isFetching} onRetry={() => void list.refetch()} />
       ) : records.length === 0 ? (
         <div className={styles.empty}>
-          <Empty description={t("empty")} />
+          <Empty description={t(hasActiveFilter ? "emptyFiltered" : "empty")} />
         </div>
       ) : (
         <div className={styles.list}>
@@ -161,7 +210,12 @@ const AdminCoursesPage = () => {
               className={styles.row}
               key={item.id}
               type="button"
-              onClick={() => setSelected(item)}
+              onClick={() => {
+                setSelectedId(item.id);
+                setRejecting(false);
+                setExpandedSections(new Set());
+                setExamsExpanded(false);
+              }}
             >
               <div className={styles.cover}>
                 {item.thumbnailUrl ? (
@@ -173,8 +227,8 @@ const AdminCoursesPage = () => {
               <div className={styles.info}>
                 <strong>{item.title}</strong>
                 <span>
-                  {item.instructorName || item.creatorId} ·{" "}
-                  {t("counts.sections", { count: item.sections.length })}
+                  {item.creatorName || item.instructorName || item.creatorId} ·{" "}
+                  {t("counts.sections", { count: item.sectionCount ?? item.sections.length })}
                 </span>
                 <p>{item.description || t("missingDescription")}</p>
               </div>
@@ -209,11 +263,10 @@ const AdminCoursesPage = () => {
       <Dialog
         width={860}
         footer={null}
-        open={selected != null}
+        open={selectedId != null}
         title={t("review.title")}
         onCancel={() => {
-          setSelected(null);
-          setRejecting(false);
+          resetDetailUi();
         }}
       >
         {detail.isLoading ? (
@@ -240,7 +293,8 @@ const AdminCoursesPage = () => {
                 {
                   key: "creator",
                   label: t("review.instructor"),
-                  children: course.instructorName || course.creatorId,
+                  children:
+                    course.creatorName || course.instructorName || course.creatorId,
                 },
                 {
                   key: "price",
@@ -270,21 +324,107 @@ const AdminCoursesPage = () => {
                 },
               ]}
             />
-            {course.sections.map((section) => (
-              <div className={styles.section} key={section.id}>
-                <strong>
-                  {section.order}. {section.title}
-                </strong>
-                <span>
-                  {t("counts.lessons", { count: section.lessons.length })}
-                </span>
+            {course.sections.map((section) => {
+              const expanded = expandedSections.has(section.id);
+              return (
+                <div key={section.id}>
+                  <button
+                    type="button"
+                    className={styles.sectionToggle}
+                    aria-expanded={expanded}
+                    onClick={() => toggleSection(section.id)}
+                  >
+                    <strong>
+                      {section.order}. {section.title}
+                    </strong>
+                    <span className={styles.sectionMeta}>
+                      {t("counts.lessons", { count: section.lessons.length })}
+                      <ChevronDownIcon
+                        className={expanded ? styles.chevronOpen : styles.chevron}
+                      />
+                    </span>
+                  </button>
+                  <div
+                    className={expanded ? styles.collapsibleOpen : styles.collapsible}
+                  >
+                    <div>
+                      {section.lessons.length > 0 && (
+                        <ul className={styles.lessonList}>
+                          {section.lessons.map((lesson) => (
+                            <li key={lesson.id}>
+                              {lesson.order}. {lesson.title}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+            {(course.attachedExams ?? []).length === 0 ? (
+              <div className={styles.section}>
+                <strong>{t("review.attachedExams")}</strong>
+                <span>{t("counts.exams", { count: 0 })}</span>
               </div>
-            ))}
+            ) : (
+              <div>
+                <button
+                  type="button"
+                  className={styles.sectionToggle}
+                  aria-expanded={examsExpanded}
+                  onClick={() => setExamsExpanded((value) => !value)}
+                >
+                  <strong>{t("review.attachedExams")}</strong>
+                  <span className={styles.sectionMeta}>
+                    {t("counts.exams", {
+                      count: (course.attachedExams ?? []).length,
+                    })}
+                    <ChevronDownIcon
+                      className={examsExpanded ? styles.chevronOpen : styles.chevron}
+                    />
+                  </span>
+                </button>
+                <div
+                  className={examsExpanded ? styles.collapsibleOpen : styles.collapsible}
+                >
+                  <div>
+                    <ul className={styles.examItemList}>
+                      {(course.attachedExams ?? []).map((exam) => (
+                        <li className={styles.examItem} key={exam.id}>
+                          <strong>{exam.title}</strong>
+                          <span>
+                            <Tag>{labels[exam.businessStatus]}</Tag>{" "}
+                            {t("review.examQuestions", {
+                              count: exam.totalQuestions,
+                            })}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            )}
             {rejecting && (
               <Form
                 form={form}
                 layout="vertical"
-                onFinish={({ note }) => reject.mutate({ id: course.id, note })}
+                onFinish={({ note }) =>
+                  rejectMutation.mutate(
+                    { id: course.id, note },
+                    {
+                      onSuccess: async () => {
+                        await refreshDetail(course.id);
+                        setSelectedId(null);
+                        setRejecting(false);
+                        form.resetFields();
+                        toast.success(t("toasts.rejected"));
+                      },
+                      onError: (error) => toast.error(getApiError(error).message),
+                    },
+                  )
+                }
               >
                 <Form.Item
                   label={t("rejection.label")}
@@ -307,12 +447,25 @@ const AdminCoursesPage = () => {
             <div className={styles.actions}>
               <Button
                 appearance="outline"
-                loading={activation.isPending}
+                loading={activationMutation.isPending}
                 onClick={() =>
-                  activation.mutate({
-                    id: course.id,
-                    active: course.status !== GeneralStatus.Active,
-                  })
+                  activationMutation.mutate(
+                    {
+                      id: course.id,
+                      active: course.status !== GeneralStatus.Active,
+                    },
+                    {
+                      onSuccess: async (updated) => {
+                        await refreshDetail(course.id);
+                        toast.success(
+                          updated.status === GeneralStatus.Active
+                            ? t("toasts.activated")
+                            : t("toasts.deactivated"),
+                        );
+                      },
+                      onError: (error) => toast.error(getApiError(error).message),
+                    },
+                  )
                 }
               >
                 {course.status === GeneralStatus.Active
@@ -326,14 +479,23 @@ const AdminCoursesPage = () => {
                     onClick={() =>
                       rejecting ? form.submit() : setRejecting(true)
                     }
-                    loading={reject.isPending}
+                    loading={rejectMutation.isPending}
                   >
                     {t("actions.reject")}
                   </Button>
                   <Button
                     appearance="primary"
-                    loading={approve.isPending}
-                    onClick={() => approve.mutate(course.id)}
+                    loading={approveMutation.isPending}
+                    onClick={() =>
+                      approveMutation.mutate(course.id, {
+                        onSuccess: async () => {
+                          await refreshDetail(course.id);
+                          setSelectedId(null);
+                          toast.success(t("toasts.approved"));
+                        },
+                        onError: (error) => toast.error(getApiError(error).message),
+                      })
+                    }
                   >
                     {t("actions.approve")}
                   </Button>

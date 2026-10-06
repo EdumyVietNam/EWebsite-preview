@@ -1,6 +1,7 @@
 import type { CourseCommentPagingRequest } from '@/entities/dtos/course-comment-paging-request'
 import type { CoursePagingRequest } from '@/entities/dtos/course-paging-request'
 import type { ExamCommentPagingRequest } from '@/entities/dtos/exam-comment-paging-request'
+import type { ExamPagingRequest } from '@/entities/dtos/exam-paging-request'
 import type { QuestionPagingRequest } from '@/entities/dtos/question-paging-request'
 import type { SectionPagingRequest } from '@/entities/dtos/section-paging-request'
 import type { PagingRequest } from '@/shared/types/paging-request'
@@ -37,6 +38,14 @@ export const courseQueryKeys = {
     [...courseRootKey, 'courses', 'instructor-list', params] as const,
   ownCourseList: (params: Readonly<CoursePagingRequest>) =>
     [...courseRootKey, 'courses', 'own-list', params] as const,
+  adminCourseReviewLists: () =>
+    [...courseRootKey, 'courses', 'admin-review', 'list'] as const,
+  adminCourseReviewList: (params: Readonly<CoursePagingRequest>) =>
+    [...courseQueryKeys.adminCourseReviewLists(), params] as const,
+  adminCourseReviewDetail: (courseId: number) =>
+    [...courseRootKey, 'courses', 'admin-review', 'detail', courseId] as const,
+  adminCourseCreators: (params: Readonly<{ keyword?: string | null; take?: number | null }> = {}) =>
+    [...courseRootKey, 'courses', 'admin-creators', { keyword: params.keyword ?? null, take: params.take ?? null }] as const,
   courseDetails: () => [...courseRootKey, 'courses', 'detail'] as const,
   courseDetail: (courseId: number) =>
     [...courseRootKey, 'courses', 'detail', courseId] as const,
@@ -125,6 +134,14 @@ export const courseQueryKeys = {
     [...courseRootKey, 'exams', 'instructor-list', params] as const,
   ownExamList: (params: Readonly<PagingRequest>) =>
     [...courseRootKey, 'exams', 'own-list', params] as const,
+  adminExamReviewLists: () =>
+    [...courseRootKey, 'exams', 'admin-review', 'list'] as const,
+  adminExamReviewList: (params: Readonly<ExamPagingRequest>) =>
+    [...courseQueryKeys.adminExamReviewLists(), params] as const,
+  adminExamReviewDetail: (examId: number) =>
+    [...courseRootKey, 'exams', 'admin-review', 'detail', examId] as const,
+  adminExamCreators: (params: Readonly<{ keyword?: string | null; take?: number | null }> = {}) =>
+    [...courseRootKey, 'exams', 'admin-creators', { keyword: params.keyword ?? null, take: params.take ?? null }] as const,
   examDetails: () => [...courseRootKey, 'exams', 'detail'] as const,
   examDetail: (examId: number) =>
     [...courseRootKey, 'exams', 'detail', examId] as const,

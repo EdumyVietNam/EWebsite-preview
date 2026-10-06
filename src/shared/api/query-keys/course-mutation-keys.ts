@@ -23,6 +23,9 @@ export const courseMutationKeys = {
     uploadVideo: () => [...resource('courses'), 'upload-video'] as const,
     uploadThumbnail: () => [...resource('courses'), 'upload-thumbnail'] as const,
     uploadDocument: () => [...resource('courses'), 'upload-document'] as const,
+    approve: () => [...resource('courses'), 'approve'] as const,
+    reject: () => [...resource('courses'), 'reject'] as const,
+    setActivation: () => [...resource('courses'), 'set-activation'] as const,
   },
   courseProgress: {
     completeSection: () =>
@@ -59,6 +62,9 @@ export const courseMutationKeys = {
       [...resource('exams'), 'download-docx-template'] as const,
     importQuestionsFromWord: () =>
       [...resource('exams'), 'import-questions-from-word'] as const,
+    approve: () => [...resource('exams'), 'approve'] as const,
+    reject: () => [...resource('exams'), 'reject'] as const,
+    setActivation: () => [...resource('exams'), 'set-activation'] as const,
   },
   lessons: {
     create: () => [...resource('lessons'), 'create'] as const,

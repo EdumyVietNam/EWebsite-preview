@@ -186,7 +186,7 @@ File: `src/entities/apis/course-module/course.api.ts`
 
 | Method | Endpoint | Ghi chú |
 | --- | --- | --- |
-| `create` | `POST /api/v2/Course` | Command |
+| `create` | `POST /api/v2/Course` | Command. BE tự suy `CourseVM.hasCertificate` từ `CourseTypeId` (id loại chứng chỉ, xem `CertificateCourseTypeIds`) — client không truyền |
 | `addToCart` | `POST /api/v2/Course/AddToCart/:courseId` | Invalidates enrollments. Course list reuses this for both the icon-only add-to-cart button (stays on list) and Buy now (redirects to `/cart?focus=course:<id>` so cart pre-selects only that course) |
 | `getActive` | `GET /api/v2/Course` | Active list |
 | `pagination` | `POST /api/v2/Course/Pagination` | General paging |
@@ -195,13 +195,22 @@ File: `src/entities/apis/course-module/course.api.ts`
 | `getById` | `GET /api/v2/Course/:id` | Công khai khi Published/Active; user có ghi danh Active xem được khóa chưa xóa ở mọi trạng thái. `enrolledAt` chỉ có khi đã ghi danh. URL tài liệu trong `sections[].lessons[].resources` chỉ có với người đã ghi danh Active hoặc người quản lý khóa |
 | `delete` | `DELETE /api/v2/Course/:id` | Command |
 | `disable` | `DELETE /api/v2/Course/Disable/:id` | Route tương đối, dùng prefix chuẩn của course module |
-| `update` | `PUT /api/v2/Course/Update` | ID nằm trong payload |
+| `update` | `PUT /api/v2/Course/Update` | ID nằm trong payload. Đổi `CourseTypeId` khi Draft suy lại `hasCertificate`; khóa chứng chỉ thiếu đề thi thì readiness chặn gửi duyệt |
 | `changeStatus` | `PUT /api/v2/Course/ChangeStatus` | ID/status nằm trong payload |
 | `uploadVideo` | `POST /api/v2/Course/UploadVideo/:lessonId` | Multipart; optional `encoderPreset` query |
 | `uploadThumbnail` | `POST /api/v2/Course/UploadThumbnail/:courseId` | Multipart |
 | `uploadDocument` | `POST /api/v2/Course/UploadDocument/:lessonId` | Multipart; optional `documentTypeId` query |
+| `reviewPagination` | `POST /api/v2/Course/ReviewPagination` | Admin/maintainer; `businessStatus` null = tất cả, `creatorId` exact match, `status` GeneralStatus optional, `sortBy` title/createdAt/submittedAt + `isDescending`, `keyword` match Title + tên người tạo (FullName/UserName/Email, normalize dùng chung) |
+| `getReviewById` | `GET /api/v2/Course/Review/:id` | Admin/maintainer detail, không check sở hữu; kèm `creatorName` (=instructorName), `sectionCount/lessonCount`, `attachedExams[]` (tối đa 20: id/title/lessonId/lessonName/businessStatus/totalQuestions) |
+| `approve` | `POST /api/v2/Course/Approve/:id` | Admin/maintainer |
+| `reject` | `POST /api/v2/Course/Reject/:id` body `{ note }` | Admin/maintainer, về Draft |
+| `setActivation` | `PUT /api/v2/Course/Activation/:id` body `{ isActive }` | Admin/maintainer |
+| `getCreators` | `GET /api/v2/Course/Creators?keyword=...&take=...` | Admin/maintainer; distinct người thực sự có course, kèm tên+email (label `Tên (email)`), keyword normalize, take mặc định 50 tối đa 200 |
 
-Companion: `courseQueryOptions`, `courseMutationOptions`.
+Companion: `courseQueryOptions`, `courseMutationOptions`. Admin dùng
+`courseQueryOptions.reviewPagination/getReviewById/creators` và
+`courseMutationOptions.approve/reject/setActivation` với key
+`courseQueryKeys.adminCourseReviewList/adminCourseReviewDetail/adminCourseCreators`.
 
 ### EnrollmentController — `enrollmentApi`
 
@@ -277,8 +286,17 @@ File: `src/entities/apis/course-module/exam.api.ts`
 | `disable` | `PUT /api/v2/Exam/Disable/:id` | Exam disable route hợp lệ |
 | `downloadDocxTemplate` | `GET /api/v2/Exam/DownloadDocxTemplate` | Blob |
 | `importQuestionsFromWord` | `POST /api/v2/Exam/ImportQuestionFromWordTemplate/:examId` | Multipart |
+| `reviewPagination` | `POST /api/v2/Exam/ReviewPagination` | Admin/maintainer; `businessStatus` null = tất cả, `creatorId` exact match, `courseId` optional, `includeAttached=true` gồm đề gắn course (mặc định chỉ đề lẻ), `status` optional, `sortBy` title/createdAt/submittedAt, `keyword` match Title + tên người tạo (normalize dùng chung); list nhẹ không kèm questions; kèm `creatorName/courseName/lessonName` |
+| `getReviewById` | `GET /api/v2/Exam/Review/:id` | Admin/maintainer detail full questions; kèm `creatorName/courseName/lessonName` (null khi chưa gắn) |
+| `approve` | `POST /api/v2/Exam/Approve/:id` | Admin/maintainer, chỉ đề lẻ |
+| `reject` | `POST /api/v2/Exam/Reject/:id` body `{ note }` | Admin/maintainer, chỉ đề lẻ |
+| `setActivation` | `PUT /api/v2/Exam/Activation/:id` body `{ isActive }` | Admin/maintainer |
+| `getCreators` | `GET /api/v2/Exam/Creators?keyword=...&take=...` | Admin/maintainer; distinct người thực sự có exam, kèm tên+email, keyword normalize, take mặc định 50 tối đa 200 |
 
-Companion: `examQueryOptions`, `examMutationOptions`.
+Companion: `examQueryOptions`, `examMutationOptions`. Admin dùng
+`examQueryOptions.reviewPagination/getReviewById/creators` và
+`examMutationOptions.approve/reject/setActivation` với key
+`courseQueryKeys.adminExamReviewList/adminExamReviewDetail/adminExamCreators`.
 `ExamVM` enrich `averageRating: number|null`, `totalReviews: number` và
 `ratingDistribution: {stars1..stars5}` trong `Pagination`, `GetActive` và `getById`.
 `ExamVM` enrich `instructorName: string|null`, `instructorAvatarUrl: string|null`

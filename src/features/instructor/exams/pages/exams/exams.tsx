@@ -202,6 +202,27 @@ const InstructorExamsPage = () => {
                 </Tag>
               </div>
               <div className={styles.cardBody}>
+                {exam.courseId != null || exam.lessonId != null ? (
+                  <Tag
+                    color="blue"
+                    className={styles.courseTag}
+                    title={
+                      exam.courseTitle
+                        ? t("list.attachedCourse", { title: exam.courseTitle })
+                        : t("list.courseExam")
+                    }
+                  >
+                    <span className={styles.courseTagLabel}>
+                      {exam.courseTitle
+                        ? t("list.attachedCourse", { title: exam.courseTitle })
+                        : t("list.courseExam")}
+                    </span>
+                  </Tag>
+                ) : (
+                  <Tag className={styles.courseTag}>{t("list.standaloneExam")}</Tag>
+                )}
+                <h2>{exam.title}</h2>
+                <p>{exam.description || t("list.noDescription")}</p>
                 <div className={styles.meta}>
                   <span>
                     {t("list.questions", { count: exam.totalQuestions })}
@@ -210,17 +231,6 @@ const InstructorExamsPage = () => {
                     {t("list.minutes", { count: exam.durationMinutes })}
                   </span>
                 </div>
-                {exam.courseId != null || exam.lessonId != null ? (
-                  <Tag color="blue">
-                    {exam.courseTitle
-                      ? t("list.attachedCourse", { title: exam.courseTitle })
-                      : t("list.courseExam")}
-                  </Tag>
-                ) : (
-                  <Tag>{t("list.standaloneExam")}</Tag>
-                )}
-                <h2>{exam.title}</h2>
-                <p>{exam.description || t("list.noDescription")}</p>
                 <strong>
                   {exam.price > 0
                     ? formatCurrency(
@@ -230,7 +240,7 @@ const InstructorExamsPage = () => {
                     : t("list.free")}
                 </strong>
                 {exam.status !== GeneralStatus.Active && (
-                  <Tag color="error">{t("status.disabled")}</Tag>
+                  <Tag color="error" className={styles.courseTag}>{t("status.disabled")}</Tag>
                 )}
                 {exam.reviewNote && (
                   <div className={styles.reviewNote}>

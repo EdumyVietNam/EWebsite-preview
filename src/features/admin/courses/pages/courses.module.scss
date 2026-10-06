@@ -41,12 +41,27 @@
 }
 .toolbar {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 14rem;
   gap: 0.8rem;
   padding: 1rem;
   border: 1px solid $color-border-light;
   border-radius: 0.85rem;
   background: $color-surface-card;
+}
+.toolbarSearch {
+  display: flex;
+  gap: 0.8rem;
+  > :first-child {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+}
+.toolbarFilters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+  gap: 0.8rem;
+  > * {
+    min-width: 0;
+  }
 }
 .list {
   display: grid;
@@ -146,6 +161,104 @@
     color: $color-text-secondary;
   }
 }
+.lessonList {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0.4rem 0 0.75rem 1.25rem;
+  padding: 0;
+  list-style: none;
+  li {
+    padding: 0.4rem 0.7rem;
+    border-left: 2px solid $color-primary-300;
+    border-radius: 0 0.5rem 0.5rem 0;
+    background: $color-primary-50;
+    color: $color-text-secondary;
+    font-size: 0.85rem;
+  }
+}
+.sectionToggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding: 0.75rem;
+  border: 0;
+  border-radius: 0.6rem;
+  background: $color-neutral-50;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  &:focus-visible {
+    outline: 2px solid $color-primary-300;
+    outline-offset: 2px;
+  }
+}
+.sectionMeta {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.5rem;
+  color: $color-text-secondary;
+}
+.chevron,
+.chevronOpen {
+  flex: none;
+  transition: transform 0.2s ease;
+}
+.chevronOpen {
+  transform: rotate(180deg);
+}
+.collapsible,
+.collapsibleOpen {
+  display: grid;
+  transition: grid-template-rows 0.25s ease;
+}
+.collapsible {
+  grid-template-rows: 0fr;
+}
+.collapsibleOpen {
+  grid-template-rows: 1fr;
+}
+.collapsible > *,
+.collapsibleOpen > * {
+  overflow: hidden;
+  min-height: 0;
+}
+.examItemList {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0.4rem 0 0.75rem 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+.examItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.4rem 0.7rem;
+  border-left: 2px solid $color-warning-500;
+  border-radius: 0 0.5rem 0.5rem 0;
+  background: $color-warning-50;
+  font-size: 0.85rem;
+  span {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 0.35rem;
+    color: $color-text-secondary;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .collapsible,
+  .collapsibleOpen,
+  .chevron,
+  .chevronOpen {
+    transition: none;
+  }
+}
 .actions {
   display: flex;
   justify-content: flex-end;
@@ -153,11 +266,20 @@
   padding-top: 0.5rem;
   border-top: 1px solid $color-border-light;
 }
+@media (max-width: 1024px) {
+  .toolbarFilters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 @media (max-width: 650px) {
   .header {
     flex-direction: column;
   }
-  .toolbar {
+  .toolbarSearch {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .toolbarFilters {
     grid-template-columns: 1fr;
   }
   .row {
