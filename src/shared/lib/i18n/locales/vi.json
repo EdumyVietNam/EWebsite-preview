@@ -1,5 +1,10 @@
 {
   "common": {
+    "gender": {
+      "male": "Nam",
+      "female": "Nữ",
+      "other": "Khác"
+    },
     "loading": "Đang tải...",
     "pageLoadError": {
       "title": "Không thể tải trang",

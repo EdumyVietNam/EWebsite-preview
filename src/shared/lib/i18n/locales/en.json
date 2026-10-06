@@ -1,5 +1,10 @@
 {
   "common": {
+    "gender": {
+      "male": "Male",
+      "female": "Female",
+      "other": "Other"
+    },
     "loading": "Loading...",
     "pageLoadError": {
       "title": "Unable to load this page",
