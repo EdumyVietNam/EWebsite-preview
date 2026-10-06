@@ -59,6 +59,27 @@ export const courseQueryOptions = {
       queryFn: ({ signal }) => courseApi.getReadiness(id, { signal }),
       enabled: enabled && id > 0,
     }),
+  reviewPagination: (params: CoursePagingRequest) => {
+    const request = { ...params }
+    return queryOptions({
+      queryKey: courseQueryKeys.adminCourseReviewList(request),
+      queryFn: ({ signal }) => courseApi.reviewPagination(request, { signal }),
+    })
+  },
+  getReviewById: (id: number) =>
+    queryOptions({
+      queryKey: courseQueryKeys.adminCourseReviewDetail(id),
+      queryFn: ({ signal }) => courseApi.getReviewById(id, { signal }),
+      enabled: id > 0,
+    }),
+  creators: (params: Readonly<{ keyword?: string | null; take?: number | null }> = {}) => {
+    const request = { keyword: params.keyword ?? null, take: params.take ?? null }
+    return queryOptions({
+      queryKey: courseQueryKeys.adminCourseCreators(request),
+      queryFn: ({ signal }) => courseApi.getCreators(request, { signal }),
+      retry: false,
+    })
+  },
 } as const
 
 export const courseMutationOptions = {
@@ -114,6 +135,29 @@ export const courseMutationOptions = {
           courseQueryKeys.courses(),
           courseQueryKeys.courseDetail(payload.id),
         ),
+    }),
+  approve: (queryClient: QueryClient) =>
+    mutationOptions({
+      mutationKey: courseMutationKeys.courses.approve(),
+      mutationFn: (id: number) => courseApi.approve(id),
+      onSuccess: async () =>
+        invalidateKeys(queryClient, courseQueryKeys.adminCourseReviewLists()),
+    }),
+  reject: (queryClient: QueryClient) =>
+    mutationOptions({
+      mutationKey: courseMutationKeys.courses.reject(),
+      mutationFn: ({ id, note }: { id: number; note: string }) =>
+        courseApi.reject(id, note),
+      onSuccess: async () =>
+        invalidateKeys(queryClient, courseQueryKeys.adminCourseReviewLists()),
+    }),
+  setActivation: (queryClient: QueryClient) =>
+    mutationOptions({
+      mutationKey: courseMutationKeys.courses.setActivation(),
+      mutationFn: ({ id, active }: { id: number; active: boolean }) =>
+        courseApi.setActivation(id, active),
+      onSuccess: async () =>
+        invalidateKeys(queryClient, courseQueryKeys.adminCourseReviewLists()),
     }),
   uploadVideo: (queryClient: QueryClient) =>
     mutationOptions({

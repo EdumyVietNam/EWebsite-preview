@@ -5,6 +5,7 @@ import type { UpdateCourseRequest } from "@/entities/dtos/update-course-request"
 import type { Enrollment } from "@/entities/models/enrollment.type";
 import type { CourseDocumentUploadResponse } from "@/entities/viewmodels/course-document-upload-response";
 import type { CourseResponse } from "@/entities/viewmodels/course-response";
+import type { CreatorResponse } from "@/entities/viewmodels/creator-response";
 import type { OwnCourseResponse } from "@/entities/viewmodels/own-course-response";
 import type { CourseThumbnailUploadResponse } from "@/entities/viewmodels/course-thumbnail-upload-response";
 import type { CourseVideoUploadResponse } from "@/entities/viewmodels/course-video-upload-response";
@@ -123,6 +124,16 @@ export const courseApi = {
     courseRequest<CourseResponse>({ method: "POST", url: buildEndpoint(`${path}/Archive/:id`, { id }), signal: options?.signal }),
   reviewPagination: (payload: CoursePagingRequest, options?: ApiCallOptions) =>
     courseRequest<PagingResponse<CourseResponse>>({ method: "POST", url: `${path}/ReviewPagination`, data: payload, signal: options?.signal }),
+  getCreators: (
+    params?: { keyword?: string | null; take?: number | null },
+    options?: ApiCallOptions,
+  ) =>
+    courseRequest<CreatorResponse[]>({
+      method: "GET",
+      url: `${path}/Creators`,
+      params: { keyword: params?.keyword ?? null, take: params?.take ?? null },
+      signal: options?.signal,
+    }),
   approve: (id: number, options?: ApiCallOptions) =>
     courseRequest<CourseResponse>({ method: "POST", url: buildEndpoint(`${path}/Approve/:id`, { id }), signal: options?.signal }),
   reject: (id: number, note: string, options?: ApiCallOptions) =>

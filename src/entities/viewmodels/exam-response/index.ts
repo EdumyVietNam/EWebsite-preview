@@ -16,6 +16,10 @@ export interface ExamResponse {
   lessonId: number | null
   /** Tên khóa học chứa đề thi (BE ExamVM.CourseTitle, null khi đề lẻ). */
   courseTitle: string | null
+  /** Alias của courseTitle, đúng tên contract Admin (BE CourseName). */
+  courseName?: string | null
+  /** Tên bài học chứa đề thi (BE LessonName, null khi không gắn lesson). */
+  lessonName?: string | null
   price: number
   promotionPrice: number | null
   thumbnailUrl: string | null
@@ -36,6 +40,8 @@ export interface ExamResponse {
   ratingDistribution: ExamRatingDistributionResponse
   instructorName: string | null
   instructorAvatarUrl: string | null
+  /** Alias của instructorName, đúng tên contract Admin (BE CreatorName). */
+  creatorName?: string | null
   type: ExamType
   examCategoryId: number | null
   examCategoryName: string | null

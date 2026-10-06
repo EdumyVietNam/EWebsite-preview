@@ -22,7 +22,6 @@ import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import { toast } from "@/shared/ui/toast/toast-store";
 import { CourseBackButton } from "../../_components/course-back-button";
 import type { SectionFormValues } from "../../_components/course-form-fields";
-import { isCertificateCourseType } from "@/entities/lib/course-type/certificate-course-type";
 import { CourseBuilderHeader } from "./components/course-builder-header";
 import { CourseCurriculum } from "./components/course-curriculum";
 import { CourseExams } from "./components/course-exams";
@@ -235,10 +234,7 @@ const InstructorCourseBuilderPage = () => {
     lessonCount > 0,
   ].filter(Boolean).length;
   const thumbnailProcessing = upload.isPending || thumbnailJobId.length > 0;
-  const selectedTypeName =
-    courseTypes.data?.find((item) => item.id === course.courseTypeId)?.name ??
-    null;
-  const isCertificateCourse = isCertificateCourseType(selectedTypeName);
+  const isCertificateCourse = course.hasCertificate;
 
   return (
     <section className={styles.page}>
