@@ -1,3 +1,4 @@
+import { useRender } from "@/shared/hooks/use-render";
 import { useEffect, useState } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { Descriptions, Empty, Skeleton } from "antd";
@@ -17,13 +18,14 @@ import { SP_CONSTANT } from "@/shared/constants/localize";
 import { PAGINATION_CONFIG } from "@/shared/constants/pagination";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
 import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
-import { formatCurrency, formatDate } from "@/shared/lib/i18n/formatters";
+import { formatDate } from "@/shared/lib/i18n/formatters";
 import styles from "./payment-orders.module.scss";
 
 const PAGE_SIZE = PAGINATION_CONFIG.pageSize.default;
 const statuses: PaymentOrderStatus[] = ["Pending", "Paid", "Failed", "Cancelled", "Expired"];
 
 const AdminPaymentOrdersPage = () => {
+  const { renderCurrency } = useRender();
   const { t } = useTranslationCustom({ keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.adminPaymentOrders });
   const { language } = useLocaleRouter();
   const [page, setPage] = useState(1);
@@ -61,7 +63,7 @@ const AdminPaymentOrdersPage = () => {
     { title: t("columns.code"), dataIndex: "paymentCode", key: "code", render: (value: string) => <strong>{value}</strong> },
     { title: t("columns.buyer"), key: "buyer", render: (_, row) => <span>{row.buyerName || t("unknown")}<small className={styles.subline}>{row.buyerEmail || row.buyerId}</small></span> },
     { title: t("columns.items"), dataIndex: "itemsCount", key: "items", align: "center" },
-    { title: t("columns.total"), dataIndex: "totalAmount", key: "total", align: "right", render: (value: number) => formatCurrency(value, language) },
+    { title: t("columns.total"), dataIndex: "totalAmount", key: "total", align: "right", render: (value: number) => renderCurrency({ value, showUnit: true }) },
     { title: t("columns.status"), key: "status", render: (_, row) => <span className={styles.status}>{t(`statuses.${row.orderStatus}`)}</span> },
     { title: t("columns.created"), dataIndex: "createdAt", key: "created", render: (value: string) => formatDate(value, language, { dateStyle: "short", timeStyle: "short" }) },
     { title: t("columns.action"), key: "action", render: (_, row) => <Button type="link" onClick={() => setSelectedId(row.id)}>{t("viewDetail")}</Button> },
@@ -105,16 +107,16 @@ const AdminPaymentOrdersPage = () => {
               <Descriptions.Item label={t("fields.bank")}>{detail.data.bankName || t("notAvailable")}</Descriptions.Item>
               <Descriptions.Item label={t("fields.account")}>{detail.data.accountNumber || t("notAvailable")}</Descriptions.Item>
               <Descriptions.Item label={t("fields.voucher")}>{detail.data.voucherCodeSnapshot || (detail.data.voucherId ? `#${detail.data.voucherId}` : t("notAvailable"))}</Descriptions.Item>
-              <Descriptions.Item label={t("fields.subtotal")}>{formatCurrency(order.subTotal, language)}</Descriptions.Item>
-              <Descriptions.Item label={t("fields.discount")}>{formatCurrency(order.discountAmount, language)}</Descriptions.Item>
-              <Descriptions.Item label={t("fields.total")}>{formatCurrency(order.totalAmount, language)}</Descriptions.Item>
+              <Descriptions.Item label={t("fields.subtotal")}>{renderCurrency({ value: order.subTotal, showUnit: true })}</Descriptions.Item>
+              <Descriptions.Item label={t("fields.discount")}>{renderCurrency({ value: order.discountAmount, showUnit: true })}</Descriptions.Item>
+              <Descriptions.Item label={t("fields.total")}>{renderCurrency({ value: order.totalAmount, showUnit: true })}</Descriptions.Item>
             </Descriptions>
             <section><h3>{t("products")}</h3>
               {!order.itemsComplete && <p className={styles.note}>{t("legacyItems")}</p>}
-              {detail.data.items.length ? <ul className={styles.list}>{detail.data.items.map((item) => <li key={`${item.itemType}-${item.itemId}`}><span>{t(item.itemType === 0 ? "course" : "exam")}: {item.title}</span><strong>{item.unitPrice === null ? t("legacyPrice") : formatCurrency(item.unitPrice, language)}</strong></li>)}</ul> : <p>{t("noProducts")}</p>}
+              {detail.data.items.length ? <ul className={styles.list}>{detail.data.items.map((item) => <li key={`${item.itemType}-${item.itemId}`}><span>{t(item.itemType === 0 ? "course" : "exam")}: {item.title}</span><strong>{item.unitPrice === null ? t("legacyPrice") : renderCurrency({ value: item.unitPrice, showUnit: true })}</strong></li>)}</ul> : <p>{t("noProducts")}</p>}
             </section>
             <section><h3>{t("transactions")}</h3>
-              {detail.data.transactions.length ? <ul className={styles.transactionList}>{detail.data.transactions.map((item) => <li key={item.id}><strong>{item.gatewayTransactionId}</strong><span>{item.processStatus} · {formatCurrency(item.transferAmount, language)}</span><span>{item.gateway || t("notAvailable")} · {item.referenceCode || t("notAvailable")}</span><span>{item.content || t("notAvailable")}</span><time>{displayDate(item.transactionDate)}</time></li>)}</ul> : <p>{t("noTransactions")}</p>}
+              {detail.data.transactions.length ? <ul className={styles.transactionList}>{detail.data.transactions.map((item) => <li key={item.id}><strong>{item.gatewayTransactionId}</strong><span>{item.processStatus} · {renderCurrency({ value: item.transferAmount, showUnit: true })}</span><span>{item.gateway || t("notAvailable")} · {item.referenceCode || t("notAvailable")}</span><span>{item.content || t("notAvailable")}</span><time>{displayDate(item.transactionDate)}</time></li>)}</ul> : <p>{t("noTransactions")}</p>}
             </section>
           </div>
         ) : null}

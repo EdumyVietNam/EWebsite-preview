@@ -1,3 +1,4 @@
+import { useRender } from "@/shared/hooks/use-render";
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Descriptions, Empty, Form, Skeleton, Tag } from "antd";
@@ -18,7 +19,7 @@ import { PAGINATION_CONFIG } from "@/shared/constants/pagination";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
 import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
 import { SearchMagnifyingGlassIcon, ChevronDownIcon } from "@/shared/icons";
-import { formatCurrency, formatDate } from "@/shared/lib/i18n/formatters";
+import { formatDate } from "@/shared/lib/i18n/formatters";
 import { toast } from "@/shared/ui/toast/toast-store";
 import styles from "./courses.module.scss";
 
@@ -39,6 +40,7 @@ const sortToRequest = (sort: SortKey): { sortBy: string; isDescending: boolean }
 };
 
 const AdminCoursesPage = () => {
+  const { renderCurrency } = useRender();
   const { t } = useTranslationCustom({
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.adminCourses,
   });
@@ -299,7 +301,7 @@ const AdminCoursesPage = () => {
                 {
                   key: "price",
                   label: t("review.price"),
-                  children: formatCurrency(course.price, language),
+                  children: renderCurrency({ value: course.price, showUnit: true }),
                 },
                 {
                   key: "sections",

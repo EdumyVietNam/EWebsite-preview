@@ -1,3 +1,4 @@
+import { useRender } from "@/shared/hooks/use-render";
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
@@ -33,7 +34,7 @@ import {
   UserCheckIcon,
   UsersIcon,
 } from "@/shared/icons";
-import { formatCurrency, formatDate, formatNumber } from "@/shared/lib/i18n/formatters";
+import { formatDate, formatNumber } from "@/shared/lib/i18n/formatters";
 import { useAuthStore } from "@/shared/stores/auth";
 import { RevenueComparisonChart } from "../_components/revenue-comparison-chart";
 import { RoleDistribution } from "../_components/role-distribution";
@@ -44,6 +45,7 @@ const QUICK_ROUTE_IDS = ["admin-users", "admin-course-types", "admin-instructor-
 const csvCell = (value: string | number) => `"${String(value).replaceAll('"', '""')}"`;
 
 const ManagementDashboardPage = () => {
+  const { renderCurrency } = useRender();
   const { t } = useTranslationCustom({
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.adminDashboard,
   });
@@ -103,11 +105,10 @@ const ManagementDashboardPage = () => {
         {
           key: "revenue",
           title: t("kpis.revenue.title"),
-          value: formatNumber(dashboard.kpis.revenue, language, {
-            style: "currency",
-            currency: "VND",
-            notation: "compact",
-            maximumFractionDigits: 1,
+          value: renderCurrency({
+            value: dashboard.kpis.revenue,
+            showUnit: true,
+            options: { notation: "compact", maximumFractionDigits: 1 },
           }),
           valueFormat: "none",
           icon: <CreditCard01Icon aria-hidden focusable={false} />,
@@ -183,7 +184,7 @@ const ManagementDashboardPage = () => {
       key: "amount",
       align: "right",
       width: 140,
-      render: (value: number) => <strong>{formatCurrency(value, language)}</strong>,
+      render: (value: number) => <strong>{renderCurrency({ value, showUnit: true })}</strong>,
     },
     {
       title: t("transactions.columns.status"),
@@ -290,7 +291,7 @@ const ManagementDashboardPage = () => {
           <section className={styles.panel} id="revenue-panel">
             <div className={styles.panelHeader}><div><h2>{t("revenue.title")}</h2><p>{t("revenue.description")}</p></div></div>
             <div className={styles.revenueSummary}>
-              <strong>{formatCurrency(dashboard.revenueTrend.totalRevenue, language)}</strong>
+              <strong>{renderCurrency({ value: dashboard.revenueTrend.totalRevenue, showUnit: true })}</strong>
               <span className={dashboard.revenueTrend.changePercent !== null && dashboard.revenueTrend.changePercent < 0 ? styles.negativeTrend : styles.positiveTrend}>
                 {dashboard.revenueTrend.changePercent === null
                   ? t("noComparison")

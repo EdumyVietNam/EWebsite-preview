@@ -1,7 +1,8 @@
+import { useRender } from "@/shared/hooks/use-render";
 import type { CSSProperties } from "react";
 import type { SystemDashboardRevenuePointResponse } from "@/entities/viewmodels/system-dashboard-response";
 import type { SupportedLanguage } from "@/shared/lib/i18n/languages";
-import { formatCurrency, formatDate } from "@/shared/lib/i18n/formatters";
+import { formatDate } from "@/shared/lib/i18n/formatters";
 import styles from "../pages/dashboard.module.scss";
 
 interface RevenueComparisonChartProps {
@@ -26,6 +27,7 @@ export const RevenueComparisonChart = ({
   language,
   points,
 }: RevenueComparisonChartProps) => {
+  const { renderCurrency } = useRender();
   const maximum = Math.max(
     0,
     ...points.flatMap((point) => [point.revenue, point.comparisonRevenue]),
@@ -48,7 +50,7 @@ export const RevenueComparisonChart = ({
         >
           {points.map((point) => {
             const label = formatDate(point.bucketStartUtc, language, dateOptions);
-            const tooltip = `${label}: ${currentLabel} ${formatCurrency(point.revenue, language)}; ${comparisonLabel} ${formatCurrency(point.comparisonRevenue, language)}`;
+            const tooltip = `${label}: ${currentLabel} ${renderCurrency({ value: point.revenue, showUnit: true })}; ${comparisonLabel} ${renderCurrency({ value: point.comparisonRevenue, showUnit: true })}`;
 
             return (
               <div className={styles.barGroup} key={point.bucketStartUtc} title={tooltip}>
