@@ -1,3 +1,4 @@
+import { useRender } from "@/shared/hooks/use-render";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Skeleton } from "antd";
@@ -31,7 +32,7 @@ import {
   ShoppingCart01Icon,
   TrashEmptyIcon,
 } from "@/shared/icons";
-import { formatCurrency, formatDate } from "@/shared/lib/i18n/formatters";
+import { formatDate } from "@/shared/lib/i18n/formatters";
 import { toast } from "@/shared/ui/toast/toast-store";
 import styles from "./cart.module.scss";
 
@@ -39,6 +40,7 @@ const courseKey = (id: number) => `course:${id}`;
 const examKey = (id: number) => `exam:${id}`;
 
 const CartPage = () => {
+  const { renderCurrency } = useRender();
   const queryClient = useQueryClient();
   const { buildPath, language } = useLocaleRouter();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -386,7 +388,6 @@ const CartPage = () => {
         </div>
         <Price
           finalPrice={course.finalPrice}
-          language={language}
           price={course.price}
           promotionPrice={course.promotionPrice}
         />
@@ -464,7 +465,6 @@ const CartPage = () => {
         </div>
         <Price
           finalPrice={exam.finalPrice}
-          language={language}
           price={exam.price}
           promotionPrice={exam.promotionPrice}
         />
@@ -559,21 +559,21 @@ const CartPage = () => {
             <div className={styles.summaryRows}>
               <SummaryRow
                 label={t("summary.courseSubtotal", { count: selectedCourses.length })}
-                value={formatCurrency(selectedCourseSubtotal, language)}
+                value={renderCurrency({ value: selectedCourseSubtotal, showUnit: true })}
               />
               <SummaryRow
                 label={t("summary.examSubtotal", { count: selectedExams.length })}
-                value={formatCurrency(selectedExamSubtotal, language)}
+                value={renderCurrency({ value: selectedExamSubtotal, showUnit: true })}
               />
               <SummaryRow
                 discount
                 label={t("summary.discount")}
-                value={`-${formatCurrency(discountAmount, language)}`}
+                value={`-${renderCurrency({ value: discountAmount, showUnit: true })}`}
               />
               <SummaryRow
                 total
                 label={t("summary.total")}
-                value={formatCurrency(totalAmount, language)}
+                value={renderCurrency({ value: totalAmount, showUnit: true })}
               />
             </div>
 
@@ -723,7 +723,7 @@ const CartPage = () => {
               </div>
               <div>
                 <dt>{t("payment.amount")}</dt>
-                <dd>{formatCurrency(orderQuery.data.totalAmount, language)}</dd>
+                <dd>{renderCurrency({ value: orderQuery.data.totalAmount, showUnit: true })}</dd>
               </div>
             </dl>
           </div>
@@ -737,17 +737,19 @@ interface PriceProps {
   price: number;
   promotionPrice: number | null;
   finalPrice: number;
-  language: Parameters<typeof formatCurrency>[1];
 }
 
-const Price = ({ price, promotionPrice, finalPrice, language }: PriceProps) => (
-  <div className={styles.price}>
-    {promotionPrice !== null && promotionPrice < price && (
-      <del>{formatCurrency(price, language)}</del>
-    )}
-    <strong>{formatCurrency(finalPrice, language)}</strong>
-  </div>
-);
+const Price = ({ price, promotionPrice, finalPrice }: PriceProps) => {
+  const { renderCurrency } = useRender();
+  return (
+    <div className={styles.price}>
+      {promotionPrice !== null && promotionPrice < price && (
+        <del>{renderCurrency({ value: price, showUnit: true })}</del>
+      )}
+      <strong>{renderCurrency({ value: finalPrice, showUnit: true })}</strong>
+    </div>
+  );
+};
 
 interface CartSectionHeaderProps {
   allSelected: boolean;

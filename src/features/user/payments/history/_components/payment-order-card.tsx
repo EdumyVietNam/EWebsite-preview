@@ -1,9 +1,10 @@
+import { useRender } from '@/shared/hooks/use-render'
 import type { PaymentHistoryOrderResponse } from "@/entities/viewmodels/payment-history-response";
 import { Button } from "@/shared/components/button/button";
 import { SP_CONSTANT } from "@/shared/constants/localize";
 import { useLocaleRouter } from "@/shared/hooks/use-locale-router";
 import { useTranslationCustom } from "@/shared/hooks/use-translation-custom";
-import { formatCurrency, formatDate } from "@/shared/lib/i18n/formatters";
+import { formatDate } from "@/shared/lib/i18n/formatters";
 import styles from "../pages/history.module.scss";
 
 const dateTimeOptions: Intl.DateTimeFormatOptions = {
@@ -48,6 +49,7 @@ interface PaymentOrderCardProps {
 }
 
 export const PaymentOrderCard = ({ order, now }: PaymentOrderCardProps) => {
+  const { renderCurrency } = useRender()
   const { t } = useTranslationCustom({
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.profilePayments,
   });
@@ -96,15 +98,15 @@ export const PaymentOrderCard = ({ order, now }: PaymentOrderCardProps) => {
           <dl>
             <div>
               <dt>{t("subtotal")}</dt>
-              <dd>{formatCurrency(order.subTotal, language)}</dd>
+              <dd>{renderCurrency({ value: order.subTotal, showUnit: true })}</dd>
             </div>
             <div>
               <dt>{t("discount")}</dt>
-              <dd>{formatCurrency(order.discountAmount, language)}</dd>
+              <dd>{renderCurrency({ value: order.discountAmount, showUnit: true })}</dd>
             </div>
             <div className={styles.total}>
               <dt>{t("totalAmount")}</dt>
-              <dd>{formatCurrency(order.totalAmount, language)}</dd>
+              <dd>{renderCurrency({ value: order.totalAmount, showUnit: true })}</dd>
             </div>
           </dl>
           {order.paidAt && (
