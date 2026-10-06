@@ -1,3 +1,5 @@
+import type { SupportedLanguage } from '@/shared/lib/i18n/languages'
+import { useRender } from '@/shared/hooks/use-render'
 import { useMemo, useState, type ReactNode } from 'react'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { Empty, Skeleton } from 'antd'
@@ -28,7 +30,7 @@ import {
   ShoppingBag01Icon,
   UsersIcon,
 } from '@/shared/icons'
-import { formatCurrency, formatDate, formatNumber } from '@/shared/lib/i18n/formatters'
+import { formatDate, formatNumber } from '@/shared/lib/i18n/formatters'
 import { RevenuePeriodChart } from '../_components/revenue-period-chart'
 import styles from './revenue.module.scss'
 
@@ -82,6 +84,7 @@ const csvCell = (value: string | number) =>
   `"${String(value).replaceAll('"', '""')}"`
 
 const InstructorRevenuePage = () => {
+  const { renderCurrency } = useRender()
   const { t } = useTranslationCustom({
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.instructorRevenue,
   })
@@ -308,7 +311,7 @@ const InstructorRevenuePage = () => {
       align: 'right',
       width: 150,
       responsive: ['lg'],
-      render: (value: number) => formatCurrency(value, language),
+      render: (value: number) => renderCurrency({ value, showUnit: true }),
     },
     {
       title: t('details.columns.enrollments'),
@@ -325,7 +328,7 @@ const InstructorRevenuePage = () => {
       align: 'right',
       width: 160,
       responsive: ['xl'],
-      render: (value: number) => formatCurrency(value, language),
+      render: (value: number) => renderCurrency({ value, showUnit: true }),
     },
     {
       title: t('details.columns.revenue'),
@@ -334,7 +337,7 @@ const InstructorRevenuePage = () => {
       align: 'right',
       width: 170,
       render: (value: number) => (
-        <strong className={styles.revenueValue}>{formatCurrency(value, language)}</strong>
+        <strong className={styles.revenueValue}>{renderCurrency({ value, showUnit: true })}</strong>
       ),
     },
   ]
@@ -501,7 +504,7 @@ const InstructorRevenuePage = () => {
               <h2>{t('chart.title')}</h2>
               <p>{t('chart.description')}</p>
             </div>
-            <strong>{formatCurrency(summary.totalRevenue, language)}</strong>
+            <strong>{renderCurrency({ value: summary.totalRevenue, showUnit: true })}</strong>
           </div>
           <RevenuePeriodChart
             ariaLabel={t('chart.ariaLabel')}
@@ -619,7 +622,7 @@ interface TopContentCardProps {
   emptyLabel: string
   icon: ReactNode
   label: string
-  language: Parameters<typeof formatCurrency>[1]
+  language: SupportedLanguage
   value: { title: string; enrollments: number; revenue: number } | null
 }
 
@@ -630,6 +633,7 @@ const TopContentCard = ({
   language,
   value,
 }: TopContentCardProps) => {
+  const { renderCurrency } = useRender()
   if (!value) {
     return (
       <div className={`${styles.topCard} ${styles.topCardEmpty}`}>
@@ -645,7 +649,7 @@ const TopContentCard = ({
       <span className={styles.topCopy}>
         <small>{label}</small>
         <strong title={value.title}>{value.title}</strong>
-        <span>{formatNumber(value.enrollments, language)} · {formatCurrency(value.revenue, language)}</span>
+        <span>{formatNumber(value.enrollments, language)} · {renderCurrency({ value: value.revenue, showUnit: true })}</span>
       </span>
     </article>
   )

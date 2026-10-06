@@ -1,3 +1,4 @@
+import { useRender } from "@/shared/hooks/use-render";
 import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Empty, Segmented, Skeleton, Tag } from "antd";
@@ -22,15 +23,16 @@ import {
   SearchMagnifyingGlassIcon,
   TrashEmptyIcon,
 } from "@/shared/icons";
-import { formatCurrency } from "@/shared/lib/i18n/formatters";
+
 import { toast } from "@/shared/ui/toast/toast-store";
 import styles from "../exam-management.module.scss";
 
 const PAGE_SIZE = PAGINATION_CONFIG.pageSize.default;
 
 const InstructorExamsPage = () => {
+  const { renderCurrency } = useRender();
   const location = useLocation();
-  const { buildPath, navigate, language } = useLocaleRouter();
+  const { buildPath, navigate } = useLocaleRouter();
   const { t } = useTranslationCustom({
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.instructorExams,
   });
@@ -233,10 +235,7 @@ const InstructorExamsPage = () => {
                 </div>
                 <strong>
                   {exam.price > 0
-                    ? formatCurrency(
-                        exam.promotionPrice ?? exam.price,
-                        language,
-                      )
+                    ? renderCurrency({ value: exam.promotionPrice ?? exam.price, showUnit: true })
                     : t("list.free")}
                 </strong>
                 {exam.status !== GeneralStatus.Active && (

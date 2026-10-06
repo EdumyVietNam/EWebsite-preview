@@ -1,8 +1,9 @@
+import { useRender } from '@/shared/hooks/use-render'
 import type { CSSProperties } from 'react'
 import { Empty } from 'antd'
 import type { InstructorRevenueByPeriodResponse } from '@/entities/viewmodels/instructor-report-response'
 import type { SupportedLanguage } from '@/shared/lib/i18n/languages'
-import { formatCurrency, formatNumber } from '@/shared/lib/i18n/formatters'
+import { formatNumber } from '@/shared/lib/i18n/formatters'
 import styles from './revenue-period-chart.module.scss'
 
 interface RevenuePeriodChartProps {
@@ -26,6 +27,7 @@ export const RevenuePeriodChart = ({
   ordersLabel,
   points,
 }: RevenuePeriodChartProps) => {
+  const { renderCurrency } = useRender()
   if (points.length === 0) {
     return (
       <Empty
@@ -60,8 +62,8 @@ export const RevenuePeriodChart = ({
             const label = formatPeriod(point.period)
             const title = [
               label,
-              `${courseLabel}: ${formatCurrency(point.courseRevenue, language)}`,
-              `${examLabel}: ${formatCurrency(point.examRevenue, language)}`,
+              `${courseLabel}: ${renderCurrency({ value: point.courseRevenue, showUnit: true })}`,
+              `${examLabel}: ${renderCurrency({ value: point.examRevenue, showUnit: true })}`,
               `${ordersLabel}: ${formatNumber(point.ordersCount, language)}`,
             ].join(' · ')
 

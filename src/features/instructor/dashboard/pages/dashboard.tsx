@@ -1,3 +1,4 @@
+import { useRender } from "@/shared/hooks/use-render";
 import { useMemo, useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
@@ -32,11 +33,7 @@ import {
   StarIcon,
   UsersIcon,
 } from "@/shared/icons";
-import {
-  formatCurrency,
-  formatDate,
-  formatNumber,
-} from "@/shared/lib/i18n/formatters";
+import { formatDate, formatNumber } from "@/shared/lib/i18n/formatters";
 import { useAuthStore } from "@/shared/stores/auth";
 import styles from "./dashboard.module.scss";
 
@@ -50,6 +47,7 @@ const initialsOf = (name: string) =>
     .toUpperCase();
 
 const TeachingDashboardPage = () => {
+  const { renderCurrency } = useRender();
   const { t } = useTranslationCustom({
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.instructorDashboard,
   });
@@ -139,11 +137,10 @@ const TeachingDashboardPage = () => {
     {
       key: "revenue",
       title: t("kpis.revenue.title"),
-      value: formatNumber(dashboard.kpis.revenue, language, {
-        style: "currency",
-        currency: "VND",
-        notation: "compact",
-        maximumFractionDigits: 1,
+      value: renderCurrency({
+        value: dashboard.kpis.revenue,
+        showUnit: true,
+        options: { notation: "compact", maximumFractionDigits: 1 },
       }),
       valueFormat: "none",
       icon: <CreditCard01Icon aria-hidden focusable={false} />,
@@ -275,10 +272,7 @@ const TeachingDashboardPage = () => {
                 <p>{t("performance.description")}</p>
               </div>
               <strong>
-                {formatCurrency(
-                  dashboard.performanceTrend.totalRevenue,
-                  language,
-                )}
+                {renderCurrency({ value: dashboard.performanceTrend.totalRevenue, showUnit: true })}
               </strong>
             </div>
             <div className={styles.chartLegend}>
@@ -305,7 +299,7 @@ const TeachingDashboardPage = () => {
                       <div
                         className={styles.barTrack}
                         title={t("performance.pointTitle", {
-                          revenue: formatCurrency(point.revenue, language),
+                          revenue: renderCurrency({ value: point.revenue, showUnit: true }),
                           count: point.enrollments,
                         })}
                       >
@@ -400,7 +394,7 @@ const TeachingDashboardPage = () => {
                       <small>
                         {t("topContent.meta", {
                           count: item.enrollments,
-                          revenue: formatCurrency(item.revenue, language),
+                          revenue: renderCurrency({ value: item.revenue, showUnit: true }),
                         })}
                       </small>
                     </span>
@@ -509,7 +503,7 @@ const TeachingDashboardPage = () => {
               <Descriptions.Item label={orderT("fields.paid")}>{selectedOrder.data.paidAt ? formatDate(selectedOrder.data.paidAt, language, { dateStyle: "medium", timeStyle: "short" }) : orderT("notAvailable")}</Descriptions.Item>
             </Descriptions>
             <h3>{orderT("products")}</h3>
-            <ul>{selectedOrder.data.items.map((item) => <li key={`${item.itemType}-${item.itemId}`}><span>{orderT(item.itemType === 0 ? "course" : "exam")}: {item.title}</span><strong>{item.unitPrice === null ? orderT("legacyPrice") : formatCurrency(item.unitPrice, language)}</strong></li>)}</ul>
+            <ul>{selectedOrder.data.items.map((item) => <li key={`${item.itemType}-${item.itemId}`}><span>{orderT(item.itemType === 0 ? "course" : "exam")}: {item.title}</span><strong>{item.unitPrice === null ? orderT("legacyPrice") : renderCurrency({ value: item.unitPrice, showUnit: true })}</strong></li>)}</ul>
           </div>
         ) : null}
       </Drawer>
