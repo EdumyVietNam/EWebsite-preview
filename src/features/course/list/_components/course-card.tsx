@@ -1,3 +1,4 @@
+import { useRender } from "@/shared/hooks/use-render";
 import { Link } from "react-router-dom";
 import type { FC } from "react";
 import type { CourseResponse } from "@/entities/viewmodels/course-response";
@@ -11,7 +12,7 @@ import {
   StarIcon,
   User01Icon,
 } from "@/shared/icons";
-import { formatCurrency, formatNumber } from "@/shared/lib/i18n/formatters";
+import { formatNumber } from "@/shared/lib/i18n/formatters";
 import styles from "./course-card.module.scss";
 
 interface CourseCardProps {
@@ -60,6 +61,7 @@ export const CourseCard: FC<CourseCardProps> = ({
   onAddToCart,
   onBuyNow,
 }) => {
+  const { renderCurrency } = useRender();
   const { t } = useTranslationCustom({
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.courses,
   });
@@ -245,10 +247,10 @@ export const CourseCard: FC<CourseCardProps> = ({
 
           <div className={styles.footer}>
             <p className={styles.price}>
-              <strong>{formatCurrency(effectivePrice, language)}</strong>
+              <strong>{renderCurrency({ value: effectivePrice, showUnit: true })}</strong>
               {hasPromotion && (
                 <s aria-label={t("card.originalPrice")}>
-                  {formatCurrency(course.price, language)}
+                  {renderCurrency({ value: course.price, showUnit: true })}
                 </s>
               )}
             </p>

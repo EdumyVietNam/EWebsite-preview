@@ -1,3 +1,4 @@
+import { useRender } from "@/shared/hooks/use-render";
 import type { FC, MouseEvent as ReactMouseEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import type { ExamResponse } from "@/entities/viewmodels/exam-response";
@@ -13,7 +14,7 @@ import {
   ShoppingCart01Icon,
   User01Icon,
 } from "@/shared/icons";
-import { formatCurrency, formatNumber } from "@/shared/lib/i18n/formatters";
+import { formatNumber } from "@/shared/lib/i18n/formatters";
 import styles from "./exam-card.module.scss";
 
 interface ExamCardProps {
@@ -51,6 +52,7 @@ export const ExamCard: FC<ExamCardProps> = ({
   onAddToCart,
   onBuyNow,
 }) => {
+  const { renderCurrency } = useRender();
   const { t } = useTranslationCustom({
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.exams,
   });
@@ -228,11 +230,11 @@ export const ExamCard: FC<ExamCardProps> = ({
                   <strong>
                     {effectivePrice === 0
                       ? t("free")
-                      : formatCurrency(effectivePrice, language)}
+                      : renderCurrency({ value: effectivePrice, showUnit: true })}
                   </strong>
                   {hasPromotion && (
                     <s aria-label={t("card.originalPrice")}>
-                      {formatCurrency(exam.price, language)}
+                      {renderCurrency({ value: exam.price, showUnit: true })}
                     </s>
                   )}
                 </p>

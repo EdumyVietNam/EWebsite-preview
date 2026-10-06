@@ -1,3 +1,4 @@
+import { useRender } from "@/shared/hooks/use-render";
 import type { FC } from "react";
 import type { ExamResponse } from "@/entities/viewmodels/exam-response";
 import type { ISODateString } from "@/shared/types/iso-date-string";
@@ -12,11 +13,7 @@ import {
   ShieldCheckIcon,
   ShoppingCart01Icon,
 } from "@/shared/icons";
-import {
-  formatCurrency,
-  formatDate,
-  formatNumber,
-} from "@/shared/lib/i18n/formatters";
+import { formatDate, formatNumber } from "@/shared/lib/i18n/formatters";
 import styles from "../pages/exam-detail.module.scss";
 
 interface ExamDetailSidebarProps {
@@ -50,6 +47,7 @@ export const ExamDetailSidebar: FC<ExamDetailSidebarProps> = ({
   onViewHistory,
   onGoToCart,
 }) => {
+  const { renderCurrency } = useRender();
   const { t } = useTranslationCustom({
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.examDetail,
   });
@@ -77,12 +75,12 @@ export const ExamDetailSidebar: FC<ExamDetailSidebarProps> = ({
             <strong>
               {effectivePrice === 0
                 ? t("free")
-                : formatCurrency(effectivePrice, language)}
+                : renderCurrency({ value: effectivePrice, showUnit: true })}
             </strong>
             {hasPromotion && (
               <>
                 <s aria-label={t("originalPrice")}>
-                  {formatCurrency(exam.price, language)}
+                  {renderCurrency({ value: exam.price, showUnit: true })}
                 </s>
                 <span className={styles.discount}>
                   {t("promotion", {

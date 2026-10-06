@@ -1,3 +1,4 @@
+import { useRender } from "@/shared/hooks/use-render";
 import { Empty, Skeleton } from "antd";
 import { Link } from "react-router-dom";
 import { Button } from "@/shared/components/button/button";
@@ -16,11 +17,7 @@ import {
   StarIcon,
   User01Icon,
 } from "@/shared/icons";
-import {
-  formatCurrency,
-  formatDate,
-  formatNumber,
-} from "@/shared/lib/i18n/formatters";
+import { formatDate, formatNumber } from "@/shared/lib/i18n/formatters";
 import { LessonType } from "@/shared/constants";
 import { CourseComments } from "../_components/course-comments";
 import { useCourseDetail } from "../hooks/use-course-detail";
@@ -35,6 +32,7 @@ const lessonIcon = (type: number) => {
 };
 
 const CourseDetailPage = () => {
+  const { renderCurrency } = useRender();
   const { t } = useTranslationCustom({
     keyPrefix: SP_CONSTANT.TRAN_KEYS_PREFIX.courses,
   });
@@ -337,9 +335,9 @@ const CourseDetailPage = () => {
               ) : (
                 <>
                   <p className={styles.price}>
-                    <strong>{formatCurrency(effectivePrice, language)}</strong>
+                    <strong>{renderCurrency({ value: effectivePrice, showUnit: true })}</strong>
                     {hasPromotion && (
-                      <s>{formatCurrency(course.price, language)}</s>
+                      <s>{renderCurrency({ value: course.price, showUnit: true })}</s>
                     )}
                   </p>
                   <Button disabled={busy} loading={adding} onClick={() => addToCart()}>
