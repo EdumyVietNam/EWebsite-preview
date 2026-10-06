@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { Gender, GeneralStatus } from '@/shared/constants'
 import { SP_CONSTANT } from '@/shared/constants/localize'
 import { useTranslationCustom } from '@/shared/hooks/use-translation-custom'
@@ -56,17 +56,17 @@ export const useRender = <const Descriptions extends EnumDescriptions = EnumDesc
   const valueOrEmptyChar = <Value,>(value: Value, charFallback = '-') =>
     value === null || value === undefined || value === '' ? charFallback : value
 
-  const renderCurrency = ({ value, separator, showUnit = false }: RenderCurrencyBody) => {
+  const renderCurrency = useCallback(({ value, separator, showUnit = false, options }: RenderCurrencyBody) => {
     if (!Number.isFinite(value)) return '-'
     if (!separator) {
       return showUnit
-        ? formatCurrency(value, language)
-        : formatNumber(value, language, { maximumFractionDigits: 0 })
+        ? formatCurrency(value, language, options)
+        : formatNumber(value, language, { maximumFractionDigits: 0, ...options })
     }
-    const amount = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 })
+    const amount = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0, ...options })
       .format(value).replaceAll(',', separator)
     return showUnit ? `${amount} VND` : amount
-  }
+  }, [language])
 
   const renderDate = (value: AppDate, options: Intl.DateTimeFormatOptions = {}) => {
     const date = parseDate(value)

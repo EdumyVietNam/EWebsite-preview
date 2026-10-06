@@ -11,6 +11,7 @@ export interface RenderCurrencyBody {
   value: number
   separator?: '.' | ','
   showUnit?: boolean
+  options?: Pick<Intl.NumberFormatOptions, 'notation' | 'maximumFractionDigits' | 'minimumFractionDigits'>
 }
 
 export type EnumDescriptions = Readonly<

@@ -21,8 +21,13 @@ export const formatNumber = (
   options: Intl.NumberFormatOptions = {},
 ) => new Intl.NumberFormat(locales[language], options).format(value)
 
-export const formatCurrency = (value: number, language: Language) =>
+export const formatCurrency = (
+  value: number,
+  language: Language,
+  options: Intl.NumberFormatOptions = {},
+) =>
   new Intl.NumberFormat(locales[language], {
+    ...options,
     style: 'currency',
     currency: 'VND',
   }).format(value)
